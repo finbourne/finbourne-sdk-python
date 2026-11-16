@@ -1753,6 +1753,7 @@ from finbourne.sdk.services.lusid.models.share_class_dealing_breakdown import Sh
 from finbourne.sdk.services.lusid.models.share_class_definition import ShareClassDefinition
 from finbourne.sdk.services.lusid.models.share_class_details import ShareClassDetails
 from finbourne.sdk.services.lusid.models.share_class_pnl_breakdown import ShareClassPnlBreakdown
+from finbourne.sdk.services.lusid.models.share_class_properties import ShareClassProperties
 from finbourne.sdk.services.lusid.models.share_class_rounding_convention import ShareClassRoundingConvention
 from finbourne.sdk.services.lusid.models.shares_premium_dividend_event import SharesPremiumDividendEvent
 from finbourne.sdk.services.lusid.models.shift_value_condition import ShiftValueCondition
@@ -1960,6 +1961,7 @@ from finbourne.sdk.services.lusid.models.unit_schema import UnitSchema
 from finbourne.sdk.services.lusid.models.unitisation_data import UnitisationData
 from finbourne.sdk.services.lusid.models.units_ratio import UnitsRatio
 from finbourne.sdk.services.lusid.models.unknown_proceeds_election import UnknownProceedsElection
+from finbourne.sdk.services.lusid.models.unmatched_breakdown import UnmatchedBreakdown
 from finbourne.sdk.services.lusid.models.unmatched_holding_method import UnmatchedHoldingMethod
 from finbourne.sdk.services.lusid.models.unsettled_transaction import UnsettledTransaction
 from finbourne.sdk.services.lusid.models.unsettled_transaction_counter_leg_revaluation import UnsettledTransactionCounterLegRevaluation
@@ -3906,6 +3908,7 @@ __all__ = [
     "ShareClassDefinition",
     "ShareClassDetails",
     "ShareClassPnlBreakdown",
+    "ShareClassProperties",
     "ShareClassRoundingConvention",
     "SharesPremiumDividendEvent",
     "ShiftValueCondition",
@@ -4113,6 +4116,7 @@ __all__ = [
     "UnitisationData",
     "UnitsRatio",
     "UnknownProceedsElection",
+    "UnmatchedBreakdown",
     "UnmatchedHoldingMethod",
     "UnsettledTransaction",
     "UnsettledTransactionCounterLegRevaluation",

@@ -21,6 +21,7 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.unmatched_breakdown import UnmatchedBreakdown
 
 
 class BucketSetResultBucket(BaseModel):
@@ -38,7 +39,8 @@ class BucketSetResultBucket(BaseModel):
     previous_cumulative_per_unit_value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The bucket's cumulative value at the start of the period, per unit in issue at that point - so it reads as it did at the previous valuation point rather than being restated at this period's unit count. Omitted where the bucket had no per-unit value at the previous valuation point: on the fund node, where the share class or the bucket is not unitised, where the share class then had no units in issue, and at the fund's first valuation point.", alias="previousCumulativePerUnitValue")
     cumulative_per_unit_value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The bucket's cumulative value at the end of the period per unit in issue (CumulativeValue divided by UnitsInIssue), unrounded. Omitted where either the share class or the bucket is not unitised, and where a unitised share class has no units in issue to divide by.", alias="cumulativePerUnitValue")
     display_name:  Optional[StrictStr] = Field(default=None,alias="displayName", description="The display name of the bucket, as configured on the fund configuration.") 
-    __properties: ClassVar[List[str]] = ["bucketId", "bucketType", "value", "previousCumulativeValue", "cumulativeValue", "sourceBreakdown", "perUnitValue", "unitsInIssue", "previousCumulativePerUnitValue", "cumulativePerUnitValue", "displayName"]
+    unmatched_breakdown: Optional[UnmatchedBreakdown] = Field(default=None, alias="unmatchedBreakdown")
+    __properties: ClassVar[List[str]] = ["bucketId", "bucketType", "value", "previousCumulativeValue", "cumulativeValue", "sourceBreakdown", "perUnitValue", "unitsInIssue", "previousCumulativePerUnitValue", "cumulativePerUnitValue", "displayName", "unmatchedBreakdown"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -74,6 +76,9 @@ class BucketSetResultBucket(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of unmatched_breakdown
+        if self.unmatched_breakdown:
+            _dict['unmatchedBreakdown'] = self.unmatched_breakdown.to_dict(by_alias=by_alias)
         # set to None if source_breakdown (nullable) is None
         # and model_fields_set contains the field
         if self.source_breakdown is None and "source_breakdown" in self.model_fields_set:
@@ -126,7 +131,8 @@ class BucketSetResultBucket(BaseModel):
             "units_in_issue": obj.get("unitsInIssue"),
             "previous_cumulative_per_unit_value": obj.get("previousCumulativePerUnitValue"),
             "cumulative_per_unit_value": obj.get("cumulativePerUnitValue"),
-            "display_name": obj.get("displayName")
+            "display_name": obj.get("displayName"),
+            "unmatched_breakdown": UnmatchedBreakdown.from_dict(_v) if (_v := obj.get("unmatchedBreakdown")) is not None else None
         })
         return _obj
 
