@@ -26,12 +26,12 @@ from finbourne.sdk.services.horizon.models.tpf_file_delivery_info import TpfFile
 
 class TpfRetrySftpResponse(BaseModel):
     """
-    Response from retrying SFTP file delivery  # noqa: E501
+    Response from resending a file  # noqa: E501
     """
-    success: StrictBool = Field(description="Whether the retry was successful")
+    success: StrictBool = Field(description="Whether the resend was accepted")
     message:  StrictStr = Field(...,alias="message", description="Status message describing the result") 
-    new_file_delivery_uuid:  Optional[StrictStr] = Field(default=None,alias="newFileDeliveryUuid", description="UUID of the new file delivery record created for this retry (if successful)") 
-    retried_at: Optional[datetime] = Field(default=None, description="Timestamp when the retry was executed", alias="retriedAt")
+    new_file_delivery_uuid:  Optional[StrictStr] = Field(default=None,alias="newFileDeliveryUuid", description="UUID of the new file delivery record created for this resend (if accepted)") 
+    retried_at: Optional[datetime] = Field(default=None, description="Timestamp when the resend was requested", alias="retriedAt")
     resend_run_id:  Optional[StrictStr] = Field(default=None,alias="resendRunId", description="The run queued to resend the file; it appears in run history as a further attempt of the original run") 
     original_file: Optional[TpfFileDeliveryInfo] = Field(default=None, alias="originalFile")
     duplicate_file: Optional[TpfFileDeliveryInfo] = Field(default=None, alias="duplicateFile")

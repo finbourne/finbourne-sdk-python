@@ -17,6 +17,7 @@ The request used to create a Fund.
 | **decimal_places** | **int** | Optional | Number of decimal places for reporting |
 | **year_end_date** | [DayMonth](DayMonth.md) | Required | *No description available.* |
 | **properties** | [Dict[str, ModelProperty]](ModelProperty.md) | Optional | A set of properties for the Fund. |
+| **partnership_accounting_portfolio_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -38,7 +39,8 @@ instance = FundRequest(
     inception_date=datetime.now(),  # required — Inception date of the Fund
     decimal_places=0,  # optional — Number of decimal places for reporting
     year_end_date=DayMonth(...),  # required
-    properties=ModelProperty(...)  # optional — A set of properties for the Fund.
+    properties=ModelProperty(...),  # optional — A set of properties for the Fund.
+    partnership_accounting_portfolio_id=ResourceId(...)  # optional
 )
 ```
 
@@ -47,6 +49,7 @@ instance = FundRequest(
 - [InstrumentResolutionDetail](InstrumentResolutionDetail.md) — used in `share_class_instruments`
 - [DayMonth](DayMonth.md)
 - [ModelProperty](ModelProperty.md) — used in `properties`
+- [ResourceId](ResourceId.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

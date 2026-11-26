@@ -4,11 +4,11 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_launcher**](LaunchersApi.md#create_launcher) | **POST** /workflow/api/workflows/{scope}/{code}/launchers | [EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow
-[**delete_launcher**](LaunchersApi.md#delete_launcher) | **DELETE** /workflow/api/workflows/{scope}/{code}/launchers/{launcherId} | [EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow
-[**get_launcher**](LaunchersApi.md#get_launcher) | **GET** /workflow/api/workflows/{scope}/{code}/launchers/{launcherId} | [EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow
-[**list_launchers**](LaunchersApi.md#list_launchers) | **GET** /workflow/api/workflows/{scope}/{code}/launchers | [EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow
-[**update_launcher**](LaunchersApi.md#update_launcher) | **PUT** /workflow/api/workflows/{scope}/{code}/launchers/{launcherId} | [EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow
+[**create_launcher**](LaunchersApi.md#create_launcher) | **POST** /workflow/api/workflows/{scope}/{code}/launchers | CreateLauncher: Create a new Launcher on a Workflow
+[**delete_launcher**](LaunchersApi.md#delete_launcher) | **DELETE** /workflow/api/workflows/{scope}/{code}/launchers/{launcherId} | DeleteLauncher: Delete a Launcher of a Workflow
+[**get_launcher**](LaunchersApi.md#get_launcher) | **GET** /workflow/api/workflows/{scope}/{code}/launchers/{launcherId} | GetLauncher: Get a Launcher of a Workflow
+[**list_launchers**](LaunchersApi.md#list_launchers) | **GET** /workflow/api/workflows/{scope}/{code}/launchers | ListLaunchers: List the Launchers of a Workflow
+[**update_launcher**](LaunchersApi.md#update_launcher) | **PUT** /workflow/api/workflows/{scope}/{code}/launchers/{launcherId} | UpdateLauncher: Update an existing Launcher of a Workflow
 
 
 ### Example
@@ -39,7 +39,7 @@ api_instance = api_client_factory.build(LaunchersApi)
 # **create_launcher**
 > LauncherResponse createLauncher = create_launcher(scope, code, create_launcher_request)
 
-[EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow
+CreateLauncher: Create a new Launcher on a Workflow
 
 ### Example
 
@@ -85,7 +85,7 @@ Name | Type | Description  | Notes
 # **delete_launcher**
 > DeletedEntityResponse deleteLauncher = delete_launcher(scope, code, launcher_id)
 
-[EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow
+DeleteLauncher: Delete a Launcher of a Workflow
 
 If the Launcher does not exist a failure will be returned
 
@@ -132,7 +132,7 @@ Name | Type | Description  | Notes
 # **get_launcher**
 > LauncherResponse getLauncher = get_launcher(scope, code, launcher_id, as_at=as_at)
 
-[EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow
+GetLauncher: Get a Launcher of a Workflow
 
 ### Example
 
@@ -179,7 +179,7 @@ Name | Type | Description  | Notes
 # **list_launchers**
 > PagedResourceListOfLauncherResponse listLaunchers = list_launchers(scope, code, as_at=as_at, filter=filter, sort_by=sort_by, limit=limit, page=page)
 
-[EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow
+ListLaunchers: List the Launchers of a Workflow
 
 ### Example
 
@@ -232,7 +232,7 @@ Name | Type | Description  | Notes
 # **update_launcher**
 > LauncherResponse updateLauncher = update_launcher(scope, code, launcher_id, update_launcher_request)
 
-[EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow
+UpdateLauncher: Update an existing Launcher of a Workflow
 
 The type of a Launcher cannot be changed
 

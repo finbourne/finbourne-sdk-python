@@ -33,10 +33,7 @@ class ExportAggregationFunction(str, Enum):  # type: ignore[misc]
     MAX = 'max'
     AVG = 'avg'
     COUNT = 'count'
-    MEDIAN = 'median'
-    SAMEVALUE = 'sameValue'
-    UNIQUESTRING = 'uniqueString'
-    UNIQUEBOOLEAN = 'uniqueBoolean'
+    COUNTDISTINCT = 'countdistinct'
     NONE = 'none'
 
     @classmethod

@@ -10,6 +10,7 @@ A group of changes made by the same person at the same time.
 | **request_id** | **str** | Required | The unique identifier of the request that the changes were part of. |
 | **action** | **str** | Required | The action performed on the transaction. Available values: Create, Update, Delete. |
 | **changes** | [List[ChangeItem]](ChangeItem.md) | Required | The collection of changes that were made. |
+| **source_portfolio_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -26,11 +27,13 @@ instance = ChangeHistory(
     request_id="...",  # required — The unique identifier of the request that the changes were part of.
     action="...",  # required — The action performed on the transaction. Available values: Create, Update, Delete.
     changes=[],  # required — The collection of changes that were made.
+    source_portfolio_id=ResourceId(...),  # optional
     links=[]  # optional
 )
 ```
 
 - [ChangeItem](ChangeItem.md) — used in `changes`
+- [ResourceId](ResourceId.md)
 - [Link](Link.md)
 
 

@@ -10,6 +10,8 @@
 | **securities_constituents** | [List[SecurityOfferConstituent]](SecurityOfferConstituent.md) | Optional | *No description available.* |
 | **cash_constituents** | [List[CashOfferConstituent]](CashOfferConstituent.md) | Optional | *No description available.* |
 | **cost_factor** | **float** | Optional | *No description available.* |
+| **consent_fee_price** | **float** | Optional | Optional. The consent fee paid to holders who consent, on top of the exchange consideration. Quoted per 1,000 of face for bonds, using the current notional at the effective date of the event, and per unit for other instruments. Must be greater than 0. Required together with ConsentFeeCurrency, and only supported on an ExchangeOfferEvent. |
+| **consent_fee_currency** | **str** | Optional | Optional. Currency of the consent fee. Required if a consent fee price is provided, and only supported on an ExchangeOfferEvent. |
 
 
 ## Usage
@@ -25,7 +27,9 @@ instance = MixedLotConstituentsElection(
     is_chosen=True,  # optional
     securities_constituents=[],  # optional
     cash_constituents=[],  # optional
-    cost_factor=0.0  # optional
+    cost_factor=0.0,  # optional
+    consent_fee_price=0.0,  # optional — Optional. The consent fee paid to holders who consent, on top of the exchange consideration. Quoted per 1,000 of face for bonds, using the current notional at the effective date of the event, and per unit for other instruments. Must be greater than 0. Required together with ConsentFeeCurrency, and only supported on an ExchangeOfferEvent.
+    consent_fee_currency="..."  # optional — Optional. Currency of the consent fee. Required if a consent fee price is provided, and only supported on an ExchangeOfferEvent.
 )
 ```
 

@@ -23,10 +23,11 @@ from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictF
 from finbourne.sdk.services.lusid.models.aggregate_numeric_tolerance import AggregateNumericTolerance
 from finbourne.sdk.services.lusid.models.core_attribute_optionality_tolerance import CoreAttributeOptionalityTolerance
 from finbourne.sdk.services.lusid.models.core_date_tolerance import CoreDateTolerance
+from finbourne.sdk.services.lusid.models.core_matching_set_tolerance import CoreMatchingSetTolerance
 from finbourne.sdk.services.lusid.models.core_string_cross_tolerance import CoreStringCrossTolerance
 from typing import Optional, List, Dict, Union, Annotated, Any, ClassVar, Literal, TYPE_CHECKING
 
-TOLERANCEBASE_ONE_OF_SCHEMAS = ["AggregateNumericTolerance", "CoreAttributeOptionalityTolerance", "CoreDateTolerance", "CoreStringCrossTolerance"]
+TOLERANCEBASE_ONE_OF_SCHEMAS = ["AggregateNumericTolerance", "CoreAttributeOptionalityTolerance", "CoreDateTolerance", "CoreMatchingSetTolerance", "CoreStringCrossTolerance"]
 
 class ToleranceBase(BaseModel):
     """
@@ -38,10 +39,12 @@ class ToleranceBase(BaseModel):
     oneof_schema_2_validator: Optional[CoreAttributeOptionalityTolerance] = None
     # data type: CoreDateTolerance
     oneof_schema_3_validator: Optional[CoreDateTolerance] = None
+    # data type: CoreMatchingSetTolerance
+    oneof_schema_4_validator: Optional[CoreMatchingSetTolerance] = None
     # data type: CoreStringCrossTolerance
-    oneof_schema_4_validator: Optional[CoreStringCrossTolerance] = None
+    oneof_schema_5_validator: Optional[CoreStringCrossTolerance] = None
     if TYPE_CHECKING:
-        actual_instance: Union[AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreStringCrossTolerance]
+        actual_instance: Union[AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreMatchingSetTolerance, CoreStringCrossTolerance]
     else:
         actual_instance: Any
     one_of_schemas: ClassVar[List[str]] = TOLERANCEBASE_ONE_OF_SCHEMAS
@@ -66,12 +69,26 @@ class ToleranceBase(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def _coerce_variant_dict(cls, value: Any) -> Any:
-        # When callers (or a parent model's pydantic validation) pass a raw
-        # dict of variant fields instead of an already-wrapped instance, route
-        # it through from_dict so the concrete oneOf variant is selected.
-        if isinstance(value, dict) and "actual_instance" not in value:
-            return {"actual_instance": cls.from_dict(value).actual_instance}
-        return value
+        # When callers (or a parent model's pydantic validation) pass raw
+        # variant data instead of an already-wrapped instance - a dict of a
+        # model variant's fields, or the value of a primitive variant (e.g. a
+        # str) - route it through from_json so the concrete oneOf variant is
+        # selected. A variant's model instance is wrapped as it is.
+        if value is None or isinstance(value, cls):
+            return value
+        # A dict of this wrapper's own fields is not a variant: pydantic passes
+        # one when validating an assignment (e.g. of a primitive variant's
+        # `oneof_schema_N_validator` in from_json), which from_json would
+        # otherwise route back here forever.
+        if isinstance(value, dict) and value.keys() & cls.model_fields.keys():
+            return value
+        if isinstance(value, BaseModel):
+            return {"actual_instance": value}
+        try:
+            json_str = json.dumps(value)
+        except TypeError:
+            return value
+        return {"actual_instance": cls.from_json(json_str).actual_instance}
 
     @field_validator('actual_instance')
     def actual_instance_must_validate_oneof(cls, v):
@@ -97,6 +114,12 @@ class ToleranceBase(BaseModel):
         else:
             match += 1
             matchclass = matchclass + " CoreDateTolerance"
+        # validate data type: CoreMatchingSetTolerance
+        if not isinstance(v, CoreMatchingSetTolerance):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CoreMatchingSetTolerance`")
+        else:
+            match += 1
+            matchclass = matchclass + " CoreMatchingSetTolerance"
         # validate data type: CoreStringCrossTolerance
         if not isinstance(v, CoreStringCrossTolerance):
             error_messages.append(f"Error! Input type `{type(v)}` is not `CoreStringCrossTolerance`")
@@ -105,10 +128,10 @@ class ToleranceBase(BaseModel):
             matchclass = matchclass + " CoreStringCrossTolerance"
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in ToleranceBase with oneOf schemas: AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreStringCrossTolerance. Details: Matched classes " + matchclass)
+            raise ValueError("Multiple matches found when setting `actual_instance` in ToleranceBase with oneOf schemas: AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreMatchingSetTolerance, CoreStringCrossTolerance. Details: Matched classes " + matchclass)
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in ToleranceBase with oneOf schemas: AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreStringCrossTolerance. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in ToleranceBase with oneOf schemas: AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreMatchingSetTolerance, CoreStringCrossTolerance. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -138,6 +161,11 @@ class ToleranceBase(BaseModel):
         # check if data type is `CoreDateTolerance`
         if _data_type == "CoreDateTolerance":
             instance.actual_instance = CoreDateTolerance.from_json(json_str)
+            return instance
+
+        # check if data type is `CoreMatchingSetTolerance`
+        if _data_type == "CoreMatchingSet":
+            instance.actual_instance = CoreMatchingSetTolerance.from_json(json_str)
             return instance
 
         # check if data type is `CoreStringCrossTolerance`
@@ -204,6 +232,24 @@ class ToleranceBase(BaseModel):
             matchclass =matchclass + " CoreDateTolerance"
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into CoreMatchingSetTolerance
+        try:
+            # Enforce additionalProperties: false at the oneOf level so
+            # variants with disjoint field sets don't all match the same
+            # payload (the field-by-field from_dict below silently drops
+            # unknown keys, which would otherwise let every variant match).
+            _payload = json.loads(json_str)
+            if isinstance(_payload, dict):
+                _allowed = getattr(CoreMatchingSetTolerance, "_CoreMatchingSetTolerance__properties", None) or getattr(CoreMatchingSetTolerance, "__properties", None)
+                if _allowed is not None:
+                    _extra = [k for k in _payload.keys() if k not in _allowed]
+                    if _extra:
+                        raise ValueError(f"Extra fields not permitted for CoreMatchingSetTolerance: {_extra}")
+            instance.actual_instance = CoreMatchingSetTolerance.from_json(json_str)
+            match += 1
+            matchclass =matchclass + " CoreMatchingSetTolerance"
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into CoreStringCrossTolerance
         try:
             # Enforce additionalProperties: false at the oneOf level so
@@ -225,10 +271,10 @@ class ToleranceBase(BaseModel):
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into ToleranceBase with oneOf schemas: AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreStringCrossTolerance. Matches: "+matchclass+", Details: " + ", ".join(error_messages) + ", JSON: " + json_str)
+            raise ValueError("Multiple matches found when deserializing the JSON string into ToleranceBase with oneOf schemas: AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreMatchingSetTolerance, CoreStringCrossTolerance. Matches: "+matchclass+", Details: " + ", ".join(error_messages) + ", JSON: " + json_str)
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into ToleranceBase with oneOf schemas: AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreStringCrossTolerance. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into ToleranceBase with oneOf schemas: AggregateNumericTolerance, CoreAttributeOptionalityTolerance, CoreDateTolerance, CoreMatchingSetTolerance, CoreStringCrossTolerance. Details: " + ", ".join(error_messages))
         else:
             return instance
 

@@ -21,6 +21,7 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.amortisation_horizon import AmortisationHorizon
 from finbourne.sdk.services.lusid.models.fractional_units_true_up_configuration import FractionalUnitsTrueUpConfiguration
 from finbourne.sdk.services.lusid.models.instrument_event_configuration import InstrumentEventConfiguration
 from finbourne.sdk.services.lusid.models.link import Link
@@ -39,12 +40,13 @@ class Portfolio(BaseModel):
     """
     href:  Optional[StrictStr] = Field(default=None,alias="href", description="The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.") 
     id: ResourceId
-    type:  StrictStr = Field(...,alias="type", description="The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition.") 
+    type:  StrictStr = Field(...,alias="type", description="The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition, Composite.") 
     display_name:  StrictStr = Field(...,alias="displayName", description="The name of the portfolio.") 
     description:  Optional[StrictStr] = Field(default=None,alias="description", description="The long form description of the portfolio.") 
     created: datetime = Field(description="The effective datetime at which the portfolio was created. No transactions or constituents can be added to the portfolio before this date.")
     enablement_date: Optional[datetime] = Field(default=None, description="The effective datetime from which instrument events and corporate actions are generated and applied to the portfolio. Transactions and holdings booked to the portfolio contribute to holdings, valuations and other computed results from its creation date whatever the enablement date. Defaults to the portfolio's creation date when not explicitly set.", alias="enablementDate")
     parent_portfolio_id: Optional[ResourceId] = Field(default=None, alias="parentPortfolioId")
+    parent_portfolio_ids: Optional[List[ResourceId]] = Field(default=None, description="The scope and code of each portfolio this portfolio takes its contents from: the parent of a derived transaction portfolio, or the constituents of a composite portfolio at the effective date. Empty for a portfolio with no parent.", alias="parentPortfolioIds")
     version: Optional[Version] = None
     staged_modifications: Optional[StagedModificationsInfo] = Field(default=None, alias="stagedModifications")
     is_derived: Optional[StrictBool] = Field(default=None, description="Whether or not this is a derived portfolio.", alias="isDerived")
@@ -65,9 +67,10 @@ class Portfolio(BaseModel):
     fractional_units_true_up_configuration: Optional[FractionalUnitsTrueUpConfiguration] = Field(default=None, alias="fractionalUnitsTrueUpConfiguration")
     holdings_fungibility:  Optional[StrictStr] = Field(default=None,alias="holdingsFungibility", description="Whether the portfolio's holdings are fungible across the currencies of a currency group. This can be: Default or Enabled. Defaults to Default if not specified, which currently means holdings fungibility is not applied. Supply Default to explicitly reset it; a reset or never-configured flag reads back as absent. Available values: Default, Enabled.") 
     chargeable_gains_regime:  Optional[StrictStr] = Field(default=None,alias="chargeableGainsRegime", description="The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio's accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.") 
+    amortisation_horizon: Optional[AmortisationHorizon] = Field(default=None, alias="amortisationHorizon")
     wht_parameters: Optional[WhtParameters] = Field(default=None, alias="whtParameters")
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["href", "id", "type", "displayName", "description", "created", "enablementDate", "parentPortfolioId", "version", "stagedModifications", "isDerived", "baseCurrency", "properties", "relationships", "instrumentScopes", "accountingMethod", "amortisationMethod", "transactionTypeScope", "cashGainLossCalculationDate", "instrumentEventConfiguration", "amortisationRuleSetId", "taxRuleSetScope", "settlementConfiguration", "transactionExclusionFilter", "taxLotSelectionCostBasis", "fractionalUnitsTrueUpConfiguration", "holdingsFungibility", "chargeableGainsRegime", "whtParameters", "links"]
+    __properties: ClassVar[List[str]] = ["href", "id", "type", "displayName", "description", "created", "enablementDate", "parentPortfolioId", "parentPortfolioIds", "version", "stagedModifications", "isDerived", "baseCurrency", "properties", "relationships", "instrumentScopes", "accountingMethod", "amortisationMethod", "transactionTypeScope", "cashGainLossCalculationDate", "instrumentEventConfiguration", "amortisationRuleSetId", "taxRuleSetScope", "settlementConfiguration", "transactionExclusionFilter", "taxLotSelectionCostBasis", "fractionalUnitsTrueUpConfiguration", "holdingsFungibility", "chargeableGainsRegime", "amortisationHorizon", "whtParameters", "links"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -79,7 +82,7 @@ class Portfolio(BaseModel):
         # which pydantic uses to route the union. We detect that shape by
         # allowable-value count alone (single value → treat as discriminator).
 
-        _allowed = ['Transaction', 'Reference', 'DerivedTransaction', 'SimplePosition']
+        _allowed = ['Transaction', 'Reference', 'DerivedTransaction', 'SimplePosition', 'Composite']
         if len(_allowed) != 1:
             return value
         if value not in _allowed:
@@ -146,6 +149,13 @@ class Portfolio(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of parent_portfolio_id
         if self.parent_portfolio_id:
             _dict['parentPortfolioId'] = self.parent_portfolio_id.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of each item in parent_portfolio_ids (list)
+        _items = []
+        if self.parent_portfolio_ids:
+            for _item in self.parent_portfolio_ids:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['parentPortfolioIds'] = _items
         # override the default output from pydantic by calling `to_dict()` of version
         if self.version:
             _dict['version'] = self.version.to_dict(by_alias=by_alias)
@@ -178,6 +188,9 @@ class Portfolio(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of fractional_units_true_up_configuration
         if self.fractional_units_true_up_configuration:
             _dict['fractionalUnitsTrueUpConfiguration'] = self.fractional_units_true_up_configuration.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of amortisation_horizon
+        if self.amortisation_horizon:
+            _dict['amortisationHorizon'] = self.amortisation_horizon.to_dict(by_alias=by_alias)
         # override the default output from pydantic by calling `to_dict()` of wht_parameters
         if self.wht_parameters:
             _dict['whtParameters'] = self.wht_parameters.to_dict(by_alias=by_alias)
@@ -202,6 +215,11 @@ class Portfolio(BaseModel):
         # and model_fields_set contains the field
         if self.enablement_date is None and "enablement_date" in self.model_fields_set:
             _dict['enablementDate'] = None
+
+        # set to None if parent_portfolio_ids (nullable) is None
+        # and model_fields_set contains the field
+        if self.parent_portfolio_ids is None and "parent_portfolio_ids" in self.model_fields_set:
+            _dict['parentPortfolioIds'] = None
 
         # set to None if base_currency (nullable) is None
         # and model_fields_set contains the field
@@ -288,6 +306,7 @@ class Portfolio(BaseModel):
             "created": obj.get("created"),
             "enablement_date": obj.get("enablementDate"),
             "parent_portfolio_id": ResourceId.from_dict(_v) if (_v := obj.get("parentPortfolioId")) is not None else None,
+            "parent_portfolio_ids": [ResourceId.from_dict(_item) for _item in _v] if (_v := obj.get("parentPortfolioIds")) is not None else None,
             "version": Version.from_dict(_v) if (_v := obj.get("version")) is not None else None,
             "staged_modifications": StagedModificationsInfo.from_dict(_v) if (_v := obj.get("stagedModifications")) is not None else None,
             "is_derived": obj.get("isDerived"),
@@ -313,6 +332,7 @@ class Portfolio(BaseModel):
             "fractional_units_true_up_configuration": FractionalUnitsTrueUpConfiguration.from_dict(_v) if (_v := obj.get("fractionalUnitsTrueUpConfiguration")) is not None else None,
             "holdings_fungibility": obj.get("holdingsFungibility"),
             "chargeable_gains_regime": obj.get("chargeableGainsRegime"),
+            "amortisation_horizon": AmortisationHorizon.from_dict(_v) if (_v := obj.get("amortisationHorizon")) is not None else None,
             "wht_parameters": WhtParameters.from_dict(_v) if (_v := obj.get("whtParameters")) is not None else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })

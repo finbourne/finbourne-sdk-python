@@ -34,6 +34,7 @@ from finbourne.sdk.services.lusid.api.collateral_api import CollateralApi
 from finbourne.sdk.services.lusid.api.collateral_agreements_api import CollateralAgreementsApi
 from finbourne.sdk.services.lusid.api.complex_market_data_api import ComplexMarketDataApi
 from finbourne.sdk.services.lusid.api.compliance_api import ComplianceApi
+from finbourne.sdk.services.lusid.api.composite_portfolios_api import CompositePortfoliosApi
 from finbourne.sdk.services.lusid.api.configuration_recipe_api import ConfigurationRecipeApi
 from finbourne.sdk.services.lusid.api.conventions_api import ConventionsApi
 from finbourne.sdk.services.lusid.api.corporate_action_sources_api import CorporateActionSourcesApi
@@ -45,6 +46,7 @@ from finbourne.sdk.services.lusid.api.custom_data_models_api import CustomDataMo
 from finbourne.sdk.services.lusid.api.custom_entity_types_api import CustomEntityTypesApi
 from finbourne.sdk.services.lusid.api.cut_label_definitions_api import CutLabelDefinitionsApi
 from finbourne.sdk.services.lusid.api.data_types_api import DataTypesApi
+from finbourne.sdk.services.lusid.api.deemed_disposal_definitions_api import DeemedDisposalDefinitionsApi
 from finbourne.sdk.services.lusid.api.derived_transaction_portfolios_api import DerivedTransactionPortfoliosApi
 from finbourne.sdk.services.lusid.api.eligible_collateral_schedules_api import EligibleCollateralSchedulesApi
 from finbourne.sdk.services.lusid.api.entities_api import EntitiesApi
@@ -120,6 +122,7 @@ from finbourne.sdk.services.lusid.api.workspace_api import WorkspaceApi
 # import models into sdk package
 from finbourne.sdk.services.lusid.models.a2_b_breakdown import A2BBreakdown
 from finbourne.sdk.services.lusid.models.a2_b_category import A2BCategory
+from finbourne.sdk.services.lusid.models.a2_b_correction_cause import A2BCorrectionCause
 from finbourne.sdk.services.lusid.models.a2_b_data_record import A2BDataRecord
 from finbourne.sdk.services.lusid.models.a2_b_movement_record import A2BMovementRecord
 from finbourne.sdk.services.lusid.models.abor import Abor
@@ -144,6 +147,7 @@ from finbourne.sdk.services.lusid.models.accounted_quote import AccountedQuote
 from finbourne.sdk.services.lusid.models.accounted_transaction import AccountedTransaction
 from finbourne.sdk.services.lusid.models.accounting_method import AccountingMethod
 from finbourne.sdk.services.lusid.models.accounts_upsert_response import AccountsUpsertResponse
+from finbourne.sdk.services.lusid.models.accrued_fee_line import AccruedFeeLine
 from finbourne.sdk.services.lusid.models.accumulation_event import AccumulationEvent
 from finbourne.sdk.services.lusid.models.action_id import ActionId
 from finbourne.sdk.services.lusid.models.add_business_days_to_date_request import AddBusinessDaysToDateRequest
@@ -200,18 +204,23 @@ from finbourne.sdk.services.lusid.models.allocation_event_notice_cumulative impo
 from finbourne.sdk.services.lusid.models.allocation_event_notice_event import AllocationEventNoticeEvent
 from finbourne.sdk.services.lusid.models.allocation_event_notice_line import AllocationEventNoticeLine
 from finbourne.sdk.services.lusid.models.allocation_event_notice_partner import AllocationEventNoticePartner
+from finbourne.sdk.services.lusid.models.allocation_event_notice_partner_line import AllocationEventNoticePartnerLine
+from finbourne.sdk.services.lusid.models.allocation_event_notice_transfer import AllocationEventNoticeTransfer
 from finbourne.sdk.services.lusid.models.allocation_event_notice_unfunded_reconciliation import AllocationEventNoticeUnfundedReconciliation
 from finbourne.sdk.services.lusid.models.allocation_event_notice_wire import AllocationEventNoticeWire
 from finbourne.sdk.services.lusid.models.allocation_event_reallocate_request import AllocationEventReallocateRequest
 from finbourne.sdk.services.lusid.models.allocation_event_receipt import AllocationEventReceipt
 from finbourne.sdk.services.lusid.models.allocation_event_receipt_request import AllocationEventReceiptRequest
 from finbourne.sdk.services.lusid.models.allocation_event_refund import AllocationEventRefund
+from finbourne.sdk.services.lusid.models.allocation_event_refund_payment import AllocationEventRefundPayment
+from finbourne.sdk.services.lusid.models.allocation_event_refund_payment_request import AllocationEventRefundPaymentRequest
 from finbourne.sdk.services.lusid.models.allocation_event_request import AllocationEventRequest
 from finbourne.sdk.services.lusid.models.allocation_event_reversal import AllocationEventReversal
 from finbourne.sdk.services.lusid.models.allocation_event_reverse_request import AllocationEventReverseRequest
 from finbourne.sdk.services.lusid.models.allocation_event_rounding_residual import AllocationEventRoundingResidual
 from finbourne.sdk.services.lusid.models.allocation_event_transfer import AllocationEventTransfer
 from finbourne.sdk.services.lusid.models.allocation_event_transfer_consideration import AllocationEventTransferConsideration
+from finbourne.sdk.services.lusid.models.allocation_event_transferee import AllocationEventTransferee
 from finbourne.sdk.services.lusid.models.allocation_event_unbook_request import AllocationEventUnbookRequest
 from finbourne.sdk.services.lusid.models.allocation_event_use_of_proceeds import AllocationEventUseOfProceeds
 from finbourne.sdk.services.lusid.models.allocation_group import AllocationGroup
@@ -241,12 +250,15 @@ from finbourne.sdk.services.lusid.models.allocation_receivable import Allocation
 from finbourne.sdk.services.lusid.models.allocation_receivables_ageing import AllocationReceivablesAgeing
 from finbourne.sdk.services.lusid.models.allocation_register_receivable import AllocationRegisterReceivable
 from finbourne.sdk.services.lusid.models.allocation_request import AllocationRequest
+from finbourne.sdk.services.lusid.models.allocation_rule import AllocationRule
+from finbourne.sdk.services.lusid.models.allocation_rule_effective import AllocationRuleEffective
 from finbourne.sdk.services.lusid.models.allocation_service_run_allocation import AllocationServiceRunAllocation
 from finbourne.sdk.services.lusid.models.allocation_service_run_response import AllocationServiceRunResponse
 from finbourne.sdk.services.lusid.models.allocation_service_run_warning import AllocationServiceRunWarning
 from finbourne.sdk.services.lusid.models.allocation_set_request import AllocationSetRequest
 from finbourne.sdk.services.lusid.models.amend_commitment_event import AmendCommitmentEvent
 from finbourne.sdk.services.lusid.models.amortisation_event import AmortisationEvent
+from finbourne.sdk.services.lusid.models.amortisation_horizon import AmortisationHorizon
 from finbourne.sdk.services.lusid.models.amortisation_rule import AmortisationRule
 from finbourne.sdk.services.lusid.models.amortisation_rule_set import AmortisationRuleSet
 from finbourne.sdk.services.lusid.models.amount import Amount
@@ -415,6 +427,7 @@ from finbourne.sdk.services.lusid.models.cds_option import CdsOption
 from finbourne.sdk.services.lusid.models.cds_protection_detail_specification import CdsProtectionDetailSpecification
 from finbourne.sdk.services.lusid.models.cdx_credit_event import CdxCreditEvent
 from finbourne.sdk.services.lusid.models.change import Change
+from finbourne.sdk.services.lusid.models.change_composite_portfolio_membership_request import ChangeCompositePortfolioMembershipRequest
 from finbourne.sdk.services.lusid.models.change_event import ChangeEvent
 from finbourne.sdk.services.lusid.models.change_history import ChangeHistory
 from finbourne.sdk.services.lusid.models.change_history_action import ChangeHistoryAction
@@ -453,6 +466,7 @@ from finbourne.sdk.services.lusid.models.collateral_allocation_override import C
 from finbourne.sdk.services.lusid.models.collateral_funding_terms import CollateralFundingTerms
 from finbourne.sdk.services.lusid.models.collateral_instrument import CollateralInstrument
 from finbourne.sdk.services.lusid.models.collateral_optimisation_terms import CollateralOptimisationTerms
+from finbourne.sdk.services.lusid.models.collateral_substitution_constituent import CollateralSubstitutionConstituent
 from finbourne.sdk.services.lusid.models.commodity_calendar_schedule import CommodityCalendarSchedule
 from finbourne.sdk.services.lusid.models.commodity_calendar_swap import CommodityCalendarSwap
 from finbourne.sdk.services.lusid.models.commodity_calendar_swap_cash_flow_event import CommodityCalendarSwapCashFlowEvent
@@ -524,6 +538,7 @@ from finbourne.sdk.services.lusid.models.composite_breakdown_request import Comp
 from finbourne.sdk.services.lusid.models.composite_breakdown_response import CompositeBreakdownResponse
 from finbourne.sdk.services.lusid.models.composite_dispersion import CompositeDispersion
 from finbourne.sdk.services.lusid.models.composite_dispersion_response import CompositeDispersionResponse
+from finbourne.sdk.services.lusid.models.composite_portfolio_constituent_request import CompositePortfolioConstituentRequest
 from finbourne.sdk.services.lusid.models.compounding import Compounding
 from finbourne.sdk.services.lusid.models.configuration_recipe import ConfigurationRecipe
 from finbourne.sdk.services.lusid.models.consent_and_exchange_election import ConsentAndExchangeElection
@@ -542,6 +557,7 @@ from finbourne.sdk.services.lusid.models.conversion_event import ConversionEvent
 from finbourne.sdk.services.lusid.models.core_attribute_optionality_tolerance import CoreAttributeOptionalityTolerance
 from finbourne.sdk.services.lusid.models.core_date_tolerance import CoreDateTolerance
 from finbourne.sdk.services.lusid.models.core_matching_rule import CoreMatchingRule
+from finbourne.sdk.services.lusid.models.core_matching_set_tolerance import CoreMatchingSetTolerance
 from finbourne.sdk.services.lusid.models.core_rule_values import CoreRuleValues
 from finbourne.sdk.services.lusid.models.core_string_cross_tolerance import CoreStringCrossTolerance
 from finbourne.sdk.services.lusid.models.corporate_action import CorporateAction
@@ -551,6 +567,7 @@ from finbourne.sdk.services.lusid.models.corporate_action_transition import Corp
 from finbourne.sdk.services.lusid.models.corporate_action_transition_component import CorporateActionTransitionComponent
 from finbourne.sdk.services.lusid.models.corporate_action_transition_component_request import CorporateActionTransitionComponentRequest
 from finbourne.sdk.services.lusid.models.corporate_action_transition_request import CorporateActionTransitionRequest
+from finbourne.sdk.services.lusid.models.correct_posting_module_rule_version_request import CorrectPostingModuleRuleVersionRequest
 from finbourne.sdk.services.lusid.models.counterparty_agreement import CounterpartyAgreement
 from finbourne.sdk.services.lusid.models.counterparty_identifier import CounterpartyIdentifier
 from finbourne.sdk.services.lusid.models.counterparty_risk_information import CounterpartyRiskInformation
@@ -561,6 +578,7 @@ from finbourne.sdk.services.lusid.models.create_calendar_request import CreateCa
 from finbourne.sdk.services.lusid.models.create_check_definition_request import CreateCheckDefinitionRequest
 from finbourne.sdk.services.lusid.models.create_closed_period_request import CreateClosedPeriodRequest
 from finbourne.sdk.services.lusid.models.create_compliance_template_request import CreateComplianceTemplateRequest
+from finbourne.sdk.services.lusid.models.create_composite_portfolio_request import CreateCompositePortfolioRequest
 from finbourne.sdk.services.lusid.models.create_corporate_action_source_request import CreateCorporateActionSourceRequest
 from finbourne.sdk.services.lusid.models.create_custom_data_model_request import CreateCustomDataModelRequest
 from finbourne.sdk.services.lusid.models.create_custom_entity_type_request import CreateCustomEntityTypeRequest
@@ -670,6 +688,8 @@ from finbourne.sdk.services.lusid.models.decimal_list import DecimalList
 from finbourne.sdk.services.lusid.models.decimal_list_compliance_parameter import DecimalListComplianceParameter
 from finbourne.sdk.services.lusid.models.decorated_compliance_run_summary import DecoratedComplianceRunSummary
 from finbourne.sdk.services.lusid.models.decorated_compliance_run_summary_request import DecoratedComplianceRunSummaryRequest
+from finbourne.sdk.services.lusid.models.deemed_disposal_definition import DeemedDisposalDefinition
+from finbourne.sdk.services.lusid.models.deemed_disposal_definition_request import DeemedDisposalDefinitionRequest
 from finbourne.sdk.services.lusid.models.delete_accounts_response import DeleteAccountsResponse
 from finbourne.sdk.services.lusid.models.delete_custodian_accounts_response import DeleteCustodianAccountsResponse
 from finbourne.sdk.services.lusid.models.delete_data_quality_rule import DeleteDataQualityRule
@@ -716,6 +736,7 @@ from finbourne.sdk.services.lusid.models.dutch_auction_event import DutchAuction
 from finbourne.sdk.services.lusid.models.early_close_out_event import EarlyCloseOutEvent
 from finbourne.sdk.services.lusid.models.early_redemption_election import EarlyRedemptionElection
 from finbourne.sdk.services.lusid.models.early_redemption_event import EarlyRedemptionEvent
+from finbourne.sdk.services.lusid.models.economic_bucket_amount import EconomicBucketAmount
 from finbourne.sdk.services.lusid.models.economic_dependency import EconomicDependency
 from finbourne.sdk.services.lusid.models.economic_dependency_type import EconomicDependencyType
 from finbourne.sdk.services.lusid.models.economic_dependency_with_complex_market_data import EconomicDependencyWithComplexMarketData
@@ -735,6 +756,8 @@ from finbourne.sdk.services.lusid.models.eligible_collateral_row_request import 
 from finbourne.sdk.services.lusid.models.eligible_collateral_schedule import EligibleCollateralSchedule
 from finbourne.sdk.services.lusid.models.eligible_collateral_schedule_request import EligibleCollateralScheduleRequest
 from finbourne.sdk.services.lusid.models.empty_model_options import EmptyModelOptions
+from finbourne.sdk.services.lusid.models.entitlement_leg import EntitlementLeg
+from finbourne.sdk.services.lusid.models.entitlement_leg_request import EntitlementLegRequest
 from finbourne.sdk.services.lusid.models.entity_identifier import EntityIdentifier
 from finbourne.sdk.services.lusid.models.entity_resolver import EntityResolver
 from finbourne.sdk.services.lusid.models.equalisation_terms import EqualisationTerms
@@ -777,8 +800,14 @@ from finbourne.sdk.services.lusid.models.facility import Facility
 from finbourne.sdk.services.lusid.models.facility_commitment_fee_event import FacilityCommitmentFeeEvent
 from finbourne.sdk.services.lusid.models.facility_draw_event import FacilityDrawEvent
 from finbourne.sdk.services.lusid.models.facility_interest_event import FacilityInterestEvent
+from finbourne.sdk.services.lusid.models.facility_limit_change import FacilityLimitChange
+from finbourne.sdk.services.lusid.models.facility_payable_check import FacilityPayableCheck
+from finbourne.sdk.services.lusid.models.facility_payable_difference import FacilityPayableDifference
+from finbourne.sdk.services.lusid.models.facility_payable_line import FacilityPayableLine
 from finbourne.sdk.services.lusid.models.facility_repayment_event import FacilityRepaymentEvent
 from finbourne.sdk.services.lusid.models.facility_request import FacilityRequest
+from finbourne.sdk.services.lusid.models.facility_reseed_flow import FacilityReseedFlow
+from finbourne.sdk.services.lusid.models.facility_reseed_result import FacilityReseedResult
 from finbourne.sdk.services.lusid.models.fee import Fee
 from finbourne.sdk.services.lusid.models.fee_accrual import FeeAccrual
 from finbourne.sdk.services.lusid.models.fee_calculation_request import FeeCalculationRequest
@@ -804,6 +833,7 @@ from finbourne.sdk.services.lusid.models.filter_step_request import FilterStepRe
 from finbourne.sdk.services.lusid.models.filtered_fund_id_list import FilteredFundIdList
 from finbourne.sdk.services.lusid.models.filtered_portfolio_id_list import FilteredPortfolioIdList
 from finbourne.sdk.services.lusid.models.finalised_valuation_point import FinalisedValuationPoint
+from finbourne.sdk.services.lusid.models.fixed_business_day_lookback_activity_window import FixedBusinessDayLookbackActivityWindow
 from finbourne.sdk.services.lusid.models.fixed_leg import FixedLeg
 from finbourne.sdk.services.lusid.models.fixed_leg_all_of_overrides import FixedLegAllOfOverrides
 from finbourne.sdk.services.lusid.models.fixed_period_lookback_activity_window import FixedPeriodLookbackActivityWindow
@@ -814,6 +844,7 @@ from finbourne.sdk.services.lusid.models.flexible_loan_pricer_options import Fle
 from finbourne.sdk.services.lusid.models.flexible_repo import FlexibleRepo
 from finbourne.sdk.services.lusid.models.flexible_repo_cash_flow_event import FlexibleRepoCashFlowEvent
 from finbourne.sdk.services.lusid.models.flexible_repo_collateral_event import FlexibleRepoCollateralEvent
+from finbourne.sdk.services.lusid.models.flexible_repo_collateral_substitution_event import FlexibleRepoCollateralSubstitutionEvent
 from finbourne.sdk.services.lusid.models.flexible_repo_full_closure_event import FlexibleRepoFullClosureEvent
 from finbourne.sdk.services.lusid.models.flexible_repo_interest_payment_event import FlexibleRepoInterestPaymentEvent
 from finbourne.sdk.services.lusid.models.flexible_repo_partial_closure_event import FlexibleRepoPartialClosureEvent
@@ -973,6 +1004,10 @@ from finbourne.sdk.services.lusid.models.holding_adjustment import HoldingAdjust
 from finbourne.sdk.services.lusid.models.holding_adjustment_with_date import HoldingAdjustmentWithDate
 from finbourne.sdk.services.lusid.models.holding_context import HoldingContext
 from finbourne.sdk.services.lusid.models.holding_contributor import HoldingContributor
+from finbourne.sdk.services.lusid.models.holding_entitlement import HoldingEntitlement
+from finbourne.sdk.services.lusid.models.holding_entitlement_entity import HoldingEntitlementEntity
+from finbourne.sdk.services.lusid.models.holding_entitlement_request import HoldingEntitlementRequest
+from finbourne.sdk.services.lusid.models.holding_entitlements_response import HoldingEntitlementsResponse
 from finbourne.sdk.services.lusid.models.holding_ids_request import HoldingIdsRequest
 from finbourne.sdk.services.lusid.models.holding_pricing_info import HoldingPricingInfo
 from finbourne.sdk.services.lusid.models.holding_property_delta import HoldingPropertyDelta
@@ -984,9 +1019,12 @@ from finbourne.sdk.services.lusid.models.id_selector_definition import IdSelecto
 from finbourne.sdk.services.lusid.models.identifier_definition import IdentifierDefinition
 from finbourne.sdk.services.lusid.models.identifier_for_resolution import IdentifierForResolution
 from finbourne.sdk.services.lusid.models.identifier_part_schema import IdentifierPartSchema
+from finbourne.sdk.services.lusid.models.ignored_distribution_tag import IgnoredDistributionTag
+from finbourne.sdk.services.lusid.models.increase_in_value_event import IncreaseInValueEvent
 from finbourne.sdk.services.lusid.models.index_convention import IndexConvention
 from finbourne.sdk.services.lusid.models.index_model_options import IndexModelOptions
 from finbourne.sdk.services.lusid.models.index_projection_dependency import IndexProjectionDependency
+from finbourne.sdk.services.lusid.models.indicative_amount_metric import IndicativeAmountMetric
 from finbourne.sdk.services.lusid.models.industry_classifier import IndustryClassifier
 from finbourne.sdk.services.lusid.models.inflation_convexity_options import InflationConvexityOptions
 from finbourne.sdk.services.lusid.models.inflation_curve_data import InflationCurveData
@@ -1040,6 +1078,7 @@ from finbourne.sdk.services.lusid.models.instrument_resolution_detail import Ins
 from finbourne.sdk.services.lusid.models.instrument_search_property import InstrumentSearchProperty
 from finbourne.sdk.services.lusid.models.instrument_type import InstrumentType
 from finbourne.sdk.services.lusid.models.interest_payment_event import InterestPaymentEvent
+from finbourne.sdk.services.lusid.models.interest_payment_with_principal_event import InterestPaymentWithPrincipalEvent
 from finbourne.sdk.services.lusid.models.interest_rate_swap import InterestRateSwap
 from finbourne.sdk.services.lusid.models.interest_rate_swaption import InterestRateSwaption
 from finbourne.sdk.services.lusid.models.intermediate_compliance_step import IntermediateComplianceStep
@@ -1081,6 +1120,7 @@ from finbourne.sdk.services.lusid.models.loan_facility_tax_lot_allocation import
 from finbourne.sdk.services.lusid.models.loan_facility_tax_lot_state import LoanFacilityTaxLotState
 from finbourne.sdk.services.lusid.models.loan_interest_capitalisation_event import LoanInterestCapitalisationEvent
 from finbourne.sdk.services.lusid.models.loan_interest_repayment_event import LoanInterestRepaymentEvent
+from finbourne.sdk.services.lusid.models.loan_options import LoanOptions
 from finbourne.sdk.services.lusid.models.loan_period import LoanPeriod
 from finbourne.sdk.services.lusid.models.loan_principal_repayment_event import LoanPrincipalRepaymentEvent
 from finbourne.sdk.services.lusid.models.lock_period_diary_entry_request import LockPeriodDiaryEntryRequest
@@ -1094,7 +1134,10 @@ from finbourne.sdk.services.lusid.models.lusid_unique_id import LusidUniqueId
 from finbourne.sdk.services.lusid.models.lusid_validation_problem_details import LusidValidationProblemDetails
 from finbourne.sdk.services.lusid.models.management_fee_line import ManagementFeeLine
 from finbourne.sdk.services.lusid.models.management_fee_offset import ManagementFeeOffset
+from finbourne.sdk.services.lusid.models.management_fee_prepaid_split import ManagementFeePrepaidSplit
 from finbourne.sdk.services.lusid.models.management_fee_request import ManagementFeeRequest
+from finbourne.sdk.services.lusid.models.management_fee_resplit_request import ManagementFeeResplitRequest
+from finbourne.sdk.services.lusid.models.management_fee_resplit_result import ManagementFeeResplitResult
 from finbourne.sdk.services.lusid.models.management_fee_result import ManagementFeeResult
 from finbourne.sdk.services.lusid.models.management_fee_totals import ManagementFeeTotals
 from finbourne.sdk.services.lusid.models.mapped_string import MappedString
@@ -1150,6 +1193,7 @@ from finbourne.sdk.services.lusid.models.metadata_fields_to_add import MetadataF
 from finbourne.sdk.services.lusid.models.metadata_fields_to_remove import MetadataFieldsToRemove
 from finbourne.sdk.services.lusid.models.metadata_fields_to_update import MetadataFieldsToUpdate
 from finbourne.sdk.services.lusid.models.metric_value import MetricValue
+from finbourne.sdk.services.lusid.models.missing_movement_option import MissingMovementOption
 from finbourne.sdk.services.lusid.models.mixed_lot_constituents_election import MixedLotConstituentsElection
 from finbourne.sdk.services.lusid.models.model_option_shift_definition import ModelOptionShiftDefinition
 from finbourne.sdk.services.lusid.models.model_option_shift_mode import ModelOptionShiftMode
@@ -1173,6 +1217,7 @@ from finbourne.sdk.services.lusid.models.nav_report_event import NavReportEvent
 from finbourne.sdk.services.lusid.models.nav_settlement_configuration import NavSettlementConfiguration
 from finbourne.sdk.services.lusid.models.nav_settlement_configuration_category import NavSettlementConfigurationCategory
 from finbourne.sdk.services.lusid.models.nav_type import NavType
+from finbourne.sdk.services.lusid.models.nav_type_catch_up import NavTypeCatchUp
 from finbourne.sdk.services.lusid.models.nav_type_definition import NavTypeDefinition
 from finbourne.sdk.services.lusid.models.nav_type_selection import NavTypeSelection
 from finbourne.sdk.services.lusid.models.netting_recommendation import NettingRecommendation
@@ -1183,6 +1228,8 @@ from finbourne.sdk.services.lusid.models.numeric_comparison_type import NumericC
 from finbourne.sdk.services.lusid.models.opaque_dependency import OpaqueDependency
 from finbourne.sdk.services.lusid.models.opaque_market_data import OpaqueMarketData
 from finbourne.sdk.services.lusid.models.opaque_model_options import OpaqueModelOptions
+from finbourne.sdk.services.lusid.models.open_close_movement_query_parameters import OpenCloseMovementQueryParameters
+from finbourne.sdk.services.lusid.models.open_close_movement_record import OpenCloseMovementRecord
 from finbourne.sdk.services.lusid.models.open_event import OpenEvent
 from finbourne.sdk.services.lusid.models.operand_type import OperandType
 from finbourne.sdk.services.lusid.models.operation import Operation
@@ -1234,7 +1281,9 @@ from finbourne.sdk.services.lusid.models.override_virtual_transactions_request i
 from finbourne.sdk.services.lusid.models.oversubscribe_election import OversubscribeElection
 from finbourne.sdk.services.lusid.models.pack_account import PackAccount
 from finbourne.sdk.services.lusid.models.pack_posting_rule import PackPostingRule
+from finbourne.sdk.services.lusid.models.pack_register_delta import PackRegisterDelta
 from finbourne.sdk.services.lusid.models.pack_transaction_type import PackTransactionType
+from finbourne.sdk.services.lusid.models.pack_type_contract import PackTypeContract
 from finbourne.sdk.services.lusid.models.package import Package
 from finbourne.sdk.services.lusid.models.package_request import PackageRequest
 from finbourne.sdk.services.lusid.models.package_set_request import PackageSetRequest
@@ -1266,6 +1315,7 @@ from finbourne.sdk.services.lusid.models.paged_resource_list_of_custom_entity_re
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_custom_entity_type import PagedResourceListOfCustomEntityType
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_cut_label_definition import PagedResourceListOfCutLabelDefinition
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_data_type_summary import PagedResourceListOfDataTypeSummary
+from finbourne.sdk.services.lusid.models.paged_resource_list_of_deemed_disposal_definition import PagedResourceListOfDeemedDisposalDefinition
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_dialect_id import PagedResourceListOfDialectId
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_diary_entry import PagedResourceListOfDiaryEntry
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_eligible_collateral_schedule import PagedResourceListOfEligibleCollateralSchedule
@@ -1277,7 +1327,6 @@ from finbourne.sdk.services.lusid.models.paged_resource_list_of_fund import Page
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_fund_calendar_entries import PagedResourceListOfFundCalendarEntries
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_fund_calendar_entry import PagedResourceListOfFundCalendarEntry
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_fund_configuration import PagedResourceListOfFundConfiguration
-from finbourne.sdk.services.lusid.models.paged_resource_list_of_fund_partner import PagedResourceListOfFundPartner
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_fund_structure import PagedResourceListOfFundStructure
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_general_ledger_profile_response import PagedResourceListOfGeneralLedgerProfileResponse
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_get_address_key_alias_response import PagedResourceListOfGetAddressKeyAliasResponse
@@ -1286,6 +1335,7 @@ from finbourne.sdk.services.lusid.models.paged_resource_list_of_get_subscription
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_group_reconciliation_comparison_result import PagedResourceListOfGroupReconciliationComparisonResult
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_group_reconciliation_comparison_ruleset import PagedResourceListOfGroupReconciliationComparisonRuleset
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_group_reconciliation_definition import PagedResourceListOfGroupReconciliationDefinition
+from finbourne.sdk.services.lusid.models.paged_resource_list_of_holding_entitlement import PagedResourceListOfHoldingEntitlement
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_identifier_definition import PagedResourceListOfIdentifierDefinition
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_instrument import PagedResourceListOfInstrument
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_instrument_event_holder import PagedResourceListOfInstrumentEventHolder
@@ -1304,7 +1354,6 @@ from finbourne.sdk.services.lusid.models.paged_resource_list_of_order_graph_plac
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_order_instruction import PagedResourceListOfOrderInstruction
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_package import PagedResourceListOfPackage
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_participation import PagedResourceListOfParticipation
-from finbourne.sdk.services.lusid.models.paged_resource_list_of_partner_capital_account import PagedResourceListOfPartnerCapitalAccount
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_payment_instruction import PagedResourceListOfPaymentInstruction
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_person import PagedResourceListOfPerson
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_placement import PagedResourceListOfPlacement
@@ -1320,6 +1369,7 @@ from finbourne.sdk.services.lusid.models.paged_resource_list_of_rec_definition i
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_rec_instance import PagedResourceListOfRecInstance
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_rec_result import PagedResourceListOfRecResult
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_rec_result_set import PagedResourceListOfRecResultSet
+from finbourne.sdk.services.lusid.models.paged_resource_list_of_rec_result_streak_member import PagedResourceListOfRecResultStreakMember
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_reconciliation import PagedResourceListOfReconciliation
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_reference_list_response import PagedResourceListOfReferenceListResponse
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_relational_data_point_response import PagedResourceListOfRelationalDataPointResponse
@@ -1353,11 +1403,14 @@ from finbourne.sdk.services.lusid.models.participation_request import Participat
 from finbourne.sdk.services.lusid.models.participation_set_request import ParticipationSetRequest
 from finbourne.sdk.services.lusid.models.partner_allocation import PartnerAllocation
 from finbourne.sdk.services.lusid.models.partner_allocation_pool import PartnerAllocationPool
+from finbourne.sdk.services.lusid.models.partner_allocation_pool_sources import PartnerAllocationPoolSources
 from finbourne.sdk.services.lusid.models.partner_allocation_run_request import PartnerAllocationRunRequest
 from finbourne.sdk.services.lusid.models.partner_allocation_run_result import PartnerAllocationRunResult
 from finbourne.sdk.services.lusid.models.partner_capital_account import PartnerCapitalAccount
 from finbourne.sdk.services.lusid.models.partner_capital_account_memo import PartnerCapitalAccountMemo
 from finbourne.sdk.services.lusid.models.partner_capital_account_row import PartnerCapitalAccountRow
+from finbourne.sdk.services.lusid.models.partner_capital_account_row_detail import PartnerCapitalAccountRowDetail
+from finbourne.sdk.services.lusid.models.partner_interest_share import PartnerInterestShare
 from finbourne.sdk.services.lusid.models.partner_performance import PartnerPerformance
 from finbourne.sdk.services.lusid.models.partner_performance_cash_flow import PartnerPerformanceCashFlow
 from finbourne.sdk.services.lusid.models.partner_performance_measures import PartnerPerformanceMeasures
@@ -1368,7 +1421,10 @@ from finbourne.sdk.services.lusid.models.partner_statement_line_difference impor
 from finbourne.sdk.services.lusid.models.partner_statement_request import PartnerStatementRequest
 from finbourne.sdk.services.lusid.models.partnership_accounting_configuration import PartnershipAccountingConfiguration
 from finbourne.sdk.services.lusid.models.partnership_accounting_valuation_point_data import PartnershipAccountingValuationPointData
+from finbourne.sdk.services.lusid.models.partnership_allocation_problem import PartnershipAllocationProblem
 from finbourne.sdk.services.lusid.models.partnership_config_pack import PartnershipConfigPack
+from finbourne.sdk.services.lusid.models.partnership_type_check_result import PartnershipTypeCheckResult
+from finbourne.sdk.services.lusid.models.partnership_type_difference import PartnershipTypeDifference
 from finbourne.sdk.services.lusid.models.party_terms import PartyTerms
 from finbourne.sdk.services.lusid.models.payment_details_applicable_entity import PaymentDetailsApplicableEntity
 from finbourne.sdk.services.lusid.models.payment_details_reference import PaymentDetailsReference
@@ -1440,6 +1496,7 @@ from finbourne.sdk.services.lusid.models.portfolio_transaction_dataset import Po
 from finbourne.sdk.services.lusid.models.portfolio_transaction_result import PortfolioTransactionResult
 from finbourne.sdk.services.lusid.models.portfolio_type import PortfolioType
 from finbourne.sdk.services.lusid.models.portfolio_weight import PortfolioWeight
+from finbourne.sdk.services.lusid.models.portfolio_with_warnings import PortfolioWithWarnings
 from finbourne.sdk.services.lusid.models.portfolio_without_href import PortfolioWithoutHref
 from finbourne.sdk.services.lusid.models.portfolios_reconciliation_request import PortfoliosReconciliationRequest
 from finbourne.sdk.services.lusid.models.post_close_activities_request import PostCloseActivitiesRequest
@@ -1535,6 +1592,7 @@ from finbourne.sdk.services.lusid.models.rate_curve_shift_mode import RateCurveS
 from finbourne.sdk.services.lusid.models.rate_curve_shift_scale import RateCurveShiftScale
 from finbourne.sdk.services.lusid.models.raw_vendor_event import RawVendorEvent
 from finbourne.sdk.services.lusid.models.re_open_period_diary_entry_request import ReOpenPeriodDiaryEntryRequest
+from finbourne.sdk.services.lusid.models.reactivated_nav_types_response import ReactivatedNavTypesResponse
 from finbourne.sdk.services.lusid.models.realised_gain_loss import RealisedGainLoss
 from finbourne.sdk.services.lusid.models.realised_gain_loss_chargeable_gains import RealisedGainLossChargeableGains
 from finbourne.sdk.services.lusid.models.realised_gain_loss_matched_lot import RealisedGainLossMatchedLot
@@ -1543,6 +1601,7 @@ from finbourne.sdk.services.lusid.models.rec_activity_window import RecActivityW
 from finbourne.sdk.services.lusid.models.rec_aged_result import RecAgedResult
 from finbourne.sdk.services.lusid.models.rec_approval_decision import RecApprovalDecision
 from finbourne.sdk.services.lusid.models.rec_as_at_policy import RecAsAtPolicy
+from finbourne.sdk.services.lusid.models.rec_business_day_lookback_side import RecBusinessDayLookbackSide
 from finbourne.sdk.services.lusid.models.rec_closed_exception_counts import RecClosedExceptionCounts
 from finbourne.sdk.services.lusid.models.rec_closed_period_reference import RecClosedPeriodReference
 from finbourne.sdk.services.lusid.models.rec_closed_periods import RecClosedPeriods
@@ -1592,6 +1651,7 @@ from finbourne.sdk.services.lusid.models.rec_result_set import RecResultSet
 from finbourne.sdk.services.lusid.models.rec_result_set_approval_decision_request import RecResultSetApprovalDecisionRequest
 from finbourne.sdk.services.lusid.models.rec_result_settlement_activity_item import RecResultSettlementActivityItem
 from finbourne.sdk.services.lusid.models.rec_result_streak import RecResultStreak
+from finbourne.sdk.services.lusid.models.rec_result_streak_member import RecResultStreakMember
 from finbourne.sdk.services.lusid.models.rec_result_streak_predecessor import RecResultStreakPredecessor
 from finbourne.sdk.services.lusid.models.rec_result_sub_streak import RecResultSubStreak
 from finbourne.sdk.services.lusid.models.rec_result_transaction_item import RecResultTransactionItem
@@ -1604,6 +1664,7 @@ from finbourne.sdk.services.lusid.models.rec_run_log import RecRunLog
 from finbourne.sdk.services.lusid.models.rec_run_log_entry import RecRunLogEntry
 from finbourne.sdk.services.lusid.models.rec_submission import RecSubmission
 from finbourne.sdk.services.lusid.models.rec_superseded_run import RecSupersededRun
+from finbourne.sdk.services.lusid.models.rec_time_of_day import RecTimeOfDay
 from finbourne.sdk.services.lusid.models.rec_user_comment import RecUserComment
 from finbourne.sdk.services.lusid.models.recallable_capital_expiry_event import RecallableCapitalExpiryEvent
 from finbourne.sdk.services.lusid.models.recipe_block import RecipeBlock
@@ -1639,6 +1700,8 @@ from finbourne.sdk.services.lusid.models.reference_list_type import ReferenceLis
 from finbourne.sdk.services.lusid.models.reference_portfolio_constituent import ReferencePortfolioConstituent
 from finbourne.sdk.services.lusid.models.reference_portfolio_constituent_request import ReferencePortfolioConstituentRequest
 from finbourne.sdk.services.lusid.models.reference_portfolio_weight_type import ReferencePortfolioWeightType
+from finbourne.sdk.services.lusid.models.register_delta_movement import RegisterDeltaMovement
+from finbourne.sdk.services.lusid.models.registry_line import RegistryLine
 from finbourne.sdk.services.lusid.models.related_entity import RelatedEntity
 from finbourne.sdk.services.lusid.models.relation import Relation
 from finbourne.sdk.services.lusid.models.relation_definition import RelationDefinition
@@ -1758,6 +1821,8 @@ from finbourne.sdk.services.lusid.models.resource_list_of_transfer import Resour
 from finbourne.sdk.services.lusid.models.resource_list_of_value_type import ResourceListOfValueType
 from finbourne.sdk.services.lusid.models.resource_list_of_virtual_transaction_override_record import ResourceListOfVirtualTransactionOverrideRecord
 from finbourne.sdk.services.lusid.models.resource_list_with_post_bodies_of_settlement_activity_to_settlement_activity_query import ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery
+from finbourne.sdk.services.lusid.models.resource_list_with_warnings_of_fund_partner import ResourceListWithWarningsOfFundPartner
+from finbourne.sdk.services.lusid.models.resource_list_with_warnings_of_partner_capital_account import ResourceListWithWarningsOfPartnerCapitalAccount
 from finbourne.sdk.services.lusid.models.resource_record import ResourceRecord
 from finbourne.sdk.services.lusid.models.response_meta_data import ResponseMetaData
 from finbourne.sdk.services.lusid.models.result_axis_definition import ResultAxisDefinition
@@ -1777,9 +1842,11 @@ from finbourne.sdk.services.lusid.models.result_value_int import ResultValueInt
 from finbourne.sdk.services.lusid.models.result_value_string import ResultValueString
 from finbourne.sdk.services.lusid.models.result_value_type import ResultValueType
 from finbourne.sdk.services.lusid.models.retain_election import RetainElection
+from finbourne.sdk.services.lusid.models.return_metric import ReturnMetric
 from finbourne.sdk.services.lusid.models.return_zero_pv_options import ReturnZeroPvOptions
 from finbourne.sdk.services.lusid.models.returns_entity import ReturnsEntity
 from finbourne.sdk.services.lusid.models.returns_metric import ReturnsMetric
+from finbourne.sdk.services.lusid.models.returns_metric_window import ReturnsMetricWindow
 from finbourne.sdk.services.lusid.models.revaluation_problem import RevaluationProblem
 from finbourne.sdk.services.lusid.models.reverse_stock_split_event import ReverseStockSplitEvent
 from finbourne.sdk.services.lusid.models.reverse_stress_request import ReverseStressRequest
@@ -2082,6 +2149,7 @@ from finbourne.sdk.services.lusid.models.update_custom_entity_definition_request
 from finbourne.sdk.services.lusid.models.update_custom_entity_type_request import UpdateCustomEntityTypeRequest
 from finbourne.sdk.services.lusid.models.update_cut_label_definition_request import UpdateCutLabelDefinitionRequest
 from finbourne.sdk.services.lusid.models.update_data_type_request import UpdateDataTypeRequest
+from finbourne.sdk.services.lusid.models.update_deemed_disposal_definition_request import UpdateDeemedDisposalDefinitionRequest
 from finbourne.sdk.services.lusid.models.update_deposit_amount_event import UpdateDepositAmountEvent
 from finbourne.sdk.services.lusid.models.update_derived_property_definition_request import UpdateDerivedPropertyDefinitionRequest
 from finbourne.sdk.services.lusid.models.update_fee_type_request import UpdateFeeTypeRequest
@@ -2218,6 +2286,7 @@ from finbourne.sdk.services.lusid.models.versioned_resource_list_of_fund_a2_b_da
 from finbourne.sdk.services.lusid.models.versioned_resource_list_of_fund_a2_b_movement_record import VersionedResourceListOfFundA2BMovementRecord
 from finbourne.sdk.services.lusid.models.versioned_resource_list_of_holding_contributor import VersionedResourceListOfHoldingContributor
 from finbourne.sdk.services.lusid.models.versioned_resource_list_of_journal_entry_line import VersionedResourceListOfJournalEntryLine
+from finbourne.sdk.services.lusid.models.versioned_resource_list_of_open_close_movement_record import VersionedResourceListOfOpenCloseMovementRecord
 from finbourne.sdk.services.lusid.models.versioned_resource_list_of_output_transaction import VersionedResourceListOfOutputTransaction
 from finbourne.sdk.services.lusid.models.versioned_resource_list_of_portfolio_holding import VersionedResourceListOfPortfolioHolding
 from finbourne.sdk.services.lusid.models.versioned_resource_list_of_transaction import VersionedResourceListOfTransaction
@@ -2225,6 +2294,7 @@ from finbourne.sdk.services.lusid.models.versioned_resource_list_of_transaction_
 from finbourne.sdk.services.lusid.models.versioned_resource_list_of_trial_balance import VersionedResourceListOfTrialBalance
 from finbourne.sdk.services.lusid.models.versioned_resource_list_with_post_bodies_of_settlement_instruction_with_transaction_to_settlement_instruction_query import VersionedResourceListWithPostBodiesOfSettlementInstructionWithTransactionToSettlementInstructionQuery
 from finbourne.sdk.services.lusid.models.versioned_resource_list_with_warnings_of_portfolio_holding import VersionedResourceListWithWarningsOfPortfolioHolding
+from finbourne.sdk.services.lusid.models.versioned_resource_list_with_warnings_of_registry_line import VersionedResourceListWithWarningsOfRegistryLine
 from finbourne.sdk.services.lusid.models.virtual_document import VirtualDocument
 from finbourne.sdk.services.lusid.models.virtual_document_row import VirtualDocumentRow
 from finbourne.sdk.services.lusid.models.virtual_row import VirtualRow
@@ -2233,6 +2303,7 @@ from finbourne.sdk.services.lusid.models.virtual_transaction_overrides_response 
 from finbourne.sdk.services.lusid.models.vol_cube_options import VolCubeOptions
 from finbourne.sdk.services.lusid.models.vol_surface_shift_definition import VolSurfaceShiftDefinition
 from finbourne.sdk.services.lusid.models.vol_surface_shift_mode import VolSurfaceShiftMode
+from finbourne.sdk.services.lusid.models.volatility_metric import VolatilityMetric
 from finbourne.sdk.services.lusid.models.volatility_swap import VolatilitySwap
 from finbourne.sdk.services.lusid.models.warning import Warning
 from finbourne.sdk.services.lusid.models.warrants_exercise_event import WarrantsExerciseEvent
@@ -2293,6 +2364,7 @@ __all__ = [
     "CollateralAgreementsApi",
     "ComplexMarketDataApi",
     "ComplianceApi",
+    "CompositePortfoliosApi",
     "ConfigurationRecipeApi",
     "ConventionsApi",
     "CorporateActionSourcesApi",
@@ -2304,6 +2376,7 @@ __all__ = [
     "CustomEntityTypesApi",
     "CutLabelDefinitionsApi",
     "DataTypesApi",
+    "DeemedDisposalDefinitionsApi",
     "DerivedTransactionPortfoliosApi",
     "EligibleCollateralSchedulesApi",
     "EntitiesApi",
@@ -2377,6 +2450,7 @@ __all__ = [
     "WorkspaceApi",
     "A2BBreakdown",
     "A2BCategory",
+    "A2BCorrectionCause",
     "A2BDataRecord",
     "A2BMovementRecord",
     "Abor",
@@ -2401,6 +2475,7 @@ __all__ = [
     "AccountedTransaction",
     "AccountingMethod",
     "AccountsUpsertResponse",
+    "AccruedFeeLine",
     "AccumulationEvent",
     "ActionId",
     "AddBusinessDaysToDateRequest",
@@ -2457,18 +2532,23 @@ __all__ = [
     "AllocationEventNoticeEvent",
     "AllocationEventNoticeLine",
     "AllocationEventNoticePartner",
+    "AllocationEventNoticePartnerLine",
+    "AllocationEventNoticeTransfer",
     "AllocationEventNoticeUnfundedReconciliation",
     "AllocationEventNoticeWire",
     "AllocationEventReallocateRequest",
     "AllocationEventReceipt",
     "AllocationEventReceiptRequest",
     "AllocationEventRefund",
+    "AllocationEventRefundPayment",
+    "AllocationEventRefundPaymentRequest",
     "AllocationEventRequest",
     "AllocationEventReversal",
     "AllocationEventReverseRequest",
     "AllocationEventRoundingResidual",
     "AllocationEventTransfer",
     "AllocationEventTransferConsideration",
+    "AllocationEventTransferee",
     "AllocationEventUnbookRequest",
     "AllocationEventUseOfProceeds",
     "AllocationGroup",
@@ -2498,12 +2578,15 @@ __all__ = [
     "AllocationReceivablesAgeing",
     "AllocationRegisterReceivable",
     "AllocationRequest",
+    "AllocationRule",
+    "AllocationRuleEffective",
     "AllocationServiceRunAllocation",
     "AllocationServiceRunResponse",
     "AllocationServiceRunWarning",
     "AllocationSetRequest",
     "AmendCommitmentEvent",
     "AmortisationEvent",
+    "AmortisationHorizon",
     "AmortisationRule",
     "AmortisationRuleSet",
     "Amount",
@@ -2672,6 +2755,7 @@ __all__ = [
     "CdsProtectionDetailSpecification",
     "CdxCreditEvent",
     "Change",
+    "ChangeCompositePortfolioMembershipRequest",
     "ChangeEvent",
     "ChangeHistory",
     "ChangeHistoryAction",
@@ -2710,6 +2794,7 @@ __all__ = [
     "CollateralFundingTerms",
     "CollateralInstrument",
     "CollateralOptimisationTerms",
+    "CollateralSubstitutionConstituent",
     "CommodityCalendarSchedule",
     "CommodityCalendarSwap",
     "CommodityCalendarSwapCashFlowEvent",
@@ -2781,6 +2866,7 @@ __all__ = [
     "CompositeBreakdownResponse",
     "CompositeDispersion",
     "CompositeDispersionResponse",
+    "CompositePortfolioConstituentRequest",
     "Compounding",
     "ConfigurationRecipe",
     "ConsentAndExchangeElection",
@@ -2799,6 +2885,7 @@ __all__ = [
     "CoreAttributeOptionalityTolerance",
     "CoreDateTolerance",
     "CoreMatchingRule",
+    "CoreMatchingSetTolerance",
     "CoreRuleValues",
     "CoreStringCrossTolerance",
     "CorporateAction",
@@ -2808,6 +2895,7 @@ __all__ = [
     "CorporateActionTransitionComponent",
     "CorporateActionTransitionComponentRequest",
     "CorporateActionTransitionRequest",
+    "CorrectPostingModuleRuleVersionRequest",
     "CounterpartyAgreement",
     "CounterpartyIdentifier",
     "CounterpartyRiskInformation",
@@ -2818,6 +2906,7 @@ __all__ = [
     "CreateCheckDefinitionRequest",
     "CreateClosedPeriodRequest",
     "CreateComplianceTemplateRequest",
+    "CreateCompositePortfolioRequest",
     "CreateCorporateActionSourceRequest",
     "CreateCustomDataModelRequest",
     "CreateCustomEntityTypeRequest",
@@ -2927,6 +3016,8 @@ __all__ = [
     "DecimalListComplianceParameter",
     "DecoratedComplianceRunSummary",
     "DecoratedComplianceRunSummaryRequest",
+    "DeemedDisposalDefinition",
+    "DeemedDisposalDefinitionRequest",
     "DeleteAccountsResponse",
     "DeleteCustodianAccountsResponse",
     "DeleteDataQualityRule",
@@ -2973,6 +3064,7 @@ __all__ = [
     "EarlyCloseOutEvent",
     "EarlyRedemptionElection",
     "EarlyRedemptionEvent",
+    "EconomicBucketAmount",
     "EconomicDependency",
     "EconomicDependencyType",
     "EconomicDependencyWithComplexMarketData",
@@ -2992,6 +3084,8 @@ __all__ = [
     "EligibleCollateralSchedule",
     "EligibleCollateralScheduleRequest",
     "EmptyModelOptions",
+    "EntitlementLeg",
+    "EntitlementLegRequest",
     "EntityIdentifier",
     "EntityResolver",
     "EqualisationTerms",
@@ -3034,8 +3128,14 @@ __all__ = [
     "FacilityCommitmentFeeEvent",
     "FacilityDrawEvent",
     "FacilityInterestEvent",
+    "FacilityLimitChange",
+    "FacilityPayableCheck",
+    "FacilityPayableDifference",
+    "FacilityPayableLine",
     "FacilityRepaymentEvent",
     "FacilityRequest",
+    "FacilityReseedFlow",
+    "FacilityReseedResult",
     "Fee",
     "FeeAccrual",
     "FeeCalculationRequest",
@@ -3061,6 +3161,7 @@ __all__ = [
     "FilteredFundIdList",
     "FilteredPortfolioIdList",
     "FinalisedValuationPoint",
+    "FixedBusinessDayLookbackActivityWindow",
     "FixedLeg",
     "FixedLegAllOfOverrides",
     "FixedPeriodLookbackActivityWindow",
@@ -3071,6 +3172,7 @@ __all__ = [
     "FlexibleRepo",
     "FlexibleRepoCashFlowEvent",
     "FlexibleRepoCollateralEvent",
+    "FlexibleRepoCollateralSubstitutionEvent",
     "FlexibleRepoFullClosureEvent",
     "FlexibleRepoInterestPaymentEvent",
     "FlexibleRepoPartialClosureEvent",
@@ -3230,6 +3332,10 @@ __all__ = [
     "HoldingAdjustmentWithDate",
     "HoldingContext",
     "HoldingContributor",
+    "HoldingEntitlement",
+    "HoldingEntitlementEntity",
+    "HoldingEntitlementRequest",
+    "HoldingEntitlementsResponse",
     "HoldingIdsRequest",
     "HoldingPricingInfo",
     "HoldingPropertyDelta",
@@ -3241,9 +3347,12 @@ __all__ = [
     "IdentifierDefinition",
     "IdentifierForResolution",
     "IdentifierPartSchema",
+    "IgnoredDistributionTag",
+    "IncreaseInValueEvent",
     "IndexConvention",
     "IndexModelOptions",
     "IndexProjectionDependency",
+    "IndicativeAmountMetric",
     "IndustryClassifier",
     "InflationConvexityOptions",
     "InflationCurveData",
@@ -3297,6 +3406,7 @@ __all__ = [
     "InstrumentSearchProperty",
     "InstrumentType",
     "InterestPaymentEvent",
+    "InterestPaymentWithPrincipalEvent",
     "InterestRateSwap",
     "InterestRateSwaption",
     "IntermediateComplianceStep",
@@ -3338,6 +3448,7 @@ __all__ = [
     "LoanFacilityTaxLotState",
     "LoanInterestCapitalisationEvent",
     "LoanInterestRepaymentEvent",
+    "LoanOptions",
     "LoanPeriod",
     "LoanPrincipalRepaymentEvent",
     "LockPeriodDiaryEntryRequest",
@@ -3351,7 +3462,10 @@ __all__ = [
     "LusidValidationProblemDetails",
     "ManagementFeeLine",
     "ManagementFeeOffset",
+    "ManagementFeePrepaidSplit",
     "ManagementFeeRequest",
+    "ManagementFeeResplitRequest",
+    "ManagementFeeResplitResult",
     "ManagementFeeResult",
     "ManagementFeeTotals",
     "MappedString",
@@ -3407,6 +3521,7 @@ __all__ = [
     "MetadataFieldsToRemove",
     "MetadataFieldsToUpdate",
     "MetricValue",
+    "MissingMovementOption",
     "MixedLotConstituentsElection",
     "ModelOptionShiftDefinition",
     "ModelOptionShiftMode",
@@ -3430,6 +3545,7 @@ __all__ = [
     "NavSettlementConfiguration",
     "NavSettlementConfigurationCategory",
     "NavType",
+    "NavTypeCatchUp",
     "NavTypeDefinition",
     "NavTypeSelection",
     "NettingRecommendation",
@@ -3440,6 +3556,8 @@ __all__ = [
     "OpaqueDependency",
     "OpaqueMarketData",
     "OpaqueModelOptions",
+    "OpenCloseMovementQueryParameters",
+    "OpenCloseMovementRecord",
     "OpenEvent",
     "OperandType",
     "Operation",
@@ -3491,7 +3609,9 @@ __all__ = [
     "OversubscribeElection",
     "PackAccount",
     "PackPostingRule",
+    "PackRegisterDelta",
     "PackTransactionType",
+    "PackTypeContract",
     "Package",
     "PackageRequest",
     "PackageSetRequest",
@@ -3523,6 +3643,7 @@ __all__ = [
     "PagedResourceListOfCustomEntityType",
     "PagedResourceListOfCutLabelDefinition",
     "PagedResourceListOfDataTypeSummary",
+    "PagedResourceListOfDeemedDisposalDefinition",
     "PagedResourceListOfDialectId",
     "PagedResourceListOfDiaryEntry",
     "PagedResourceListOfEligibleCollateralSchedule",
@@ -3534,7 +3655,6 @@ __all__ = [
     "PagedResourceListOfFundCalendarEntries",
     "PagedResourceListOfFundCalendarEntry",
     "PagedResourceListOfFundConfiguration",
-    "PagedResourceListOfFundPartner",
     "PagedResourceListOfFundStructure",
     "PagedResourceListOfGeneralLedgerProfileResponse",
     "PagedResourceListOfGetAddressKeyAliasResponse",
@@ -3543,6 +3663,7 @@ __all__ = [
     "PagedResourceListOfGroupReconciliationComparisonResult",
     "PagedResourceListOfGroupReconciliationComparisonRuleset",
     "PagedResourceListOfGroupReconciliationDefinition",
+    "PagedResourceListOfHoldingEntitlement",
     "PagedResourceListOfIdentifierDefinition",
     "PagedResourceListOfInstrument",
     "PagedResourceListOfInstrumentEventHolder",
@@ -3561,7 +3682,6 @@ __all__ = [
     "PagedResourceListOfOrderInstruction",
     "PagedResourceListOfPackage",
     "PagedResourceListOfParticipation",
-    "PagedResourceListOfPartnerCapitalAccount",
     "PagedResourceListOfPaymentInstruction",
     "PagedResourceListOfPerson",
     "PagedResourceListOfPlacement",
@@ -3577,6 +3697,7 @@ __all__ = [
     "PagedResourceListOfRecInstance",
     "PagedResourceListOfRecResult",
     "PagedResourceListOfRecResultSet",
+    "PagedResourceListOfRecResultStreakMember",
     "PagedResourceListOfReconciliation",
     "PagedResourceListOfReferenceListResponse",
     "PagedResourceListOfRelationalDataPointResponse",
@@ -3610,11 +3731,14 @@ __all__ = [
     "ParticipationSetRequest",
     "PartnerAllocation",
     "PartnerAllocationPool",
+    "PartnerAllocationPoolSources",
     "PartnerAllocationRunRequest",
     "PartnerAllocationRunResult",
     "PartnerCapitalAccount",
     "PartnerCapitalAccountMemo",
     "PartnerCapitalAccountRow",
+    "PartnerCapitalAccountRowDetail",
+    "PartnerInterestShare",
     "PartnerPerformance",
     "PartnerPerformanceCashFlow",
     "PartnerPerformanceMeasures",
@@ -3625,7 +3749,10 @@ __all__ = [
     "PartnerStatementRequest",
     "PartnershipAccountingConfiguration",
     "PartnershipAccountingValuationPointData",
+    "PartnershipAllocationProblem",
     "PartnershipConfigPack",
+    "PartnershipTypeCheckResult",
+    "PartnershipTypeDifference",
     "PartyTerms",
     "PaymentDetailsApplicableEntity",
     "PaymentDetailsReference",
@@ -3697,6 +3824,7 @@ __all__ = [
     "PortfolioTransactionResult",
     "PortfolioType",
     "PortfolioWeight",
+    "PortfolioWithWarnings",
     "PortfolioWithoutHref",
     "PortfoliosReconciliationRequest",
     "PostCloseActivitiesRequest",
@@ -3792,6 +3920,7 @@ __all__ = [
     "RateCurveShiftScale",
     "RawVendorEvent",
     "ReOpenPeriodDiaryEntryRequest",
+    "ReactivatedNavTypesResponse",
     "RealisedGainLoss",
     "RealisedGainLossChargeableGains",
     "RealisedGainLossMatchedLot",
@@ -3800,6 +3929,7 @@ __all__ = [
     "RecAgedResult",
     "RecApprovalDecision",
     "RecAsAtPolicy",
+    "RecBusinessDayLookbackSide",
     "RecClosedExceptionCounts",
     "RecClosedPeriodReference",
     "RecClosedPeriods",
@@ -3849,6 +3979,7 @@ __all__ = [
     "RecResultSetApprovalDecisionRequest",
     "RecResultSettlementActivityItem",
     "RecResultStreak",
+    "RecResultStreakMember",
     "RecResultStreakPredecessor",
     "RecResultSubStreak",
     "RecResultTransactionItem",
@@ -3861,6 +3992,7 @@ __all__ = [
     "RecRunLogEntry",
     "RecSubmission",
     "RecSupersededRun",
+    "RecTimeOfDay",
     "RecUserComment",
     "RecallableCapitalExpiryEvent",
     "RecipeBlock",
@@ -3896,6 +4028,8 @@ __all__ = [
     "ReferencePortfolioConstituent",
     "ReferencePortfolioConstituentRequest",
     "ReferencePortfolioWeightType",
+    "RegisterDeltaMovement",
+    "RegistryLine",
     "RelatedEntity",
     "Relation",
     "RelationDefinition",
@@ -4015,6 +4149,8 @@ __all__ = [
     "ResourceListOfValueType",
     "ResourceListOfVirtualTransactionOverrideRecord",
     "ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery",
+    "ResourceListWithWarningsOfFundPartner",
+    "ResourceListWithWarningsOfPartnerCapitalAccount",
     "ResourceRecord",
     "ResponseMetaData",
     "ResultAxisDefinition",
@@ -4034,9 +4170,11 @@ __all__ = [
     "ResultValueString",
     "ResultValueType",
     "RetainElection",
+    "ReturnMetric",
     "ReturnZeroPvOptions",
     "ReturnsEntity",
     "ReturnsMetric",
+    "ReturnsMetricWindow",
     "RevaluationProblem",
     "ReverseStockSplitEvent",
     "ReverseStressRequest",
@@ -4339,6 +4477,7 @@ __all__ = [
     "UpdateCustomEntityTypeRequest",
     "UpdateCutLabelDefinitionRequest",
     "UpdateDataTypeRequest",
+    "UpdateDeemedDisposalDefinitionRequest",
     "UpdateDepositAmountEvent",
     "UpdateDerivedPropertyDefinitionRequest",
     "UpdateFeeTypeRequest",
@@ -4475,6 +4614,7 @@ __all__ = [
     "VersionedResourceListOfFundA2BMovementRecord",
     "VersionedResourceListOfHoldingContributor",
     "VersionedResourceListOfJournalEntryLine",
+    "VersionedResourceListOfOpenCloseMovementRecord",
     "VersionedResourceListOfOutputTransaction",
     "VersionedResourceListOfPortfolioHolding",
     "VersionedResourceListOfTransaction",
@@ -4482,6 +4622,7 @@ __all__ = [
     "VersionedResourceListOfTrialBalance",
     "VersionedResourceListWithPostBodiesOfSettlementInstructionWithTransactionToSettlementInstructionQuery",
     "VersionedResourceListWithWarningsOfPortfolioHolding",
+    "VersionedResourceListWithWarningsOfRegistryLine",
     "VirtualDocument",
     "VirtualDocumentRow",
     "VirtualRow",
@@ -4490,6 +4631,7 @@ __all__ = [
     "VolCubeOptions",
     "VolSurfaceShiftDefinition",
     "VolSurfaceShiftMode",
+    "VolatilityMetric",
     "VolatilitySwap",
     "Warning",
     "WarrantsExerciseEvent",

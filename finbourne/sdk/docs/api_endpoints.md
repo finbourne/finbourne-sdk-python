@@ -78,6 +78,7 @@
 * [CollateralApi](lusid/api/CollateralApi.md)
 * [ComplexMarketDataApi](lusid/api/ComplexMarketDataApi.md)
 * [ComplianceApi](lusid/api/ComplianceApi.md)
+* [CompositePortfoliosApi](lusid/api/CompositePortfoliosApi.md)
 * [ConfigurationRecipeApi](lusid/api/ConfigurationRecipeApi.md)
 * [ConventionsApi](lusid/api/ConventionsApi.md)
 * [CorporateActionSourcesApi](lusid/api/CorporateActionSourcesApi.md)
@@ -89,6 +90,7 @@
 * [CustomEntityTypesApi](lusid/api/CustomEntityTypesApi.md)
 * [CutLabelDefinitionsApi](lusid/api/CutLabelDefinitionsApi.md)
 * [DataTypesApi](lusid/api/DataTypesApi.md)
+* [DeemedDisposalDefinitionsApi](lusid/api/DeemedDisposalDefinitionsApi.md)
 * [DerivedTransactionPortfoliosApi](lusid/api/DerivedTransactionPortfoliosApi.md)
 * [EligibleCollateralSchedulesApi](lusid/api/EligibleCollateralSchedulesApi.md)
 * [EntitiesApi](lusid/api/EntitiesApi.md)
@@ -175,6 +177,7 @@
 ## Workflow
 * [ActionLogsApi](workflow/api/ActionLogsApi.md)
 * [ApplicationMetadataApi](workflow/api/ApplicationMetadataApi.md)
+* [CommentsApi](workflow/api/CommentsApi.md)
 * [EventHandlersApi](workflow/api/EventHandlersApi.md)
 * [LaunchersApi](workflow/api/LaunchersApi.md)
 * [TaskDefinitionsApi](workflow/api/TaskDefinitionsApi.md)

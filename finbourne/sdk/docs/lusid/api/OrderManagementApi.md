@@ -15,7 +15,7 @@ Method | HTTP request | Description
 [**preview_blocks**](OrderManagementApi.md#preview_blocks) | **POST** /api/api/ordermanagement/$previewblocks | PreviewBlocks: Preview the blocks a set of orders would form
 [**run_allocation_service**](OrderManagementApi.md#run_allocation_service) | **POST** /api/api/ordermanagement/allocate | RunAllocationService: Runs the Allocation Service
 [**run_allocation_service_with_weights**](OrderManagementApi.md#run_allocation_service_with_weights) | **POST** /api/api/ordermanagement/allocate/weighted | RunAllocationServiceWithWeights: Runs the Allocation Service with portfolio weights
-[**sweep_blocks**](OrderManagementApi.md#sweep_blocks) | **POST** /api/api/ordermanagement/SweepBlocks | [EXPERIMENTAL] SweepBlocks: Sweeps specified blocks, for each block that meets the requirements. The request may be partially successful.
+[**sweep_blocks**](OrderManagementApi.md#sweep_blocks) | **POST** /api/api/ordermanagement/sweepblocks | [EXPERIMENTAL] SweepBlocks: Sweeps specified blocks, for each block that meets the requirements. The request may be partially successful.
 [**update_orders**](OrderManagementApi.md#update_orders) | **POST** /api/api/ordermanagement/updateorders | [EARLY ACCESS] UpdateOrders: Update existing orders
 [**update_placements**](OrderManagementApi.md#update_placements) | **POST** /api/api/ordermanagement/$updateplacements | [EARLY ACCESS] UpdatePlacements: Update existing placements
 
@@ -433,7 +433,7 @@ Name | Type | Description  | Notes
 ---
 
 # **run_allocation_service**
-> AllocationServiceRunResponse runAllocationService = run_allocation_service(resource_id, allocation_algorithm=allocation_algorithm, cancel_and_correct=cancel_and_correct)
+> AllocationServiceRunResponse runAllocationService = run_allocation_service(resource_id, allocation_algorithm=allocation_algorithm, cancel_and_correct=cancel_and_correct, dry_run=dry_run)
 
 RunAllocationService: Runs the Allocation Service
 
@@ -446,7 +446,8 @@ api_instance = api_client_factory.build(OrderManagementApi)
 resource_id = [{"scope":"MyScope","code":"PLAC00000123"}] # List[ResourceId]
 allocation_algorithm = 'allocation_algorithm_example' # str (optional)
 cancel_and_correct = True # bool (optional)
-api_response = api_instance.run_allocation_service(resource_id, allocation_algorithm=allocation_algorithm, cancel_and_correct=cancel_and_correct)
+dry_run = False # bool (optional)
+api_response = api_instance.run_allocation_service(resource_id, allocation_algorithm=allocation_algorithm, cancel_and_correct=cancel_and_correct, dry_run=dry_run)
 pprint(api_response)
 ```
 
@@ -457,6 +458,7 @@ Name | Type | Description  | Notes
  **resource_id** | [**List[ResourceId]**](../model/ResourceId.md)| The List of Placement IDs for which you wish to allocate Executions. | [required] 
  **allocation_algorithm** | **str**| A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-FIFO\&quot;.  This defaults to \&quot;PR-FIFO\&quot;. | [optional] 
  **cancel_and_correct** | **bool**| Whether to re-allocate allocations that already have booked transactions or to skip them.  The transactions booked against the re-allocated allocations are cancelled, and a subsequent call to  BookTransactions books corrected ones.  Defaults to true. Set to false to leave allocations with booked transactions untouched. | [optional] [default to True]
+ **dry_run** | **bool**| When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. | [optional] [default to False]
 
 ### Return type
 
@@ -479,7 +481,7 @@ Name | Type | Description  | Notes
 ---
 
 # **run_allocation_service_with_weights**
-> AllocationServiceRunResponse runAllocationServiceWithWeights = run_allocation_service_with_weights(weighted_allocation_service_run_request, allocation_algorithm=allocation_algorithm, cancel_and_correct=cancel_and_correct)
+> AllocationServiceRunResponse runAllocationServiceWithWeights = run_allocation_service_with_weights(weighted_allocation_service_run_request, allocation_algorithm=allocation_algorithm, cancel_and_correct=cancel_and_correct, dry_run=dry_run)
 
 RunAllocationServiceWithWeights: Runs the Allocation Service with portfolio weights
 
@@ -492,7 +494,8 @@ api_instance = api_client_factory.build(OrderManagementApi)
 weighted_allocation_service_run_request = WeightedAllocationServiceRunRequest()
 allocation_algorithm = 'allocation_algorithm_example' # str (optional)
 cancel_and_correct = True # bool (optional)
-api_response = api_instance.run_allocation_service_with_weights(weighted_allocation_service_run_request, allocation_algorithm=allocation_algorithm, cancel_and_correct=cancel_and_correct)
+dry_run = False # bool (optional)
+api_response = api_instance.run_allocation_service_with_weights(weighted_allocation_service_run_request, allocation_algorithm=allocation_algorithm, cancel_and_correct=cancel_and_correct, dry_run=dry_run)
 pprint(api_response)
 ```
 
@@ -503,6 +506,7 @@ Name | Type | Description  | Notes
  **weighted_allocation_service_run_request** | [**WeightedAllocationServiceRunRequest**](../model/WeightedAllocationServiceRunRequest.md)| The placement IDs to allocate against, and the portfolio weights to use for the allocation split. | [required] 
  **allocation_algorithm** | **str**| A string representation of the allocation algorithm you would like to use to allocate shares from executions e.g. \&quot;PR-LF\&quot;.  Allocating with weights means the base algorithm is always pro-rata, and the orphan allocation algorithm is either Largest First or Smallest First.  This defaults to \&quot;PR-LF\&quot;. Valid values are \&quot;PR-LF\&quot;, \&quot;PR-SF\&quot;, \&quot;LF\&quot;, \&quot;SF\&quot;. | [optional] 
  **cancel_and_correct** | **bool**| Whether to cancel the transactions booked against this placement&#39;s allocations once the run has re-split the  full executed quantity by the weights. A subsequent call to BookTransactions then books corrected ones.  Defaults to true. Set to false to leave the booked transactions in place. | [optional] [default to True]
+ **dry_run** | **bool**| When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \&quot;preview-\&quot; rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false. | [optional] [default to False]
 
 ### Return type
 

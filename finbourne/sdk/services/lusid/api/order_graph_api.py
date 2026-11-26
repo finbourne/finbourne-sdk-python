@@ -68,7 +68,7 @@ class OrderGraphApi:
         :type property_keys: List[str]
         :param use_compliance_v2: Whether to use the V2 compliance engine when deriving compliance statuses for orders. (default: false)
         :type use_compliance_v2: bool
-        :param include_swept: Include Swept Order Blocks. (default: true)
+        :param include_swept: Include Swept Order Blocks. (default: false)
         :type include_swept: bool
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
@@ -102,7 +102,7 @@ class OrderGraphApi:
         :type property_keys: List[str]
         :param use_compliance_v2: Whether to use the V2 compliance engine when deriving compliance statuses for orders. (default: false)
         :type use_compliance_v2: bool
-        :param include_swept: Include Swept Order Blocks. (default: true)
+        :param include_swept: Include Swept Order Blocks. (default: false)
         :type include_swept: bool
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
@@ -591,7 +591,7 @@ class OrderGraphApi:
             :type property_keys: List[str]
             :param use_compliance_v2: Whether to use the V2 compliance engine when deriving compliance statuses for orders. (default: false)
             :type use_compliance_v2: bool
-            :param include_swept: Include Swept Order Blocks. (default: true)
+            :param include_swept: Include Swept Order Blocks. (default: false)
             :type include_swept: bool
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
@@ -626,7 +626,7 @@ class OrderGraphApi:
             :type property_keys: List[str]
             :param use_compliance_v2: Whether to use the V2 compliance engine when deriving compliance statuses for orders. (default: false)
             :type use_compliance_v2: bool
-            :param include_swept: Include Swept Order Blocks. (default: true)
+            :param include_swept: Include Swept Order Blocks. (default: false)
             :type include_swept: bool
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the

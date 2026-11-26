@@ -21,16 +21,18 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.partnership_allocation_problem import PartnershipAllocationProblem
 
 
 class PartnershipAccountingValuationPointData(BaseModel):
     """
-    The partnership accounting view of a valuation point: what is left on the income summary to allocate to the  partners, and the configuration pack the allocation books under.  # noqa: E501
+    The partnership accounting view of a valuation point: what is left on the income summary to allocate to the  partners, the configuration pack the allocation books under and, when the period cannot be allocated as it  stands, why.  # noqa: E501
     """
-    unallocated_income_summary: Union[StrictFloat, StrictInt] = Field(description="The profit and loss of the valuation point's period that has not yet been allocated to the partners: what the period's income, gain and expense lines would pool, less what the partner allocation has posted for the period. Must be zero before the valuation point can be finalised.", alias="unallocatedIncomeSummary")
+    unallocated_income_summary: Union[StrictFloat, StrictInt] = Field(description="The profit and loss of the valuation point's period that has not yet been allocated to the partners: what the period's profit and loss lines, as the allocation bucket set classifies them, would pool, less what the partner allocation has posted for the period. Lines no bucket claims count as unallocated. Must be zero before the valuation point can be finalised.", alias="unallocatedIncomeSummary")
     config_pack_scope:  StrictStr = Field(...,alias="configPackScope", description="The scope of the configuration pack.") 
     config_pack_code:  StrictStr = Field(...,alias="configPackCode", description="The code of the configuration pack.") 
-    __properties: ClassVar[List[str]] = ["unallocatedIncomeSummary", "configPackScope", "configPackCode"]
+    allocation_problem: Optional[PartnershipAllocationProblem] = Field(default=None, alias="allocationProblem")
+    __properties: ClassVar[List[str]] = ["unallocatedIncomeSummary", "configPackScope", "configPackCode", "allocationProblem"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -66,6 +68,9 @@ class PartnershipAccountingValuationPointData(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of allocation_problem
+        if self.allocation_problem:
+            _dict['allocationProblem'] = self.allocation_problem.to_dict(by_alias=by_alias)
         return _dict
 
     @classmethod
@@ -80,7 +85,8 @@ class PartnershipAccountingValuationPointData(BaseModel):
         _obj = PartnershipAccountingValuationPointData.model_validate({
             "unallocated_income_summary": obj.get("unallocatedIncomeSummary"),
             "config_pack_scope": obj.get("configPackScope"),
-            "config_pack_code": obj.get("configPackCode")
+            "config_pack_code": obj.get("configPackCode"),
+            "allocation_problem": PartnershipAllocationProblem.from_dict(_v) if (_v := obj.get("allocationProblem")) is not None else None
         })
         return _obj
 

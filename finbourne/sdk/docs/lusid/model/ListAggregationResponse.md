@@ -14,6 +14,7 @@
 | **recipe_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **scenario_diagnostics** | [ScenarioDiagnostics](ScenarioDiagnostics.md) | Optional | *No description available.* |
 | **recipe_provenance** | [RecipeProvenance](RecipeProvenance.md) | Optional | *No description available.* |
+| **warnings** | [List[Warning]](Warning.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -35,6 +36,7 @@ instance = ListAggregationResponse(
     recipe_id=ResourceId(...),  # optional
     scenario_diagnostics=ScenarioDiagnostics(...),  # optional
     recipe_provenance=RecipeProvenance(...),  # optional
+    warnings=[],  # optional
     links=[]  # optional
 )
 ```
@@ -44,6 +46,7 @@ instance = ListAggregationResponse(
 - [ResourceId](ResourceId.md)
 - [ScenarioDiagnostics](ScenarioDiagnostics.md)
 - [RecipeProvenance](RecipeProvenance.md)
+- [Warning](Warning.md)
 - [Link](Link.md)
 
 

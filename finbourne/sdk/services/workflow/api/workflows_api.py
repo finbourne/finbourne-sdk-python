@@ -182,7 +182,7 @@ class WorkflowsApi:
 
     @validate_call
     def delete_workflow(self, scope: StrictStr, code: StrictStr, **kwargs) -> DeletedEntityResponse:
-        """[EXPERIMENTAL] DeleteWorkflow: Delete a Workflow  # noqa: E501
+        """DeleteWorkflow: Delete a Workflow  # noqa: E501
 
         :param scope: The scope that identifies a Workflow (required)
         :type scope: str
@@ -203,7 +203,7 @@ class WorkflowsApi:
 
     @validate_call
     def delete_workflow_with_http_info(self, scope: StrictStr, code: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
-        """[EXPERIMENTAL] DeleteWorkflow: Delete a Workflow  # noqa: E501
+        """DeleteWorkflow: Delete a Workflow  # noqa: E501
 
         :param scope: The scope that identifies a Workflow (required)
         :type scope: str
@@ -620,7 +620,7 @@ class WorkflowsApi:
 
     @validate_call
     def update_workflow(self, scope: StrictStr, code: StrictStr, update_workflow_request: UpdateWorkflowRequest, **kwargs) -> WorkflowResponse:
-        """[EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow  # noqa: E501
+        """UpdateWorkflow: Update an existing Workflow  # noqa: E501
 
         :param scope: The scope that identifies a Workflow (required)
         :type scope: str
@@ -643,7 +643,7 @@ class WorkflowsApi:
 
     @validate_call
     def update_workflow_with_http_info(self, scope: StrictStr, code: StrictStr, update_workflow_request: UpdateWorkflowRequest, **kwargs) -> ApiResponse[WorkflowResponse]:
-        """[EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow  # noqa: E501
+        """UpdateWorkflow: Update an existing Workflow  # noqa: E501
 
         :param scope: The scope that identifies a Workflow (required)
         :type scope: str
@@ -762,7 +762,7 @@ class WorkflowsApi:
 
     @validate_call
     def upsert_workflow_properties(self, scope: StrictStr, code: StrictStr, request_body: Dict[str, PerpetualProperty], success_mode: Optional[StrictStr] = None, **kwargs) -> BatchUpsertWorkflowPropertiesResponse:
-        """[EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.  # noqa: E501
+        """UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.  # noqa: E501
 
         :param scope: The scope that identifies a Workflow (required)
         :type scope: str
@@ -787,7 +787,7 @@ class WorkflowsApi:
 
     @validate_call
     def upsert_workflow_properties_with_http_info(self, scope: StrictStr, code: StrictStr, request_body: Dict[str, PerpetualProperty], success_mode: Optional[StrictStr] = None, **kwargs) -> ApiResponse[BatchUpsertWorkflowPropertiesResponse]:
-        """[EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.  # noqa: E501
+        """UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.  # noqa: E501
 
         :param scope: The scope that identifies a Workflow (required)
         :type scope: str
@@ -1043,7 +1043,7 @@ class WorkflowsApi:
 
     @validate_call
     async def delete_workflow_async(self, scope: StrictStr, code: StrictStr, **kwargs) -> DeletedEntityResponse:
-            """[EXPERIMENTAL] DeleteWorkflow: Delete a Workflow  # noqa: E501
+            """DeleteWorkflow: Delete a Workflow  # noqa: E501
             
             :param scope: The scope that identifies a Workflow (required)
             :type scope: str
@@ -1064,7 +1064,7 @@ class WorkflowsApi:
 
     @validate_call
     async def delete_workflow_with_http_info_async(self, scope: StrictStr, code: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
-            """[EXPERIMENTAL] DeleteWorkflow: Delete a Workflow  # noqa: E501
+            """DeleteWorkflow: Delete a Workflow  # noqa: E501
 
 
             :param scope: The scope that identifies a Workflow (required)
@@ -1484,7 +1484,7 @@ class WorkflowsApi:
 
     @validate_call
     async def update_workflow_async(self, scope: StrictStr, code: StrictStr, update_workflow_request: UpdateWorkflowRequest, **kwargs) -> WorkflowResponse:
-            """[EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow  # noqa: E501
+            """UpdateWorkflow: Update an existing Workflow  # noqa: E501
             
             :param scope: The scope that identifies a Workflow (required)
             :type scope: str
@@ -1507,7 +1507,7 @@ class WorkflowsApi:
 
     @validate_call
     async def update_workflow_with_http_info_async(self, scope: StrictStr, code: StrictStr, update_workflow_request: UpdateWorkflowRequest, **kwargs) -> ApiResponse[WorkflowResponse]:
-            """[EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow  # noqa: E501
+            """UpdateWorkflow: Update an existing Workflow  # noqa: E501
 
 
             :param scope: The scope that identifies a Workflow (required)
@@ -1627,7 +1627,7 @@ class WorkflowsApi:
 
     @validate_call
     async def upsert_workflow_properties_async(self, scope: StrictStr, code: StrictStr, request_body: Dict[str, PerpetualProperty], success_mode: Optional[StrictStr] = None, **kwargs) -> BatchUpsertWorkflowPropertiesResponse:
-            """[EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.  # noqa: E501
+            """UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.  # noqa: E501
             
             :param scope: The scope that identifies a Workflow (required)
             :type scope: str
@@ -1652,7 +1652,7 @@ class WorkflowsApi:
 
     @validate_call
     async def upsert_workflow_properties_with_http_info_async(self, scope: StrictStr, code: StrictStr, request_body: Dict[str, PerpetualProperty], success_mode: Optional[StrictStr] = None, **kwargs) -> ApiResponse[BatchUpsertWorkflowPropertiesResponse]:
-            """[EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.  # noqa: E501
+            """UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.  # noqa: E501
 
 
             :param scope: The scope that identifies a Workflow (required)

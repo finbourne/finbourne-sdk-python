@@ -27,6 +27,7 @@ from finbourne.sdk.services.lusid.models.bucket_set_seed import BucketSetSeed
 from finbourne.sdk.services.lusid.models.fund_details import FundDetails
 from finbourne.sdk.services.lusid.models.fund_valuation_point_data import FundValuationPointData
 from finbourne.sdk.services.lusid.models.link import Link
+from finbourne.sdk.services.lusid.models.partner_interest_share import PartnerInterestShare
 from finbourne.sdk.services.lusid.models.share_class_data import ShareClassData
 from finbourne.sdk.services.lusid.models.staged_modifications_info import StagedModificationsInfo
 from finbourne.sdk.services.lusid.models.valuation_point_diagnostic import ValuationPointDiagnostic
@@ -51,8 +52,9 @@ class ValuationPointDataResponse(BaseModel):
     apply_clear_down: Optional[StrictBool] = Field(default=None, description="Set to True if the Valuation Point applies a clear down, False otherwise. The Valuation Point shows its bucket values before the clear down, and the next Valuation Point opens from the balances after it.", alias="applyClearDown")
     diagnostics: Optional[List[ValuationPointDiagnostic]] = Field(default=None, description="Findings made while striking the valuation point that did not stop it but should be looked at, such as a fund structure holder whose declared sharing percentage in a member has drifted from the share its contributions make of that member's capital, or fees that failed to strike. Absent when there are none.")
     bucket_set_seeds: Optional[List[BucketSetSeed]] = Field(default=None, description="The bucket set seeds set on the Valuation Point, when the request resolved to the Valuation Point itself. Null when it has none.", alias="bucketSetSeeds")
+    partner_interest_shares: Optional[List[PartnerInterestShare]] = Field(default=None, description="How each partner interest (LP, GP or carry) this fund holds in a partnership-enabled fund structure member flowed when the valuation point was struck: from the member's booked partner allocation to the holder's line, from a dry run of it while the member has not booked, at a provisional share of committed capital while the member cannot be allocated, or at the sharing percentage the fund structure edge declares. Absent when the fund holds none.", alias="partnerInterestShares")
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["href", "type", "status", "fundDetails", "fundValuationPointData", "shareClassData", "valuationPointCode", "previousValuationPointCode", "apportionmentResults", "bucketSetResults", "stagedModifications", "isBackfilled", "applyClearDown", "diagnostics", "bucketSetSeeds", "links"]
+    __properties: ClassVar[List[str]] = ["href", "type", "status", "fundDetails", "fundValuationPointData", "shareClassData", "valuationPointCode", "previousValuationPointCode", "apportionmentResults", "bucketSetResults", "stagedModifications", "isBackfilled", "applyClearDown", "diagnostics", "bucketSetSeeds", "partnerInterestShares", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -132,6 +134,13 @@ class ValuationPointDataResponse(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['bucketSetSeeds'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in partner_interest_shares (list)
+        _items = []
+        if self.partner_interest_shares:
+            for _item in self.partner_interest_shares:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['partnerInterestShares'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -174,6 +183,11 @@ class ValuationPointDataResponse(BaseModel):
         if self.bucket_set_seeds is None and "bucket_set_seeds" in self.model_fields_set:
             _dict['bucketSetSeeds'] = None
 
+        # set to None if partner_interest_shares (nullable) is None
+        # and model_fields_set contains the field
+        if self.partner_interest_shares is None and "partner_interest_shares" in self.model_fields_set:
+            _dict['partnerInterestShares'] = None
+
         # set to None if links (nullable) is None
         # and model_fields_set contains the field
         if self.links is None and "links" in self.model_fields_set:
@@ -206,6 +220,7 @@ class ValuationPointDataResponse(BaseModel):
             "apply_clear_down": obj.get("applyClearDown"),
             "diagnostics": [ValuationPointDiagnostic.from_dict(_item) for _item in _v] if (_v := obj.get("diagnostics")) is not None else None,
             "bucket_set_seeds": [BucketSetSeed.from_dict(_item) for _item in _v] if (_v := obj.get("bucketSetSeeds")) is not None else None,
+            "partner_interest_shares": [PartnerInterestShare.from_dict(_item) for _item in _v] if (_v := obj.get("partnerInterestShares")) is not None else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })
         return _obj

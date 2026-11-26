@@ -67,7 +67,7 @@ class TradePublicationFrameworkApi:
         Returns the file exactly as the instance built it, so it can be pushed by hand when Horizon cannot. The content is rebuilt the way a resend rebuilds it, so it is only available while the build rows are retained and the response is 410 once retention has purged them. An encrypted instance's file is returned as plaintext.  # noqa: E501
         :param instance_id: Integration instance ID. (required)
         :type instance_id: str
-        :param run_id: Run ID within the instance, or any retry attempt of it. (required)
+        :param run_id: Run ID within the instance, or any later attempt of it. (required)
         :type run_id: str
         :param file_uuid: File delivery UUID, as returned by the run-files listing. (required)
         :type file_uuid: str
@@ -91,7 +91,7 @@ class TradePublicationFrameworkApi:
         Returns the file exactly as the instance built it, so it can be pushed by hand when Horizon cannot. The content is rebuilt the way a resend rebuilds it, so it is only available while the build rows are retained and the response is 410 once retention has purged them. An encrypted instance's file is returned as plaintext.  # noqa: E501
         :param instance_id: Integration instance ID. (required)
         :type instance_id: str
-        :param run_id: Run ID within the instance, or any retry attempt of it. (required)
+        :param run_id: Run ID within the instance, or any later attempt of it. (required)
         :type run_id: str
         :param file_uuid: File delivery UUID, as returned by the run-files listing. (required)
         :type file_uuid: str
@@ -479,7 +479,7 @@ class TradePublicationFrameworkApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    def get_transaction_payload(self, instance_id: StrictStr, run_id: StrictStr, transaction_id: Optional[StrictStr] = None, page: Optional[StrictStr] = None, page_size: Optional[int] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, **kwargs) -> PagedResourceListOfTransactionPayload:
+    def get_transaction_payload(self, instance_id: StrictStr, run_id: StrictStr, transaction_id: Optional[StrictStr] = None, page: Optional[StrictStr] = None, page_size: Optional[int] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, portfolio_scope: Optional[StrictStr] = None, portfolio_code: Optional[StrictStr] = None, **kwargs) -> PagedResourceListOfTransactionPayload:
         """[EXPERIMENTAL] GetTransactionPayload: Transaction payloads for a run, with pagination support. When transactionId is supplied the single matching payload is returned; otherwise all payloads for the instance/run are returned.  # noqa: E501
 
         :param instance_id: Integration instance ID. (required)
@@ -496,6 +496,10 @@ class TradePublicationFrameworkApi:
         :type filter: str
         :param sort_by: Up to two filterable fields, each suffixed \" ASC\" or \" DESC\". Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC.
         :type sort_by: List[str]
+        :param portfolio_scope:
+        :type portfolio_scope: str
+        :param portfolio_code:
+        :type portfolio_code: str
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
         :type opts: ConfigurationOptions, optional
@@ -506,11 +510,11 @@ class TradePublicationFrameworkApi:
             message = "Error! Please call the get_transaction_payload_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
             raise ValueError(message)
 
-        response = self.get_transaction_payload_with_http_info(instance_id, run_id, transaction_id, page, page_size, filter, sort_by, **kwargs)
+        response = self.get_transaction_payload_with_http_info(instance_id, run_id, transaction_id, page, page_size, filter, sort_by, portfolio_scope, portfolio_code, **kwargs)
         return response.data
 
     @validate_call
-    def get_transaction_payload_with_http_info(self, instance_id: StrictStr, run_id: StrictStr, transaction_id: Optional[StrictStr] = None, page: Optional[StrictStr] = None, page_size: Optional[int] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, **kwargs) -> ApiResponse[PagedResourceListOfTransactionPayload]:
+    def get_transaction_payload_with_http_info(self, instance_id: StrictStr, run_id: StrictStr, transaction_id: Optional[StrictStr] = None, page: Optional[StrictStr] = None, page_size: Optional[int] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, portfolio_scope: Optional[StrictStr] = None, portfolio_code: Optional[StrictStr] = None, **kwargs) -> ApiResponse[PagedResourceListOfTransactionPayload]:
         """[EXPERIMENTAL] GetTransactionPayload: Transaction payloads for a run, with pagination support. When transactionId is supplied the single matching payload is returned; otherwise all payloads for the instance/run are returned.  # noqa: E501
 
         :param instance_id: Integration instance ID. (required)
@@ -527,6 +531,10 @@ class TradePublicationFrameworkApi:
         :type filter: str
         :param sort_by: Up to two filterable fields, each suffixed \" ASC\" or \" DESC\". Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC.
         :type sort_by: List[str]
+        :param portfolio_scope:
+        :type portfolio_scope: str
+        :param portfolio_code:
+        :type portfolio_code: str
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
                                  HTTP response body without reading/decoding.
@@ -556,7 +564,9 @@ class TradePublicationFrameworkApi:
             'page',
             'page_size',
             'filter',
-            'sort_by'
+            'sort_by',
+            'portfolio_scope',
+            'portfolio_code'
         ]
         _all_params.extend(
             [
@@ -608,6 +618,12 @@ class TradePublicationFrameworkApi:
         if _params.get('sort_by') is not None:  # noqa: E501
             _query_params.append(('sortBy', _params['sort_by']))
             _collection_formats['sortBy'] = 'multi'
+
+        if _params.get('portfolio_scope') is not None:  # noqa: E501
+            _query_params.append(('portfolioScope', _params['portfolio_scope']))
+
+        if _params.get('portfolio_code') is not None:  # noqa: E501
+            _query_params.append(('portfolioCode', _params['portfolio_code']))
 
         # process the header parameters
         _header_params = dict(_params.get('_headers', {}))
@@ -1381,6 +1397,7 @@ class TradePublicationFrameworkApi:
     def replay_transactions(self, instance_id: StrictStr, replay_transactions_request: ReplayTransactionsRequest, **kwargs) -> ReplayTransactionsResponse:
         """[EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance  # noqa: E501
 
+        Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.  # noqa: E501
         :param instance_id: (required)
         :type instance_id: str
         :param replay_transactions_request: (required)
@@ -1402,6 +1419,7 @@ class TradePublicationFrameworkApi:
     def replay_transactions_with_http_info(self, instance_id: StrictStr, replay_transactions_request: ReplayTransactionsRequest, **kwargs) -> ApiResponse[ReplayTransactionsResponse]:
         """[EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance  # noqa: E501
 
+        Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.  # noqa: E501
         :param instance_id: (required)
         :type instance_id: str
         :param replay_transactions_request: (required)
@@ -1513,7 +1531,7 @@ class TradePublicationFrameworkApi:
 
     @validate_call
     def resolve_failed_delivery(self, instance_id: StrictStr, batch_reference_id: StrictStr, resolve_failed_delivery_request: ResolveFailedDeliveryRequest, **kwargs) -> ResolveFailedDeliveryResponse:
-        """[EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry  # noqa: E501
+        """[EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending  # noqa: E501
 
         :param instance_id: (required)
         :type instance_id: str
@@ -1536,7 +1554,7 @@ class TradePublicationFrameworkApi:
 
     @validate_call
     def resolve_failed_delivery_with_http_info(self, instance_id: StrictStr, batch_reference_id: StrictStr, resolve_failed_delivery_request: ResolveFailedDeliveryRequest, **kwargs) -> ApiResponse[ResolveFailedDeliveryResponse]:
-        """[EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry  # noqa: E501
+        """[EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending  # noqa: E501
 
         :param instance_id: (required)
         :type instance_id: str
@@ -1660,7 +1678,7 @@ class TradePublicationFrameworkApi:
 
         :param instance_id: Integration instance ID (required)
         :type instance_id: str
-        :param file_uuid: File delivery UUID to retry, as returned by the run-files and file-deliveries listings (required)
+        :param file_uuid: File delivery UUID to resend, as returned by the run-files and file-deliveries listings (required)
         :type file_uuid: str
         :param confirm_duplicate: Resend even though the file already reached this destination
         :type confirm_duplicate: bool
@@ -1683,7 +1701,7 @@ class TradePublicationFrameworkApi:
 
         :param instance_id: Integration instance ID (required)
         :type instance_id: str
-        :param file_uuid: File delivery UUID to retry, as returned by the run-files and file-deliveries listings (required)
+        :param file_uuid: File delivery UUID to resend, as returned by the run-files and file-deliveries listings (required)
         :type file_uuid: str
         :param confirm_duplicate: Resend even though the file already reached this destination
         :type confirm_duplicate: bool
@@ -1801,7 +1819,7 @@ class TradePublicationFrameworkApi:
             
             :param instance_id: Integration instance ID. (required)
             :type instance_id: str
-            :param run_id: Run ID within the instance, or any retry attempt of it. (required)
+            :param run_id: Run ID within the instance, or any later attempt of it. (required)
             :type run_id: str
             :param file_uuid: File delivery UUID, as returned by the run-files listing. (required)
             :type file_uuid: str
@@ -1826,7 +1844,7 @@ class TradePublicationFrameworkApi:
 
             :param instance_id: Integration instance ID. (required)
             :type instance_id: str
-            :param run_id: Run ID within the instance, or any retry attempt of it. (required)
+            :param run_id: Run ID within the instance, or any later attempt of it. (required)
             :type run_id: str
             :param file_uuid: File delivery UUID, as returned by the run-files listing. (required)
             :type file_uuid: str
@@ -2216,7 +2234,7 @@ class TradePublicationFrameworkApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    async def get_transaction_payload_async(self, instance_id: StrictStr, run_id: StrictStr, transaction_id: Optional[StrictStr] = None, page: Optional[StrictStr] = None, page_size: Optional[int] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, **kwargs) -> PagedResourceListOfTransactionPayload:
+    async def get_transaction_payload_async(self, instance_id: StrictStr, run_id: StrictStr, transaction_id: Optional[StrictStr] = None, page: Optional[StrictStr] = None, page_size: Optional[int] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, portfolio_scope: Optional[StrictStr] = None, portfolio_code: Optional[StrictStr] = None, **kwargs) -> PagedResourceListOfTransactionPayload:
             """[EXPERIMENTAL] GetTransactionPayload: Transaction payloads for a run, with pagination support. When transactionId is supplied the single matching payload is returned; otherwise all payloads for the instance/run are returned.  # noqa: E501
             
             :param instance_id: Integration instance ID. (required)
@@ -2233,6 +2251,10 @@ class TradePublicationFrameworkApi:
             :type filter: str
             :param sort_by: Up to two filterable fields, each suffixed \" ASC\" or \" DESC\". Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC.
             :type sort_by: List[str]
+            :param portfolio_scope:
+            :type portfolio_scope: str
+            :param portfolio_code:
+            :type portfolio_code: str
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
             :type opts: ConfigurationOptions, optional
@@ -2243,11 +2265,11 @@ class TradePublicationFrameworkApi:
                 message = "Error! Please call the get_transaction_payload_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
                 raise ValueError(message)
 
-            response = await self.get_transaction_payload_with_http_info_async(instance_id, run_id, transaction_id, page, page_size, filter, sort_by, **kwargs)
+            response = await self.get_transaction_payload_with_http_info_async(instance_id, run_id, transaction_id, page, page_size, filter, sort_by, portfolio_scope, portfolio_code, **kwargs)
             return response.data
 
     @validate_call
-    async def get_transaction_payload_with_http_info_async(self, instance_id: StrictStr, run_id: StrictStr, transaction_id: Optional[StrictStr] = None, page: Optional[StrictStr] = None, page_size: Optional[int] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, **kwargs) -> ApiResponse[PagedResourceListOfTransactionPayload]:
+    async def get_transaction_payload_with_http_info_async(self, instance_id: StrictStr, run_id: StrictStr, transaction_id: Optional[StrictStr] = None, page: Optional[StrictStr] = None, page_size: Optional[int] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, portfolio_scope: Optional[StrictStr] = None, portfolio_code: Optional[StrictStr] = None, **kwargs) -> ApiResponse[PagedResourceListOfTransactionPayload]:
             """[EXPERIMENTAL] GetTransactionPayload: Transaction payloads for a run, with pagination support. When transactionId is supplied the single matching payload is returned; otherwise all payloads for the instance/run are returned.  # noqa: E501
 
 
@@ -2265,6 +2287,10 @@ class TradePublicationFrameworkApi:
             :type filter: str
             :param sort_by: Up to two filterable fields, each suffixed \" ASC\" or \" DESC\". Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC.
             :type sort_by: List[str]
+            :param portfolio_scope:
+            :type portfolio_scope: str
+            :param portfolio_code:
+            :type portfolio_code: str
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the
                                     HTTP response body without reading/decoding.
@@ -2294,7 +2320,9 @@ class TradePublicationFrameworkApi:
                 'page',
                 'page_size',
                 'filter',
-                'sort_by'
+                'sort_by',
+                'portfolio_scope',
+                'portfolio_code'
             ]
             _all_params.extend(
                 [
@@ -2346,6 +2374,12 @@ class TradePublicationFrameworkApi:
             if _params.get('sort_by') is not None:  # noqa: E501
                 _query_params.append(('sortBy', _params['sort_by']))
                 _collection_formats['sortBy'] = 'multi'
+
+            if _params.get('portfolio_scope') is not None:  # noqa: E501
+                _query_params.append(('portfolioScope', _params['portfolio_scope']))
+
+            if _params.get('portfolio_code') is not None:  # noqa: E501
+                _query_params.append(('portfolioCode', _params['portfolio_code']))
 
             # process the header parameters
             _header_params = dict(_params.get('_headers', {}))
@@ -3123,6 +3157,7 @@ class TradePublicationFrameworkApi:
     @validate_call
     async def replay_transactions_async(self, instance_id: StrictStr, replay_transactions_request: ReplayTransactionsRequest, **kwargs) -> ReplayTransactionsResponse:
             """[EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance  # noqa: E501
+            Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.  # noqa: E501
             
             :param instance_id: (required)
             :type instance_id: str
@@ -3145,6 +3180,7 @@ class TradePublicationFrameworkApi:
     async def replay_transactions_with_http_info_async(self, instance_id: StrictStr, replay_transactions_request: ReplayTransactionsRequest, **kwargs) -> ApiResponse[ReplayTransactionsResponse]:
             """[EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance  # noqa: E501
 
+            Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.  # noqa: E501
 
             :param instance_id: (required)
             :type instance_id: str
@@ -3257,7 +3293,7 @@ class TradePublicationFrameworkApi:
 
     @validate_call
     async def resolve_failed_delivery_async(self, instance_id: StrictStr, batch_reference_id: StrictStr, resolve_failed_delivery_request: ResolveFailedDeliveryRequest, **kwargs) -> ResolveFailedDeliveryResponse:
-            """[EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry  # noqa: E501
+            """[EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending  # noqa: E501
             
             :param instance_id: (required)
             :type instance_id: str
@@ -3280,7 +3316,7 @@ class TradePublicationFrameworkApi:
 
     @validate_call
     async def resolve_failed_delivery_with_http_info_async(self, instance_id: StrictStr, batch_reference_id: StrictStr, resolve_failed_delivery_request: ResolveFailedDeliveryRequest, **kwargs) -> ApiResponse[ResolveFailedDeliveryResponse]:
-            """[EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry  # noqa: E501
+            """[EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending  # noqa: E501
 
 
             :param instance_id: (required)
@@ -3405,7 +3441,7 @@ class TradePublicationFrameworkApi:
             
             :param instance_id: Integration instance ID (required)
             :type instance_id: str
-            :param file_uuid: File delivery UUID to retry, as returned by the run-files and file-deliveries listings (required)
+            :param file_uuid: File delivery UUID to resend, as returned by the run-files and file-deliveries listings (required)
             :type file_uuid: str
             :param confirm_duplicate: Resend even though the file already reached this destination
             :type confirm_duplicate: bool
@@ -3429,7 +3465,7 @@ class TradePublicationFrameworkApi:
 
             :param instance_id: Integration instance ID (required)
             :type instance_id: str
-            :param file_uuid: File delivery UUID to retry, as returned by the run-files and file-deliveries listings (required)
+            :param file_uuid: File delivery UUID to resend, as returned by the run-files and file-deliveries listings (required)
             :type file_uuid: str
             :param confirm_duplicate: Resend even though the file already reached this destination
             :type confirm_duplicate: bool

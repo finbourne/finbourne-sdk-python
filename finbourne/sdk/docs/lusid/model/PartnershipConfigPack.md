@@ -1,6 +1,6 @@
 # PartnershipConfigPack
 
-The partnership configuration pack a fund resolves to: the transaction types, chart of accounts and posting rules  the partners' ledger is booked under.
+The partnership configuration pack a fund resolves to: the transaction types, chart of accounts and posting rules  the partners' ledger is booked under, and the register deltas each transaction type the partner register depends  on must carry.
 ## Properties
 
 | Name | Type | Required | Description |
@@ -12,6 +12,7 @@ The partnership configuration pack a fund resolves to: the transaction types, ch
 | **chart_of_accounts** | [List[PackAccount]](PackAccount.md) | Required | The accounts the pack posts partner capital to. |
 | **posting_rules** | [List[PackPostingRule]](PackPostingRule.md) | Required | The rules that move each transaction type between its accounts. |
 | **general_ledger_profile_code** | **str** | Optional | The code of the general ledger profile the pack&#39;s posting rules belong to. |
+| **type_contracts** | [List[PackTypeContract]](PackTypeContract.md) | Optional | The register balance deltas each transaction type the partner register depends on must carry. A type not named must carry none. |
 
 
 ## Usage
@@ -28,13 +29,15 @@ instance = PartnershipConfigPack(
     transaction_types=[],  # required — The partnership transaction types the pack provides.
     chart_of_accounts=[],  # required — The accounts the pack posts partner capital to.
     posting_rules=[],  # required — The rules that move each transaction type between its accounts.
-    general_ledger_profile_code="..."  # optional — The code of the general ledger profile the pack&#39;s posting rules belong to.
+    general_ledger_profile_code="...",  # optional — The code of the general ledger profile the pack&#39;s posting rules belong to.
+    type_contracts=[]  # optional — The register balance deltas each transaction type the partner register depends on must carry. A type not named must carry none.
 )
 ```
 
 - [PackTransactionType](PackTransactionType.md) — used in `transaction_types`
 - [PackAccount](PackAccount.md) — used in `chart_of_accounts`
 - [PackPostingRule](PackPostingRule.md) — used in `posting_rules`
+- [PackTypeContract](PackTypeContract.md) — used in `type_contracts`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

@@ -35,6 +35,7 @@ A Fund entity.
 | **version** | [Version](Version.md) | Optional | *No description available.* |
 | **wht_parameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
 | **valuation_template_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **partnership_accounting_portfolio_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -76,6 +77,7 @@ instance = Fund(
     version=Version(...),  # optional
     wht_parameters=WhtParameters(...),  # optional
     valuation_template_id=ResourceId(...),  # optional
+    partnership_accounting_portfolio_id=ResourceId(...),  # optional
     links=[]  # optional
 )
 ```
@@ -97,6 +99,7 @@ instance = Fund(
 - [DealingEstimates](DealingEstimates.md)
 - [Version](Version.md)
 - [WhtParameters](WhtParameters.md)
+- [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
 - [Link](Link.md)
 

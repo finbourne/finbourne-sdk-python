@@ -17,6 +17,8 @@ One receipt of cash against a booked capital call, as recorded.
 | **bank_charge_bearer** | **str** | Optional | Who bears the bank charge: Partner leaves it outstanding on the investor, Fund books it as a fund expense. Defaults to the map&#39;s policy. |
 | **shortfall_written_off** | **float** | Optional | Any small shortfall within the map&#39;s tolerance that was written off rather than left outstanding. |
 | **posting_id** | **str** | Optional | The identifier of the receipt posting on the investor&#39;s line. |
+| **settled_line_id** | **str** | Optional | The register line the receipt settled, as the booking posted it. Written by the booking, not by the caller; absent on a receipt recorded before the line was kept. |
+| **reference** | **str** | Optional | The caller&#39;s reference the receipt was recorded under, as sent. Absent on a receipt sent without one. |
 
 
 ## Usage
@@ -38,7 +40,9 @@ instance = AllocationEventReceipt(
     bank_charge=0.0,  # optional — Any bank charge deducted from the cash before it arrived, in the event currency.
     bank_charge_bearer="...",  # optional — Who bears the bank charge: Partner leaves it outstanding on the investor, Fund books it as a fund expense. Defaults to the map&#39;s policy.
     shortfall_written_off=0.0,  # optional — Any small shortfall within the map&#39;s tolerance that was written off rather than left outstanding.
-    posting_id="..."  # optional — The identifier of the receipt posting on the investor&#39;s line.
+    posting_id="...",  # optional — The identifier of the receipt posting on the investor&#39;s line.
+    settled_line_id="...",  # optional — The register line the receipt settled, as the booking posted it. Written by the booking, not by the caller; absent on a receipt recorded before the line was kept.
+    reference="..."  # optional — The caller&#39;s reference the receipt was recorded under, as sent. Absent on a receipt sent without one.
 )
 ```
 

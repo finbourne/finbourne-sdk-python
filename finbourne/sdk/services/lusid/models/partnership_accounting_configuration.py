@@ -22,6 +22,7 @@ from uuid import UUID
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.lusid.models.allocation_basis_rule import AllocationBasisRule
+from finbourne.sdk.services.lusid.models.allocation_rule import AllocationRule
 from finbourne.sdk.services.lusid.models.capability_override import CapabilityOverride
 from finbourne.sdk.services.lusid.models.presentation_configuration import PresentationConfiguration
 from finbourne.sdk.services.lusid.models.resource_id import ResourceId
@@ -42,7 +43,9 @@ class PartnershipAccountingConfiguration(BaseModel):
     effective_capabilities: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description="Derived on the way out; ignored on the way in.", alias="effectiveCapabilities")
     presentation: Optional[PresentationConfiguration] = None
     allocation_bases: Optional[List[AllocationBasisRule]] = Field(default=None, alias="allocationBases")
-    __properties: ClassVar[List[str]] = ["enabled", "configPack", "commitmentCurrencyPolicy", "registerPortfolioGroup", "capitalModel", "capabilityOverrides", "series", "effectiveCapabilities", "presentation", "allocationBases"]
+    allocation_bucket_set:  Optional[StrictStr] = Field(default=None,alias="allocationBucketSet") 
+    allocation_rules: Optional[List[AllocationRule]] = Field(default=None, description="On the way in, the configuration's rules or its overrides of a system set's rules; on the way out, the  effective rules the fund allocates by.", alias="allocationRules")
+    __properties: ClassVar[List[str]] = ["enabled", "configPack", "commitmentCurrencyPolicy", "registerPortfolioGroup", "capitalModel", "capabilityOverrides", "series", "effectiveCapabilities", "presentation", "allocationBases", "allocationBucketSet", "allocationRules"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -104,6 +107,13 @@ class PartnershipAccountingConfiguration(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['allocationBases'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in allocation_rules (list)
+        _items = []
+        if self.allocation_rules:
+            for _item in self.allocation_rules:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['allocationRules'] = _items
         # set to None if commitment_currency_policy (nullable) is None
         # and model_fields_set contains the field
         if self.commitment_currency_policy is None and "commitment_currency_policy" in self.model_fields_set:
@@ -129,6 +139,16 @@ class PartnershipAccountingConfiguration(BaseModel):
         if self.allocation_bases is None and "allocation_bases" in self.model_fields_set:
             _dict['allocationBases'] = None
 
+        # set to None if allocation_bucket_set (nullable) is None
+        # and model_fields_set contains the field
+        if self.allocation_bucket_set is None and "allocation_bucket_set" in self.model_fields_set:
+            _dict['allocationBucketSet'] = None
+
+        # set to None if allocation_rules (nullable) is None
+        # and model_fields_set contains the field
+        if self.allocation_rules is None and "allocation_rules" in self.model_fields_set:
+            _dict['allocationRules'] = None
+
         return _dict
 
     @classmethod
@@ -150,7 +170,9 @@ class PartnershipAccountingConfiguration(BaseModel):
             "series": SeriesConfiguration.from_dict(_v) if (_v := obj.get("series")) is not None else None,
             "effective_capabilities": obj.get("effectiveCapabilities"),
             "presentation": PresentationConfiguration.from_dict(_v) if (_v := obj.get("presentation")) is not None else None,
-            "allocation_bases": [AllocationBasisRule.from_dict(_item) for _item in _v] if (_v := obj.get("allocationBases")) is not None else None
+            "allocation_bases": [AllocationBasisRule.from_dict(_item) for _item in _v] if (_v := obj.get("allocationBases")) is not None else None,
+            "allocation_bucket_set": obj.get("allocationBucketSet"),
+            "allocation_rules": [AllocationRule.from_dict(_item) for _item in _v] if (_v := obj.get("allocationRules")) is not None else None
         })
         return _obj
 

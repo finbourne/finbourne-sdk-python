@@ -290,9 +290,10 @@ class CandelaTracesApi:
     def list_trace_event_logs(self, trace_id: StrictStr, page: Optional[StrictStr] = None, **kwargs) -> ResourceListOfTraceEventLog:
         """[EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.  # noqa: E501
 
+        When a page cannot be returned, the response's `name` and HTTP status say what the caller should do:              - 400 `InvalidParameterValue`: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 `InvalidRequestFailure`, with an entry for `page` in `errors`: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 `SearchFailed`: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 `LogNotFound`: the trace does not exist, or the caller may not view trace logs.  # noqa: E501
         :param trace_id: The identifier of the request to obtain the log for. (required)
         :type trace_id: str
-        :param page: 
+        :param page: The page token returned as `nextPage` or `previousPage` by an earlier call for the same trace.
         :type page: str
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
@@ -311,9 +312,10 @@ class CandelaTracesApi:
     def list_trace_event_logs_with_http_info(self, trace_id: StrictStr, page: Optional[StrictStr] = None, **kwargs) -> ApiResponse[ResourceListOfTraceEventLog]:
         """[EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.  # noqa: E501
 
+        When a page cannot be returned, the response's `name` and HTTP status say what the caller should do:              - 400 `InvalidParameterValue`: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 `InvalidRequestFailure`, with an entry for `page` in `errors`: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 `SearchFailed`: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 `LogNotFound`: the trace does not exist, or the caller may not view trace logs.  # noqa: E501
         :param trace_id: The identifier of the request to obtain the log for. (required)
         :type trace_id: str
-        :param page: 
+        :param page: The page token returned as `nextPage` or `previousPage` by an earlier call for the same trace.
         :type page: str
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
@@ -799,10 +801,11 @@ class CandelaTracesApi:
     @validate_call
     async def list_trace_event_logs_async(self, trace_id: StrictStr, page: Optional[StrictStr] = None, **kwargs) -> ResourceListOfTraceEventLog:
             """[EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.  # noqa: E501
+            When a page cannot be returned, the response's `name` and HTTP status say what the caller should do:              - 400 `InvalidParameterValue`: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 `InvalidRequestFailure`, with an entry for `page` in `errors`: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 `SearchFailed`: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 `LogNotFound`: the trace does not exist, or the caller may not view trace logs.  # noqa: E501
             
             :param trace_id: The identifier of the request to obtain the log for. (required)
             :type trace_id: str
-            :param page: 
+            :param page: The page token returned as `nextPage` or `previousPage` by an earlier call for the same trace.
             :type page: str
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
@@ -821,10 +824,11 @@ class CandelaTracesApi:
     async def list_trace_event_logs_with_http_info_async(self, trace_id: StrictStr, page: Optional[StrictStr] = None, **kwargs) -> ApiResponse[ResourceListOfTraceEventLog]:
             """[EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.  # noqa: E501
 
+            When a page cannot be returned, the response's `name` and HTTP status say what the caller should do:              - 400 `InvalidParameterValue`: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 `InvalidRequestFailure`, with an entry for `page` in `errors`: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 `SearchFailed`: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 `LogNotFound`: the trace does not exist, or the caller may not view trace logs.  # noqa: E501
 
             :param trace_id: The identifier of the request to obtain the log for. (required)
             :type trace_id: str
-            :param page: 
+            :param page: The page token returned as `nextPage` or `previousPage` by an earlier call for the same trace.
             :type page: str
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the

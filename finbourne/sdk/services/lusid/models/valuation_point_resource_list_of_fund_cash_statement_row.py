@@ -24,6 +24,7 @@ from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictF
 from finbourne.sdk.services.lusid.models.diary_entry import DiaryEntry
 from finbourne.sdk.services.lusid.models.fund_cash_statement_row import FundCashStatementRow
 from finbourne.sdk.services.lusid.models.link import Link
+from finbourne.sdk.services.lusid.models.valuation_point_diagnostic import ValuationPointDiagnostic
 from finbourne.sdk.services.lusid.models.version import Version
 
 
@@ -32,13 +33,14 @@ class ValuationPointResourceListOfFundCashStatementRow(BaseModel):
     ResourceList with extra header fields used by the various ValuationPoint endpoints for returning additional context related to the list of results.  # noqa: E501
     """
     start_valuation_point: Optional[DiaryEntry] = Field(default=None, alias="startValuationPoint")
+    diagnostics: Optional[List[ValuationPointDiagnostic]] = None
     version: Version
     values: List[FundCashStatementRow]
     href:  Optional[StrictStr] = Field(default=None,alias="href") 
     next_page:  Optional[StrictStr] = Field(default=None,alias="nextPage") 
     previous_page:  Optional[StrictStr] = Field(default=None,alias="previousPage") 
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["startValuationPoint", "version", "values", "href", "nextPage", "previousPage", "links"]
+    __properties: ClassVar[List[str]] = ["startValuationPoint", "diagnostics", "version", "values", "href", "nextPage", "previousPage", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -77,6 +79,13 @@ class ValuationPointResourceListOfFundCashStatementRow(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of start_valuation_point
         if self.start_valuation_point:
             _dict['startValuationPoint'] = self.start_valuation_point.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of each item in diagnostics (list)
+        _items = []
+        if self.diagnostics:
+            for _item in self.diagnostics:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['diagnostics'] = _items
         # override the default output from pydantic by calling `to_dict()` of version
         if self.version:
             _dict['version'] = self.version.to_dict(by_alias=by_alias)
@@ -94,6 +103,11 @@ class ValuationPointResourceListOfFundCashStatementRow(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['links'] = _items
+        # set to None if diagnostics (nullable) is None
+        # and model_fields_set contains the field
+        if self.diagnostics is None and "diagnostics" in self.model_fields_set:
+            _dict['diagnostics'] = None
+
         # set to None if href (nullable) is None
         # and model_fields_set contains the field
         if self.href is None and "href" in self.model_fields_set:
@@ -127,6 +141,7 @@ class ValuationPointResourceListOfFundCashStatementRow(BaseModel):
 
         _obj = ValuationPointResourceListOfFundCashStatementRow.model_validate({
             "start_valuation_point": DiaryEntry.from_dict(_v) if (_v := obj.get("startValuationPoint")) is not None else None,
+            "diagnostics": [ValuationPointDiagnostic.from_dict(_item) for _item in _v] if (_v := obj.get("diagnostics")) is not None else None,
             "version": Version.from_dict(_v) if (_v := obj.get("version")) is not None else None,
             "values": [FundCashStatementRow.from_dict(_item) for _item in _v] if (_v := obj.get("values")) is not None else None,
             "href": obj.get("href"),

@@ -22,6 +22,7 @@ from uuid import UUID
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.lusid.models.bucket_amounts import BucketAmounts
+from finbourne.sdk.services.lusid.models.currency_and_amount import CurrencyAndAmount
 from finbourne.sdk.services.lusid.models.link import Link
 
 
@@ -35,8 +36,9 @@ class BucketCurrencySubtotal(BaseModel):
     open: Optional[BucketAmounts] = None
     activity_total: Optional[BucketAmounts] = Field(default=None, alias="activityTotal")
     close: Optional[BucketAmounts] = None
+    fx_translation: Optional[CurrencyAndAmount] = Field(default=None, alias="fxTranslation")
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["bucketStart", "bucketEnd", "currency", "open", "activityTotal", "close", "links"]
+    __properties: ClassVar[List[str]] = ["bucketStart", "bucketEnd", "currency", "open", "activityTotal", "close", "fxTranslation", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -81,6 +83,9 @@ class BucketCurrencySubtotal(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of close
         if self.close:
             _dict['close'] = self.close.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of fx_translation
+        if self.fx_translation:
+            _dict['fxTranslation'] = self.fx_translation.to_dict(by_alias=by_alias)
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -116,6 +121,7 @@ class BucketCurrencySubtotal(BaseModel):
             "open": BucketAmounts.from_dict(_v) if (_v := obj.get("open")) is not None else None,
             "activity_total": BucketAmounts.from_dict(_v) if (_v := obj.get("activityTotal")) is not None else None,
             "close": BucketAmounts.from_dict(_v) if (_v := obj.get("close")) is not None else None,
+            "fx_translation": CurrencyAndAmount.from_dict(_v) if (_v := obj.get("fxTranslation")) is not None else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })
         return _obj

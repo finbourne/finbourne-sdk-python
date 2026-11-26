@@ -6,9 +6,9 @@ Market data for an inflation curve, represented by a list of zero-coupon inflati
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **build_date** | **datetime** | Required | Build date of the curve - this is the reference date for resolution of the swap constituents. |
-| **instruments** | [List[LusidInstrument]](LusidInstrument.md) | Required | The set of instruments that define the curve.  The only supported instrument type is: [InflationSwap]. |
+| **instruments** | [List[LusidInstrument]](LusidInstrument.md) | Required | The set of instruments that define the curve.  The only supported instrument type is: [InflationSwap].  Each is a zero-coupon swap starting on the build date. Their maturities form a contiguous monthly run (one per CPI month, each maturing on the index&#39;s inflationRollDay), then whole-year pillars one year apart; either part may be empty, and a curve with no monthly run starts at 1Y.  A monthly pillar on a month whose index print is already published fails the curve build. Quarterly (3M) indices take whole-year pillars only. A solved index that moves more than 25% from one period to the next (a forward rate above about 1,355% a year for a monthly index, 144% for a quarterly one) fails the curve build; published prints are exempt. |
 | **quotes** | [List[MarketQuote]](MarketQuote.md) | Required | The market quotes corresponding to the the instruments used to define the curve |
-| **seasonal_factors** | **List[float]** | Optional | Optional multiplicative seasonal adjustment factors, one per calendar month starting from January.  If provided there must be exactly 12 factors. |
+| **seasonal_factors** | **List[float]** | Optional | Optional multiplicative seasonal adjustment factors, one per calendar month starting from January.  If provided there must be exactly 12 factors.  Seasonal factors only shape the months between pillars, so they have no effect on a curve with a pillar for every month; no warning is given. |
 | **output_type** | **str** | Optional | What the values of the built curve represent.  Supported string (enumeration) values are: [Level, Ratio].  Defaults to \&quot;Level\&quot; if not provided. |
 | **lineage** | **str** | Optional | Description of the complex market data&#39;s lineage e.g. &#39;FundAccountant_GreenQuality&#39;. |
 | **market_data_options** | [MarketDataOptions](MarketDataOptions.md) | Optional | *No description available.* |
@@ -25,9 +25,9 @@ from finbourne.sdk.services.lusid.models.InflationCurveData import InflationCurv
 
 instance = InflationCurveData(
     build_date=datetime.now(),  # required — Build date of the curve - this is the reference date for resolution of the swap constituents.
-    instruments=[],  # required — The set of instruments that define the curve.  The only supported instrument type is: [InflationSwap].
+    instruments=[],  # required — The set of instruments that define the curve.  The only supported instrument type is: [InflationSwap].  Each is a zero-coupon swap starting on the build date. Their maturities form a contiguous monthly run (one per CPI month, each maturing on the index&#39;s inflationRollDay), then whole-year pillars one year apart; either part may be empty, and a curve with no monthly run starts at 1Y.  A monthly pillar on a month whose index print is already published fails the curve build. Quarterly (3M) indices take whole-year pillars only. A solved index that moves more than 25% from one period to the next (a forward rate above about 1,355% a year for a monthly index, 144% for a quarterly one) fails the curve build; published prints are exempt.
     quotes=[],  # required — The market quotes corresponding to the the instruments used to define the curve
-    seasonal_factors=,  # optional — Optional multiplicative seasonal adjustment factors, one per calendar month starting from January.  If provided there must be exactly 12 factors.
+    seasonal_factors=,  # optional — Optional multiplicative seasonal adjustment factors, one per calendar month starting from January.  If provided there must be exactly 12 factors.  Seasonal factors only shape the months between pillars, so they have no effect on a curve with a pillar for every month; no warning is given.
     output_type="...",  # optional — What the values of the built curve represent.  Supported string (enumeration) values are: [Level, Ratio].  Defaults to \&quot;Level\&quot; if not provided.
     lineage="...",  # optional — Description of the complex market data&#39;s lineage e.g. &#39;FundAccountant_GreenQuality&#39;.
     market_data_options=MarketDataOptions(...),  # optional

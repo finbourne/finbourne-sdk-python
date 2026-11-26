@@ -34,6 +34,7 @@ from finbourne.sdk.services.lusid.models.cleardown_module_request import Cleardo
 from finbourne.sdk.services.lusid.models.cleardown_module_response import CleardownModuleResponse
 from finbourne.sdk.services.lusid.models.cleardown_module_rule import CleardownModuleRule
 from finbourne.sdk.services.lusid.models.cleardown_module_rules_updated_response import CleardownModuleRulesUpdatedResponse
+from finbourne.sdk.services.lusid.models.correct_posting_module_rule_version_request import CorrectPostingModuleRuleVersionRequest
 from finbourne.sdk.services.lusid.models.delete_accounts_response import DeleteAccountsResponse
 from finbourne.sdk.services.lusid.models.deleted_entity_response import DeletedEntityResponse
 from finbourne.sdk.services.lusid.models.general_ledger_profile_mapping import GeneralLedgerProfileMapping
@@ -77,6 +78,173 @@ class ChartOfAccountsApi:
             self.api_client = api_client
         else:
             self.sync_api_client = SyncApiClient.get_default()
+
+    @validate_call
+    def correct_posting_module_rule_version(self, scope: StrictStr, code: StrictStr, posting_module_code: StrictStr, rule_id: StrictStr, version: int, correct_posting_module_rule_version_request: CorrectPostingModuleRuleVersionRequest, **kwargs) -> PostingModuleRulesUpdatedResponse:
+        """[EARLY ACCESS] CorrectPostingModuleRuleVersion: Correct a version of a rule of a Posting Module  # noqa: E501
+
+        Replace the general ledger account, filter and effective window of one version of a Posting Rule, identified by  its ruleId and version. The version keeps its ruleId, version and originalRuleId. The rule's other versions and  every other rule are left as they are. The request replaces all four fields: an effectiveFrom or effectiveUntil  that is not provided is cleared, so provide the existing dates to keep the version's window.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that falls in the corrected  version's window is moved to the corrected account in the next open period, by a reversal and a true-up. To  change the account from a date onwards without restating earlier activity, supersede the rule instead.  # noqa: E501
+        :param scope: The scope of the Chart of Accounts. (required)
+        :type scope: str
+        :param code: The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+        :type code: str
+        :param posting_module_code: The code of the Posting Module to be updated. (required)
+        :type posting_module_code: str
+        :param rule_id: The identifier of the Posting Rule. (required)
+        :type rule_id: str
+        :param version: The version of the Posting Rule to correct. (required)
+        :type version: int
+        :param correct_posting_module_rule_version_request: The corrected content of the version. (required)
+        :type correct_posting_module_rule_version_request: CorrectPostingModuleRuleVersionRequest
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+        :rtype: PostingModuleRulesUpdatedResponse
+        """
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the correct_posting_module_rule_version_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+
+        response = self.correct_posting_module_rule_version_with_http_info(scope, code, posting_module_code, rule_id, version, correct_posting_module_rule_version_request, **kwargs)
+        return response.data
+
+    @validate_call
+    def correct_posting_module_rule_version_with_http_info(self, scope: StrictStr, code: StrictStr, posting_module_code: StrictStr, rule_id: StrictStr, version: int, correct_posting_module_rule_version_request: CorrectPostingModuleRuleVersionRequest, **kwargs) -> ApiResponse[PostingModuleRulesUpdatedResponse]:
+        """[EARLY ACCESS] CorrectPostingModuleRuleVersion: Correct a version of a rule of a Posting Module  # noqa: E501
+
+        Replace the general ledger account, filter and effective window of one version of a Posting Rule, identified by  its ruleId and version. The version keeps its ruleId, version and originalRuleId. The rule's other versions and  every other rule are left as they are. The request replaces all four fields: an effectiveFrom or effectiveUntil  that is not provided is cleared, so provide the existing dates to keep the version's window.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that falls in the corrected  version's window is moved to the corrected account in the next open period, by a reversal and a true-up. To  change the account from a date onwards without restating earlier activity, supersede the rule instead.  # noqa: E501
+        :param scope: The scope of the Chart of Accounts. (required)
+        :type scope: str
+        :param code: The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+        :type code: str
+        :param posting_module_code: The code of the Posting Module to be updated. (required)
+        :type posting_module_code: str
+        :param rule_id: The identifier of the Posting Rule. (required)
+        :type rule_id: str
+        :param version: The version of the Posting Rule to correct. (required)
+        :type version: int
+        :param correct_posting_module_rule_version_request: The corrected content of the version. (required)
+        :type correct_posting_module_rule_version_request: CorrectPostingModuleRuleVersionRequest
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+        :rtype: tuple(PostingModuleRulesUpdatedResponse, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'scope',
+            'code',
+            'posting_module_code',
+            'rule_id',
+            'version',
+            'correct_posting_module_rule_version_request'
+        ]
+        _all_params.extend(
+            [
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method correct_posting_module_rule_version" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['scope'] is not None:
+            _path_params['scope'] = _params['scope']
+
+        if _params['code'] is not None:
+            _path_params['code'] = _params['code']
+
+        if _params['posting_module_code'] is not None:
+            _path_params['postingModuleCode'] = _params['posting_module_code']
+
+        if _params['rule_id'] is not None:
+            _path_params['ruleId'] = _params['rule_id']
+
+        if _params['version'] is not None:
+            _path_params['version'] = _params['version']
+
+
+        # process the query parameters
+        _query_params = []
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        if _params['correct_posting_module_rule_version_request'] is not None:
+            _body_params = _params['correct_posting_module_rule_version_request']
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.sync_api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # set the HTTP header `Content-Type`
+        _content_types_list = _params.get('_content_type',
+            self.sync_api_client.select_header_content_type(
+                ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+        if _content_types_list:
+                _header_params['Content-Type'] = _content_types_list
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "PostingModuleRulesUpdatedResponse",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.sync_api_client.call_api(
+            '/api/api/chartofaccounts/{scope}/{code}/postingmodules/{postingModuleCode}/postingrules/{ruleId}/versions/{version}', 'PUT',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
     def create_chart_of_accounts(self, scope: StrictStr, chart_of_accounts_request: ChartOfAccountsRequest, **kwargs) -> ChartOfAccounts:
@@ -1314,6 +1482,158 @@ class ChartOfAccountsApi:
 
         return self.sync_api_client.call_api(
             '/api/api/chartofaccounts/{scope}/{code}/postingmodules/{postingModuleCode}', 'DELETE',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
+    def delete_posting_module_rule_version(self, scope: StrictStr, code: StrictStr, posting_module_code: StrictStr, rule_id: StrictStr, version: int, **kwargs) -> PostingModuleRulesUpdatedResponse:
+        """[EARLY ACCESS] DeletePostingModuleRuleVersion: Delete a version of a rule of a Posting Module  # noqa: E501
+
+        Delete one version of a Posting Rule, identified by its ruleId and version. The rule's other versions and every  other rule are left as they are, and keep their version numbers.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that the deleted version  posted is moved, in the next open period, to the account of the rule that now matches it, by a reversal and a  true-up.  # noqa: E501
+        :param scope: The scope of the Chart of Accounts. (required)
+        :type scope: str
+        :param code: The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+        :type code: str
+        :param posting_module_code: The code of the Posting Module to be updated. (required)
+        :type posting_module_code: str
+        :param rule_id: The identifier of the Posting Rule. (required)
+        :type rule_id: str
+        :param version: The version of the Posting Rule to delete. (required)
+        :type version: int
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+        :rtype: PostingModuleRulesUpdatedResponse
+        """
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the delete_posting_module_rule_version_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+
+        response = self.delete_posting_module_rule_version_with_http_info(scope, code, posting_module_code, rule_id, version, **kwargs)
+        return response.data
+
+    @validate_call
+    def delete_posting_module_rule_version_with_http_info(self, scope: StrictStr, code: StrictStr, posting_module_code: StrictStr, rule_id: StrictStr, version: int, **kwargs) -> ApiResponse[PostingModuleRulesUpdatedResponse]:
+        """[EARLY ACCESS] DeletePostingModuleRuleVersion: Delete a version of a rule of a Posting Module  # noqa: E501
+
+        Delete one version of a Posting Rule, identified by its ruleId and version. The rule's other versions and every  other rule are left as they are, and keep their version numbers.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that the deleted version  posted is moved, in the next open period, to the account of the rule that now matches it, by a reversal and a  true-up.  # noqa: E501
+        :param scope: The scope of the Chart of Accounts. (required)
+        :type scope: str
+        :param code: The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+        :type code: str
+        :param posting_module_code: The code of the Posting Module to be updated. (required)
+        :type posting_module_code: str
+        :param rule_id: The identifier of the Posting Rule. (required)
+        :type rule_id: str
+        :param version: The version of the Posting Rule to delete. (required)
+        :type version: int
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+        :rtype: tuple(PostingModuleRulesUpdatedResponse, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'scope',
+            'code',
+            'posting_module_code',
+            'rule_id',
+            'version'
+        ]
+        _all_params.extend(
+            [
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method delete_posting_module_rule_version" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['scope'] is not None:
+            _path_params['scope'] = _params['scope']
+
+        if _params['code'] is not None:
+            _path_params['code'] = _params['code']
+
+        if _params['posting_module_code'] is not None:
+            _path_params['postingModuleCode'] = _params['posting_module_code']
+
+        if _params['rule_id'] is not None:
+            _path_params['ruleId'] = _params['rule_id']
+
+        if _params['version'] is not None:
+            _path_params['version'] = _params['version']
+
+
+        # process the query parameters
+        _query_params = []
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.sync_api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "PostingModuleRulesUpdatedResponse",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.sync_api_client.call_api(
+            '/api/api/chartofaccounts/{scope}/{code}/postingmodules/{postingModuleCode}/postingrules/{ruleId}/versions/{version}', 'DELETE',
             _path_params,
             _query_params,
             _header_params,
@@ -4815,7 +5135,7 @@ class ChartOfAccountsApi:
     def supersede_posting_module_rule(self, scope: StrictStr, code: StrictStr, posting_module_code: StrictStr, rule_id: StrictStr, supersede_posting_module_rule_request: List[SupersedePostingModuleRuleRequest], **kwargs) -> PostingModuleRulesUpdatedResponse:
         """[EARLY ACCESS] SupersedePostingModuleRule: Supersede a rule of a Posting Module  # noqa: E501
 
-        Supersede a Posting Rule by one or more rules in a single write. Every rule in the request records the superseded  ruleId as its originalRuleId. At most one of them may have the superseded ruleId: it becomes the rule's next  version, and the rule's latest version stops applying from its effectiveFrom, unless it already ends by then; it  is never extended. Any other rule is new and must not have the ruleId of an existing rule. The rules take the  latest version's place in the rule list, in the order given.  # noqa: E501
+        Supersede a Posting Rule by one or more rules in a single write. The superseded rule's latest version stops  applying from the replacements' effectiveFrom date. All replacement rules must share the same effectiveFrom.  Every rule in the request records the superseded ruleId as its originalRuleId. At most one of them may have  the superseded ruleId: it becomes the rule's next version. Any other rule is new and must not have the ruleId  of an existing rule. The rules take the latest version's place in the rule list, in the order given.  # noqa: E501
         :param scope: The scope of the Chart of Accounts. (required)
         :type scope: str
         :param code: The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
@@ -4843,7 +5163,7 @@ class ChartOfAccountsApi:
     def supersede_posting_module_rule_with_http_info(self, scope: StrictStr, code: StrictStr, posting_module_code: StrictStr, rule_id: StrictStr, supersede_posting_module_rule_request: List[SupersedePostingModuleRuleRequest], **kwargs) -> ApiResponse[PostingModuleRulesUpdatedResponse]:
         """[EARLY ACCESS] SupersedePostingModuleRule: Supersede a rule of a Posting Module  # noqa: E501
 
-        Supersede a Posting Rule by one or more rules in a single write. Every rule in the request records the superseded  ruleId as its originalRuleId. At most one of them may have the superseded ruleId: it becomes the rule's next  version, and the rule's latest version stops applying from its effectiveFrom, unless it already ends by then; it  is never extended. Any other rule is new and must not have the ruleId of an existing rule. The rules take the  latest version's place in the rule list, in the order given.  # noqa: E501
+        Supersede a Posting Rule by one or more rules in a single write. The superseded rule's latest version stops  applying from the replacements' effectiveFrom date. All replacement rules must share the same effectiveFrom.  Every rule in the request records the superseded ruleId as its originalRuleId. At most one of them may have  the superseded ruleId: it becomes the rule's next version. Any other rule is new and must not have the ruleId  of an existing rule. The rules take the latest version's place in the rule list, in the order given.  # noqa: E501
         :param scope: The scope of the Chart of Accounts. (required)
         :type scope: str
         :param code: The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
@@ -5410,6 +5730,174 @@ class ChartOfAccountsApi:
 
   # --- ASYNC API METHODS ---
 
+
+    @validate_call
+    async def correct_posting_module_rule_version_async(self, scope: StrictStr, code: StrictStr, posting_module_code: StrictStr, rule_id: StrictStr, version: int, correct_posting_module_rule_version_request: CorrectPostingModuleRuleVersionRequest, **kwargs) -> PostingModuleRulesUpdatedResponse:
+            """[EARLY ACCESS] CorrectPostingModuleRuleVersion: Correct a version of a rule of a Posting Module  # noqa: E501
+            Replace the general ledger account, filter and effective window of one version of a Posting Rule, identified by  its ruleId and version. The version keeps its ruleId, version and originalRuleId. The rule's other versions and  every other rule are left as they are. The request replaces all four fields: an effectiveFrom or effectiveUntil  that is not provided is cleared, so provide the existing dates to keep the version's window.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that falls in the corrected  version's window is moved to the corrected account in the next open period, by a reversal and a true-up. To  change the account from a date onwards without restating earlier activity, supersede the rule instead.  # noqa: E501
+            
+            :param scope: The scope of the Chart of Accounts. (required)
+            :type scope: str
+            :param code: The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+            :type code: str
+            :param posting_module_code: The code of the Posting Module to be updated. (required)
+            :type posting_module_code: str
+            :param rule_id: The identifier of the Posting Rule. (required)
+            :type rule_id: str
+            :param version: The version of the Posting Rule to correct. (required)
+            :type version: int
+            :param correct_posting_module_rule_version_request: The corrected content of the version. (required)
+            :type correct_posting_module_rule_version_request: CorrectPostingModuleRuleVersionRequest
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: PostingModuleRulesUpdatedResponse
+            """
+            if '_preload_content' in kwargs:
+                message = "Error! Please call the correct_posting_module_rule_version_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+                raise ValueError(message)
+
+            response = await self.correct_posting_module_rule_version_with_http_info_async(scope, code, posting_module_code, rule_id, version, correct_posting_module_rule_version_request, **kwargs)
+            return response.data
+
+    @validate_call
+    async def correct_posting_module_rule_version_with_http_info_async(self, scope: StrictStr, code: StrictStr, posting_module_code: StrictStr, rule_id: StrictStr, version: int, correct_posting_module_rule_version_request: CorrectPostingModuleRuleVersionRequest, **kwargs) -> ApiResponse[PostingModuleRulesUpdatedResponse]:
+            """[EARLY ACCESS] CorrectPostingModuleRuleVersion: Correct a version of a rule of a Posting Module  # noqa: E501
+
+            Replace the general ledger account, filter and effective window of one version of a Posting Rule, identified by  its ruleId and version. The version keeps its ruleId, version and originalRuleId. The rule's other versions and  every other rule are left as they are. The request replaces all four fields: an effectiveFrom or effectiveUntil  that is not provided is cleared, so provide the existing dates to keep the version's window.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that falls in the corrected  version's window is moved to the corrected account in the next open period, by a reversal and a true-up. To  change the account from a date onwards without restating earlier activity, supersede the rule instead.  # noqa: E501
+
+            :param scope: The scope of the Chart of Accounts. (required)
+            :type scope: str
+            :param code: The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+            :type code: str
+            :param posting_module_code: The code of the Posting Module to be updated. (required)
+            :type posting_module_code: str
+            :param rule_id: The identifier of the Posting Rule. (required)
+            :type rule_id: str
+            :param version: The version of the Posting Rule to correct. (required)
+            :type version: int
+            :param correct_posting_module_rule_version_request: The corrected content of the version. (required)
+            :type correct_posting_module_rule_version_request: CorrectPostingModuleRuleVersionRequest
+            :param _preload_content: if False, the ApiResponse.data will
+                                    be set to none and raw_data will store the
+                                    HTTP response body without reading/decoding.
+                                    Default is True.
+            :type _preload_content: bool, optional
+            :param _return_http_data_only: response data instead of ApiResponse
+                                          object with status code, headers, etc
+            :type _return_http_data_only: bool, optional
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :param _request_auth: set to override the auth_settings for an a single
+                                  request; this effectively ignores the authentication
+                                  in the spec for a single request.
+            :type _request_auth: dict, optional
+            :type _content_type: string, optional: force content-type for the request
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: tuple(PostingModuleRulesUpdatedResponse, status_code(int), headers(HTTPHeaderDict))
+            """
+
+            _params = locals()
+
+            _all_params = [
+                'scope',
+                'code',
+                'posting_module_code',
+                'rule_id',
+                'version',
+                'correct_posting_module_rule_version_request'
+            ]
+            _all_params.extend(
+                [
+                    '_return_http_data_only',
+                    '_preload_content',
+                    '_request_timeout',
+                    '_request_auth',
+                    '_content_type',
+                    '_headers',
+                    'opts'
+                ]
+            )
+
+            # validate the arguments
+            for _key, _val in _params['kwargs'].items():
+                if _key not in _all_params:
+                    raise ApiTypeError(
+                        "Got an unexpected keyword argument '%s'"
+                        " to method correct_posting_module_rule_version" % _key
+                    )
+                _params[_key] = _val
+            del _params['kwargs']
+
+            _collection_formats = {}
+
+            # process the path parameters
+            _path_params = {}
+            if _params['scope'] is not None:
+                _path_params['scope'] = _params['scope']
+
+            if _params['code'] is not None:
+                _path_params['code'] = _params['code']
+
+            if _params['posting_module_code'] is not None:
+                _path_params['postingModuleCode'] = _params['posting_module_code']
+
+            if _params['rule_id'] is not None:
+                _path_params['ruleId'] = _params['rule_id']
+
+            if _params['version'] is not None:
+                _path_params['version'] = _params['version']
+
+
+            # process the query parameters
+            _query_params = []
+            # process the header parameters
+            _header_params = dict(_params.get('_headers', {}))
+            # process the form parameters
+            _form_params = []
+            _files = {}
+            # process the body parameter
+            _body_params = None
+            if _params['correct_posting_module_rule_version_request'] is not None:
+                _body_params = _params['correct_posting_module_rule_version_request']
+
+            # set the HTTP header `Accept`
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+            # set the HTTP header `Content-Type`
+            _content_types_list = _params.get('_content_type',
+                self.api_client.select_header_content_type(
+                    ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+            if _content_types_list:
+                    _header_params['Content-Type'] = _content_types_list
+
+            # authentication setting
+            _auth_settings = ['oauth2']  # noqa: E501
+
+            _response_types_map = {
+                '200': "PostingModuleRulesUpdatedResponse",
+                '400': "LusidValidationProblemDetails",
+            }
+
+            return await self.api_client.call_api_async(
+                '/api/api/chartofaccounts/{scope}/{code}/postingmodules/{postingModuleCode}/postingrules/{ruleId}/versions/{version}', 'PUT',
+                _path_params,
+                _query_params,
+                _header_params,
+                body=_body_params,
+                post_params=_form_params,
+                files=_files,
+                response_types_map=_response_types_map,
+                auth_settings=_auth_settings,
+                _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+                _preload_content=_params.get('_preload_content', True),
+                _request_timeout=_params.get('_request_timeout'),
+                opts=_params.get('opts'),
+                collection_formats=_collection_formats,
+                _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
     async def create_chart_of_accounts_async(self, scope: StrictStr, chart_of_accounts_request: ChartOfAccountsRequest, **kwargs) -> ChartOfAccounts:
@@ -6656,6 +7144,159 @@ class ChartOfAccountsApi:
 
             return await self.api_client.call_api_async(
                 '/api/api/chartofaccounts/{scope}/{code}/postingmodules/{postingModuleCode}', 'DELETE',
+                _path_params,
+                _query_params,
+                _header_params,
+                body=_body_params,
+                post_params=_form_params,
+                files=_files,
+                response_types_map=_response_types_map,
+                auth_settings=_auth_settings,
+                _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+                _preload_content=_params.get('_preload_content', True),
+                _request_timeout=_params.get('_request_timeout'),
+                opts=_params.get('opts'),
+                collection_formats=_collection_formats,
+                _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
+    async def delete_posting_module_rule_version_async(self, scope: StrictStr, code: StrictStr, posting_module_code: StrictStr, rule_id: StrictStr, version: int, **kwargs) -> PostingModuleRulesUpdatedResponse:
+            """[EARLY ACCESS] DeletePostingModuleRuleVersion: Delete a version of a rule of a Posting Module  # noqa: E501
+            Delete one version of a Posting Rule, identified by its ruleId and version. The rule's other versions and every  other rule are left as they are, and keep their version numbers.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that the deleted version  posted is moved, in the next open period, to the account of the rule that now matches it, by a reversal and a  true-up.  # noqa: E501
+            
+            :param scope: The scope of the Chart of Accounts. (required)
+            :type scope: str
+            :param code: The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+            :type code: str
+            :param posting_module_code: The code of the Posting Module to be updated. (required)
+            :type posting_module_code: str
+            :param rule_id: The identifier of the Posting Rule. (required)
+            :type rule_id: str
+            :param version: The version of the Posting Rule to delete. (required)
+            :type version: int
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: PostingModuleRulesUpdatedResponse
+            """
+            if '_preload_content' in kwargs:
+                message = "Error! Please call the delete_posting_module_rule_version_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+                raise ValueError(message)
+
+            response = await self.delete_posting_module_rule_version_with_http_info_async(scope, code, posting_module_code, rule_id, version, **kwargs)
+            return response.data
+
+    @validate_call
+    async def delete_posting_module_rule_version_with_http_info_async(self, scope: StrictStr, code: StrictStr, posting_module_code: StrictStr, rule_id: StrictStr, version: int, **kwargs) -> ApiResponse[PostingModuleRulesUpdatedResponse]:
+            """[EARLY ACCESS] DeletePostingModuleRuleVersion: Delete a version of a rule of a Posting Module  # noqa: E501
+
+            Delete one version of a Posting Rule, identified by its ruleId and version. The rule's other versions and every  other rule are left as they are, and keep their version numbers.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that the deleted version  posted is moved, in the next open period, to the account of the rule that now matches it, by a reversal and a  true-up.  # noqa: E501
+
+            :param scope: The scope of the Chart of Accounts. (required)
+            :type scope: str
+            :param code: The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. (required)
+            :type code: str
+            :param posting_module_code: The code of the Posting Module to be updated. (required)
+            :type posting_module_code: str
+            :param rule_id: The identifier of the Posting Rule. (required)
+            :type rule_id: str
+            :param version: The version of the Posting Rule to delete. (required)
+            :type version: int
+            :param _preload_content: if False, the ApiResponse.data will
+                                    be set to none and raw_data will store the
+                                    HTTP response body without reading/decoding.
+                                    Default is True.
+            :type _preload_content: bool, optional
+            :param _return_http_data_only: response data instead of ApiResponse
+                                          object with status code, headers, etc
+            :type _return_http_data_only: bool, optional
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :param _request_auth: set to override the auth_settings for an a single
+                                  request; this effectively ignores the authentication
+                                  in the spec for a single request.
+            :type _request_auth: dict, optional
+            :type _content_type: string, optional: force content-type for the request
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: tuple(PostingModuleRulesUpdatedResponse, status_code(int), headers(HTTPHeaderDict))
+            """
+
+            _params = locals()
+
+            _all_params = [
+                'scope',
+                'code',
+                'posting_module_code',
+                'rule_id',
+                'version'
+            ]
+            _all_params.extend(
+                [
+                    '_return_http_data_only',
+                    '_preload_content',
+                    '_request_timeout',
+                    '_request_auth',
+                    '_content_type',
+                    '_headers',
+                    'opts'
+                ]
+            )
+
+            # validate the arguments
+            for _key, _val in _params['kwargs'].items():
+                if _key not in _all_params:
+                    raise ApiTypeError(
+                        "Got an unexpected keyword argument '%s'"
+                        " to method delete_posting_module_rule_version" % _key
+                    )
+                _params[_key] = _val
+            del _params['kwargs']
+
+            _collection_formats = {}
+
+            # process the path parameters
+            _path_params = {}
+            if _params['scope'] is not None:
+                _path_params['scope'] = _params['scope']
+
+            if _params['code'] is not None:
+                _path_params['code'] = _params['code']
+
+            if _params['posting_module_code'] is not None:
+                _path_params['postingModuleCode'] = _params['posting_module_code']
+
+            if _params['rule_id'] is not None:
+                _path_params['ruleId'] = _params['rule_id']
+
+            if _params['version'] is not None:
+                _path_params['version'] = _params['version']
+
+
+            # process the query parameters
+            _query_params = []
+            # process the header parameters
+            _header_params = dict(_params.get('_headers', {}))
+            # process the form parameters
+            _form_params = []
+            _files = {}
+            # process the body parameter
+            _body_params = None
+            # set the HTTP header `Accept`
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+            # authentication setting
+            _auth_settings = ['oauth2']  # noqa: E501
+
+            _response_types_map = {
+                '200': "PostingModuleRulesUpdatedResponse",
+                '400': "LusidValidationProblemDetails",
+            }
+
+            return await self.api_client.call_api_async(
+                '/api/api/chartofaccounts/{scope}/{code}/postingmodules/{postingModuleCode}/postingrules/{ruleId}/versions/{version}', 'DELETE',
                 _path_params,
                 _query_params,
                 _header_params,
@@ -10178,7 +10819,7 @@ class ChartOfAccountsApi:
     @validate_call
     async def supersede_posting_module_rule_async(self, scope: StrictStr, code: StrictStr, posting_module_code: StrictStr, rule_id: StrictStr, supersede_posting_module_rule_request: List[SupersedePostingModuleRuleRequest], **kwargs) -> PostingModuleRulesUpdatedResponse:
             """[EARLY ACCESS] SupersedePostingModuleRule: Supersede a rule of a Posting Module  # noqa: E501
-            Supersede a Posting Rule by one or more rules in a single write. Every rule in the request records the superseded  ruleId as its originalRuleId. At most one of them may have the superseded ruleId: it becomes the rule's next  version, and the rule's latest version stops applying from its effectiveFrom, unless it already ends by then; it  is never extended. Any other rule is new and must not have the ruleId of an existing rule. The rules take the  latest version's place in the rule list, in the order given.  # noqa: E501
+            Supersede a Posting Rule by one or more rules in a single write. The superseded rule's latest version stops  applying from the replacements' effectiveFrom date. All replacement rules must share the same effectiveFrom.  Every rule in the request records the superseded ruleId as its originalRuleId. At most one of them may have  the superseded ruleId: it becomes the rule's next version. Any other rule is new and must not have the ruleId  of an existing rule. The rules take the latest version's place in the rule list, in the order given.  # noqa: E501
             
             :param scope: The scope of the Chart of Accounts. (required)
             :type scope: str
@@ -10207,7 +10848,7 @@ class ChartOfAccountsApi:
     async def supersede_posting_module_rule_with_http_info_async(self, scope: StrictStr, code: StrictStr, posting_module_code: StrictStr, rule_id: StrictStr, supersede_posting_module_rule_request: List[SupersedePostingModuleRuleRequest], **kwargs) -> ApiResponse[PostingModuleRulesUpdatedResponse]:
             """[EARLY ACCESS] SupersedePostingModuleRule: Supersede a rule of a Posting Module  # noqa: E501
 
-            Supersede a Posting Rule by one or more rules in a single write. Every rule in the request records the superseded  ruleId as its originalRuleId. At most one of them may have the superseded ruleId: it becomes the rule's next  version, and the rule's latest version stops applying from its effectiveFrom, unless it already ends by then; it  is never extended. Any other rule is new and must not have the ruleId of an existing rule. The rules take the  latest version's place in the rule list, in the order given.  # noqa: E501
+            Supersede a Posting Rule by one or more rules in a single write. The superseded rule's latest version stops  applying from the replacements' effectiveFrom date. All replacement rules must share the same effectiveFrom.  Every rule in the request records the superseded ruleId as its originalRuleId. At most one of them may have  the superseded ruleId: it becomes the rule's next version. Any other rule is new and must not have the ruleId  of an existing rule. The rules take the latest version's place in the rule list, in the order given.  # noqa: E501
 
             :param scope: The scope of the Chart of Accounts. (required)
             :type scope: str

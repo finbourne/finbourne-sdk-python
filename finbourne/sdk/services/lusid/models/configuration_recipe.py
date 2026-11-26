@@ -23,6 +23,7 @@ from uuid import UUID
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.lusid.models.aggregation_context import AggregationContext
 from finbourne.sdk.services.lusid.models.holding_context import HoldingContext
+from finbourne.sdk.services.lusid.models.loan_options import LoanOptions
 from finbourne.sdk.services.lusid.models.market_context import MarketContext
 from finbourne.sdk.services.lusid.models.pricing_context import PricingContext
 from finbourne.sdk.services.lusid.models.translation_context import TranslationContext
@@ -40,7 +41,8 @@ class ConfigurationRecipe(BaseModel):
     description:  Optional[StrictStr] = Field(default=None,alias="description", description="User can assign a description to understand more humanly the recipe.") 
     holding: Optional[HoldingContext] = None
     translation: Optional[TranslationContext] = None
-    __properties: ClassVar[List[str]] = ["scope", "code", "market", "pricing", "aggregation", "description", "holding", "translation"]
+    loan_options: Optional[LoanOptions] = Field(default=None, alias="loanOptions")
+    __properties: ClassVar[List[str]] = ["scope", "code", "market", "pricing", "aggregation", "description", "holding", "translation", "loanOptions"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -91,6 +93,9 @@ class ConfigurationRecipe(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of translation
         if self.translation:
             _dict['translation'] = self.translation.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of loan_options
+        if self.loan_options:
+            _dict['loanOptions'] = self.loan_options.to_dict(by_alias=by_alias)
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
@@ -115,7 +120,8 @@ class ConfigurationRecipe(BaseModel):
             "aggregation": AggregationContext.from_dict(_v) if (_v := obj.get("aggregation")) is not None else None,
             "description": obj.get("description"),
             "holding": HoldingContext.from_dict(_v) if (_v := obj.get("holding")) is not None else None,
-            "translation": TranslationContext.from_dict(_v) if (_v := obj.get("translation")) is not None else None
+            "translation": TranslationContext.from_dict(_v) if (_v := obj.get("translation")) is not None else None,
+            "loan_options": LoanOptions.from_dict(_v) if (_v := obj.get("loanOptions")) is not None else None
         })
         return _obj
 

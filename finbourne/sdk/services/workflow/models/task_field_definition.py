@@ -36,9 +36,10 @@ class TaskFieldDefinition(BaseModel):
     display_name:  Optional[StrictStr] = Field(default=None,alias="displayName", description="Display name for field definition") 
     description:  Optional[StrictStr] = Field(default=None,alias="description", description="Description for field definition") 
     category:  Optional[StrictStr] = Field(default=None,alias="category", description="Display group for the field. Fields sharing a category are presented together in the UI") 
-    contains_url: Optional[StrictBool] = Field(default=None, description="Field contains url", alias="containsUrl")
+    contains_url: Optional[StrictBool] = Field(default=None, description="Deprecated: use valueFormat \"Url\" instead. A field with containsUrl true is reported with valueFormat \"Url\"", alias="containsUrl")
     multiline: Optional[StrictBool] = Field(default=None, description="Whether the field should be rendered as a multi-line text area")
-    __properties: ClassVar[List[str]] = ["name", "type", "readOnlyStates", "valueConstraints", "displayName", "description", "category", "containsUrl", "multiline"]
+    value_format:  Optional[StrictStr] = Field(default=None,alias="valueFormat", description="How the field's value should be rendered. Available values are: \"Text\", \"Url\", \"Formula\". Defaults to \"Text\"") 
+    __properties: ClassVar[List[str]] = ["name", "type", "readOnlyStates", "valueConstraints", "displayName", "description", "category", "containsUrl", "multiline", "valueFormat"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -105,6 +106,11 @@ class TaskFieldDefinition(BaseModel):
         if self.multiline is None and "multiline" in self.model_fields_set:
             _dict['multiline'] = None
 
+        # set to None if value_format (nullable) is None
+        # and model_fields_set contains the field
+        if self.value_format is None and "value_format" in self.model_fields_set:
+            _dict['valueFormat'] = None
+
         return _dict
 
     @classmethod
@@ -125,7 +131,8 @@ class TaskFieldDefinition(BaseModel):
             "description": obj.get("description"),
             "category": obj.get("category"),
             "contains_url": obj.get("containsUrl"),
-            "multiline": obj.get("multiline")
+            "multiline": obj.get("multiline"),
+            "value_format": obj.get("valueFormat")
         })
         return _obj
 

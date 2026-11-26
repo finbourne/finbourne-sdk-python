@@ -13,6 +13,7 @@
 | **notional_amount** | **str** | Optional | The value, field or property key defining the side&#39;s notional amount |
 | **current_face** | **str** | Optional | The value, field or property key defining the side&#39;s current face / outstanding notional. |
 | **scope** | **str** | Optional | The scope in which the side definition exists. |
+| **metadata** | **Dict[str, List[ResponseMetaData]]** | Optional | Contains warnings related to the side definition, such as a stored copy of a platform side that differs from the platform&#39;s current definition. |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -33,6 +34,7 @@ instance = SideDefinition(
     notional_amount="...",  # optional — The value, field or property key defining the side&#39;s notional amount
     current_face="...",  # optional — The value, field or property key defining the side&#39;s current face / outstanding notional.
     scope="...",  # optional — The scope in which the side definition exists.
+    metadata=,  # optional — Contains warnings related to the side definition, such as a stored copy of a platform side that differs from the platform&#39;s current definition.
     links=[]  # optional
 )
 ```

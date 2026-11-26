@@ -1,16 +1,15 @@
 # RunComplianceV3Request
 
-A request to run one or more V3 compliance rules against a portfolio group, valuing holdings with the  supplied recipe. The pre-trade variant additionally includes the group's live order flow.
+A request to run one or more V3 compliance rules against one or more individual portfolios, valuing  holdings with the supplied recipe. Each portfolio is evaluated on its own. The pre-trade variant  additionally includes each portfolio's live order flow.
 ## Properties
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **rule_ids** | [List[ResourceId]](ResourceId.md) | Required | *No description available.* |
-| **portfolio_group_id** | [ResourceId](ResourceId.md) | Required | *No description available.* |
+| **portfolio_ids** | [List[ResourceId]](ResourceId.md) | Required | *No description available.* |
 | **recipe_id** | [ResourceId](ResourceId.md) | Required | *No description available.* |
 | **effective_at** | **datetime** | Optional | *No description available.* |
 | **as_at** | **datetime** | Optional | *No description available.* |
-| **evaluation_mode** | **str** | Optional | Available values: PerPortfolio, GroupTotal. |
 
 
 ## Usage
@@ -22,11 +21,10 @@ from finbourne.sdk.services.lusid.models.RunComplianceV3Request import RunCompli
 
 instance = RunComplianceV3Request(
     rule_ids=[],  # required
-    portfolio_group_id=ResourceId(...),  # required
+    portfolio_ids=[],  # required
     recipe_id=ResourceId(...),  # required
     effective_at=datetime.now(),  # optional
-    as_at=datetime.now(),  # optional
-    evaluation_mode="..."  # optional — Available values: PerPortfolio, GroupTotal.
+    as_at=datetime.now()  # optional
 )
 ```
 

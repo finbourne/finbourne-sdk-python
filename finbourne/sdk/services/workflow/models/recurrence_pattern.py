@@ -31,7 +31,7 @@ class RecurrencePattern(BaseModel):
     """
     time_constraints: TimeConstraints = Field(alias="timeConstraints")
     date_regularity: DateRegularity = Field(alias="dateRegularity")
-    business_day_adjustment:  StrictStr = Field(...,alias="businessDayAdjustment", description="The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest") 
+    business_day_adjustment:  Optional[StrictStr] = Field(default=None,alias="businessDayAdjustment", description="The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest. Defaults to None, which leaves the day as it is") 
     __properties: ClassVar[List[str]] = ["timeConstraints", "dateRegularity", "businessDayAdjustment"]
 
     model_config = ConfigDict(
@@ -74,6 +74,11 @@ class RecurrencePattern(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of date_regularity
         if self.date_regularity:
             _dict['dateRegularity'] = self.date_regularity.to_dict(by_alias=by_alias)
+        # set to None if business_day_adjustment (nullable) is None
+        # and model_fields_set contains the field
+        if self.business_day_adjustment is None and "business_day_adjustment" in self.model_fields_set:
+            _dict['businessDayAdjustment'] = None
+
         return _dict
 
     @classmethod

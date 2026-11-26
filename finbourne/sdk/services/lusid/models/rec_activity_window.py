@@ -21,10 +21,11 @@ from uuid import UUID
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, model_validator, conlist, ValidationError
 from finbourne.sdk.services.lusid.models.contiguous_activity_window import ContiguousActivityWindow
+from finbourne.sdk.services.lusid.models.fixed_business_day_lookback_activity_window import FixedBusinessDayLookbackActivityWindow
 from finbourne.sdk.services.lusid.models.fixed_period_lookback_activity_window import FixedPeriodLookbackActivityWindow
 from typing import Optional, List, Dict, Union, Annotated, Any, ClassVar, Literal, TYPE_CHECKING
 
-RECACTIVITYWINDOW_ONE_OF_SCHEMAS = ["ContiguousActivityWindow", "FixedPeriodLookbackActivityWindow"]
+RECACTIVITYWINDOW_ONE_OF_SCHEMAS = ["ContiguousActivityWindow", "FixedBusinessDayLookbackActivityWindow", "FixedPeriodLookbackActivityWindow"]
 
 class RecActivityWindow(BaseModel):
     """
@@ -32,10 +33,12 @@ class RecActivityWindow(BaseModel):
     """
     # data type: ContiguousActivityWindow
     oneof_schema_1_validator: Optional[ContiguousActivityWindow] = None
+    # data type: FixedBusinessDayLookbackActivityWindow
+    oneof_schema_2_validator: Optional[FixedBusinessDayLookbackActivityWindow] = None
     # data type: FixedPeriodLookbackActivityWindow
-    oneof_schema_2_validator: Optional[FixedPeriodLookbackActivityWindow] = None
+    oneof_schema_3_validator: Optional[FixedPeriodLookbackActivityWindow] = None
     if TYPE_CHECKING:
-        actual_instance: Union[ContiguousActivityWindow, FixedPeriodLookbackActivityWindow]
+        actual_instance: Union[ContiguousActivityWindow, FixedBusinessDayLookbackActivityWindow, FixedPeriodLookbackActivityWindow]
     else:
         actual_instance: Any
     one_of_schemas: ClassVar[List[str]] = RECACTIVITYWINDOW_ONE_OF_SCHEMAS
@@ -60,12 +63,26 @@ class RecActivityWindow(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def _coerce_variant_dict(cls, value: Any) -> Any:
-        # When callers (or a parent model's pydantic validation) pass a raw
-        # dict of variant fields instead of an already-wrapped instance, route
-        # it through from_dict so the concrete oneOf variant is selected.
-        if isinstance(value, dict) and "actual_instance" not in value:
-            return {"actual_instance": cls.from_dict(value).actual_instance}
-        return value
+        # When callers (or a parent model's pydantic validation) pass raw
+        # variant data instead of an already-wrapped instance - a dict of a
+        # model variant's fields, or the value of a primitive variant (e.g. a
+        # str) - route it through from_json so the concrete oneOf variant is
+        # selected. A variant's model instance is wrapped as it is.
+        if value is None or isinstance(value, cls):
+            return value
+        # A dict of this wrapper's own fields is not a variant: pydantic passes
+        # one when validating an assignment (e.g. of a primitive variant's
+        # `oneof_schema_N_validator` in from_json), which from_json would
+        # otherwise route back here forever.
+        if isinstance(value, dict) and value.keys() & cls.model_fields.keys():
+            return value
+        if isinstance(value, BaseModel):
+            return {"actual_instance": value}
+        try:
+            json_str = json.dumps(value)
+        except TypeError:
+            return value
+        return {"actual_instance": cls.from_json(json_str).actual_instance}
 
     @field_validator('actual_instance')
     def actual_instance_must_validate_oneof(cls, v):
@@ -79,6 +96,12 @@ class RecActivityWindow(BaseModel):
         else:
             match += 1
             matchclass = matchclass + " ContiguousActivityWindow"
+        # validate data type: FixedBusinessDayLookbackActivityWindow
+        if not isinstance(v, FixedBusinessDayLookbackActivityWindow):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `FixedBusinessDayLookbackActivityWindow`")
+        else:
+            match += 1
+            matchclass = matchclass + " FixedBusinessDayLookbackActivityWindow"
         # validate data type: FixedPeriodLookbackActivityWindow
         if not isinstance(v, FixedPeriodLookbackActivityWindow):
             error_messages.append(f"Error! Input type `{type(v)}` is not `FixedPeriodLookbackActivityWindow`")
@@ -87,10 +110,10 @@ class RecActivityWindow(BaseModel):
             matchclass = matchclass + " FixedPeriodLookbackActivityWindow"
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in RecActivityWindow with oneOf schemas: ContiguousActivityWindow, FixedPeriodLookbackActivityWindow. Details: Matched classes " + matchclass)
+            raise ValueError("Multiple matches found when setting `actual_instance` in RecActivityWindow with oneOf schemas: ContiguousActivityWindow, FixedBusinessDayLookbackActivityWindow, FixedPeriodLookbackActivityWindow. Details: Matched classes " + matchclass)
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in RecActivityWindow with oneOf schemas: ContiguousActivityWindow, FixedPeriodLookbackActivityWindow. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in RecActivityWindow with oneOf schemas: ContiguousActivityWindow, FixedBusinessDayLookbackActivityWindow, FixedPeriodLookbackActivityWindow. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -117,6 +140,11 @@ class RecActivityWindow(BaseModel):
             instance.actual_instance = ContiguousActivityWindow.from_json(json_str)
             return instance
 
+        # check if data type is `FixedBusinessDayLookbackActivityWindow`
+        if _data_type == "FixedBusinessDayLookback":
+            instance.actual_instance = FixedBusinessDayLookbackActivityWindow.from_json(json_str)
+            return instance
+
         # check if data type is `FixedPeriodLookbackActivityWindow`
         if _data_type == "FixedPeriodLookback":
             instance.actual_instance = FixedPeriodLookbackActivityWindow.from_json(json_str)
@@ -140,6 +168,24 @@ class RecActivityWindow(BaseModel):
             matchclass =matchclass + " ContiguousActivityWindow"
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into FixedBusinessDayLookbackActivityWindow
+        try:
+            # Enforce additionalProperties: false at the oneOf level so
+            # variants with disjoint field sets don't all match the same
+            # payload (the field-by-field from_dict below silently drops
+            # unknown keys, which would otherwise let every variant match).
+            _payload = json.loads(json_str)
+            if isinstance(_payload, dict):
+                _allowed = getattr(FixedBusinessDayLookbackActivityWindow, "_FixedBusinessDayLookbackActivityWindow__properties", None) or getattr(FixedBusinessDayLookbackActivityWindow, "__properties", None)
+                if _allowed is not None:
+                    _extra = [k for k in _payload.keys() if k not in _allowed]
+                    if _extra:
+                        raise ValueError(f"Extra fields not permitted for FixedBusinessDayLookbackActivityWindow: {_extra}")
+            instance.actual_instance = FixedBusinessDayLookbackActivityWindow.from_json(json_str)
+            match += 1
+            matchclass =matchclass + " FixedBusinessDayLookbackActivityWindow"
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into FixedPeriodLookbackActivityWindow
         try:
             # Enforce additionalProperties: false at the oneOf level so
@@ -161,10 +207,10 @@ class RecActivityWindow(BaseModel):
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into RecActivityWindow with oneOf schemas: ContiguousActivityWindow, FixedPeriodLookbackActivityWindow. Matches: "+matchclass+", Details: " + ", ".join(error_messages) + ", JSON: " + json_str)
+            raise ValueError("Multiple matches found when deserializing the JSON string into RecActivityWindow with oneOf schemas: ContiguousActivityWindow, FixedBusinessDayLookbackActivityWindow, FixedPeriodLookbackActivityWindow. Matches: "+matchclass+", Details: " + ", ".join(error_messages) + ", JSON: " + json_str)
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into RecActivityWindow with oneOf schemas: ContiguousActivityWindow, FixedPeriodLookbackActivityWindow. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into RecActivityWindow with oneOf schemas: ContiguousActivityWindow, FixedBusinessDayLookbackActivityWindow, FixedPeriodLookbackActivityWindow. Details: " + ", ".join(error_messages))
         else:
             return instance
 

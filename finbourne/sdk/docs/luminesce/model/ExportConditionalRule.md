@@ -12,7 +12,7 @@
 | **source_column** | **str** | Optional | *No description available.* |
 | **effect** | [ExportRuleEffect](ExportRuleEffect.md) | Required | *No description available.* |
 | **color** | [ExportRuleColor](ExportRuleColor.md) | Optional | *No description available.* |
-| **hex** | **str** | Optional | *No description available.* |
+| **custom_color** | **str** | Optional | *No description available.* |
 | **text** | **str** | Optional | *No description available.* |
 | **format** | **str** | Optional | *No description available.* |
 | **include_aggregates** | **bool** | Optional | *No description available.* |
@@ -34,7 +34,7 @@ instance = ExportConditionalRule(
     source_column="...",  # optional
     effect=ExportRuleEffect(...),  # required
     color=ExportRuleColor(...),  # optional
-    hex="...",  # optional
+    custom_color="...",  # optional
     text="...",  # optional
     format="...",  # optional
     include_aggregates=True  # optional

@@ -9,6 +9,7 @@
 | **fractional_units_true_up_configuration** | [FractionalUnitsTrueUpConfiguration](FractionalUnitsTrueUpConfiguration.md) | Optional | *No description available.* |
 | **holdings_fungibility** | **str** | Optional | Whether the portfolio&#39;s holdings are fungible across the currencies of a currency group. This can be: Default or Enabled. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured flag reads back as absent. Available values: Default, Enabled. |
 | **chargeable_gains_regime** | **str** | Optional | The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains. |
+| **amortisation_horizon** | [AmortisationHorizon](AmortisationHorizon.md) | Optional | *No description available.* |
 | **wht_parameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
 
 
@@ -25,6 +26,7 @@ instance = CreatePortfolioDetails(
     fractional_units_true_up_configuration=FractionalUnitsTrueUpConfiguration(...),  # optional
     holdings_fungibility="...",  # optional — Whether the portfolio&#39;s holdings are fungible across the currencies of a currency group. This can be: Default or Enabled. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured flag reads back as absent. Available values: Default, Enabled.
     chargeable_gains_regime="...",  # optional — The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.
+    amortisation_horizon=AmortisationHorizon(...),  # optional
     wht_parameters=WhtParameters(...)  # optional
 )
 ```
@@ -34,6 +36,7 @@ instance = CreatePortfolioDetails(
 
 - [ResourceId](ResourceId.md)
 - [FractionalUnitsTrueUpConfiguration](FractionalUnitsTrueUpConfiguration.md)
+- [AmortisationHorizon](AmortisationHorizon.md)
 - [WhtParameters](WhtParameters.md)
 
 

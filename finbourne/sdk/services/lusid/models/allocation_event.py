@@ -28,9 +28,11 @@ from finbourne.sdk.services.lusid.models.allocation_event_component import Alloc
 from finbourne.sdk.services.lusid.models.allocation_event_deal_funding import AllocationEventDealFunding
 from finbourne.sdk.services.lusid.models.allocation_event_equalisation import AllocationEventEqualisation
 from finbourne.sdk.services.lusid.models.allocation_event_receipt import AllocationEventReceipt
+from finbourne.sdk.services.lusid.models.allocation_event_refund_payment import AllocationEventRefundPayment
 from finbourne.sdk.services.lusid.models.allocation_event_reversal import AllocationEventReversal
 from finbourne.sdk.services.lusid.models.allocation_event_rounding_residual import AllocationEventRoundingResidual
 from finbourne.sdk.services.lusid.models.allocation_event_transfer import AllocationEventTransfer
+from finbourne.sdk.services.lusid.models.allocation_event_transferee import AllocationEventTransferee
 from finbourne.sdk.services.lusid.models.allocation_event_use_of_proceeds import AllocationEventUseOfProceeds
 from finbourne.sdk.services.lusid.models.allocation_map_allocation import AllocationMapAllocation
 from finbourne.sdk.services.lusid.models.link import Link
@@ -74,8 +76,10 @@ class AllocationEvent(BaseModel):
     due_date: Optional[datetime] = Field(default=None, description="The date the investors' cash is due.", alias="dueDate")
     settlement_date: Optional[datetime] = Field(default=None, description="The date the postings settle. Defaults to the event date.", alias="settlementDate")
     receipts: Optional[List[AllocationEventReceipt]] = Field(default=None, description="The cash received against the event, in the order it was recorded.")
+    refund_payments: Optional[List[AllocationEventRefundPayment]] = Field(default=None, description="The refunds paid out against the event to investors whose receipts exceeded what they owed, in the order they were recorded.", alias="refundPayments")
+    transferees: Optional[List[AllocationEventTransferee]] = Field(default=None, description="For a Transfer event, each transferee the booking gives a line: the line, and the investment account it is opened under. On a dry run, the account and line the booking would create; on a booking, what it created. Empty on every other event.")
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["href", "id", "description", "allocationMapId", "eventType", "amount", "currency", "eventDate", "status", "basisSource", "allocations", "bookingReference", "bookedAt", "reallocationReason", "components", "residuals", "basisDiagnostics", "writtenIds", "bookingErrors", "warnings", "transfers", "equalisation", "useOfProceeds", "dealFunding", "version", "parentAllocationEventId", "replaces", "reversal", "noticeDate", "dueDate", "settlementDate", "receipts", "links"]
+    __properties: ClassVar[List[str]] = ["href", "id", "description", "allocationMapId", "eventType", "amount", "currency", "eventDate", "status", "basisSource", "allocations", "bookingReference", "bookedAt", "reallocationReason", "components", "residuals", "basisDiagnostics", "writtenIds", "bookingErrors", "warnings", "transfers", "equalisation", "useOfProceeds", "dealFunding", "version", "parentAllocationEventId", "replaces", "reversal", "noticeDate", "dueDate", "settlementDate", "receipts", "refundPayments", "transferees", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -194,6 +198,20 @@ class AllocationEvent(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['receipts'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in refund_payments (list)
+        _items = []
+        if self.refund_payments:
+            for _item in self.refund_payments:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['refundPayments'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in transferees (list)
+        _items = []
+        if self.transferees:
+            for _item in self.transferees:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['transferees'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -286,6 +304,16 @@ class AllocationEvent(BaseModel):
         if self.receipts is None and "receipts" in self.model_fields_set:
             _dict['receipts'] = None
 
+        # set to None if refund_payments (nullable) is None
+        # and model_fields_set contains the field
+        if self.refund_payments is None and "refund_payments" in self.model_fields_set:
+            _dict['refundPayments'] = None
+
+        # set to None if transferees (nullable) is None
+        # and model_fields_set contains the field
+        if self.transferees is None and "transferees" in self.model_fields_set:
+            _dict['transferees'] = None
+
         # set to None if links (nullable) is None
         # and model_fields_set contains the field
         if self.links is None and "links" in self.model_fields_set:
@@ -335,6 +363,8 @@ class AllocationEvent(BaseModel):
             "due_date": obj.get("dueDate"),
             "settlement_date": obj.get("settlementDate"),
             "receipts": [AllocationEventReceipt.from_dict(_item) for _item in _v] if (_v := obj.get("receipts")) is not None else None,
+            "refund_payments": [AllocationEventRefundPayment.from_dict(_item) for _item in _v] if (_v := obj.get("refundPayments")) is not None else None,
+            "transferees": [AllocationEventTransferee.from_dict(_item) for _item in _v] if (_v := obj.get("transferees")) is not None else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })
         return _obj

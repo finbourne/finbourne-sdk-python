@@ -16,6 +16,7 @@ Method | HTTP request | Description
 [**get_rec_instance**](RecsApi.md#get_rec_instance) | **GET** /api/api/recs/instances/{instanceIdType}/{instanceIdValue} | [EXPERIMENTAL] GetRecInstance: GetRecInstance
 [**get_rec_result**](RecsApi.md#get_rec_result) | **GET** /api/api/recs/results/{instanceIdType}/{instanceIdValue}/{id} | [EXPERIMENTAL] GetRecResult: GetRecResult
 [**get_rec_result_set**](RecsApi.md#get_rec_result_set) | **GET** /api/api/recs/resultsets/{entityUniqueId} | [EXPERIMENTAL] GetRecResultSet: GetRecResultSet
+[**get_rec_result_streak**](RecsApi.md#get_rec_result_streak) | **GET** /api/api/recs/results/{instanceIdType}/{instanceIdValue}/{id}/streak | [EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak
 [**instantiate_rec**](RecsApi.md#instantiate_rec) | **POST** /api/api/recs/instances | [EXPERIMENTAL] InstantiateRec: InstantiateRec
 [**list_matching_rulesets**](RecsApi.md#list_matching_rulesets) | **GET** /api/api/recs/matchingrulesets | [EXPERIMENTAL] ListMatchingRulesets: ListMatchingRulesets
 [**list_rec_definitions**](RecsApi.md#list_rec_definitions) | **GET** /api/api/recs/definitions | [EXPERIMENTAL] ListRecDefinitions: ListRecDefinitions
@@ -587,6 +588,64 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | The requested rec result set. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+# **get_rec_result_streak**
+> PagedResourceListOfRecResultStreakMember getRecResultStreak = get_rec_result_streak(instance_id_type, instance_id_value, id, as_at=as_at, page=page, limit=limit, filter=filter, sort_by=sort_by, property_keys=property_keys)
+
+[EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak
+
+List every member of a rec result's streak, the result itself included, read from the stored predecessor links. Each member is a full result, tagged with the streaks it shares with the requested result and where it sits relative to it.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(RecsApi)
+instance_id_type = 'instance_id_type_example' # str
+instance_id_value = 'instance_id_value_example' # str
+id = 'id_example' # str
+as_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
+page = 'page_example' # str (optional)
+limit = 56 # int (optional)
+filter = 'filter_example' # str (optional)
+sort_by = ['sort_by_example'] # List[str] (optional)
+property_keys = ['property_keys_example'] # List[str] (optional)
+api_response = api_instance.get_rec_result_streak(instance_id_type, instance_id_value, id, as_at=as_at, page=page, limit=limit, filter=filter, sort_by=sort_by, property_keys=property_keys)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **instance_id_type** | **str**| How the instance was created: \&quot;WorkflowServiceTaskId\&quot; or \&quot;Manual\&quot;. Available values: WorkflowServiceTaskId, Manual. | [required] 
+ **instance_id_value** | **str**| The unique identifier of the rec instance. | [required] 
+ **id** | **str**| The id of the rec result, e.g. \&quot;Holding-break-3\&quot;. | [required] 
+ **as_at** | **datetime**| The asAt datetime at which to read the streak and its members. Defaults to latest if not specified. | [optional] 
+ **page** | **str**| The pagination token to use to continue listing members from a previous call. If a pagination token is provided the filter, sortBy and asAt fields must not have changed since the original request. | [optional] 
+ **limit** | **int**| When paginating, limit the number of returned members to this many. Defaults to 100 if not specified. | [optional] 
+ **filter** | **str**| Expression to filter the members, on relation, streakTypes and any field under result. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. | [optional] 
+ **sort_by** | [**List[str]**](../model/str.md)| A list of field names suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to result.asAtInstantiated DESC, newest instance first. | [optional] 
+ **property_keys** | [**List[str]**](../model/str.md)| The property keys to decorate onto each member&#39;s result. The keys its matching ruleset populates always come back, so list only others here. | [optional] 
+
+### Return type
+
+[**PagedResourceListOfRecResultStreakMember**](../model/PagedResourceListOfRecResultStreakMember.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The members of the rec result&#39;s streak. |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 

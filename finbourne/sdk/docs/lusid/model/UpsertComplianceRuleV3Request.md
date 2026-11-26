@@ -15,6 +15,7 @@ A request to create or update a V3 compliance rule. A V3 rule's own record fully
 | **measure** | [ComplianceRuleV3Measure](ComplianceRuleV3Measure.md) | Required | *No description available.* |
 | **check** | [ComplianceRuleV3Check](ComplianceRuleV3Check.md) | Required | *No description available.* |
 | **computed_filter** | [ComplianceRuleV3ComputedFilter](ComplianceRuleV3ComputedFilter.md) | Optional | *No description available.* |
+| **schedule** | **str** | Optional | Available values: PreTrade, PostTrade, PreAndPostTrade. |
 
 
 ## Usage
@@ -34,7 +35,8 @@ instance = UpsertComplianceRuleV3Request(
     group_by=,  # optional
     measure=ComplianceRuleV3Measure(...),  # required
     check=ComplianceRuleV3Check(...),  # required
-    computed_filter=ComplianceRuleV3ComputedFilter(...)  # optional
+    computed_filter=ComplianceRuleV3ComputedFilter(...),  # optional
+    schedule="..."  # optional — Available values: PreTrade, PostTrade, PreAndPostTrade.
 )
 ```
 

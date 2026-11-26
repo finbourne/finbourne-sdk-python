@@ -26,6 +26,7 @@ Fund A2B Movement Record - shows A2B category based changes relating to a specif
 | **properties** | [Dict[str, ModelProperty]](ModelProperty.md) | Optional | The properties which have been requested to be decorated onto the holding. These will be from the &#39;Instrument&#39; domain. |
 | **group_id** | **str** | Optional | Arbitrary string that can be used to cross reference an entry in the A2B report with activity in the A2B-Movements. This should be used purely as a token. The content should not be relied upon. |
 | **errors** | [List[ResponseMetaData]](ResponseMetaData.md) | Optional | Any errors with the record are reported here. |
+| **causes** | [List[A2BCorrectionCause]](A2BCorrectionCause.md) | Optional | For a BackdatedCorrection movement, the transactions booked, amended or cancelled after the previous period closed that the correction reconciles, each with the journal action that explains it. Empty for any other movement. |
 
 
 ## Usage
@@ -56,7 +57,8 @@ instance = FundA2BMovementRecord(
     running_cost=0.0,  # optional — The running cost in portfolio currency for this sub-holding, as at this movement.
     properties=ModelProperty(...),  # optional — The properties which have been requested to be decorated onto the holding. These will be from the &#39;Instrument&#39; domain.
     group_id="...",  # optional — Arbitrary string that can be used to cross reference an entry in the A2B report with activity in the A2B-Movements. This should be used purely as a token. The content should not be relied upon.
-    errors=[]  # optional — Any errors with the record are reported here.
+    errors=[],  # optional — Any errors with the record are reported here.
+    causes=[]  # optional — For a BackdatedCorrection movement, the transactions booked, amended or cancelled after the previous period closed that the correction reconciles, each with the journal action that explains it. Empty for any other movement.
 )
 ```
 
@@ -73,6 +75,7 @@ instance = FundA2BMovementRecord(
 - [A2BCategory](A2BCategory.md)
 - [ModelProperty](ModelProperty.md) — used in `properties`
 - [ResponseMetaData](ResponseMetaData.md) — used in `errors`
+- [A2BCorrectionCause](A2BCorrectionCause.md) — used in `causes`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

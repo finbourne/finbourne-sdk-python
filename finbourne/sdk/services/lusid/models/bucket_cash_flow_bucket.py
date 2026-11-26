@@ -23,6 +23,7 @@ from uuid import UUID
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.lusid.models.bucket_amounts import BucketAmounts
 from finbourne.sdk.services.lusid.models.cash_flow_detail import CashFlowDetail
+from finbourne.sdk.services.lusid.models.currency_and_amount import CurrencyAndAmount
 from finbourne.sdk.services.lusid.models.link import Link
 from finbourne.sdk.services.lusid.models.perpetual_property import PerpetualProperty
 from finbourne.sdk.services.lusid.models.resource_id import ResourceId
@@ -42,8 +43,10 @@ class BucketCashFlowBucket(BaseModel):
     activity_total: Optional[BucketAmounts] = Field(default=None, alias="activityTotal")
     activity: Optional[List[CashFlowDetail]] = Field(default=None, description="The cash flows in the bucket, with the attributes a cash flow has in Values.")
     close: Optional[BucketAmounts] = None
+    starting_balance_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The spot rate the starting balance (the holdings' cash at the window start) was converted at to open the report currency balances, under a rate type other than FxSpot. Absent under FxSpot, when the starting balance is zero, or when no report currency was requested.", alias="startingBalanceRate")
+    fx_translation: Optional[CurrencyAndAmount] = Field(default=None, alias="fxTranslation")
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["bucketId", "bucketStart", "bucketEnd", "portfolioId", "currency", "subHoldingKeys", "open", "activityTotal", "activity", "close", "links"]
+    __properties: ClassVar[List[str]] = ["bucketId", "bucketStart", "bucketEnd", "portfolioId", "currency", "subHoldingKeys", "open", "activityTotal", "activity", "close", "startingBalanceRate", "fxTranslation", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -105,6 +108,9 @@ class BucketCashFlowBucket(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of close
         if self.close:
             _dict['close'] = self.close.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of fx_translation
+        if self.fx_translation:
+            _dict['fxTranslation'] = self.fx_translation.to_dict(by_alias=by_alias)
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -131,6 +137,11 @@ class BucketCashFlowBucket(BaseModel):
         # and model_fields_set contains the field
         if self.activity is None and "activity" in self.model_fields_set:
             _dict['activity'] = None
+
+        # set to None if starting_balance_rate (nullable) is None
+        # and model_fields_set contains the field
+        if self.starting_balance_rate is None and "starting_balance_rate" in self.model_fields_set:
+            _dict['startingBalanceRate'] = None
 
         # set to None if links (nullable) is None
         # and model_fields_set contains the field
@@ -164,6 +175,8 @@ class BucketCashFlowBucket(BaseModel):
             "activity_total": BucketAmounts.from_dict(_v) if (_v := obj.get("activityTotal")) is not None else None,
             "activity": [CashFlowDetail.from_dict(_item) for _item in _v] if (_v := obj.get("activity")) is not None else None,
             "close": BucketAmounts.from_dict(_v) if (_v := obj.get("close")) is not None else None,
+            "starting_balance_rate": obj.get("startingBalanceRate"),
+            "fx_translation": CurrencyAndAmount.from_dict(_v) if (_v := obj.get("fxTranslation")) is not None else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })
         return _obj

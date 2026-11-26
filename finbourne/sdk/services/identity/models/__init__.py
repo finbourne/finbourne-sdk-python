@@ -15,6 +15,7 @@
 from finbourne.sdk.services.identity.models.access_controlled_action import AccessControlledAction
 from finbourne.sdk.services.identity.models.access_controlled_resource import AccessControlledResource
 from finbourne.sdk.services.identity.models.action_id import ActionId
+from finbourne.sdk.services.identity.models.add_saml_configuration_request import AddSamlConfigurationRequest
 from finbourne.sdk.services.identity.models.add_scim_response import AddScimResponse
 from finbourne.sdk.services.identity.models.api_endpoint import ApiEndpoint
 from finbourne.sdk.services.identity.models.api_key import ApiKey
@@ -29,11 +30,14 @@ from finbourne.sdk.services.identity.models.create_role_request import CreateRol
 from finbourne.sdk.services.identity.models.create_user_request import CreateUserRequest
 from finbourne.sdk.services.identity.models.created_api_key import CreatedApiKey
 from finbourne.sdk.services.identity.models.current_user_response import CurrentUserResponse
+from finbourne.sdk.services.identity.models.customer_sso_links import CustomerSsoLinks
 from finbourne.sdk.services.identity.models.detach_parent_cell_request import DetachParentCellRequest
 from finbourne.sdk.services.identity.models.error_detail import ErrorDetail
 from finbourne.sdk.services.identity.models.external_token_issuer_response import ExternalTokenIssuerResponse
 from finbourne.sdk.services.identity.models.id_selector_definition import IdSelectorDefinition
 from finbourne.sdk.services.identity.models.identifier_part_schema import IdentifierPartSchema
+from finbourne.sdk.services.identity.models.identity_provider_info import IdentityProviderInfo
+from finbourne.sdk.services.identity.models.identity_provider_info_response import IdentityProviderInfoResponse
 from finbourne.sdk.services.identity.models.ip_address_definition import IpAddressDefinition
 from finbourne.sdk.services.identity.models.link import Link
 from finbourne.sdk.services.identity.models.list_users_response import ListUsersResponse
@@ -67,11 +71,15 @@ from finbourne.sdk.services.identity.models.password_policy_response_age import 
 from finbourne.sdk.services.identity.models.password_policy_response_complexity import PasswordPolicyResponseComplexity
 from finbourne.sdk.services.identity.models.password_policy_response_conditions import PasswordPolicyResponseConditions
 from finbourne.sdk.services.identity.models.password_policy_response_lockout import PasswordPolicyResponseLockout
+from finbourne.sdk.services.identity.models.provisioning import Provisioning
+from finbourne.sdk.services.identity.models.provisioning_roles import ProvisioningRoles
 from finbourne.sdk.services.identity.models.resource_list_of_access_controlled_resource import ResourceListOfAccessControlledResource
 from finbourne.sdk.services.identity.models.resource_list_of_system_log import ResourceListOfSystemLog
 from finbourne.sdk.services.identity.models.role_id import RoleId
 from finbourne.sdk.services.identity.models.role_response import RoleResponse
 from finbourne.sdk.services.identity.models.rotate_attaching_key_request import RotateAttachingKeyRequest
+from finbourne.sdk.services.identity.models.saml_configuration_response import SamlConfigurationResponse
+from finbourne.sdk.services.identity.models.scim_status_response import ScimStatusResponse
 from finbourne.sdk.services.identity.models.service_api_endpoints import ServiceApiEndpoints
 from finbourne.sdk.services.identity.models.session_policy_response import SessionPolicyResponse
 from finbourne.sdk.services.identity.models.set_attaching_key_request import SetAttachingKeyRequest
@@ -108,6 +116,7 @@ __all__ = [
     "AccessControlledAction",
     "AccessControlledResource",
     "ActionId",
+    "AddSamlConfigurationRequest",
     "AddScimResponse",
     "ApiEndpoint",
     "ApiKey",
@@ -122,11 +131,14 @@ __all__ = [
     "CreateUserRequest",
     "CreatedApiKey",
     "CurrentUserResponse",
+    "CustomerSsoLinks",
     "DetachParentCellRequest",
     "ErrorDetail",
     "ExternalTokenIssuerResponse",
     "IdSelectorDefinition",
     "IdentifierPartSchema",
+    "IdentityProviderInfo",
+    "IdentityProviderInfoResponse",
     "IpAddressDefinition",
     "Link",
     "ListUsersResponse",
@@ -160,11 +172,15 @@ __all__ = [
     "PasswordPolicyResponseComplexity",
     "PasswordPolicyResponseConditions",
     "PasswordPolicyResponseLockout",
+    "Provisioning",
+    "ProvisioningRoles",
     "ResourceListOfAccessControlledResource",
     "ResourceListOfSystemLog",
     "RoleId",
     "RoleResponse",
     "RotateAttachingKeyRequest",
+    "SamlConfigurationResponse",
+    "ScimStatusResponse",
     "ServiceApiEndpoints",
     "SessionPolicyResponse",
     "SetAttachingKeyRequest",

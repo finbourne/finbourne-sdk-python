@@ -22,6 +22,7 @@ from uuid import UUID
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.lusid.models.link import Link
+from finbourne.sdk.services.lusid.models.response_meta_data import ResponseMetaData
 
 
 class SideDefinition(BaseModel):
@@ -37,8 +38,9 @@ class SideDefinition(BaseModel):
     notional_amount:  Optional[StrictStr] = Field(default=None,alias="notionalAmount", description="The value, field or property key defining the side's notional amount") 
     current_face:  Optional[StrictStr] = Field(default=None,alias="currentFace", description="The value, field or property key defining the side's current face / outstanding notional.") 
     scope:  Optional[StrictStr] = Field(default=None,alias="scope", description="The scope in which the side definition exists.") 
+    metadata: Optional[Dict[str, List[ResponseMetaData]]] = Field(default=None, description="Contains warnings related to the side definition, such as a stored copy of a platform side that differs from the platform's current definition.")
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["side", "security", "currency", "rate", "units", "amount", "notionalAmount", "currentFace", "scope", "links"]
+    __properties: ClassVar[List[str]] = ["side", "security", "currency", "rate", "units", "amount", "notionalAmount", "currentFace", "scope", "metadata", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -74,6 +76,15 @@ class SideDefinition(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of each value in metadata (dict of array)
+        _field_dict_of_array = {}
+        if self.metadata:
+            for _key in self.metadata:
+                if (_items_for_key := self.metadata[_key]):
+                    _field_dict_of_array[_key] = [
+                        _item.to_dict(by_alias=by_alias) for _item in _items_for_key
+                    ]
+            _dict['metadata'] = _field_dict_of_array
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -95,6 +106,11 @@ class SideDefinition(BaseModel):
         # and model_fields_set contains the field
         if self.scope is None and "scope" in self.model_fields_set:
             _dict['scope'] = None
+
+        # set to None if metadata (nullable) is None
+        # and model_fields_set contains the field
+        if self.metadata is None and "metadata" in self.model_fields_set:
+            _dict['metadata'] = None
 
         # set to None if links (nullable) is None
         # and model_fields_set contains the field
@@ -122,6 +138,16 @@ class SideDefinition(BaseModel):
             "notional_amount": obj.get("notionalAmount"),
             "current_face": obj.get("currentFace"),
             "scope": obj.get("scope"),
+            "metadata": dict(
+                (_k,
+                        [ResponseMetaData.from_dict(_item) for _item in _v]
+                        if _v is not None
+                        else None
+                )
+                for _k, _v in _val.items()
+            )
+            if (_val := obj.get("metadata")) is not None
+            else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })
         return _obj

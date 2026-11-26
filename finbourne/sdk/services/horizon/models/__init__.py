@@ -98,7 +98,8 @@ from finbourne.sdk.services.horizon.models.processor_schema_response import Proc
 from finbourne.sdk.services.horizon.models.property_mapping import PropertyMapping
 from finbourne.sdk.services.horizon.models.query_request import QueryRequest
 from finbourne.sdk.services.horizon.models.query_specification import QuerySpecification
-from finbourne.sdk.services.horizon.models.replay_options import ReplayOptions
+from finbourne.sdk.services.horizon.models.replay_transaction_item import ReplayTransactionItem
+from finbourne.sdk.services.horizon.models.replay_transaction_outcome import ReplayTransactionOutcome
 from finbourne.sdk.services.horizon.models.replay_transactions_request import ReplayTransactionsRequest
 from finbourne.sdk.services.horizon.models.replay_transactions_response import ReplayTransactionsResponse
 from finbourne.sdk.services.horizon.models.resolve_failed_delivery_request import ResolveFailedDeliveryRequest
@@ -222,7 +223,8 @@ __all__ = [
     "PropertyMapping",
     "QueryRequest",
     "QuerySpecification",
-    "ReplayOptions",
+    "ReplayTransactionItem",
+    "ReplayTransactionOutcome",
     "ReplayTransactionsRequest",
     "ReplayTransactionsResponse",
     "ResolveFailedDeliveryRequest",

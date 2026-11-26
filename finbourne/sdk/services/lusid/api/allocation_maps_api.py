@@ -935,7 +935,7 @@ class AllocationMapsApi:
     def resolve_allocation_map(self, scope: StrictStr, code: StrictStr, allocation_map_resolve_request: AllocationMapResolveRequest, effective_at: Optional[StrictStr] = None, as_at: Optional[datetime] = None, **kwargs) -> AllocationMapResolution:
         """[EARLY ACCESS] ResolveAllocationMap: Resolve an Allocation Map.  # noqa: E501
 
-        Dry-run the map against an event: share the supplied amount across the participants in force at the  effective datetime, applying fixed-percentage exceptions off the top and the declared basis to the remainder.  Nothing is booked. Basis values (for example committed capital per investor) are supplied in the request  until the investor register can provide them.  # noqa: E501
+        Dry-run the map against an event: share the supplied amount across the participants in force at the  effective datetime, applying fixed-percentage exceptions off the top and the declared basis to the remainder.  Nothing is booked. For a register-backed basis the members' registers provide the basis values; values  supplied in the request override the register value of the investor records they name rather than defining  who takes part, so every other open line still takes part.  # noqa: E501
         :param scope: The scope of the Allocation Map. (required)
         :type scope: str
         :param code: The code of the Allocation Map. Together with the scope this uniquely identifies the Allocation Map. (required)
@@ -963,7 +963,7 @@ class AllocationMapsApi:
     def resolve_allocation_map_with_http_info(self, scope: StrictStr, code: StrictStr, allocation_map_resolve_request: AllocationMapResolveRequest, effective_at: Optional[StrictStr] = None, as_at: Optional[datetime] = None, **kwargs) -> ApiResponse[AllocationMapResolution]:
         """[EARLY ACCESS] ResolveAllocationMap: Resolve an Allocation Map.  # noqa: E501
 
-        Dry-run the map against an event: share the supplied amount across the participants in force at the  effective datetime, applying fixed-percentage exceptions off the top and the declared basis to the remainder.  Nothing is booked. Basis values (for example committed capital per investor) are supplied in the request  until the investor register can provide them.  # noqa: E501
+        Dry-run the map against an event: share the supplied amount across the participants in force at the  effective datetime, applying fixed-percentage exceptions off the top and the declared basis to the remainder.  Nothing is booked. For a register-backed basis the members' registers provide the basis values; values  supplied in the request override the register value of the investor records they name rather than defining  who takes part, so every other open line still takes part.  # noqa: E501
         :param scope: The scope of the Allocation Map. (required)
         :type scope: str
         :param code: The code of the Allocation Map. Together with the scope this uniquely identifies the Allocation Map. (required)
@@ -2134,7 +2134,7 @@ class AllocationMapsApi:
     @validate_call
     async def resolve_allocation_map_async(self, scope: StrictStr, code: StrictStr, allocation_map_resolve_request: AllocationMapResolveRequest, effective_at: Optional[StrictStr] = None, as_at: Optional[datetime] = None, **kwargs) -> AllocationMapResolution:
             """[EARLY ACCESS] ResolveAllocationMap: Resolve an Allocation Map.  # noqa: E501
-            Dry-run the map against an event: share the supplied amount across the participants in force at the  effective datetime, applying fixed-percentage exceptions off the top and the declared basis to the remainder.  Nothing is booked. Basis values (for example committed capital per investor) are supplied in the request  until the investor register can provide them.  # noqa: E501
+            Dry-run the map against an event: share the supplied amount across the participants in force at the  effective datetime, applying fixed-percentage exceptions off the top and the declared basis to the remainder.  Nothing is booked. For a register-backed basis the members' registers provide the basis values; values  supplied in the request override the register value of the investor records they name rather than defining  who takes part, so every other open line still takes part.  # noqa: E501
             
             :param scope: The scope of the Allocation Map. (required)
             :type scope: str
@@ -2163,7 +2163,7 @@ class AllocationMapsApi:
     async def resolve_allocation_map_with_http_info_async(self, scope: StrictStr, code: StrictStr, allocation_map_resolve_request: AllocationMapResolveRequest, effective_at: Optional[StrictStr] = None, as_at: Optional[datetime] = None, **kwargs) -> ApiResponse[AllocationMapResolution]:
             """[EARLY ACCESS] ResolveAllocationMap: Resolve an Allocation Map.  # noqa: E501
 
-            Dry-run the map against an event: share the supplied amount across the participants in force at the  effective datetime, applying fixed-percentage exceptions off the top and the declared basis to the remainder.  Nothing is booked. Basis values (for example committed capital per investor) are supplied in the request  until the investor register can provide them.  # noqa: E501
+            Dry-run the map against an event: share the supplied amount across the participants in force at the  effective datetime, applying fixed-percentage exceptions off the top and the declared basis to the remainder.  Nothing is booked. For a register-backed basis the members' registers provide the basis values; values  supplied in the request override the register value of the investor records they name rather than defining  who takes part, so every other open line still takes part.  # noqa: E501
 
             :param scope: The scope of the Allocation Map. (required)
             :type scope: str

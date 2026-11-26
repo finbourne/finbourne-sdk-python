@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**get_custom_entity_by_entity_unique_id**](EntitiesApi.md#get_custom_entity_by_entity_unique_id) | **GET** /api/api/entities/customentities/{entityUniqueId} | GetCustomEntityByEntityUniqueId: Get a Custom Entity instance by its EntityUniqueId
 [**get_data_type_by_entity_unique_id**](EntitiesApi.md#get_data_type_by_entity_unique_id) | **GET** /api/api/entities/datatypes/{entityUniqueId} | GetDataTypeByEntityUniqueId: Get DataType by EntityUniqueId
 [**get_entity_history**](EntitiesApi.md#get_entity_history) | **GET** /api/api/entities/{entityType}/{entityUniqueId}/history | GetEntityHistory: List an entity&#39;s history information
+[**get_holding_entitlement_by_entity_unique_id**](EntitiesApi.md#get_holding_entitlement_by_entity_unique_id) | **GET** /api/api/entities/holdingentitlements/{entityUniqueId} | [EARLY ACCESS] GetHoldingEntitlementByEntityUniqueId: [EARLY ACCESS] Get holding entitlement by unique id
 [**get_instrument_by_entity_unique_id**](EntitiesApi.md#get_instrument_by_entity_unique_id) | **GET** /api/api/entities/instruments/{entityUniqueId} | GetInstrumentByEntityUniqueId: Get instrument by EntityUniqueId
 [**get_instrument_event_by_entity_unique_id**](EntitiesApi.md#get_instrument_event_by_entity_unique_id) | **GET** /api/api/entities/instrumentevents/{entityUniqueId} | [EARLY ACCESS] GetInstrumentEventByEntityUniqueId: Get instrument event by EntityUniqueId
 [**get_instrument_event_instruction_by_entity_unique_id**](EntitiesApi.md#get_instrument_event_instruction_by_entity_unique_id) | **GET** /api/api/entities/instrumenteventinstructions/{entityUniqueId} | GetInstrumentEventInstructionByEntityUniqueId: Get instrument event instruction by EntityUniqueId
@@ -371,6 +372,50 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | The change history of the provided entity. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+# **get_holding_entitlement_by_entity_unique_id**
+> HoldingEntitlementEntity getHoldingEntitlementByEntityUniqueId = get_holding_entitlement_by_entity_unique_id(entity_unique_id, as_at=as_at)
+
+[EARLY ACCESS] GetHoldingEntitlementByEntityUniqueId: [EARLY ACCESS] Get holding entitlement by unique id
+
+Retrieve the definition of a holding entitlement by its entity unique id, whichever state it is in.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(EntitiesApi)
+entity_unique_id = 'entity_unique_id_example' # str
+as_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
+api_response = api_instance.get_holding_entitlement_by_entity_unique_id(entity_unique_id, as_at=as_at)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **entity_unique_id** | **str**| The entity unique identifier of the holding entitlement. The expected format is &#39;{portfolioEntityUniqueId}_{holdingEntitlementId}&#39;. | [required] 
+ **as_at** | **datetime**| The asAt datetime at which to retrieve the holding entitlement. Defaults to returning the latest version of the holding entitlement if not specified. | [optional] 
+
+### Return type
+
+[**HoldingEntitlementEntity**](../model/HoldingEntitlementEntity.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The requested holding entitlement entity |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 

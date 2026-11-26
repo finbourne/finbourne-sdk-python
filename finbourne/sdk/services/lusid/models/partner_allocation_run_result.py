@@ -21,6 +21,8 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.accrued_fee_line import AccruedFeeLine
+from finbourne.sdk.services.lusid.models.ignored_distribution_tag import IgnoredDistributionTag
 from finbourne.sdk.services.lusid.models.partner_allocation_pool import PartnerAllocationPool
 from finbourne.sdk.services.lusid.models.resource_id import ResourceId
 from finbourne.sdk.services.lusid.models.unattributed_amount import UnattributedAmount
@@ -36,10 +38,13 @@ class PartnerAllocationRunResult(BaseModel):
     nav_type_code:  StrictStr = Field(...,alias="navTypeCode", description="The NAV type to allocate under. Defaults to the fund's primary NAV type.") 
     status:  StrictStr = Field(...,alias="status", description="The outcome of the run. Available values: Computed, Booked, DryRun.") 
     run_id:  StrictStr = Field(...,alias="runId", description="The identifier of the run, which prefixes every transaction it books.") 
-    pools: List[PartnerAllocationPool] = Field(description="The pools of fund-level amount that were allocated.")
-    unattributed: List[UnattributedAmount] = Field(description="Fund-level amounts that no pool claimed.")
+    pools: List[PartnerAllocationPool] = Field(description="The pools of fund-level amount that were allocated, in the allocation bucket set's bucket order with any tag pools after.")
+    unattributed: Optional[List[UnattributedAmount]] = Field(default=None, description="Always empty: every profit and loss line is pooled or the run is refused. No longer required; removed once no published SDK requires it.")
     booked_transaction_ids: List[StrictStr] = Field(description="The identifiers of the transactions the run booked, if any.", alias="bookedTransactionIds")
-    __properties: ClassVar[List[str]] = ["fundId", "periodStart", "periodEnd", "navTypeCode", "status", "runId", "pools", "unattributed", "bookedTransactionIds"]
+    warnings: Optional[List[StrictStr]] = Field(default=None, description="What the run noticed but did not refuse, for example an excluded investor record that is not on the register at the period end, or a fee accrual naming no investor that was pooled as unaccrued fee (AccruedFeeWithoutInvestor).")
+    ignored_tags: Optional[List[IgnoredDistributionTag]] = Field(default=None, description="The distribution character tags the run did not pool by, by account.", alias="ignoredTags")
+    accrued_fees: Optional[List[AccruedFeeLine]] = Field(default=None, description="The management fees accrued per partner in the period, which the accrual allocates and the run therefore leaves out of the pools.", alias="accruedFees")
+    __properties: ClassVar[List[str]] = ["fundId", "periodStart", "periodEnd", "navTypeCode", "status", "runId", "pools", "unattributed", "bookedTransactionIds", "warnings", "ignoredTags", "accruedFees"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,6 +97,40 @@ class PartnerAllocationRunResult(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['unattributed'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in ignored_tags (list)
+        _items = []
+        if self.ignored_tags:
+            for _item in self.ignored_tags:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['ignoredTags'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in accrued_fees (list)
+        _items = []
+        if self.accrued_fees:
+            for _item in self.accrued_fees:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['accruedFees'] = _items
+        # set to None if unattributed (nullable) is None
+        # and model_fields_set contains the field
+        if self.unattributed is None and "unattributed" in self.model_fields_set:
+            _dict['unattributed'] = None
+
+        # set to None if warnings (nullable) is None
+        # and model_fields_set contains the field
+        if self.warnings is None and "warnings" in self.model_fields_set:
+            _dict['warnings'] = None
+
+        # set to None if ignored_tags (nullable) is None
+        # and model_fields_set contains the field
+        if self.ignored_tags is None and "ignored_tags" in self.model_fields_set:
+            _dict['ignoredTags'] = None
+
+        # set to None if accrued_fees (nullable) is None
+        # and model_fields_set contains the field
+        if self.accrued_fees is None and "accrued_fees" in self.model_fields_set:
+            _dict['accruedFees'] = None
+
         return _dict
 
     @classmethod
@@ -112,7 +151,10 @@ class PartnerAllocationRunResult(BaseModel):
             "run_id": obj.get("runId"),
             "pools": [PartnerAllocationPool.from_dict(_item) for _item in _v] if (_v := obj.get("pools")) is not None else None,
             "unattributed": [UnattributedAmount.from_dict(_item) for _item in _v] if (_v := obj.get("unattributed")) is not None else None,
-            "booked_transaction_ids": obj.get("bookedTransactionIds")
+            "booked_transaction_ids": obj.get("bookedTransactionIds"),
+            "warnings": obj.get("warnings"),
+            "ignored_tags": [IgnoredDistributionTag.from_dict(_item) for _item in _v] if (_v := obj.get("ignoredTags")) is not None else None,
+            "accrued_fees": [AccruedFeeLine.from_dict(_item) for _item in _v] if (_v := obj.get("accruedFees")) is not None else None
         })
         return _obj
 

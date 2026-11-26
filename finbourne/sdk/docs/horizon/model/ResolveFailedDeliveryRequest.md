@@ -1,11 +1,11 @@
 # ResolveFailedDeliveryRequest
 
-Request to resolve a failed delivery without retry.
+Request to resolve a failed delivery without resending.
 ## Properties
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **reason** | **str** | Required | The reason for resolving the failed delivery without retrying. |
+| **reason** | **str** | Required | The reason for resolving the failed delivery without resending. |
 
 
 ## Usage
@@ -16,7 +16,7 @@ Request to resolve a failed delivery without retry.
 from finbourne.sdk.services.horizon.models.ResolveFailedDeliveryRequest import ResolveFailedDeliveryRequest
 
 instance = ResolveFailedDeliveryRequest(
-    reason="..."  # required — The reason for resolving the failed delivery without retrying.
+    reason="..."  # required — The reason for resolving the failed delivery without resending.
 )
 ```
 

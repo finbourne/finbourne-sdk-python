@@ -157,6 +157,9 @@ class InstrumentEventType(str, Enum):  # type: ignore[misc]
     SHARESPREMIUMDIVIDENDEVENT = 'SharesPremiumDividendEvent'
     CASHDISTRIBUTIONFROMNONELIGIBLESECURITIESSALESEVENT = 'CashDistributionFromNonEligibleSecuritiesSalesEvent'
     INFLATIONINDEXATIONEVENT = 'InflationIndexationEvent'
+    INTERESTPAYMENTWITHPRINCIPALEVENT = 'InterestPaymentWithPrincipalEvent'
+    INCREASEINVALUEEVENT = 'IncreaseInValueEvent'
+    FLEXIBLEREPOCOLLATERALSUBSTITUTIONEVENT = 'FlexibleRepoCollateralSubstitutionEvent'
 
     @classmethod
     def from_json(cls, json_str: str) -> InstrumentEventType:

@@ -28,8 +28,10 @@ from finbourne.sdk.services.luminesce.models.background_multi_query_response imp
 from finbourne.sdk.services.luminesce.models.background_query_cancel_response import BackgroundQueryCancelResponse
 from finbourne.sdk.services.luminesce.models.custom_multi_query_list_item import CustomMultiQueryListItem
 from finbourne.sdk.services.luminesce.models.custom_multi_query_request import CustomMultiQueryRequest
+from finbourne.sdk.services.luminesce.models.download_multi_query_results_request import DownloadMultiQueryResultsRequest
 from finbourne.sdk.services.luminesce.models.export_type import ExportType
 from finbourne.sdk.services.luminesce.models.multi_query_definition_type import MultiQueryDefinitionType
+from finbourne.sdk.services.luminesce.models.save_multi_query_results_to_drive_request import SaveMultiQueryResultsToDriveRequest
 from finbourne.sdk.api_client import ApiClient
 from finbourne.sdk.api_response import ApiResponse
 from finbourne.sdk.extensions.api_client import SyncApiClient
@@ -158,6 +160,142 @@ class MultiQueryExecutionApi:
 
         return self.sync_api_client.call_api(
             '/honeycomb/api/MultiQueryBackground/{executionId}', 'DELETE',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
+    def download_formatted_multi_query_results(self, execution_id: StrictStr, download_multi_query_results_request: DownloadMultiQueryResultsRequest, **kwargs) -> bytes:
+        """[EXPERIMENTAL] DownloadFormattedMultiQueryResults: Downloads the results of a custom query-set as one file, in the format specified in the body, each optionally formatted as the grid shows it  # noqa: E501
+
+        Downloads the results of a custom query-set as one file, as `GET {executionId}/download` does, but specified by a JSON body rather than query parameters.  Each of `queries` (by its name, ignoring case) says how the result of that query is exported: - its `gridState`, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid's `context` and   `table`), formats it as the `formatting` of `PUT api/SqlBackground/{executionId}/download` does (as far as the format supports it),   in the `timezone` and `locale` of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query's `gridState` (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its `features` choose which ways it is shaped, as the `features` of that `formatting` do (its `sortBy` and filters too). - its `sortBy`, `filter` and `sqlFilter` sort and filter its rows as those of `PUT api/SqlBackground/{executionId}/download` do.   The `context`'s `filters` and `sort` are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own `gridState` says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set's external results is a bad request, as is invalid formatting (naming the query). Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn't exist, isn't a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn't yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.  # noqa: E501
+        :param execution_id: ExecutionId returned when starting the query-set (required)
+        :type execution_id: str
+        :param download_multi_query_results_request: The format to download in, the name of the file, and how the result of each query is formatted, sorted and filtered (required)
+        :type download_multi_query_results_request: DownloadMultiQueryResultsRequest
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+        :rtype: bytes
+        """
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the download_formatted_multi_query_results_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+
+        response = self.download_formatted_multi_query_results_with_http_info(execution_id, download_multi_query_results_request, **kwargs)
+        return response.data
+
+    @validate_call
+    def download_formatted_multi_query_results_with_http_info(self, execution_id: StrictStr, download_multi_query_results_request: DownloadMultiQueryResultsRequest, **kwargs) -> ApiResponse[bytes]:
+        """[EXPERIMENTAL] DownloadFormattedMultiQueryResults: Downloads the results of a custom query-set as one file, in the format specified in the body, each optionally formatted as the grid shows it  # noqa: E501
+
+        Downloads the results of a custom query-set as one file, as `GET {executionId}/download` does, but specified by a JSON body rather than query parameters.  Each of `queries` (by its name, ignoring case) says how the result of that query is exported: - its `gridState`, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid's `context` and   `table`), formats it as the `formatting` of `PUT api/SqlBackground/{executionId}/download` does (as far as the format supports it),   in the `timezone` and `locale` of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query's `gridState` (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its `features` choose which ways it is shaped, as the `features` of that `formatting` do (its `sortBy` and filters too). - its `sortBy`, `filter` and `sqlFilter` sort and filter its rows as those of `PUT api/SqlBackground/{executionId}/download` do.   The `context`'s `filters` and `sort` are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own `gridState` says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set's external results is a bad request, as is invalid formatting (naming the query). Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn't exist, isn't a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn't yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.  # noqa: E501
+        :param execution_id: ExecutionId returned when starting the query-set (required)
+        :type execution_id: str
+        :param download_multi_query_results_request: The format to download in, the name of the file, and how the result of each query is formatted, sorted and filtered (required)
+        :type download_multi_query_results_request: DownloadMultiQueryResultsRequest
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+        :rtype: tuple(bytes, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'execution_id',
+            'download_multi_query_results_request'
+        ]
+        _all_params.extend(
+            [
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method download_formatted_multi_query_results" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['execution_id'] is not None:
+            _path_params['executionId'] = _params['execution_id']
+
+
+        # process the query parameters
+        _query_params = []
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        if _params['download_multi_query_results_request'] is not None:
+            _body_params = _params['download_multi_query_results_request']
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.sync_api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # set the HTTP header `Content-Type`
+        _content_types_list = _params.get('_content_type',
+            self.sync_api_client.select_header_content_type(
+                ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+        if _content_types_list:
+                _header_params['Content-Type'] = _content_types_list
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "bytes",
+            '400': "LusidProblemDetails",
+            '403': "LusidProblemDetails",
+        }
+
+        return self.sync_api_client.call_api(
+            '/honeycomb/api/MultiQueryBackground/{executionId}/download', 'PUT',
             _path_params,
             _query_params,
             _header_params,
@@ -565,6 +703,142 @@ class MultiQueryExecutionApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
+    def save_formatted_multi_query_results_to_drive(self, execution_id: StrictStr, save_multi_query_results_to_drive_request: SaveMultiQueryResultsToDriveRequest, **kwargs) -> str:
+        """[EXPERIMENTAL] SaveFormattedMultiQueryResultsToDrive: Saves the results of a custom query-set directly to Drive as one file, as specified in the body, each optionally formatted as the grid shows it  # noqa: E501
+
+        Saves the results of a custom query-set directly to Drive as one file, as `GET {executionId}/drive` does, but specified by a JSON body rather than query parameters.  Each of `queries` (by its name, ignoring case) says how the result of that query is exported: - its `gridState`, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid's `context` and   `table`), formats it as the `formatting` of `PUT api/SqlBackground/{executionId}/download` does (as far as the format supports it),   in the `timezone` and `locale` of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query's `gridState` (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its `features` choose which ways it is shaped, as the `features` of that `formatting` do (its `sortBy` and filters too). - its `sortBy`, `filter` and `sqlFilter` sort and filter its rows as those of `PUT api/SqlBackground/{executionId}/download` do.   The `context`'s `filters` and `sort` are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own `gridState` says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set's external results is a bad request, as is invalid formatting (naming the query).  Given a template (`driveTemplateLocation`), no result is formatted as its Saved Query is, as the template styles the cells itself; and as a formatted excel save may not start from one, giving any query a `gridState` for one is a bad request. Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn't exist, isn't a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn't yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.  # noqa: E501
+        :param execution_id: ExecutionId returned when starting the query-set (required)
+        :type execution_id: str
+        :param save_multi_query_results_to_drive_request: Where (and how) to save the results, and how the result of each query is formatted, sorted and filtered (required)
+        :type save_multi_query_results_to_drive_request: SaveMultiQueryResultsToDriveRequest
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+        :rtype: str
+        """
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the save_formatted_multi_query_results_to_drive_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+
+        response = self.save_formatted_multi_query_results_to_drive_with_http_info(execution_id, save_multi_query_results_to_drive_request, **kwargs)
+        return response.data
+
+    @validate_call
+    def save_formatted_multi_query_results_to_drive_with_http_info(self, execution_id: StrictStr, save_multi_query_results_to_drive_request: SaveMultiQueryResultsToDriveRequest, **kwargs) -> ApiResponse[str]:
+        """[EXPERIMENTAL] SaveFormattedMultiQueryResultsToDrive: Saves the results of a custom query-set directly to Drive as one file, as specified in the body, each optionally formatted as the grid shows it  # noqa: E501
+
+        Saves the results of a custom query-set directly to Drive as one file, as `GET {executionId}/drive` does, but specified by a JSON body rather than query parameters.  Each of `queries` (by its name, ignoring case) says how the result of that query is exported: - its `gridState`, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid's `context` and   `table`), formats it as the `formatting` of `PUT api/SqlBackground/{executionId}/download` does (as far as the format supports it),   in the `timezone` and `locale` of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query's `gridState` (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its `features` choose which ways it is shaped, as the `features` of that `formatting` do (its `sortBy` and filters too). - its `sortBy`, `filter` and `sqlFilter` sort and filter its rows as those of `PUT api/SqlBackground/{executionId}/download` do.   The `context`'s `filters` and `sort` are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own `gridState` says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set's external results is a bad request, as is invalid formatting (naming the query).  Given a template (`driveTemplateLocation`), no result is formatted as its Saved Query is, as the template styles the cells itself; and as a formatted excel save may not start from one, giving any query a `gridState` for one is a bad request. Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn't exist, isn't a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn't yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.  # noqa: E501
+        :param execution_id: ExecutionId returned when starting the query-set (required)
+        :type execution_id: str
+        :param save_multi_query_results_to_drive_request: Where (and how) to save the results, and how the result of each query is formatted, sorted and filtered (required)
+        :type save_multi_query_results_to_drive_request: SaveMultiQueryResultsToDriveRequest
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+        :rtype: tuple(str, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'execution_id',
+            'save_multi_query_results_to_drive_request'
+        ]
+        _all_params.extend(
+            [
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method save_formatted_multi_query_results_to_drive" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['execution_id'] is not None:
+            _path_params['executionId'] = _params['execution_id']
+
+
+        # process the query parameters
+        _query_params = []
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        if _params['save_multi_query_results_to_drive_request'] is not None:
+            _body_params = _params['save_multi_query_results_to_drive_request']
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.sync_api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # set the HTTP header `Content-Type`
+        _content_types_list = _params.get('_content_type',
+            self.sync_api_client.select_header_content_type(
+                ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+        if _content_types_list:
+                _header_params['Content-Type'] = _content_types_list
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "str",
+            '400': "LusidProblemDetails",
+            '403': "LusidProblemDetails",
+        }
+
+        return self.sync_api_client.call_api(
+            '/honeycomb/api/MultiQueryBackground/{executionId}/drive', 'PUT',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
     def save_multi_query_results_to_drive(self, execution_id: StrictStr, drive_location_and_file_name: StrictStr, may_overwrite: Optional[bool] = None, format: Optional[str] = None, drive_template_location: Optional[StrictStr] = None, date_time_format: Optional[StrictStr] = None, load_wait_milliseconds: Optional[int] = None, **kwargs) -> str:
         """SaveMultiQueryResultsToDrive: Saves the results of a custom query-set directly to Drive, as one file  # noqa: E501
 
@@ -737,7 +1011,7 @@ class MultiQueryExecutionApi:
     def start_custom_queries(self, custom_multi_query_request: CustomMultiQueryRequest, **kwargs) -> BackgroundMultiQueryResponse:
         """StartCustomQueries: Run a caller-supplied set of Sql queries in the background  # noqa: E501
 
-         Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most `maxInParallel` at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. `select * from @Holdings`, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the `queries`, `queriesFromWorkspace` may name a custom multi-query saved in the Workspaces API to take them from, e.g. `shared/SomeWorkspace/items/sets/SomeSet`. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. `shared/SomeWorkspace/items/queries/SomeQuery`, which is then run as the one query, named `Result`. Whichever of `maxInParallel`, `timeoutSeconds`, `keepForSeconds` and `queryName` the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an `export`, the results of the (external) queries are saved to Drive as one file once they are done, as by `{executionId}/drive`, before the multi-query is reported as done: the progress's `export.savedTo` is then the Drive path of the file (or `export.error` why it was not saved). By default nothing is saved if any query did not succeed, unless `export.whenSomeFail` is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via `{executionId}/drive` too, as often as wanted. With `queriesFromWorkspace`, whatever the `export` leaves unspecified is taken from the export settings saved with it. Specify `executionFlags` of `ProvideLineage` to have the lineage calculated for each result.  An explicit `executionId` already in use (by a multi-query of the caller's that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its `executionId`, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the `executionId` given is already in use (not a Problem Detail report)   # noqa: E501
+         Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most `maxInParallel` at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. `select * from @Holdings`, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the `queries`, `queriesFromWorkspace` may name a custom multi-query saved in the Workspaces API to take them from, e.g. `shared/SomeWorkspace/items/sets/SomeSet`. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. `shared/SomeWorkspace/items/queries/SomeQuery`, which is then run as the one query, named `Result`. Whichever of `maxInParallel`, `timeoutSeconds`, `keepForSeconds` and `queryName` the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an `export`, the results of the (external) queries are saved to Drive as one file once they are done, as by `{executionId}/drive`, before the multi-query is reported as done: the progress's `export.savedTo` is then the Drive path of the file (or `export.error` why it was not saved). By default nothing is saved if any query did not succeed, unless `export.whenSomeFail` is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via `{executionId}/drive` too, as often as wanted. With `export.includeFormatting`, each result is saved formatted as `PUT {executionId}/drive` formats it (in the export's `timezone` and `locale`), as its query's `gridState` says, else (for a query of a Saved Query) as that Saved Query's `gridState` does when the request is made - though neither sorted nor filtered. Formatting that cannot be read or is invalid is a bad request before anything runs, though without `export.features` a format that was not formatted before they could be chosen is just saved as it is. With `queriesFromWorkspace`, whatever the `export` leaves unspecified is taken from the export settings saved with it, and each query's `gridState` from it. Specify `executionFlags` of `ProvideLineage` to have the lineage calculated for each result.  An explicit `executionId` already in use (by a multi-query of the caller's that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its `executionId`, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the `executionId` given is already in use (not a Problem Detail report)   # noqa: E501
         :param custom_multi_query_request: The queries to run (as LuminesceSql or Saved Query references), the scalar parameters for them all, etc. (required)
         :type custom_multi_query_request: CustomMultiQueryRequest
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
@@ -757,7 +1031,7 @@ class MultiQueryExecutionApi:
     def start_custom_queries_with_http_info(self, custom_multi_query_request: CustomMultiQueryRequest, **kwargs) -> ApiResponse[BackgroundMultiQueryResponse]:
         """StartCustomQueries: Run a caller-supplied set of Sql queries in the background  # noqa: E501
 
-         Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most `maxInParallel` at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. `select * from @Holdings`, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the `queries`, `queriesFromWorkspace` may name a custom multi-query saved in the Workspaces API to take them from, e.g. `shared/SomeWorkspace/items/sets/SomeSet`. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. `shared/SomeWorkspace/items/queries/SomeQuery`, which is then run as the one query, named `Result`. Whichever of `maxInParallel`, `timeoutSeconds`, `keepForSeconds` and `queryName` the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an `export`, the results of the (external) queries are saved to Drive as one file once they are done, as by `{executionId}/drive`, before the multi-query is reported as done: the progress's `export.savedTo` is then the Drive path of the file (or `export.error` why it was not saved). By default nothing is saved if any query did not succeed, unless `export.whenSomeFail` is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via `{executionId}/drive` too, as often as wanted. With `queriesFromWorkspace`, whatever the `export` leaves unspecified is taken from the export settings saved with it. Specify `executionFlags` of `ProvideLineage` to have the lineage calculated for each result.  An explicit `executionId` already in use (by a multi-query of the caller's that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its `executionId`, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the `executionId` given is already in use (not a Problem Detail report)   # noqa: E501
+         Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most `maxInParallel` at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. `select * from @Holdings`, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the `queries`, `queriesFromWorkspace` may name a custom multi-query saved in the Workspaces API to take them from, e.g. `shared/SomeWorkspace/items/sets/SomeSet`. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. `shared/SomeWorkspace/items/queries/SomeQuery`, which is then run as the one query, named `Result`. Whichever of `maxInParallel`, `timeoutSeconds`, `keepForSeconds` and `queryName` the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an `export`, the results of the (external) queries are saved to Drive as one file once they are done, as by `{executionId}/drive`, before the multi-query is reported as done: the progress's `export.savedTo` is then the Drive path of the file (or `export.error` why it was not saved). By default nothing is saved if any query did not succeed, unless `export.whenSomeFail` is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via `{executionId}/drive` too, as often as wanted. With `export.includeFormatting`, each result is saved formatted as `PUT {executionId}/drive` formats it (in the export's `timezone` and `locale`), as its query's `gridState` says, else (for a query of a Saved Query) as that Saved Query's `gridState` does when the request is made - though neither sorted nor filtered. Formatting that cannot be read or is invalid is a bad request before anything runs, though without `export.features` a format that was not formatted before they could be chosen is just saved as it is. With `queriesFromWorkspace`, whatever the `export` leaves unspecified is taken from the export settings saved with it, and each query's `gridState` from it. Specify `executionFlags` of `ProvideLineage` to have the lineage calculated for each result.  An explicit `executionId` already in use (by a multi-query of the caller's that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its `executionId`, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the `executionId` given is already in use (not a Problem Detail report)   # noqa: E501
         :param custom_multi_query_request: The queries to run (as LuminesceSql or Saved Query references), the scalar parameters for them all, etc. (required)
         :type custom_multi_query_request: CustomMultiQueryRequest
         :param _preload_content: if False, the ApiResponse.data will
@@ -1201,6 +1475,143 @@ class MultiQueryExecutionApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
+    async def download_formatted_multi_query_results_async(self, execution_id: StrictStr, download_multi_query_results_request: DownloadMultiQueryResultsRequest, **kwargs) -> bytes:
+            """[EXPERIMENTAL] DownloadFormattedMultiQueryResults: Downloads the results of a custom query-set as one file, in the format specified in the body, each optionally formatted as the grid shows it  # noqa: E501
+            Downloads the results of a custom query-set as one file, as `GET {executionId}/download` does, but specified by a JSON body rather than query parameters.  Each of `queries` (by its name, ignoring case) says how the result of that query is exported: - its `gridState`, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid's `context` and   `table`), formats it as the `formatting` of `PUT api/SqlBackground/{executionId}/download` does (as far as the format supports it),   in the `timezone` and `locale` of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query's `gridState` (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its `features` choose which ways it is shaped, as the `features` of that `formatting` do (its `sortBy` and filters too). - its `sortBy`, `filter` and `sqlFilter` sort and filter its rows as those of `PUT api/SqlBackground/{executionId}/download` do.   The `context`'s `filters` and `sort` are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own `gridState` says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set's external results is a bad request, as is invalid formatting (naming the query). Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn't exist, isn't a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn't yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.  # noqa: E501
+            
+            :param execution_id: ExecutionId returned when starting the query-set (required)
+            :type execution_id: str
+            :param download_multi_query_results_request: The format to download in, the name of the file, and how the result of each query is formatted, sorted and filtered (required)
+            :type download_multi_query_results_request: DownloadMultiQueryResultsRequest
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: bytes
+            """
+            if '_preload_content' in kwargs:
+                message = "Error! Please call the download_formatted_multi_query_results_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+                raise ValueError(message)
+
+            response = await self.download_formatted_multi_query_results_with_http_info_async(execution_id, download_multi_query_results_request, **kwargs)
+            return response.data
+
+    @validate_call
+    async def download_formatted_multi_query_results_with_http_info_async(self, execution_id: StrictStr, download_multi_query_results_request: DownloadMultiQueryResultsRequest, **kwargs) -> ApiResponse[bytes]:
+            """[EXPERIMENTAL] DownloadFormattedMultiQueryResults: Downloads the results of a custom query-set as one file, in the format specified in the body, each optionally formatted as the grid shows it  # noqa: E501
+
+            Downloads the results of a custom query-set as one file, as `GET {executionId}/download` does, but specified by a JSON body rather than query parameters.  Each of `queries` (by its name, ignoring case) says how the result of that query is exported: - its `gridState`, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid's `context` and   `table`), formats it as the `formatting` of `PUT api/SqlBackground/{executionId}/download` does (as far as the format supports it),   in the `timezone` and `locale` of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query's `gridState` (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its `features` choose which ways it is shaped, as the `features` of that `formatting` do (its `sortBy` and filters too). - its `sortBy`, `filter` and `sqlFilter` sort and filter its rows as those of `PUT api/SqlBackground/{executionId}/download` do.   The `context`'s `filters` and `sort` are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own `gridState` says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set's external results is a bad request, as is invalid formatting (naming the query). Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn't exist, isn't a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn't yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.  # noqa: E501
+
+            :param execution_id: ExecutionId returned when starting the query-set (required)
+            :type execution_id: str
+            :param download_multi_query_results_request: The format to download in, the name of the file, and how the result of each query is formatted, sorted and filtered (required)
+            :type download_multi_query_results_request: DownloadMultiQueryResultsRequest
+            :param _preload_content: if False, the ApiResponse.data will
+                                    be set to none and raw_data will store the
+                                    HTTP response body without reading/decoding.
+                                    Default is True.
+            :type _preload_content: bool, optional
+            :param _return_http_data_only: response data instead of ApiResponse
+                                          object with status code, headers, etc
+            :type _return_http_data_only: bool, optional
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :param _request_auth: set to override the auth_settings for an a single
+                                  request; this effectively ignores the authentication
+                                  in the spec for a single request.
+            :type _request_auth: dict, optional
+            :type _content_type: string, optional: force content-type for the request
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: tuple(bytes, status_code(int), headers(HTTPHeaderDict))
+            """
+
+            _params = locals()
+
+            _all_params = [
+                'execution_id',
+                'download_multi_query_results_request'
+            ]
+            _all_params.extend(
+                [
+                    '_return_http_data_only',
+                    '_preload_content',
+                    '_request_timeout',
+                    '_request_auth',
+                    '_content_type',
+                    '_headers',
+                    'opts'
+                ]
+            )
+
+            # validate the arguments
+            for _key, _val in _params['kwargs'].items():
+                if _key not in _all_params:
+                    raise ApiTypeError(
+                        "Got an unexpected keyword argument '%s'"
+                        " to method download_formatted_multi_query_results" % _key
+                    )
+                _params[_key] = _val
+            del _params['kwargs']
+
+            _collection_formats = {}
+
+            # process the path parameters
+            _path_params = {}
+            if _params['execution_id'] is not None:
+                _path_params['executionId'] = _params['execution_id']
+
+
+            # process the query parameters
+            _query_params = []
+            # process the header parameters
+            _header_params = dict(_params.get('_headers', {}))
+            # process the form parameters
+            _form_params = []
+            _files = {}
+            # process the body parameter
+            _body_params = None
+            if _params['download_multi_query_results_request'] is not None:
+                _body_params = _params['download_multi_query_results_request']
+
+            # set the HTTP header `Accept`
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+            # set the HTTP header `Content-Type`
+            _content_types_list = _params.get('_content_type',
+                self.api_client.select_header_content_type(
+                    ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+            if _content_types_list:
+                    _header_params['Content-Type'] = _content_types_list
+
+            # authentication setting
+            _auth_settings = ['oauth2']  # noqa: E501
+
+            _response_types_map = {
+                '200': "bytes",
+                '400': "LusidProblemDetails",
+                '403': "LusidProblemDetails",
+            }
+
+            return await self.api_client.call_api_async(
+                '/honeycomb/api/MultiQueryBackground/{executionId}/download', 'PUT',
+                _path_params,
+                _query_params,
+                _header_params,
+                body=_body_params,
+                post_params=_form_params,
+                files=_files,
+                response_types_map=_response_types_map,
+                auth_settings=_auth_settings,
+                _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+                _preload_content=_params.get('_preload_content', True),
+                _request_timeout=_params.get('_request_timeout'),
+                opts=_params.get('opts'),
+                collection_formats=_collection_formats,
+                _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
     async def download_multi_query_results_async(self, execution_id: StrictStr, format: Optional[str] = None, file_name: Optional[StrictStr] = None, date_time_format: Optional[StrictStr] = None, load_wait_milliseconds: Optional[int] = None, **kwargs) -> bytes:
             """DownloadMultiQueryResults: Downloads the results of a custom query-set as one file  # noqa: E501
             Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn't exist, isn't a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn't yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.  # noqa: E501
@@ -1595,6 +2006,143 @@ class MultiQueryExecutionApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
+    async def save_formatted_multi_query_results_to_drive_async(self, execution_id: StrictStr, save_multi_query_results_to_drive_request: SaveMultiQueryResultsToDriveRequest, **kwargs) -> str:
+            """[EXPERIMENTAL] SaveFormattedMultiQueryResultsToDrive: Saves the results of a custom query-set directly to Drive as one file, as specified in the body, each optionally formatted as the grid shows it  # noqa: E501
+            Saves the results of a custom query-set directly to Drive as one file, as `GET {executionId}/drive` does, but specified by a JSON body rather than query parameters.  Each of `queries` (by its name, ignoring case) says how the result of that query is exported: - its `gridState`, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid's `context` and   `table`), formats it as the `formatting` of `PUT api/SqlBackground/{executionId}/download` does (as far as the format supports it),   in the `timezone` and `locale` of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query's `gridState` (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its `features` choose which ways it is shaped, as the `features` of that `formatting` do (its `sortBy` and filters too). - its `sortBy`, `filter` and `sqlFilter` sort and filter its rows as those of `PUT api/SqlBackground/{executionId}/download` do.   The `context`'s `filters` and `sort` are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own `gridState` says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set's external results is a bad request, as is invalid formatting (naming the query).  Given a template (`driveTemplateLocation`), no result is formatted as its Saved Query is, as the template styles the cells itself; and as a formatted excel save may not start from one, giving any query a `gridState` for one is a bad request. Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn't exist, isn't a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn't yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.  # noqa: E501
+            
+            :param execution_id: ExecutionId returned when starting the query-set (required)
+            :type execution_id: str
+            :param save_multi_query_results_to_drive_request: Where (and how) to save the results, and how the result of each query is formatted, sorted and filtered (required)
+            :type save_multi_query_results_to_drive_request: SaveMultiQueryResultsToDriveRequest
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: str
+            """
+            if '_preload_content' in kwargs:
+                message = "Error! Please call the save_formatted_multi_query_results_to_drive_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+                raise ValueError(message)
+
+            response = await self.save_formatted_multi_query_results_to_drive_with_http_info_async(execution_id, save_multi_query_results_to_drive_request, **kwargs)
+            return response.data
+
+    @validate_call
+    async def save_formatted_multi_query_results_to_drive_with_http_info_async(self, execution_id: StrictStr, save_multi_query_results_to_drive_request: SaveMultiQueryResultsToDriveRequest, **kwargs) -> ApiResponse[str]:
+            """[EXPERIMENTAL] SaveFormattedMultiQueryResultsToDrive: Saves the results of a custom query-set directly to Drive as one file, as specified in the body, each optionally formatted as the grid shows it  # noqa: E501
+
+            Saves the results of a custom query-set directly to Drive as one file, as `GET {executionId}/drive` does, but specified by a JSON body rather than query parameters.  Each of `queries` (by its name, ignoring case) says how the result of that query is exported: - its `gridState`, in the structure a custom multi-query saved in Workspaces keeps for each of its queries (the grid's `context` and   `table`), formats it as the `formatting` of `PUT api/SqlBackground/{executionId}/download` does (as far as the format supports it),   in the `timezone` and `locale` of the request.   Not given for a query of a Saved Query, the result is formatted as that Saved Query's `gridState` (as it is now) says, if it is   formatted at all; an empty one exports it as it is. - its `features` choose which ways it is shaped, as the `features` of that `formatting` do (its `sortBy` and filters too). - its `sortBy`, `filter` and `sqlFilter` sort and filter its rows as those of `PUT api/SqlBackground/{executionId}/download` do.   The `context`'s `filters` and `sort` are ignored. A query not given is exported as it is (unless it is of a Saved Query, as above). Several formatted results are each formatted as their own `gridState` says: one worksheet each for excel, one key each for JsonProperByTable, and otherwise one file each within a zip. A query named that is not one of the query-set's external results is a bad request, as is invalid formatting (naming the query).  Given a template (`driveTemplateLocation`), no result is formatted as its Saved Query is, as the template styles the cells itself; and as a formatted excel save may not start from one, giving any query a `gridState` for one is a bad request. Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn't exist, isn't a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn't yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.  # noqa: E501
+
+            :param execution_id: ExecutionId returned when starting the query-set (required)
+            :type execution_id: str
+            :param save_multi_query_results_to_drive_request: Where (and how) to save the results, and how the result of each query is formatted, sorted and filtered (required)
+            :type save_multi_query_results_to_drive_request: SaveMultiQueryResultsToDriveRequest
+            :param _preload_content: if False, the ApiResponse.data will
+                                    be set to none and raw_data will store the
+                                    HTTP response body without reading/decoding.
+                                    Default is True.
+            :type _preload_content: bool, optional
+            :param _return_http_data_only: response data instead of ApiResponse
+                                          object with status code, headers, etc
+            :type _return_http_data_only: bool, optional
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :param _request_auth: set to override the auth_settings for an a single
+                                  request; this effectively ignores the authentication
+                                  in the spec for a single request.
+            :type _request_auth: dict, optional
+            :type _content_type: string, optional: force content-type for the request
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: tuple(str, status_code(int), headers(HTTPHeaderDict))
+            """
+
+            _params = locals()
+
+            _all_params = [
+                'execution_id',
+                'save_multi_query_results_to_drive_request'
+            ]
+            _all_params.extend(
+                [
+                    '_return_http_data_only',
+                    '_preload_content',
+                    '_request_timeout',
+                    '_request_auth',
+                    '_content_type',
+                    '_headers',
+                    'opts'
+                ]
+            )
+
+            # validate the arguments
+            for _key, _val in _params['kwargs'].items():
+                if _key not in _all_params:
+                    raise ApiTypeError(
+                        "Got an unexpected keyword argument '%s'"
+                        " to method save_formatted_multi_query_results_to_drive" % _key
+                    )
+                _params[_key] = _val
+            del _params['kwargs']
+
+            _collection_formats = {}
+
+            # process the path parameters
+            _path_params = {}
+            if _params['execution_id'] is not None:
+                _path_params['executionId'] = _params['execution_id']
+
+
+            # process the query parameters
+            _query_params = []
+            # process the header parameters
+            _header_params = dict(_params.get('_headers', {}))
+            # process the form parameters
+            _form_params = []
+            _files = {}
+            # process the body parameter
+            _body_params = None
+            if _params['save_multi_query_results_to_drive_request'] is not None:
+                _body_params = _params['save_multi_query_results_to_drive_request']
+
+            # set the HTTP header `Accept`
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+            # set the HTTP header `Content-Type`
+            _content_types_list = _params.get('_content_type',
+                self.api_client.select_header_content_type(
+                    ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+            if _content_types_list:
+                    _header_params['Content-Type'] = _content_types_list
+
+            # authentication setting
+            _auth_settings = ['oauth2']  # noqa: E501
+
+            _response_types_map = {
+                '200': "str",
+                '400': "LusidProblemDetails",
+                '403': "LusidProblemDetails",
+            }
+
+            return await self.api_client.call_api_async(
+                '/honeycomb/api/MultiQueryBackground/{executionId}/drive', 'PUT',
+                _path_params,
+                _query_params,
+                _header_params,
+                body=_body_params,
+                post_params=_form_params,
+                files=_files,
+                response_types_map=_response_types_map,
+                auth_settings=_auth_settings,
+                _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+                _preload_content=_params.get('_preload_content', True),
+                _request_timeout=_params.get('_request_timeout'),
+                opts=_params.get('opts'),
+                collection_formats=_collection_formats,
+                _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
     async def save_multi_query_results_to_drive_async(self, execution_id: StrictStr, drive_location_and_file_name: StrictStr, may_overwrite: Optional[bool] = None, format: Optional[str] = None, drive_template_location: Optional[StrictStr] = None, date_time_format: Optional[StrictStr] = None, load_wait_milliseconds: Optional[int] = None, **kwargs) -> str:
             """SaveMultiQueryResultsToDrive: Saves the results of a custom query-set directly to Drive, as one file  # noqa: E501
             Exports the results of all the queries of a custom query-set (other than those which are not external results) as one file. Queries that failed, or were skipped as a query they depend on failed, are left out - though if none succeeded there is nothing to export.  The following error codes are to be anticipated most with standard Problem Detail reports: - 400 BadRequest : no query succeeded, or a placeholder or Drive parameter was incorrect in some way - 401 Unauthorized - 403 Forbidden - 404 Not Found : The requested query-set doesn't exist, isn't a custom one, or the calling user did not run it. - 429 Too Many Requests : Please try your request again soon   1. The query has been executed successfully in the past yet the server-instance receiving this request (e.g. from a load balancer) doesn't yet have this data available.   1. By virtue of the request you have just placed this will have started to load from the persisted cache and will soon be available.   1. It is also the case that the original server-instance to process the original query is likely to already be able to service this request.  # noqa: E501
@@ -1767,7 +2315,7 @@ class MultiQueryExecutionApi:
     @validate_call
     async def start_custom_queries_async(self, custom_multi_query_request: CustomMultiQueryRequest, **kwargs) -> BackgroundMultiQueryResponse:
             """StartCustomQueries: Run a caller-supplied set of Sql queries in the background  # noqa: E501
-             Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most `maxInParallel` at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. `select * from @Holdings`, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the `queries`, `queriesFromWorkspace` may name a custom multi-query saved in the Workspaces API to take them from, e.g. `shared/SomeWorkspace/items/sets/SomeSet`. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. `shared/SomeWorkspace/items/queries/SomeQuery`, which is then run as the one query, named `Result`. Whichever of `maxInParallel`, `timeoutSeconds`, `keepForSeconds` and `queryName` the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an `export`, the results of the (external) queries are saved to Drive as one file once they are done, as by `{executionId}/drive`, before the multi-query is reported as done: the progress's `export.savedTo` is then the Drive path of the file (or `export.error` why it was not saved). By default nothing is saved if any query did not succeed, unless `export.whenSomeFail` is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via `{executionId}/drive` too, as often as wanted. With `queriesFromWorkspace`, whatever the `export` leaves unspecified is taken from the export settings saved with it. Specify `executionFlags` of `ProvideLineage` to have the lineage calculated for each result.  An explicit `executionId` already in use (by a multi-query of the caller's that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its `executionId`, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the `executionId` given is already in use (not a Problem Detail report)   # noqa: E501
+             Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most `maxInParallel` at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. `select * from @Holdings`, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the `queries`, `queriesFromWorkspace` may name a custom multi-query saved in the Workspaces API to take them from, e.g. `shared/SomeWorkspace/items/sets/SomeSet`. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. `shared/SomeWorkspace/items/queries/SomeQuery`, which is then run as the one query, named `Result`. Whichever of `maxInParallel`, `timeoutSeconds`, `keepForSeconds` and `queryName` the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an `export`, the results of the (external) queries are saved to Drive as one file once they are done, as by `{executionId}/drive`, before the multi-query is reported as done: the progress's `export.savedTo` is then the Drive path of the file (or `export.error` why it was not saved). By default nothing is saved if any query did not succeed, unless `export.whenSomeFail` is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via `{executionId}/drive` too, as often as wanted. With `export.includeFormatting`, each result is saved formatted as `PUT {executionId}/drive` formats it (in the export's `timezone` and `locale`), as its query's `gridState` says, else (for a query of a Saved Query) as that Saved Query's `gridState` does when the request is made - though neither sorted nor filtered. Formatting that cannot be read or is invalid is a bad request before anything runs, though without `export.features` a format that was not formatted before they could be chosen is just saved as it is. With `queriesFromWorkspace`, whatever the `export` leaves unspecified is taken from the export settings saved with it, and each query's `gridState` from it. Specify `executionFlags` of `ProvideLineage` to have the lineage calculated for each result.  An explicit `executionId` already in use (by a multi-query of the caller's that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its `executionId`, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the `executionId` given is already in use (not a Problem Detail report)   # noqa: E501
             
             :param custom_multi_query_request: The queries to run (as LuminesceSql or Saved Query references), the scalar parameters for them all, etc. (required)
             :type custom_multi_query_request: CustomMultiQueryRequest
@@ -1788,7 +2336,7 @@ class MultiQueryExecutionApi:
     async def start_custom_queries_with_http_info_async(self, custom_multi_query_request: CustomMultiQueryRequest, **kwargs) -> ApiResponse[BackgroundMultiQueryResponse]:
             """StartCustomQueries: Run a caller-supplied set of Sql queries in the background  # noqa: E501
 
-             Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most `maxInParallel` at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. `select * from @Holdings`, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the `queries`, `queriesFromWorkspace` may name a custom multi-query saved in the Workspaces API to take them from, e.g. `shared/SomeWorkspace/items/sets/SomeSet`. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. `shared/SomeWorkspace/items/queries/SomeQuery`, which is then run as the one query, named `Result`. Whichever of `maxInParallel`, `timeoutSeconds`, `keepForSeconds` and `queryName` the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an `export`, the results of the (external) queries are saved to Drive as one file once they are done, as by `{executionId}/drive`, before the multi-query is reported as done: the progress's `export.savedTo` is then the Drive path of the file (or `export.error` why it was not saved). By default nothing is saved if any query did not succeed, unless `export.whenSomeFail` is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via `{executionId}/drive` too, as often as wanted. With `queriesFromWorkspace`, whatever the `export` leaves unspecified is taken from the export settings saved with it. Specify `executionFlags` of `ProvideLineage` to have the lineage calculated for each result.  An explicit `executionId` already in use (by a multi-query of the caller's that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its `executionId`, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the `executionId` given is already in use (not a Problem Detail report)   # noqa: E501
+             Starts a caller-supplied set of named queries in the background, getting back an immediate response with how to - fetch the data of each (external) query in various formats, view progress information and cancel / clear them, as for any multi-query - download, or save to Drive, the results of all the (external) queries that succeeded as one file  The queries are started in the order given, at most `maxInParallel` at a time (1 by default, null for as many as possible). A query may use the results of an earlier one as a table variable of its name, e.g. `select * from @Holdings`, and is then only started once that has succeeded (and is skipped if it does not).  The scalar parameters are given to every query.  The multi-query as a whole is reported as failed if any of its queries fails or is skipped.  Rather than giving the `queries`, `queriesFromWorkspace` may name a custom multi-query saved in the Workspaces API to take them from, e.g. `shared/SomeWorkspace/items/sets/SomeSet`. It is read when the request is made, so it runs as it is saved at that time. It may instead name a Saved Query, e.g. `shared/SomeWorkspace/items/queries/SomeQuery`, which is then run as the one query, named `Result`. Whichever of `maxInParallel`, `timeoutSeconds`, `keepForSeconds` and `queryName` the request does not give are taken from it, as are the scalar parameter values saved with it for any the request does not give.  Given an `export`, the results of the (external) queries are saved to Drive as one file once they are done, as by `{executionId}/drive`, before the multi-query is reported as done: the progress's `export.savedTo` is then the Drive path of the file (or `export.error` why it was not saved). By default nothing is saved if any query did not succeed, unless `export.whenSomeFail` is set (the multi-query is reported as failed either way), and the multi-query is reported as failed if the file could not be saved. Its results may still be saved via `{executionId}/drive` too, as often as wanted. With `export.includeFormatting`, each result is saved formatted as `PUT {executionId}/drive` formats it (in the export's `timezone` and `locale`), as its query's `gridState` says, else (for a query of a Saved Query) as that Saved Query's `gridState` does when the request is made - though neither sorted nor filtered. Formatting that cannot be read or is invalid is a bad request before anything runs, though without `export.features` a format that was not formatted before they could be chosen is just saved as it is. With `queriesFromWorkspace`, whatever the `export` leaves unspecified is taken from the export settings saved with it, and each query's `gridState` from it. Specify `executionFlags` of `ProvideLineage` to have the lineage calculated for each result.  An explicit `executionId` already in use (by a multi-query of the caller's that is running, or whose results are still kept) is a conflict, rather than it being started again: so a caller may rejoin one it started by its `executionId`, e.g. after it was itself restarted.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden - 409 Conflict - the `executionId` given is already in use (not a Problem Detail report)   # noqa: E501
 
             :param custom_multi_query_request: The queries to run (as LuminesceSql or Saved Query references), the scalar parameters for them all, etc. (required)
             :type custom_multi_query_request: CustomMultiQueryRequest

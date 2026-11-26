@@ -23,6 +23,7 @@ from uuid import UUID
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.lusid.models.change_item import ChangeItem
 from finbourne.sdk.services.lusid.models.link import Link
+from finbourne.sdk.services.lusid.models.resource_id import ResourceId
 
 
 class ChangeHistory(BaseModel):
@@ -34,8 +35,9 @@ class ChangeHistory(BaseModel):
     request_id:  StrictStr = Field(...,alias="requestId", description="The unique identifier of the request that the changes were part of.") 
     action:  StrictStr = Field(...,alias="action", description="The action performed on the transaction. Available values: Create, Update, Delete.") 
     changes: List[ChangeItem] = Field(description="The collection of changes that were made.")
+    source_portfolio_id: Optional[ResourceId] = Field(default=None, alias="sourcePortfolioId")
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["userId", "modifiedAsAt", "requestId", "action", "changes", "links"]
+    __properties: ClassVar[List[str]] = ["userId", "modifiedAsAt", "requestId", "action", "changes", "sourcePortfolioId", "links"]
 
     @field_validator('action')
     def action_validate_enum(cls, value):
@@ -95,6 +97,9 @@ class ChangeHistory(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['changes'] = _items
+        # override the default output from pydantic by calling `to_dict()` of source_portfolio_id
+        if self.source_portfolio_id:
+            _dict['sourcePortfolioId'] = self.source_portfolio_id.to_dict(by_alias=by_alias)
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -124,6 +129,7 @@ class ChangeHistory(BaseModel):
             "request_id": obj.get("requestId"),
             "action": obj.get("action"),
             "changes": [ChangeItem.from_dict(_item) for _item in _v] if (_v := obj.get("changes")) is not None else None,
+            "source_portfolio_id": ResourceId.from_dict(_v) if (_v := obj.get("sourcePortfolioId")) is not None else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })
         return _obj

@@ -21,18 +21,20 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.horizon.models.replay_transaction_outcome import ReplayTransactionOutcome
 
 
 class ReplayTransactionsResponse(BaseModel):
     """
-    Response from a replay transactions operation. For DryRun, Finbourne.Horizon.Integrations.Web.Dto.Integrations.TradePublicationFramework.Response.ReplayTransactionsResponse.PayloadOutput carries the preview payload in the instance's configured output format (CSV or XML); for Committed it is empty.  # noqa: E501
+    Response from a replay transactions operation. For DryRun, `PayloadOutput` carries the preview payload in the instance's configured output format (CSV or XML) and `Outcomes` holds one entry per requested item; for Committed both are empty.  # noqa: E501
     """
     batch_reference_id:  StrictStr = Field(...,alias="batchReferenceId") 
     mode:  StrictStr = Field(...,alias="mode") 
     transaction_count: StrictInt = Field(alias="transactionCount")
     payload_output:  StrictStr = Field(...,alias="payloadOutput") 
     message:  StrictStr = Field(...,alias="message") 
-    __properties: ClassVar[List[str]] = ["batchReferenceId", "mode", "transactionCount", "payloadOutput", "message"]
+    outcomes: Optional[List[ReplayTransactionOutcome]] = None
+    __properties: ClassVar[List[str]] = ["batchReferenceId", "mode", "transactionCount", "payloadOutput", "message", "outcomes"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -68,6 +70,18 @@ class ReplayTransactionsResponse(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of each item in outcomes (list)
+        _items = []
+        if self.outcomes:
+            for _item in self.outcomes:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['outcomes'] = _items
+        # set to None if outcomes (nullable) is None
+        # and model_fields_set contains the field
+        if self.outcomes is None and "outcomes" in self.model_fields_set:
+            _dict['outcomes'] = None
+
         return _dict
 
     @classmethod
@@ -84,7 +98,8 @@ class ReplayTransactionsResponse(BaseModel):
             "mode": obj.get("mode"),
             "transaction_count": obj.get("transactionCount"),
             "payload_output": obj.get("payloadOutput"),
-            "message": obj.get("message")
+            "message": obj.get("message"),
+            "outcomes": [ReplayTransactionOutcome.from_dict(_item) for _item in _v] if (_v := obj.get("outcomes")) is not None else None
         })
         return _obj
 

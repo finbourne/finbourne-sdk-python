@@ -29,7 +29,7 @@ class SweepBlocksResponse(BaseModel):
     """
     SweepBlocksResponse
     """
-    values: Optional[Dict[str, ResourceId]] = Field(default=None, description="The identifiers of blocks which have been successfully swept, indexed by ephemeral request-lived id.")
+    values: Optional[List[ResourceId]] = Field(default=None, description="The identifiers of blocks which have been successfully swept.")
     failed: Optional[Dict[str, ErrorDetail]] = Field(default=None, description="The identifiers of blocks that could not be swept, along with a reason for their failure.")
     __properties: ClassVar[List[str]] = ["values", "failed"]
 
@@ -67,13 +67,13 @@ class SweepBlocksResponse(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
-        # override the default output from pydantic by calling `to_dict()` of each value in values (dict)
-        _field_dict = {}
+        # override the default output from pydantic by calling `to_dict()` of each item in values (list)
+        _items = []
         if self.values:
-            for _key in self.values:
-                if self.values[_key]:
-                    _field_dict[_key] = self.values[_key].to_dict(by_alias=by_alias)
-            _dict['values'] = _field_dict
+            for _item in self.values:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['values'] = _items
         # override the default output from pydantic by calling `to_dict()` of each value in failed (dict)
         _field_dict = {}
         if self.failed:
@@ -103,12 +103,7 @@ class SweepBlocksResponse(BaseModel):
             return SweepBlocksResponse.model_validate(obj)
 
         _obj = SweepBlocksResponse.model_validate({
-            "values": dict(
-                (_k, ResourceId.from_dict(_v))
-                for _k, _v in _val.items()
-            )
-            if (_val := obj.get("values")) is not None
-            else None,
+            "values": [ResourceId.from_dict(_item) for _item in _v] if (_v := obj.get("values")) is not None else None,
             "failed": dict(
                 (_k, ErrorDetail.from_dict(_v))
                 for _k, _v in _val.items()

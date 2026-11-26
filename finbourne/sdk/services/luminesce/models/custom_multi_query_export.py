@@ -34,7 +34,11 @@ class CustomMultiQueryExport(BaseModel):
     drive_template_location:  Optional[StrictStr] = Field(default=None,alias="driveTemplateLocation", description="Drive path and full file name including extension of a template to export with.  Only Excel and Pdf exports support templates.") 
     date_time_format:  Optional[StrictStr] = Field(default=None,alias="dateTimeFormat", description="Format to apply for DateTime data, leaving blank gives the Luminesce Exporter default, currently `yyyy-MM-dd HH:mm:ss.fff`") 
     when_some_fail: Optional[StrictBool] = Field(default=None, description="Should the results of the queries that succeeded still be saved when others did not?  False by default, meaning nothing is saved then. Either way the multi-query as a whole is reported as failed.", alias="whenSomeFail")
-    __properties: ClassVar[List[str]] = ["driveLocationAndFileName", "format", "mayOverwrite", "driveTemplateLocation", "dateTimeFormat", "whenSomeFail"]
+    include_formatting: Optional[StrictBool] = Field(default=None, description="Should the result of each query be formatted as the grid shows it?  False by default. Each is then formatted as its query's `gridState` says, else (for a query of a Saved Query) as that Saved Query's does, as `PUT {executionId}/drive` formats them - but neither sorted nor filtered. Without `features`, ignored for a format that was not formatted before they could be chosen (all but csv, pipe, json (`JsonProper` or `JsonProperByTable`), xml and excel), when the results are saved as they are.", alias="includeFormatting")
+    features:  Optional[StrictStr] = Field(default=None,alias="features", description="Any combination of `none`, `sort`, `filter`, `links`, `textAndNumeric`, `fullColumnAggregations`, `grouping`, `columnProperties`, `colors`, separated by commas (e.g. `sort, filter`).") 
+    timezone:  Optional[StrictStr] = Field(default=None,alias="timezone", description="The IANA timezone the `dateTime` columns of every formatted result are shown in, e.g. `Europe/London`: UTC if not given. Only used when `includeFormatting`.") 
+    locale:  Optional[StrictStr] = Field(default=None,alias="locale", description="The BCP-47 locale the numbers of every formatted result are shown in (their decimal and thousands separators), and the `L` date format is of, e.g. `en-GB`: invariant if not given.  Only used when `includeFormatting`.") 
+    __properties: ClassVar[List[str]] = ["driveLocationAndFileName", "format", "mayOverwrite", "driveTemplateLocation", "dateTimeFormat", "whenSomeFail", "includeFormatting", "features", "timezone", "locale"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -95,6 +99,21 @@ class CustomMultiQueryExport(BaseModel):
         if self.when_some_fail is None and "when_some_fail" in self.model_fields_set:
             _dict['whenSomeFail'] = None
 
+        # set to None if include_formatting (nullable) is None
+        # and model_fields_set contains the field
+        if self.include_formatting is None and "include_formatting" in self.model_fields_set:
+            _dict['includeFormatting'] = None
+
+        # set to None if timezone (nullable) is None
+        # and model_fields_set contains the field
+        if self.timezone is None and "timezone" in self.model_fields_set:
+            _dict['timezone'] = None
+
+        # set to None if locale (nullable) is None
+        # and model_fields_set contains the field
+        if self.locale is None and "locale" in self.model_fields_set:
+            _dict['locale'] = None
+
         return _dict
 
     @classmethod
@@ -112,7 +131,11 @@ class CustomMultiQueryExport(BaseModel):
             "may_overwrite": obj.get("mayOverwrite"),
             "drive_template_location": obj.get("driveTemplateLocation"),
             "date_time_format": obj.get("dateTimeFormat"),
-            "when_some_fail": obj.get("whenSomeFail")
+            "when_some_fail": obj.get("whenSomeFail"),
+            "include_formatting": obj.get("includeFormatting"),
+            "features": obj.get("features"),
+            "timezone": obj.get("timezone"),
+            "locale": obj.get("locale")
         })
         return _obj
 

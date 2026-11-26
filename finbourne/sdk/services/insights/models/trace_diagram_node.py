@@ -31,7 +31,7 @@ class TraceDiagramNode(BaseModel):
     display_name:  Optional[StrictStr] = Field(default=None,alias="displayName", description="Display name of the node.") 
     level: Optional[StrictInt] = Field(default=None, description="Depth level of the node within the diagram.")
     parent:  Optional[StrictStr] = Field(default=None,alias="parent", description="Identifier of the node's parent. This is null for the root node.") 
-    type:  Optional[StrictStr] = Field(default=None,alias="type", description="Type classification of the node.") 
+    type:  Optional[StrictStr] = Field(default=None,alias="type", description="Type classification of the node: `UserInput`, `Agent`, `Tool`, `AgentTransition`, or `IncompleteAgentTransition` (a handoff to another agent whose completion was not recorded).") 
     agent_scope:  Optional[StrictStr] = Field(default=None,alias="agentScope", description="The scope of the agent.") 
     agent_version: Optional[StrictInt] = Field(default=None, description="The version of the agent.", alias="agentVersion")
     __properties: ClassVar[List[str]] = ["id", "displayName", "level", "parent", "type", "agentScope", "agentVersion"]

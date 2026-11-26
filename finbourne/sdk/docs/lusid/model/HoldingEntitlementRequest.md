@@ -1,0 +1,60 @@
+# HoldingEntitlementRequest
+
+The request to create or update a holding entitlement.
+## Properties
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| **holding_entitlement_id** | **str** | Required | The unique identifier of the entitlement within the portfolio |
+| **holding_id** | **int** | Required | The id of the holding the entitlement is for, as the holdings endpoints report it |
+| **instrument_scope** | **str** | Required | The scope of the holding&#39;s instrument |
+| **instrument_id** | **str** | Required | The LUSID instrument identifier of the holding&#39;s instrument |
+| **ex_date** | **datetime** | Required | The date the entitlement is booked at. Must be in UTC |
+| **payment_date** | **datetime** | Required | The date the entitlement&#39;s transactions settle. Must be in UTC and not before the ex date |
+| **announcement_date** | **datetime** | Optional | The date the corporate action was announced. Optional; must be in UTC and not after the ex date |
+| **record_date** | **datetime** | Optional | The date on which holders are recorded as entitled. Optional; must be in UTC and not after the payment date |
+| **description** | **str** | Optional | A description of the entitlement |
+| **parent_units_retained** | **float** | Optional | The units of the parent holding that the holder keeps. The remainder of the holding leaves the parent. Cannot be given with ParentUnitsDelivered |
+| **parent_units_delivered** | **float** | Optional | The units of the parent holding that leave it. The alternative to ParentUnitsRetained. Where neither is given, no units leave the parent |
+| **parent_cost_adjustment** | **float** | Optional | A signed adjustment to the parent holding&#39;s cost, apportioned across its tax lots. Used where cost moves with no child position and no cash |
+| **parent_lot_selection** | **str** | Optional | How the parent&#39;s units leave its tax lots when they are realised. ProRata takes units from every lot in proportion to its units. PortfolioSalesRule takes them by the portfolio&#39;s accounting method. A departure at book value is always pro rata. The default is ProRata. Available values: ProRata, PortfolioSalesRule. |
+| **child_lot_treatment** | **str** | Optional | The tax lots of a position that carries the parent&#39;s cost, from a CarryCost or ReceiveAndSell leg. RetainLots gives one lot for each parent lot, with that lot&#39;s purchase date. NewLot gives one lot with the ex date as its purchase date. The default is RetainLots. A ParentLotSelection of PortfolioSalesRule requires NewLot. Available values: RetainLots, NewLot. |
+| **capital_adjustment_spread** | **str** | Optional | How a return of capital and income reclassified as capital are spread across the parent&#39;s tax lots. ByCost spreads by each lot&#39;s cost, and ByUnits by each lot&#39;s units. The default is ByCost. Available values: ByCost, ByUnits. |
+| **transaction_properties** | [Dict[str, PerpetualProperty]](PerpetualProperty.md) | Optional | The transaction properties to set on every transaction the entitlement books, at most 100. Each must be in the Transaction domain. A value given here replaces the value the transaction template gives for the same property, and a leg&#39;s value replaces it on the transactions of that leg. A property that is a sub-holding key of the portfolio cannot be given |
+| **legs** | [List[EntitlementLegRequest]](EntitlementLegRequest.md) | Optional | The child positions and cash movements the corporate action produces for this holding, at most 100. May be empty where the entitlement only adjusts the parent&#39;s cost |
+
+
+## Usage
+
+### Creating from keyword arguments
+
+```python
+from finbourne.sdk.services.lusid.models.HoldingEntitlementRequest import HoldingEntitlementRequest
+
+instance = HoldingEntitlementRequest(
+    holding_entitlement_id="...",  # required — The unique identifier of the entitlement within the portfolio
+    holding_id=0,  # required — The id of the holding the entitlement is for, as the holdings endpoints report it
+    instrument_scope="...",  # required — The scope of the holding&#39;s instrument
+    instrument_id="...",  # required — The LUSID instrument identifier of the holding&#39;s instrument
+    ex_date=datetime.now(),  # required — The date the entitlement is booked at. Must be in UTC
+    payment_date=datetime.now(),  # required — The date the entitlement&#39;s transactions settle. Must be in UTC and not before the ex date
+    announcement_date=datetime.now(),  # optional — The date the corporate action was announced. Optional; must be in UTC and not after the ex date
+    record_date=datetime.now(),  # optional — The date on which holders are recorded as entitled. Optional; must be in UTC and not after the payment date
+    description="...",  # optional — A description of the entitlement
+    parent_units_retained=0.0,  # optional — The units of the parent holding that the holder keeps. The remainder of the holding leaves the parent. Cannot be given with ParentUnitsDelivered
+    parent_units_delivered=0.0,  # optional — The units of the parent holding that leave it. The alternative to ParentUnitsRetained. Where neither is given, no units leave the parent
+    parent_cost_adjustment=0.0,  # optional — A signed adjustment to the parent holding&#39;s cost, apportioned across its tax lots. Used where cost moves with no child position and no cash
+    parent_lot_selection="...",  # optional — How the parent&#39;s units leave its tax lots when they are realised. ProRata takes units from every lot in proportion to its units. PortfolioSalesRule takes them by the portfolio&#39;s accounting method. A departure at book value is always pro rata. The default is ProRata. Available values: ProRata, PortfolioSalesRule.
+    child_lot_treatment="...",  # optional — The tax lots of a position that carries the parent&#39;s cost, from a CarryCost or ReceiveAndSell leg. RetainLots gives one lot for each parent lot, with that lot&#39;s purchase date. NewLot gives one lot with the ex date as its purchase date. The default is RetainLots. A ParentLotSelection of PortfolioSalesRule requires NewLot. Available values: RetainLots, NewLot.
+    capital_adjustment_spread="...",  # optional — How a return of capital and income reclassified as capital are spread across the parent&#39;s tax lots. ByCost spreads by each lot&#39;s cost, and ByUnits by each lot&#39;s units. The default is ByCost. Available values: ByCost, ByUnits.
+    transaction_properties=PerpetualProperty(...),  # optional — The transaction properties to set on every transaction the entitlement books, at most 100. Each must be in the Transaction domain. A value given here replaces the value the transaction template gives for the same property, and a leg&#39;s value replaces it on the transactions of that leg. A property that is a sub-holding key of the portfolio cannot be given
+    legs=[]  # optional — The child positions and cash movements the corporate action produces for this holding, at most 100. May be empty where the entitlement only adjusts the parent&#39;s cost
+)
+```
+
+- [PerpetualProperty](PerpetualProperty.md) — used in `transaction_properties`
+- [EntitlementLegRequest](EntitlementLegRequest.md) — used in `legs`
+
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)
+

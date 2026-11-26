@@ -2792,9 +2792,9 @@ class ComplianceApi:
 
     @validate_call
     def run_compliance_v3(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ComplianceRunV3Response:
-        """[EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against a portfolio group.  # noqa: E501
+        """[EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.  # noqa: E501
 
-        Use this endpoint to run one or more V3 compliance rules against a portfolio group, valuing holdings  with the supplied recipe, and return each rule's result.  # noqa: E501
+        Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule's result.  # noqa: E501
         :param run_compliance_v3_request:
         :type run_compliance_v3_request: RunComplianceV3Request
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
@@ -2812,9 +2812,9 @@ class ComplianceApi:
 
     @validate_call
     def run_compliance_v3_with_http_info(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ApiResponse[ComplianceRunV3Response]:
-        """[EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against a portfolio group.  # noqa: E501
+        """[EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.  # noqa: E501
 
-        Use this endpoint to run one or more V3 compliance rules against a portfolio group, valuing holdings  with the supplied recipe, and return each rule's result.  # noqa: E501
+        Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule's result.  # noqa: E501
         :param run_compliance_v3_request:
         :type run_compliance_v3_request: RunComplianceV3Request
         :param _preload_content: if False, the ApiResponse.data will
@@ -2919,9 +2919,9 @@ class ComplianceApi:
 
     @validate_call
     def run_compliance_v3_pre_trade(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ComplianceRunV3Response:
-        """[EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against a portfolio group.  # noqa: E501
+        """[EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.  # noqa: E501
 
-        Use this endpoint to run one or more V3 compliance rules against a portfolio group including its live  order flow (pre-trade), valuing holdings with the supplied recipe, and return each rule's result.  # noqa: E501
+        Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio's live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule's result.  # noqa: E501
         :param run_compliance_v3_request:
         :type run_compliance_v3_request: RunComplianceV3Request
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
@@ -2939,9 +2939,9 @@ class ComplianceApi:
 
     @validate_call
     def run_compliance_v3_pre_trade_with_http_info(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ApiResponse[ComplianceRunV3Response]:
-        """[EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against a portfolio group.  # noqa: E501
+        """[EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.  # noqa: E501
 
-        Use this endpoint to run one or more V3 compliance rules against a portfolio group including its live  order flow (pre-trade), valuing holdings with the supplied recipe, and return each rule's result.  # noqa: E501
+        Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio's live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule's result.  # noqa: E501
         :param run_compliance_v3_request:
         :type run_compliance_v3_request: RunComplianceV3Request
         :param _preload_content: if False, the ApiResponse.data will
@@ -6438,8 +6438,8 @@ class ComplianceApi:
 
     @validate_call
     async def run_compliance_v3_async(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ComplianceRunV3Response:
-            """[EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against a portfolio group.  # noqa: E501
-            Use this endpoint to run one or more V3 compliance rules against a portfolio group, valuing holdings  with the supplied recipe, and return each rule's result.  # noqa: E501
+            """[EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.  # noqa: E501
+            Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule's result.  # noqa: E501
             
             :param run_compliance_v3_request:
             :type run_compliance_v3_request: RunComplianceV3Request
@@ -6458,9 +6458,9 @@ class ComplianceApi:
 
     @validate_call
     async def run_compliance_v3_with_http_info_async(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ApiResponse[ComplianceRunV3Response]:
-            """[EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against a portfolio group.  # noqa: E501
+            """[EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.  # noqa: E501
 
-            Use this endpoint to run one or more V3 compliance rules against a portfolio group, valuing holdings  with the supplied recipe, and return each rule's result.  # noqa: E501
+            Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule's result.  # noqa: E501
 
             :param run_compliance_v3_request:
             :type run_compliance_v3_request: RunComplianceV3Request
@@ -6566,8 +6566,8 @@ class ComplianceApi:
 
     @validate_call
     async def run_compliance_v3_pre_trade_async(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ComplianceRunV3Response:
-            """[EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against a portfolio group.  # noqa: E501
-            Use this endpoint to run one or more V3 compliance rules against a portfolio group including its live  order flow (pre-trade), valuing holdings with the supplied recipe, and return each rule's result.  # noqa: E501
+            """[EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.  # noqa: E501
+            Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio's live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule's result.  # noqa: E501
             
             :param run_compliance_v3_request:
             :type run_compliance_v3_request: RunComplianceV3Request
@@ -6586,9 +6586,9 @@ class ComplianceApi:
 
     @validate_call
     async def run_compliance_v3_pre_trade_with_http_info_async(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ApiResponse[ComplianceRunV3Response]:
-            """[EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against a portfolio group.  # noqa: E501
+            """[EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.  # noqa: E501
 
-            Use this endpoint to run one or more V3 compliance rules against a portfolio group including its live  order flow (pre-trade), valuing holdings with the supplied recipe, and return each rule's result.  # noqa: E501
+            Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio's live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule's result.  # noqa: E501
 
             :param run_compliance_v3_request:
             :type run_compliance_v3_request: RunComplianceV3Request

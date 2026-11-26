@@ -32,6 +32,7 @@ class PortfolioType(str, Enum):  # type: ignore[misc]
     REFERENCE = 'Reference'
     DERIVEDTRANSACTION = 'DerivedTransaction'
     SIMPLEPOSITION = 'SimplePosition'
+    COMPOSITE = 'Composite'
 
     @classmethod
     def from_json(cls, json_str: str) -> PortfolioType:

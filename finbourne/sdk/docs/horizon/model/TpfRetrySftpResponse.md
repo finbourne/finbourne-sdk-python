@@ -1,14 +1,14 @@
 # TpfRetrySftpResponse
 
-Response from retrying SFTP file delivery
+Response from resending a file
 ## Properties
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **success** | **bool** | Required | Whether the retry was successful |
+| **success** | **bool** | Required | Whether the resend was accepted |
 | **message** | **str** | Required | Status message describing the result |
-| **new_file_delivery_uuid** | **UUID** | Optional | UUID of the new file delivery record created for this retry (if successful) |
-| **retried_at** | **datetime** | Optional | Timestamp when the retry was executed |
+| **new_file_delivery_uuid** | **UUID** | Optional | UUID of the new file delivery record created for this resend (if accepted) |
+| **retried_at** | **datetime** | Optional | Timestamp when the resend was requested |
 | **resend_run_id** | **UUID** | Optional | The run queued to resend the file; it appears in run history as a further attempt of the original run |
 | **original_file** | [TpfFileDeliveryInfo](TpfFileDeliveryInfo.md) | Optional | *No description available.* |
 | **duplicate_file** | [TpfFileDeliveryInfo](TpfFileDeliveryInfo.md) | Optional | *No description available.* |
@@ -22,10 +22,10 @@ Response from retrying SFTP file delivery
 from finbourne.sdk.services.horizon.models.TpfRetrySftpResponse import TpfRetrySftpResponse
 
 instance = TpfRetrySftpResponse(
-    success=True,  # required — Whether the retry was successful
+    success=True,  # required — Whether the resend was accepted
     message="...",  # required — Status message describing the result
-    new_file_delivery_uuid="...",  # optional — UUID of the new file delivery record created for this retry (if successful)
-    retried_at=datetime.now(),  # optional — Timestamp when the retry was executed
+    new_file_delivery_uuid="...",  # optional — UUID of the new file delivery record created for this resend (if accepted)
+    retried_at=datetime.now(),  # optional — Timestamp when the resend was requested
     resend_run_id="...",  # optional — The run queued to resend the file; it appears in run history as a further attempt of the original run
     original_file=TpfFileDeliveryInfo(...),  # optional
     duplicate_file=TpfFileDeliveryInfo(...)  # optional

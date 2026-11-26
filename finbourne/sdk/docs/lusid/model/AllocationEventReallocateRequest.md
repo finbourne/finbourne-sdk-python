@@ -6,7 +6,7 @@ The request used to recompute an unbooked Allocation Event: why, and with which 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **reason** | **str** | Required | Why the event is being recomputed. |
-| **basis_values** | [List[AllocationMapBasisValue]](AllocationMapBasisValue.md) | Optional | Optional replacement basis values per investor record. |
+| **basis_values** | [List[AllocationMapBasisValue]](AllocationMapBasisValue.md) | Optional | Optional replacement basis values per investor record. As on the event, for a register-backed basis they override the register value of the investor records they name rather than defining who takes part. |
 
 
 ## Usage
@@ -18,7 +18,7 @@ from finbourne.sdk.services.lusid.models.AllocationEventReallocateRequest import
 
 instance = AllocationEventReallocateRequest(
     reason="...",  # required — Why the event is being recomputed.
-    basis_values=[]  # optional — Optional replacement basis values per investor record.
+    basis_values=[]  # optional — Optional replacement basis values per investor record. As on the event, for a register-backed basis they override the register value of the investor records they name rather than defining who takes part.
 )
 ```
 

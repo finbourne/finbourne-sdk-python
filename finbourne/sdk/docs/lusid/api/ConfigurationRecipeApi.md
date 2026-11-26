@@ -355,7 +355,7 @@ Name | Type | Description  | Notes
 ---
 
 # **list_derived_recipes**
-> ResourceListOfGetRecipeResponse listDerivedRecipes = list_derived_recipes(as_at=as_at, filter=filter)
+> ResourceListOfGetRecipeResponse listDerivedRecipes = list_derived_recipes(as_at=as_at, filter=filter, sort_by=sort_by)
 
 ListDerivedRecipes: List the complete set of all Configuration Recipes, both from the configuration recipe store and also from expanded recipe composers.
 
@@ -367,7 +367,8 @@ This endpoints returns a union of the output of ListConfigurationRecipes and the
 api_instance = api_client_factory.build(ConfigurationRecipeApi)
 as_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
 filter = 'filter_example' # str (optional)
-api_response = api_instance.list_derived_recipes(as_at=as_at, filter=filter)
+sort_by = ['sort_by_example'] # List[str] (optional)
+api_response = api_instance.list_derived_recipes(as_at=as_at, filter=filter, sort_by=sort_by)
 pprint(api_response)
 ```
 
@@ -376,7 +377,8 @@ pprint(api_response)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **as_at** | **datetime**| The asAt datetime at which to list the Configuration Recipes. Defaults to latest if not specified. | [optional] 
- **filter** | **str**| Expression to filter the result set, note this functionality is not yet enabled for this endpoint. | [optional] 
+ **filter** | **str**| Expression to filter the result set. Read more about filtering results from LUSID here:              https://support.lusid.com/filtering-results-from-lusid. | [optional] 
+ **sort_by** | [**List[str]**](../model/str.md)| A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. | [optional] 
 
 ### Return type
 

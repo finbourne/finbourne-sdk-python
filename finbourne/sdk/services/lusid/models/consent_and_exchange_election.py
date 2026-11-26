@@ -32,7 +32,9 @@ class ConsentAndExchangeElection(BaseModel):
     is_default: Optional[StrictBool] = Field(default=None, description="Is this election automatically applied in the absence of an election having been made.  May only be true for one election if multiple are provided.", alias="isDefault")
     is_chosen: Optional[StrictBool] = Field(default=None, description="Is this the election that has been explicitly chosen from multiple options.", alias="isChosen")
     units_ratio: UnitsRatio = Field(alias="unitsRatio")
-    __properties: ClassVar[List[str]] = ["electionKey", "isDefault", "isChosen", "unitsRatio"]
+    consent_fee_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Optional. The consent fee paid to holders who consent, on top of the exchange consideration. Quoted per 1,000 of face for bonds, using the current notional at the effective date of the event, and per unit for other instruments. Must be greater than 0. Required together with ConsentFeeCurrency, and only supported on an ExchangeOfferEvent.", alias="consentFeePrice")
+    consent_fee_currency:  Optional[StrictStr] = Field(default=None,alias="consentFeeCurrency", description="Optional. Currency of the consent fee. Required if a consent fee price is provided, and only supported on an ExchangeOfferEvent.") 
+    __properties: ClassVar[List[str]] = ["electionKey", "isDefault", "isChosen", "unitsRatio", "consentFeePrice", "consentFeeCurrency"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -71,6 +73,16 @@ class ConsentAndExchangeElection(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of units_ratio
         if self.units_ratio:
             _dict['unitsRatio'] = self.units_ratio.to_dict(by_alias=by_alias)
+        # set to None if consent_fee_price (nullable) is None
+        # and model_fields_set contains the field
+        if self.consent_fee_price is None and "consent_fee_price" in self.model_fields_set:
+            _dict['consentFeePrice'] = None
+
+        # set to None if consent_fee_currency (nullable) is None
+        # and model_fields_set contains the field
+        if self.consent_fee_currency is None and "consent_fee_currency" in self.model_fields_set:
+            _dict['consentFeeCurrency'] = None
+
         return _dict
 
     @classmethod
@@ -86,7 +98,9 @@ class ConsentAndExchangeElection(BaseModel):
             "election_key": obj.get("electionKey"),
             "is_default": obj.get("isDefault"),
             "is_chosen": obj.get("isChosen"),
-            "units_ratio": UnitsRatio.from_dict(_v) if (_v := obj.get("unitsRatio")) is not None else None
+            "units_ratio": UnitsRatio.from_dict(_v) if (_v := obj.get("unitsRatio")) is not None else None,
+            "consent_fee_price": obj.get("consentFeePrice"),
+            "consent_fee_currency": obj.get("consentFeeCurrency")
         })
         return _obj
 

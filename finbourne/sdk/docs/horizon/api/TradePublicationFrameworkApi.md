@@ -14,7 +14,7 @@ Method | HTTP request | Description
 [**list_run_files**](TradePublicationFrameworkApi.md#list_run_files) | **GET** /horizon/api/trade-publication-framework/instances/{instanceId}/runs/{runId}/files | [EXPERIMENTAL] ListRunFiles: List the file deliveries of a run, one row per file and destination. Each row&#39;s destinations list holds exactly one element; key rows on fileUuid.
 [**list_run_transactions**](TradePublicationFrameworkApi.md#list_run_transactions) | **GET** /horizon/api/trade-publication-framework/instances/{instanceId}/runs/{runId}/transactions | [EXPERIMENTAL] ListRunTransactions: List Transactions in a run.
 [**replay_transactions**](TradePublicationFrameworkApi.md#replay_transactions) | **POST** /horizon/api/trade-publication-framework/instances/{instanceId}/replay | [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance
-[**resolve_failed_delivery**](TradePublicationFrameworkApi.md#resolve_failed_delivery) | **PUT** /horizon/api/trade-publication-framework/instances/{instanceId}/failed/{batchReferenceId}/resolve | [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry
+[**resolve_failed_delivery**](TradePublicationFrameworkApi.md#resolve_failed_delivery) | **PUT** /horizon/api/trade-publication-framework/instances/{instanceId}/failed/{batchReferenceId}/resolve | [EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending
 [**retry_tpf_sftp_delivery**](TradePublicationFrameworkApi.md#retry_tpf_sftp_delivery) | **POST** /horizon/api/trade-publication-framework/instances/{instanceId}/files/{fileUuid}/retry-sftp | [EXPERIMENTAL] RetryTpfSftpDelivery: Resend a TPF file to the destination it was delivered to or failed to reach (SFTP or Drive)
 
 
@@ -66,7 +66,7 @@ pprint(api_response)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **instance_id** | **str**| Integration instance ID. | [required] 
- **run_id** | **str**| Run ID within the instance, or any retry attempt of it. | [required] 
+ **run_id** | **str**| Run ID within the instance, or any later attempt of it. | [required] 
  **file_uuid** | **str**| File delivery UUID, as returned by the run-files listing. | [required] 
 
 ### Return type
@@ -184,7 +184,7 @@ Name | Type | Description  | Notes
 ---
 
 # **get_transaction_payload**
-> PagedResourceListOfTransactionPayload getTransactionPayload = get_transaction_payload(instance_id, run_id, transaction_id=transaction_id, page=page, page_size=page_size, filter=filter, sort_by=sort_by)
+> PagedResourceListOfTransactionPayload getTransactionPayload = get_transaction_payload(instance_id, run_id, transaction_id=transaction_id, page=page, page_size=page_size, filter=filter, sort_by=sort_by, portfolio_scope=portfolio_scope, portfolio_code=portfolio_code)
 
 [EXPERIMENTAL] GetTransactionPayload: Transaction payloads for a run, with pagination support. When transactionId is supplied the single matching payload is returned; otherwise all payloads for the instance/run are returned.
 
@@ -199,7 +199,9 @@ page = '' # str (optional)
 page_size = 100 # int (optional)
 filter = 'filter_example' # str (optional)
 sort_by = ['sort_by_example'] # List[str] (optional)
-api_response = api_instance.get_transaction_payload(instance_id, run_id, transaction_id=transaction_id, page=page, page_size=page_size, filter=filter, sort_by=sort_by)
+portfolio_scope = 'portfolio_scope_example' # str (optional)
+portfolio_code = 'portfolio_code_example' # str (optional)
+api_response = api_instance.get_transaction_payload(instance_id, run_id, transaction_id=transaction_id, page=page, page_size=page_size, filter=filter, sort_by=sort_by, portfolio_scope=portfolio_scope, portfolio_code=portfolio_code)
 pprint(api_response)
 ```
 
@@ -214,6 +216,8 @@ Name | Type | Description  | Notes
  **page_size** | **int**| Number of results per page. | [optional] [default to 100]
  **filter** | **str**| A Finbourne filter on: transactionId, publicationStatus (Sent, Failed) and the instance&#39;s own output columns, e.g. SIDE eq &#39;B&#39;. Values are compared as text, range operators included, so QTY gt &#39;50&#39; is a text comparison, and null is not accepted. Only output columns named with letters, digits and underscores can be filtered on; the rest can still be sorted. An unknown field is rejected with the fields the run accepts. | [optional] 
  **sort_by** | [**List[str]**](../model/str.md)| Up to two filterable fields, each suffixed \&quot; ASC\&quot; or \&quot; DESC\&quot;. Output columns order nulls, then numbers by value, then the rest as text. Defaults to transactionId ASC. | [optional] 
+ **portfolio_scope** | **str**|  | [optional] 
+ **portfolio_code** | **str**|  | [optional] 
 
 ### Return type
 
@@ -475,6 +479,8 @@ Name | Type | Description  | Notes
 
 [EXPERIMENTAL] ReplayTransactions: Replay one or more transactions through a TPF instance
 
+Each item names a transaction within its portfolio. An item with sendAsNew set is published as New even when it is identical to the last row sent; one without it is built as the next normal run would build it. A DryRun returns one outcome per item; a Committed replay queues a run and returns no outcomes.
+
 ### Example
 
 ```python
@@ -516,7 +522,7 @@ Name | Type | Description  | Notes
 # **resolve_failed_delivery**
 > ResolveFailedDeliveryResponse resolveFailedDelivery = resolve_failed_delivery(instance_id, batch_reference_id, resolve_failed_delivery_request)
 
-[EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without retry
+[EXPERIMENTAL] ResolveFailedDelivery: Resolve a failed delivery without resending
 
 ### Example
 
@@ -580,7 +586,7 @@ pprint(api_response)
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **instance_id** | **str**| Integration instance ID | [required] 
- **file_uuid** | **str**| File delivery UUID to retry, as returned by the run-files and file-deliveries listings | [required] 
+ **file_uuid** | **str**| File delivery UUID to resend, as returned by the run-files and file-deliveries listings | [required] 
  **confirm_duplicate** | **bool**| Resend even though the file already reached this destination | [optional] [default to False]
 
 ### Return type
@@ -595,7 +601,7 @@ Name | Type | Description  | Notes
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Retry succeeded - file re-sent to SFTP |  -  |
+**200** | Resend queued |  -  |
 **400** | The details of the input related failure |  -  |
 **404** | File delivery record not found |  -  |
 **409** | Duplicate file detected - same hash already delivered to destination |  -  |

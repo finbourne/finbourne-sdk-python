@@ -39,6 +39,7 @@ from finbourne.sdk.services.workflow.models.create_event_handler_request import 
 from finbourne.sdk.services.workflow.models.create_launcher_request import CreateLauncherRequest
 from finbourne.sdk.services.workflow.models.create_new_task_activity import CreateNewTaskActivity
 from finbourne.sdk.services.workflow.models.create_new_task_activity_response import CreateNewTaskActivityResponse
+from finbourne.sdk.services.workflow.models.create_task_comment_request import CreateTaskCommentRequest
 from finbourne.sdk.services.workflow.models.create_task_definition_request import CreateTaskDefinitionRequest
 from finbourne.sdk.services.workflow.models.create_task_request import CreateTaskRequest
 from finbourne.sdk.services.workflow.models.create_worker_request import CreateWorkerRequest
@@ -100,6 +101,7 @@ from finbourne.sdk.services.workflow.models.new_tasks_recurring_configuration im
 from finbourne.sdk.services.workflow.models.paged_resource_list_of_event_handler import PagedResourceListOfEventHandler
 from finbourne.sdk.services.workflow.models.paged_resource_list_of_launcher_response import PagedResourceListOfLauncherResponse
 from finbourne.sdk.services.workflow.models.paged_resource_list_of_task import PagedResourceListOfTask
+from finbourne.sdk.services.workflow.models.paged_resource_list_of_task_comment import PagedResourceListOfTaskComment
 from finbourne.sdk.services.workflow.models.paged_resource_list_of_task_definition import PagedResourceListOfTaskDefinition
 from finbourne.sdk.services.workflow.models.paged_resource_list_of_worker import PagedResourceListOfWorker
 from finbourne.sdk.services.workflow.models.paged_resource_list_of_workflow_response import PagedResourceListOfWorkflowResponse
@@ -147,6 +149,7 @@ from finbourne.sdk.services.workflow.models.structured_result_data_quality_check
 from finbourne.sdk.services.workflow.models.task import Task
 from finbourne.sdk.services.workflow.models.task_activity import TaskActivity
 from finbourne.sdk.services.workflow.models.task_activity_response import TaskActivityResponse
+from finbourne.sdk.services.workflow.models.task_comment import TaskComment
 from finbourne.sdk.services.workflow.models.task_definition import TaskDefinition
 from finbourne.sdk.services.workflow.models.task_definition_version import TaskDefinitionVersion
 from finbourne.sdk.services.workflow.models.task_field_definition import TaskFieldDefinition
@@ -220,6 +223,7 @@ __all__ = [
     "CreateLauncherRequest",
     "CreateNewTaskActivity",
     "CreateNewTaskActivityResponse",
+    "CreateTaskCommentRequest",
     "CreateTaskDefinitionRequest",
     "CreateTaskRequest",
     "CreateWorkerRequest",
@@ -281,6 +285,7 @@ __all__ = [
     "PagedResourceListOfEventHandler",
     "PagedResourceListOfLauncherResponse",
     "PagedResourceListOfTask",
+    "PagedResourceListOfTaskComment",
     "PagedResourceListOfTaskDefinition",
     "PagedResourceListOfWorker",
     "PagedResourceListOfWorkflowResponse",
@@ -328,6 +333,7 @@ __all__ = [
     "Task",
     "TaskActivity",
     "TaskActivityResponse",
+    "TaskComment",
     "TaskDefinition",
     "TaskDefinitionVersion",
     "TaskFieldDefinition",

@@ -5,11 +5,11 @@ All URIs are relative to *http://localhost*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_workflow**](WorkflowsApi.md#create_workflow) | **POST** /workflow/api/workflows | CreateWorkflow: Create a new Workflow
-[**delete_workflow**](WorkflowsApi.md#delete_workflow) | **DELETE** /workflow/api/workflows/{scope}/{code} | [EXPERIMENTAL] DeleteWorkflow: Delete a Workflow
+[**delete_workflow**](WorkflowsApi.md#delete_workflow) | **DELETE** /workflow/api/workflows/{scope}/{code} | DeleteWorkflow: Delete a Workflow
 [**get_workflow**](WorkflowsApi.md#get_workflow) | **GET** /workflow/api/workflows/{scope}/{code} | GetWorkflow: Get a Workflow
 [**list_workflows**](WorkflowsApi.md#list_workflows) | **GET** /workflow/api/workflows | ListWorkflows: List Workflows
-[**update_workflow**](WorkflowsApi.md#update_workflow) | **PUT** /workflow/api/workflows/{scope}/{code} | [EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow
-[**upsert_workflow_properties**](WorkflowsApi.md#upsert_workflow_properties) | **POST** /workflow/api/workflows/{scope}/{code}/properties | [EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
+[**update_workflow**](WorkflowsApi.md#update_workflow) | **PUT** /workflow/api/workflows/{scope}/{code} | UpdateWorkflow: Update an existing Workflow
+[**upsert_workflow_properties**](WorkflowsApi.md#upsert_workflow_properties) | **POST** /workflow/api/workflows/{scope}/{code}/properties | UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
 
 
 ### Example
@@ -81,7 +81,7 @@ Name | Type | Description  | Notes
 # **delete_workflow**
 > DeletedEntityResponse deleteWorkflow = delete_workflow(scope, code)
 
-[EXPERIMENTAL] DeleteWorkflow: Delete a Workflow
+DeleteWorkflow: Delete a Workflow
 
 ### Example
 
@@ -222,7 +222,7 @@ Name | Type | Description  | Notes
 # **update_workflow**
 > WorkflowResponse updateWorkflow = update_workflow(scope, code, update_workflow_request)
 
-[EXPERIMENTAL] UpdateWorkflow: Update an existing Workflow
+UpdateWorkflow: Update an existing Workflow
 
 ### Example
 
@@ -267,7 +267,7 @@ Name | Type | Description  | Notes
 # **upsert_workflow_properties**
 > BatchUpsertWorkflowPropertiesResponse upsertWorkflowProperties = upsert_workflow_properties(scope, code, request_body, success_mode=success_mode)
 
-[EXPERIMENTAL] UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
+UpsertWorkflowProperties: Add, update and remove properties on an existing Workflow in bulk.
 
 ### Example
 

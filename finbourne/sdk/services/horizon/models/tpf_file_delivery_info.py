@@ -27,7 +27,7 @@ class TpfFileDeliveryInfo(BaseModel):
     """
     Information about a file delivery  # noqa: E501
     """
-    file_uuid:  StrictStr = Field(...,alias="fileUuid", description="File delivery UUID — the identifier the retry endpoint accepts") 
+    file_uuid:  StrictStr = Field(...,alias="fileUuid", description="File delivery UUID — the identifier the resend endpoint accepts") 
     file_name:  StrictStr = Field(...,alias="fileName", description="File name") 
     file_hash:  StrictStr = Field(...,alias="fileHash", description="SHA-256 hash of the file content") 
     destination_path:  StrictStr = Field(...,alias="destinationPath", description="SFTP destination path") 

@@ -10,13 +10,15 @@ Record of an order instruction
 | **properties** | [Dict[str, PerpetualProperty]](PerpetualProperty.md) | Optional | Client-defined properties associated with this execution. |
 | **portfolio_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **instrument_identifiers** | **Dict[str, Optional[str]]** | Required | The instrument ordered. |
-| **quantity** | **float** | Optional | The quantity of given instrument ordered. |
-| **weight** | **float** | Optional | The proportion of the total portfolio value ordered for the given instrument ordered. |
+| **quantity** | **float** | Optional | The quantity of given instrument. |
+| **weight** | **float** | Optional | The proportion of the total portfolio value. |
 | **price** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
 | **instrument_scope** | **str** | Optional | The scope in which the instrument lies |
 | **lusid_instrument_id** | **str** | Optional | The LUSID instrument id for the instrument ordered. |
 | **version** | [Version](Version.md) | Optional | *No description available.* |
 | **data_model_membership** | [DataModelMembership](DataModelMembership.md) | Optional | *No description available.* |
+| **amount** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
+| **instruction_type** | **str** | Optional | Whether the instruction is a change to the holding or a target for it, one of: Change, Target. Defaults to Target for a weight-only instruction and to Change otherwise. |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -33,13 +35,15 @@ instance = OrderInstruction(
     properties=PerpetualProperty(...),  # optional — Client-defined properties associated with this execution.
     portfolio_id=ResourceId(...),  # optional
     instrument_identifiers=,  # required — The instrument ordered.
-    quantity=0.0,  # optional — The quantity of given instrument ordered.
-    weight=0.0,  # optional — The proportion of the total portfolio value ordered for the given instrument ordered.
+    quantity=0.0,  # optional — The quantity of given instrument.
+    weight=0.0,  # optional — The proportion of the total portfolio value.
     price=CurrencyAndAmount(...),  # optional
     instrument_scope="...",  # optional — The scope in which the instrument lies
     lusid_instrument_id="...",  # optional — The LUSID instrument id for the instrument ordered.
     version=Version(...),  # optional
     data_model_membership=DataModelMembership(...),  # optional
+    amount=CurrencyAndAmount(...),  # optional
+    instruction_type="...",  # optional — Whether the instruction is a change to the holding or a target for it, one of: Change, Target. Defaults to Target for a weight-only instruction and to Change otherwise.
     links=[]  # optional
 )
 ```
@@ -53,6 +57,7 @@ instance = OrderInstruction(
 - [CurrencyAndAmount](CurrencyAndAmount.md)
 - [Version](Version.md)
 - [DataModelMembership](DataModelMembership.md)
+- [CurrencyAndAmount](CurrencyAndAmount.md)
 - [Link](Link.md)
 
 

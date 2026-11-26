@@ -15,6 +15,7 @@ A partner's capital account statement (PCAP) over a reporting period, in the ILP
 | **memo** | [PartnerCapitalAccountMemo](PartnerCapitalAccountMemo.md) | Required | *No description available.* |
 | **foots** | **bool** | Required | Whether the ending capital agrees across the quarter-to-date, year-to-date and inception-to-date columns within tolerance. |
 | **footing_difference** | **float** | Required | The largest difference between the ending capital of any two columns. |
+| **warnings** | [List[Warning]](Warning.md) | Optional | Warnings about the register the account was read from, for example a transaction type of the fund that books a register line outside the registry, so that line is not in the account. Empty when there is nothing to warn of. |
 
 
 ## Usage
@@ -34,7 +35,8 @@ instance = PartnerCapitalAccount(
     rows=[],  # required — The capital account rows, from beginning capital through to ending capital, each with quarter-to-date, year-to-date and inception-to-date columns.
     memo=PartnerCapitalAccountMemo(...),  # required
     foots=True,  # required — Whether the ending capital agrees across the quarter-to-date, year-to-date and inception-to-date columns within tolerance.
-    footing_difference=0.0  # required — The largest difference between the ending capital of any two columns.
+    footing_difference=0.0,  # required — The largest difference between the ending capital of any two columns.
+    warnings=[]  # optional — Warnings about the register the account was read from, for example a transaction type of the fund that books a register line outside the registry, so that line is not in the account. Empty when there is nothing to warn of.
 )
 ```
 
@@ -44,6 +46,7 @@ instance = PartnerCapitalAccount(
 - [ResourceId](ResourceId.md)
 - [PartnerCapitalAccountRow](PartnerCapitalAccountRow.md) — used in `rows`
 - [PartnerCapitalAccountMemo](PartnerCapitalAccountMemo.md)
+- [Warning](Warning.md) — used in `warnings`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

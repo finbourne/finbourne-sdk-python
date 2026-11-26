@@ -25,7 +25,7 @@ from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictF
 
 class ResolveFailedDeliveryResponse(BaseModel):
     """
-    Response from resolving the failed deliveries for a batch without retry. Resolution is batch-level, so Finbourne.Horizon.Integrations.Web.Dto.Integrations.TradePublicationFramework.Response.ResolveFailedDeliveryResponse.ResolvedCount is the number of failed deliveries marked resolved.  # noqa: E501
+    Response from resolving the failed deliveries for a batch without resending. Resolution is batch-level, so Finbourne.Horizon.Integrations.Web.Dto.Integrations.TradePublicationFramework.Response.ResolveFailedDeliveryResponse.ResolvedCount is the number of failed deliveries marked resolved.  # noqa: E501
     """
     batch_reference_id:  StrictStr = Field(...,alias="batchReferenceId") 
     resolved_count: StrictInt = Field(alias="resolvedCount")

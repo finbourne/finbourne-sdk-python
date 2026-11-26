@@ -9,7 +9,7 @@ Represents a node within a trace diagram.
 | **display_name** | **str** | Optional | Display name of the node. |
 | **level** | **int** | Optional | Depth level of the node within the diagram. |
 | **parent** | **str** | Optional | Identifier of the node&#39;s parent. This is null for the root node. |
-| **type** | **str** | Optional | Type classification of the node. |
+| **type** | **str** | Optional | Type classification of the node: &#x60;UserInput&#x60;, &#x60;Agent&#x60;, &#x60;Tool&#x60;, &#x60;AgentTransition&#x60;, or &#x60;IncompleteAgentTransition&#x60; (a handoff to another agent whose completion was not recorded). |
 | **agent_scope** | **str** | Optional | The scope of the agent. |
 | **agent_version** | **int** | Optional | The version of the agent. |
 
@@ -26,7 +26,7 @@ instance = TraceDiagramNode(
     display_name="...",  # optional — Display name of the node.
     level=0,  # optional — Depth level of the node within the diagram.
     parent="...",  # optional — Identifier of the node&#39;s parent. This is null for the root node.
-    type="...",  # optional — Type classification of the node.
+    type="...",  # optional — Type classification of the node: &#x60;UserInput&#x60;, &#x60;Agent&#x60;, &#x60;Tool&#x60;, &#x60;AgentTransition&#x60;, or &#x60;IncompleteAgentTransition&#x60; (a handoff to another agent whose completion was not recorded).
     agent_scope="...",  # optional — The scope of the agent.
     agent_version=0  # optional — The version of the agent.
 )

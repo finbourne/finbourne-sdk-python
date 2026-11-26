@@ -21,17 +21,16 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
-from finbourne.sdk.services.horizon.models.replay_options import ReplayOptions
+from finbourne.sdk.services.horizon.models.replay_transaction_item import ReplayTransactionItem
 
 
 class ReplayTransactionsRequest(BaseModel):
     """
     Request to replay one or more transactions through a TPF instance. The instance ID is specified in the route path.  # noqa: E501
     """
-    transaction_ids: List[StrictStr] = Field(description="List of transaction IDs to replay.", alias="transactionIds")
+    transactions: List[ReplayTransactionItem] = Field(description="The transactions to replay, each named by its portfolio.")
     mode:  StrictStr = Field(...,alias="mode", description="Replay mode - DryRun (preview only) or Committed (real send).") 
-    options: Optional[ReplayOptions] = None
-    __properties: ClassVar[List[str]] = ["transactionIds", "mode", "options"]
+    __properties: ClassVar[List[str]] = ["transactions", "mode"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -67,9 +66,13 @@ class ReplayTransactionsRequest(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
-        # override the default output from pydantic by calling `to_dict()` of options
-        if self.options:
-            _dict['options'] = self.options.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of each item in transactions (list)
+        _items = []
+        if self.transactions:
+            for _item in self.transactions:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['transactions'] = _items
         return _dict
 
     @classmethod
@@ -82,9 +85,8 @@ class ReplayTransactionsRequest(BaseModel):
             return ReplayTransactionsRequest.model_validate(obj)
 
         _obj = ReplayTransactionsRequest.model_validate({
-            "transaction_ids": obj.get("transactionIds"),
-            "mode": obj.get("mode"),
-            "options": ReplayOptions.from_dict(_v) if (_v := obj.get("options")) is not None else None
+            "transactions": [ReplayTransactionItem.from_dict(_item) for _item in _v] if (_v := obj.get("transactions")) is not None else None,
+            "mode": obj.get("mode")
         })
         return _obj
 

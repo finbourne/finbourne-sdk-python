@@ -5,7 +5,7 @@
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **id** | **str** | Required | An identifier stable within a response, built from the category, portfolio and instrument. |
-| **category** | **str** | Required | The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation or UnclassifiedInstrument. |
+| **category** | **str** | Required | The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation, UnclassifiedInstrument, CostWithoutUnits or DisposalBeforeIndexationFreeze. |
 | **severity** | **str** | Required | Error when the exception blocks the tax computation, Warning when it casts doubt on it. |
 | **portfolio** | [ResourceId](ResourceId.md) | Required | *No description available.* |
 | **instrument** | **str** | Optional | The LUSID unique identifier of the instrument the exception was raised against. |
@@ -24,7 +24,7 @@ from finbourne.sdk.services.lusid.models.TaxExceptionItem import TaxExceptionIte
 
 instance = TaxExceptionItem(
     id="...",  # required — An identifier stable within a response, built from the category, portfolio and instrument.
-    category="...",  # required — The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation or UnclassifiedInstrument.
+    category="...",  # required — The kind of exception: UnmatchedDisposal, NegativePool, MissingValuation, UnclassifiedInstrument, CostWithoutUnits or DisposalBeforeIndexationFreeze.
     severity="...",  # required — Error when the exception blocks the tax computation, Warning when it casts doubt on it.
     portfolio=ResourceId(...),  # required
     instrument="...",  # optional — The LUSID unique identifier of the instrument the exception was raised against.

@@ -35,6 +35,7 @@ A list of transactions.
 | **staged_modifications** | [StagedModificationsInfo](StagedModificationsInfo.md) | Optional | *No description available.* |
 | **custodian_entries** | [List[CustodianEntry]](CustodianEntry.md) | Optional | A list of Custodian Entries associated with the transaction. |
 | **entity_links** | [List[TransactionEntityLink]](TransactionEntityLink.md) | Optional | Links to the entities that manage this transaction. |
+| **source_portfolio_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -74,7 +75,8 @@ instance = Transaction(
     version=Version(...),  # optional
     staged_modifications=StagedModificationsInfo(...),  # optional
     custodian_entries=[],  # optional — A list of Custodian Entries associated with the transaction.
-    entity_links=[]  # optional — Links to the entities that manage this transaction.
+    entity_links=[],  # optional — Links to the entities that manage this transaction.
+    source_portfolio_id=ResourceId(...)  # optional
 )
 ```
 
@@ -92,6 +94,7 @@ instance = Transaction(
 - [StagedModificationsInfo](StagedModificationsInfo.md)
 - [CustodianEntry](CustodianEntry.md) — used in `custodian_entries`
 - [TransactionEntityLink](TransactionEntityLink.md) — used in `entity_links`
+- [ResourceId](ResourceId.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

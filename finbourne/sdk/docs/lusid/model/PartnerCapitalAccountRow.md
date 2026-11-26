@@ -5,10 +5,11 @@ One row of the capital account statement with its quarter-, year- and inception-
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **row_type** | **str** | Required | The row type: BeginningCapital, Contributions, Distributions, TransfersIn, TransfersOut, NetOperatingIncome, ManagementFeesGross, ManagementFeeOffsets, RealisedGainLoss, UnrealisedGainLoss, CarriedInterest or EndingCapital. |
+| **row_type** | **str** | Required | The row type: BeginningCapital, Contributions, Distributions, TransfersIn, TransfersOut, NetOperatingIncome, ManagementFeesGross, ManagementFeeOffsets, RealisedGainLoss, UnrealisedGainLoss, CarriedInterest, EndingCapital, EqualisationInterest (equalisation interest credited to the partner&#39;s capital with no cash, reported after ending capital, which counts it, and only when there is some) or CallCredit (a memo of the call credit equalisations kept for the partner against its future calls: the quarter-to-date and year-to-date columns are its movement in each and inception to date is the credit left at the period end. It is a liability of the fund to the partner, not capital, so ending capital does not count it. Reported last, and only while a credit is left or one moved in the year). |
 | **qtd** | **float** | Required | The quarter-to-date amount for the row. |
 | **ytd** | **float** | Required | The year-to-date amount for the row. |
 | **itd** | **float** | Required | The inception-to-date amount for the row. |
+| **details** | [List[PartnerCapitalAccountRowDetail]](PartnerCapitalAccountRowDetail.md) | Optional | Labelled parts of the row&#39;s total, each already included in the row&#39;s columns. Tax withheld from a distribution on the partner&#39;s behalf is counted as distributed and shown here as its own entry against the distribution it was withheld on. Empty for a row with nothing to break out. |
 
 
 ## Usage
@@ -19,13 +20,15 @@ One row of the capital account statement with its quarter-, year- and inception-
 from finbourne.sdk.services.lusid.models.PartnerCapitalAccountRow import PartnerCapitalAccountRow
 
 instance = PartnerCapitalAccountRow(
-    row_type="...",  # required — The row type: BeginningCapital, Contributions, Distributions, TransfersIn, TransfersOut, NetOperatingIncome, ManagementFeesGross, ManagementFeeOffsets, RealisedGainLoss, UnrealisedGainLoss, CarriedInterest or EndingCapital.
+    row_type="...",  # required — The row type: BeginningCapital, Contributions, Distributions, TransfersIn, TransfersOut, NetOperatingIncome, ManagementFeesGross, ManagementFeeOffsets, RealisedGainLoss, UnrealisedGainLoss, CarriedInterest, EndingCapital, EqualisationInterest (equalisation interest credited to the partner&#39;s capital with no cash, reported after ending capital, which counts it, and only when there is some) or CallCredit (a memo of the call credit equalisations kept for the partner against its future calls: the quarter-to-date and year-to-date columns are its movement in each and inception to date is the credit left at the period end. It is a liability of the fund to the partner, not capital, so ending capital does not count it. Reported last, and only while a credit is left or one moved in the year).
     qtd=0.0,  # required — The quarter-to-date amount for the row.
     ytd=0.0,  # required — The year-to-date amount for the row.
-    itd=0.0  # required — The inception-to-date amount for the row.
+    itd=0.0,  # required — The inception-to-date amount for the row.
+    details=[]  # optional — Labelled parts of the row&#39;s total, each already included in the row&#39;s columns. Tax withheld from a distribution on the partner&#39;s behalf is counted as distributed and shown here as its own entry against the distribution it was withheld on. Empty for a row with nothing to break out.
 )
 ```
 
+- [PartnerCapitalAccountRowDetail](PartnerCapitalAccountRowDetail.md) — used in `details`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

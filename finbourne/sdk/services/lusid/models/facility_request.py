@@ -21,6 +21,7 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.facility_limit_change import FacilityLimitChange
 
 
 class FacilityRequest(BaseModel):
@@ -37,7 +38,10 @@ class FacilityRequest(BaseModel):
     margin: Union[StrictFloat, StrictInt] = Field(description="The margin over the reference rate, expressed as a decimal. Must be zero or greater.")
     commitment_fee_rate: Union[StrictFloat, StrictInt] = Field(description="The annual commitment fee rate charged on the undrawn balance, expressed as a decimal. Must be zero or greater.", alias="commitmentFeeRate")
     day_count_convention:  StrictStr = Field(...,alias="dayCountConvention", description="The day count convention used to accrue interest. One of: Act360, Act365, Act365F, Thirty360.") 
-    __properties: ClassVar[List[str]] = ["code", "displayName", "description", "lender", "limit", "currency", "rateReference", "margin", "commitmentFeeRate", "dayCountConvention"]
+    available_from: datetime = Field(description="The first date the Facility may be drawn, inclusive. A draw dated before it is refused. Required on creation; a Facility stored without one may be drawn on any date.", alias="availableFrom")
+    maturity_date: Optional[datetime] = Field(default=None, description="The last date the Facility may be drawn, inclusive. A draw dated after it is refused; a repayment is not. Optional; omit for a Facility with no maturity.", alias="maturityDate")
+    limit_changes: Optional[List[FacilityLimitChange]] = Field(default=None, description="Changes to the committed limit after the initial limit, each in force from its effective date until the next. Each must take effect after AvailableFrom and, when set, on or before MaturityDate. A draw is held to the limit in force on its date.", alias="limitChanges")
+    __properties: ClassVar[List[str]] = ["code", "displayName", "description", "lender", "limit", "currency", "rateReference", "margin", "commitmentFeeRate", "dayCountConvention", "availableFrom", "maturityDate", "limitChanges"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -73,6 +77,13 @@ class FacilityRequest(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of each item in limit_changes (list)
+        _items = []
+        if self.limit_changes:
+            for _item in self.limit_changes:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['limitChanges'] = _items
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
@@ -82,6 +93,16 @@ class FacilityRequest(BaseModel):
         # and model_fields_set contains the field
         if self.rate_reference is None and "rate_reference" in self.model_fields_set:
             _dict['rateReference'] = None
+
+        # set to None if maturity_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.maturity_date is None and "maturity_date" in self.model_fields_set:
+            _dict['maturityDate'] = None
+
+        # set to None if limit_changes (nullable) is None
+        # and model_fields_set contains the field
+        if self.limit_changes is None and "limit_changes" in self.model_fields_set:
+            _dict['limitChanges'] = None
 
         return _dict
 
@@ -104,7 +125,10 @@ class FacilityRequest(BaseModel):
             "rate_reference": obj.get("rateReference"),
             "margin": obj.get("margin"),
             "commitment_fee_rate": obj.get("commitmentFeeRate"),
-            "day_count_convention": obj.get("dayCountConvention")
+            "day_count_convention": obj.get("dayCountConvention"),
+            "available_from": obj.get("availableFrom"),
+            "maturity_date": obj.get("maturityDate"),
+            "limit_changes": [FacilityLimitChange.from_dict(_item) for _item in _v] if (_v := obj.get("limitChanges")) is not None else None
         })
         return _obj
 

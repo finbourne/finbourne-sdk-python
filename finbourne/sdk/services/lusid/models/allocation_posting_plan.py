@@ -22,6 +22,7 @@ from uuid import UUID
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.lusid.models.allocation_event_booking_warning import AllocationEventBookingWarning
+from finbourne.sdk.services.lusid.models.allocation_event_transferee import AllocationEventTransferee
 from finbourne.sdk.services.lusid.models.allocation_posting_counts import AllocationPostingCounts
 from finbourne.sdk.services.lusid.models.allocation_posting_fund_line import AllocationPostingFundLine
 from finbourne.sdk.services.lusid.models.allocation_posting_lp_line import AllocationPostingLpLine
@@ -37,7 +38,8 @@ class AllocationPostingPlan(BaseModel):
     fund_side: Optional[List[AllocationPostingFundLine]] = Field(default=None, description="The transactions written on the fund's own books.", alias="fundSide")
     counts: Optional[AllocationPostingCounts] = None
     warnings: Optional[List[AllocationEventBookingWarning]] = Field(default=None, description="The validation rules the booking would be allowed to proceed through under the map's policy.")
-    __properties: ClassVar[List[str]] = ["lpSide", "rollUps", "fundSide", "counts", "warnings"]
+    transferees: Optional[List[AllocationEventTransferee]] = Field(default=None, description="For a Transfer, each transferee the booking would give a line, with the investment account the line would be opened under and whether the booking would open that account too.")
+    __properties: ClassVar[List[str]] = ["lpSide", "rollUps", "fundSide", "counts", "warnings", "transferees"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -104,6 +106,13 @@ class AllocationPostingPlan(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['warnings'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in transferees (list)
+        _items = []
+        if self.transferees:
+            for _item in self.transferees:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['transferees'] = _items
         # set to None if lp_side (nullable) is None
         # and model_fields_set contains the field
         if self.lp_side is None and "lp_side" in self.model_fields_set:
@@ -124,6 +133,11 @@ class AllocationPostingPlan(BaseModel):
         if self.warnings is None and "warnings" in self.model_fields_set:
             _dict['warnings'] = None
 
+        # set to None if transferees (nullable) is None
+        # and model_fields_set contains the field
+        if self.transferees is None and "transferees" in self.model_fields_set:
+            _dict['transferees'] = None
+
         return _dict
 
     @classmethod
@@ -140,7 +154,8 @@ class AllocationPostingPlan(BaseModel):
             "roll_ups": [AllocationPostingRollUp.from_dict(_item) for _item in _v] if (_v := obj.get("rollUps")) is not None else None,
             "fund_side": [AllocationPostingFundLine.from_dict(_item) for _item in _v] if (_v := obj.get("fundSide")) is not None else None,
             "counts": AllocationPostingCounts.from_dict(_v) if (_v := obj.get("counts")) is not None else None,
-            "warnings": [AllocationEventBookingWarning.from_dict(_item) for _item in _v] if (_v := obj.get("warnings")) is not None else None
+            "warnings": [AllocationEventBookingWarning.from_dict(_item) for _item in _v] if (_v := obj.get("warnings")) is not None else None,
+            "transferees": [AllocationEventTransferee.from_dict(_item) for _item in _v] if (_v := obj.get("transferees")) is not None else None
         })
         return _obj
 

@@ -4,6 +4,7 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**correct_posting_module_rule_version**](ChartOfAccountsApi.md#correct_posting_module_rule_version) | **PUT** /api/api/chartofaccounts/{scope}/{code}/postingmodules/{postingModuleCode}/postingrules/{ruleId}/versions/{version} | [EARLY ACCESS] CorrectPostingModuleRuleVersion: Correct a version of a rule of a Posting Module
 [**create_chart_of_accounts**](ChartOfAccountsApi.md#create_chart_of_accounts) | **POST** /api/api/chartofaccounts/{scope} | [EARLY ACCESS] CreateChartOfAccounts: Create a Chart of Accounts
 [**create_cleardown_module**](ChartOfAccountsApi.md#create_cleardown_module) | **POST** /api/api/chartofaccounts/{scope}/{code}/cleardownmodules | [EARLY ACCESS] CreateCleardownModule: Create a Cleardown Module
 [**create_general_ledger_profile**](ChartOfAccountsApi.md#create_general_ledger_profile) | **POST** /api/api/chartofaccounts/{scope}/{code}/generalledgerprofile | [EARLY ACCESS] CreateGeneralLedgerProfile: Create a General Ledger Profile.
@@ -13,6 +14,7 @@ Method | HTTP request | Description
 [**delete_cleardown_module**](ChartOfAccountsApi.md#delete_cleardown_module) | **DELETE** /api/api/chartofaccounts/{scope}/{code}/cleardownmodules/{cleardownModuleCode} | [EARLY ACCESS] DeleteCleardownModule: Delete a Cleardown Module.
 [**delete_general_ledger_profile**](ChartOfAccountsApi.md#delete_general_ledger_profile) | **DELETE** /api/api/chartofaccounts/{scope}/{code}/generalledgerprofile/{generalLedgerProfileCode} | [EARLY ACCESS] DeleteGeneralLedgerProfile: Delete a General Ledger Profile.
 [**delete_posting_module**](ChartOfAccountsApi.md#delete_posting_module) | **DELETE** /api/api/chartofaccounts/{scope}/{code}/postingmodules/{postingModuleCode} | [EARLY ACCESS] DeletePostingModule: Delete a Posting Module.
+[**delete_posting_module_rule_version**](ChartOfAccountsApi.md#delete_posting_module_rule_version) | **DELETE** /api/api/chartofaccounts/{scope}/{code}/postingmodules/{postingModuleCode}/postingrules/{ruleId}/versions/{version} | [EARLY ACCESS] DeletePostingModuleRuleVersion: Delete a version of a rule of a Posting Module
 [**get_account**](ChartOfAccountsApi.md#get_account) | **GET** /api/api/chartofaccounts/{scope}/{code}/accounts/{accountCode} | [EARLY ACCESS] GetAccount: Get Account
 [**get_account_properties**](ChartOfAccountsApi.md#get_account_properties) | **GET** /api/api/chartofaccounts/{scope}/{code}/accounts/{accountCode}/properties | [EARLY ACCESS] GetAccountProperties: Get Account properties
 [**get_chart_of_accounts**](ChartOfAccountsApi.md#get_chart_of_accounts) | **GET** /api/api/chartofaccounts/{scope}/{code} | [EARLY ACCESS] GetChartOfAccounts: Get ChartOfAccounts
@@ -63,6 +65,58 @@ from finbourne.sdk.services.lusid.api.chart_of_accounts_api import ChartOfAccoun
 api_client_factory = SyncApiClientFactory()
 api_instance = api_client_factory.build(ChartOfAccountsApi)
 ```
+
+---
+
+# **correct_posting_module_rule_version**
+> PostingModuleRulesUpdatedResponse correctPostingModuleRuleVersion = correct_posting_module_rule_version(scope, code, posting_module_code, rule_id, version, correct_posting_module_rule_version_request)
+
+[EARLY ACCESS] CorrectPostingModuleRuleVersion: Correct a version of a rule of a Posting Module
+
+Replace the general ledger account, filter and effective window of one version of a Posting Rule, identified by  its ruleId and version. The version keeps its ruleId, version and originalRuleId. The rule's other versions and  every other rule are left as they are. The request replaces all four fields: an effectiveFrom or effectiveUntil  that is not provided is cleared, so provide the existing dates to keep the version's window.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that falls in the corrected  version's window is moved to the corrected account in the next open period, by a reversal and a true-up. To  change the account from a date onwards without restating earlier activity, supersede the rule instead.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(ChartOfAccountsApi)
+scope = 'scope_example' # str
+code = 'code_example' # str
+posting_module_code = 'posting_module_code_example' # str
+rule_id = 'rule_id_example' # str
+version = 56 # int
+correct_posting_module_rule_version_request = CorrectPostingModuleRuleVersionRequest()
+api_response = api_instance.correct_posting_module_rule_version(scope, code, posting_module_code, rule_id, version, correct_posting_module_rule_version_request)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| The scope of the Chart of Accounts. | [required] 
+ **code** | **str**| The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. | [required] 
+ **posting_module_code** | **str**| The code of the Posting Module to be updated. | [required] 
+ **rule_id** | **str**| The identifier of the Posting Rule. | [required] 
+ **version** | **int**| The version of the Posting Rule to correct. | [required] 
+ **correct_posting_module_rule_version_request** | [**CorrectPostingModuleRuleVersionRequest**](../model/CorrectPostingModuleRuleVersionRequest.md)| The corrected content of the version. | [required] 
+
+### Return type
+
+[**PostingModuleRulesUpdatedResponse**](../model/PostingModuleRulesUpdatedResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The Posting Module with updated rules. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
 
 ---
 
@@ -471,6 +525,56 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | The datetime that the Posting Module was deleted. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+# **delete_posting_module_rule_version**
+> PostingModuleRulesUpdatedResponse deletePostingModuleRuleVersion = delete_posting_module_rule_version(scope, code, posting_module_code, rule_id, version)
+
+[EARLY ACCESS] DeletePostingModuleRuleVersion: Delete a version of a rule of a Posting Module
+
+Delete one version of a Posting Rule, identified by its ruleId and version. The rule's other versions and every  other rule are left as they are, and keep their version numbers.                Journal Entry Lines in closed periods are not changed. Activity in a closed period that the deleted version  posted is moved, in the next open period, to the account of the rule that now matches it, by a reversal and a  true-up.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(ChartOfAccountsApi)
+scope = 'scope_example' # str
+code = 'code_example' # str
+posting_module_code = 'posting_module_code_example' # str
+rule_id = 'rule_id_example' # str
+version = 56 # int
+api_response = api_instance.delete_posting_module_rule_version(scope, code, posting_module_code, rule_id, version)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| The scope of the Chart of Accounts. | [required] 
+ **code** | **str**| The code of the Chart of Accounts. Together with the scope this uniquely identifies the Chart of Accounts. | [required] 
+ **posting_module_code** | **str**| The code of the Posting Module to be updated. | [required] 
+ **rule_id** | **str**| The identifier of the Posting Rule. | [required] 
+ **version** | **int**| The version of the Posting Rule to delete. | [required] 
+
+### Return type
+
+[**PostingModuleRulesUpdatedResponse**](../model/PostingModuleRulesUpdatedResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The Posting Module with updated rules. |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 
@@ -1591,7 +1695,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] SupersedePostingModuleRule: Supersede a rule of a Posting Module
 
-Supersede a Posting Rule by one or more rules in a single write. Every rule in the request records the superseded  ruleId as its originalRuleId. At most one of them may have the superseded ruleId: it becomes the rule's next  version, and the rule's latest version stops applying from its effectiveFrom, unless it already ends by then; it  is never extended. Any other rule is new and must not have the ruleId of an existing rule. The rules take the  latest version's place in the rule list, in the order given.
+Supersede a Posting Rule by one or more rules in a single write. The superseded rule's latest version stops  applying from the replacements' effectiveFrom date. All replacement rules must share the same effectiveFrom.  Every rule in the request records the superseded ruleId as its originalRuleId. At most one of them may have  the superseded ruleId: it becomes the rule's next version. Any other rule is new and must not have the ruleId  of an existing rule. The rules take the latest version's place in the rule list, in the order given.
 
 ### Example
 

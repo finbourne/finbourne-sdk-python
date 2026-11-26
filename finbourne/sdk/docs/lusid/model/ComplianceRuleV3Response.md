@@ -15,6 +15,7 @@ A V3 compliance rule as returned by the API: its identity and administrative fie
 | **measure** | [ComplianceRuleV3Measure](ComplianceRuleV3Measure.md) | Optional | *No description available.* |
 | **check** | [ComplianceRuleV3Check](ComplianceRuleV3Check.md) | Optional | *No description available.* |
 | **computed_filter** | [ComplianceRuleV3ComputedFilter](ComplianceRuleV3ComputedFilter.md) | Optional | *No description available.* |
+| **schedule** | **str** | Optional | Available values: PreTrade, PostTrade, PreAndPostTrade. |
 | **version** | [Version](Version.md) | Optional | *No description available.* |
 | **plain_english** | **str** | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
@@ -38,6 +39,7 @@ instance = ComplianceRuleV3Response(
     measure=ComplianceRuleV3Measure(...),  # optional
     check=ComplianceRuleV3Check(...),  # optional
     computed_filter=ComplianceRuleV3ComputedFilter(...),  # optional
+    schedule="...",  # optional — Available values: PreTrade, PostTrade, PreAndPostTrade.
     version=Version(...),  # optional
     plain_english="...",  # optional
     links=[]  # optional

@@ -21,17 +21,19 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.partner_capital_account_row_detail import PartnerCapitalAccountRowDetail
 
 
 class PartnerCapitalAccountRow(BaseModel):
     """
     One row of the capital account statement with its quarter-, year- and inception-to-date amounts.  # noqa: E501
     """
-    row_type:  StrictStr = Field(...,alias="rowType", description="The row type: BeginningCapital, Contributions, Distributions, TransfersIn, TransfersOut, NetOperatingIncome, ManagementFeesGross, ManagementFeeOffsets, RealisedGainLoss, UnrealisedGainLoss, CarriedInterest or EndingCapital.") 
+    row_type:  StrictStr = Field(...,alias="rowType", description="The row type: BeginningCapital, Contributions, Distributions, TransfersIn, TransfersOut, NetOperatingIncome, ManagementFeesGross, ManagementFeeOffsets, RealisedGainLoss, UnrealisedGainLoss, CarriedInterest, EndingCapital, EqualisationInterest (equalisation interest credited to the partner's capital with no cash, reported after ending capital, which counts it, and only when there is some) or CallCredit (a memo of the call credit equalisations kept for the partner against its future calls: the quarter-to-date and year-to-date columns are its movement in each and inception to date is the credit left at the period end. It is a liability of the fund to the partner, not capital, so ending capital does not count it. Reported last, and only while a credit is left or one moved in the year).") 
     qtd: Union[StrictFloat, StrictInt] = Field(description="The quarter-to-date amount for the row.")
     ytd: Union[StrictFloat, StrictInt] = Field(description="The year-to-date amount for the row.")
     itd: Union[StrictFloat, StrictInt] = Field(description="The inception-to-date amount for the row.")
-    __properties: ClassVar[List[str]] = ["rowType", "qtd", "ytd", "itd"]
+    details: Optional[List[PartnerCapitalAccountRowDetail]] = Field(default=None, description="Labelled parts of the row's total, each already included in the row's columns. Tax withheld from a distribution on the partner's behalf is counted as distributed and shown here as its own entry against the distribution it was withheld on. Empty for a row with nothing to break out.")
+    __properties: ClassVar[List[str]] = ["rowType", "qtd", "ytd", "itd", "details"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -67,6 +69,18 @@ class PartnerCapitalAccountRow(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of each item in details (list)
+        _items = []
+        if self.details:
+            for _item in self.details:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['details'] = _items
+        # set to None if details (nullable) is None
+        # and model_fields_set contains the field
+        if self.details is None and "details" in self.model_fields_set:
+            _dict['details'] = None
+
         return _dict
 
     @classmethod
@@ -82,7 +96,8 @@ class PartnerCapitalAccountRow(BaseModel):
             "row_type": obj.get("rowType"),
             "qtd": obj.get("qtd"),
             "ytd": obj.get("ytd"),
-            "itd": obj.get("itd")
+            "itd": obj.get("itd"),
+            "details": [PartnerCapitalAccountRowDetail.from_dict(_item) for _item in _v] if (_v := obj.get("details")) is not None else None
         })
         return _obj
 

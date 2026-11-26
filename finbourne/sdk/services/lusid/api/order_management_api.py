@@ -1244,7 +1244,7 @@ class OrderManagementApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    def run_allocation_service(self, resource_id: List[ResourceId], allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, **kwargs) -> AllocationServiceRunResponse:
+    def run_allocation_service(self, resource_id: List[ResourceId], allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, dry_run: Optional[bool] = None, **kwargs) -> AllocationServiceRunResponse:
         """RunAllocationService: Runs the Allocation Service  # noqa: E501
 
         Allocates Executions for a given list of placements back to their originating orders using one of the LUSID algorithms, creating Allocations to record the results.  # noqa: E501
@@ -1254,6 +1254,8 @@ class OrderManagementApi:
         :type allocation_algorithm: str
         :param cancel_and_correct: Whether to re-allocate allocations that already have booked transactions or to skip them.  The transactions booked against the re-allocated allocations are cancelled, and a subsequent call to  BookTransactions books corrected ones.  Defaults to true. Set to false to leave allocations with booked transactions untouched.
         :type cancel_and_correct: bool
+        :param dry_run: When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \"preview-\" rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false.
+        :type dry_run: bool
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
         :type opts: ConfigurationOptions, optional
@@ -1264,11 +1266,11 @@ class OrderManagementApi:
             message = "Error! Please call the run_allocation_service_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
             raise ValueError(message)
 
-        response = self.run_allocation_service_with_http_info(resource_id, allocation_algorithm, cancel_and_correct, **kwargs)
+        response = self.run_allocation_service_with_http_info(resource_id, allocation_algorithm, cancel_and_correct, dry_run, **kwargs)
         return response.data
 
     @validate_call
-    def run_allocation_service_with_http_info(self, resource_id: List[ResourceId], allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, **kwargs) -> ApiResponse[AllocationServiceRunResponse]:
+    def run_allocation_service_with_http_info(self, resource_id: List[ResourceId], allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, dry_run: Optional[bool] = None, **kwargs) -> ApiResponse[AllocationServiceRunResponse]:
         """RunAllocationService: Runs the Allocation Service  # noqa: E501
 
         Allocates Executions for a given list of placements back to their originating orders using one of the LUSID algorithms, creating Allocations to record the results.  # noqa: E501
@@ -1278,6 +1280,8 @@ class OrderManagementApi:
         :type allocation_algorithm: str
         :param cancel_and_correct: Whether to re-allocate allocations that already have booked transactions or to skip them.  The transactions booked against the re-allocated allocations are cancelled, and a subsequent call to  BookTransactions books corrected ones.  Defaults to true. Set to false to leave allocations with booked transactions untouched.
         :type cancel_and_correct: bool
+        :param dry_run: When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \"preview-\" rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false.
+        :type dry_run: bool
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
                                  HTTP response body without reading/decoding.
@@ -1303,7 +1307,8 @@ class OrderManagementApi:
         _all_params = [
             'resource_id',
             'allocation_algorithm',
-            'cancel_and_correct'
+            'cancel_and_correct',
+            'dry_run'
         ]
         _all_params.extend(
             [
@@ -1339,6 +1344,9 @@ class OrderManagementApi:
 
         if _params.get('cancel_and_correct') is not None:  # noqa: E501
             _query_params.append(('cancelAndCorrect', _params['cancel_and_correct']))
+
+        if _params.get('dry_run') is not None:  # noqa: E501
+            _query_params.append(('dryRun', _params['dry_run']))
 
         # process the header parameters
         _header_params = dict(_params.get('_headers', {}))
@@ -1387,7 +1395,7 @@ class OrderManagementApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    def run_allocation_service_with_weights(self, weighted_allocation_service_run_request: WeightedAllocationServiceRunRequest, allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, **kwargs) -> AllocationServiceRunResponse:
+    def run_allocation_service_with_weights(self, weighted_allocation_service_run_request: WeightedAllocationServiceRunRequest, allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, dry_run: Optional[bool] = None, **kwargs) -> AllocationServiceRunResponse:
         """RunAllocationServiceWithWeights: Runs the Allocation Service with portfolio weights  # noqa: E501
 
         Allocates Executions for a given list of placements to a specified set of portfolios by weight,  creating Allocations to record the results. Used for the unsolicited Block and Block Trade booking flows where no Orders exist against the Block.  Weights are relative to each other and are not required to sum to 1 or 100.  # noqa: E501
@@ -1397,6 +1405,8 @@ class OrderManagementApi:
         :type allocation_algorithm: str
         :param cancel_and_correct: Whether to cancel the transactions booked against this placement's allocations once the run has re-split the  full executed quantity by the weights. A subsequent call to BookTransactions then books corrected ones.  Defaults to true. Set to false to leave the booked transactions in place.
         :type cancel_and_correct: bool
+        :param dry_run: When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \"preview-\" rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false.
+        :type dry_run: bool
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
         :type opts: ConfigurationOptions, optional
@@ -1407,11 +1417,11 @@ class OrderManagementApi:
             message = "Error! Please call the run_allocation_service_with_weights_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
             raise ValueError(message)
 
-        response = self.run_allocation_service_with_weights_with_http_info(weighted_allocation_service_run_request, allocation_algorithm, cancel_and_correct, **kwargs)
+        response = self.run_allocation_service_with_weights_with_http_info(weighted_allocation_service_run_request, allocation_algorithm, cancel_and_correct, dry_run, **kwargs)
         return response.data
 
     @validate_call
-    def run_allocation_service_with_weights_with_http_info(self, weighted_allocation_service_run_request: WeightedAllocationServiceRunRequest, allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, **kwargs) -> ApiResponse[AllocationServiceRunResponse]:
+    def run_allocation_service_with_weights_with_http_info(self, weighted_allocation_service_run_request: WeightedAllocationServiceRunRequest, allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, dry_run: Optional[bool] = None, **kwargs) -> ApiResponse[AllocationServiceRunResponse]:
         """RunAllocationServiceWithWeights: Runs the Allocation Service with portfolio weights  # noqa: E501
 
         Allocates Executions for a given list of placements to a specified set of portfolios by weight,  creating Allocations to record the results. Used for the unsolicited Block and Block Trade booking flows where no Orders exist against the Block.  Weights are relative to each other and are not required to sum to 1 or 100.  # noqa: E501
@@ -1421,6 +1431,8 @@ class OrderManagementApi:
         :type allocation_algorithm: str
         :param cancel_and_correct: Whether to cancel the transactions booked against this placement's allocations once the run has re-split the  full executed quantity by the weights. A subsequent call to BookTransactions then books corrected ones.  Defaults to true. Set to false to leave the booked transactions in place.
         :type cancel_and_correct: bool
+        :param dry_run: When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \"preview-\" rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false.
+        :type dry_run: bool
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
                                  HTTP response body without reading/decoding.
@@ -1446,7 +1458,8 @@ class OrderManagementApi:
         _all_params = [
             'weighted_allocation_service_run_request',
             'allocation_algorithm',
-            'cancel_and_correct'
+            'cancel_and_correct',
+            'dry_run'
         ]
         _all_params.extend(
             [
@@ -1482,6 +1495,9 @@ class OrderManagementApi:
 
         if _params.get('cancel_and_correct') is not None:  # noqa: E501
             _query_params.append(('cancelAndCorrect', _params['cancel_and_correct']))
+
+        if _params.get('dry_run') is not None:  # noqa: E501
+            _query_params.append(('dryRun', _params['dry_run']))
 
         # process the header parameters
         _header_params = dict(_params.get('_headers', {}))
@@ -1640,7 +1656,7 @@ class OrderManagementApi:
         }
 
         return self.sync_api_client.call_api(
-            '/api/api/ordermanagement/SweepBlocks', 'POST',
+            '/api/api/ordermanagement/sweepblocks', 'POST',
             _path_params,
             _query_params,
             _header_params,
@@ -3096,7 +3112,7 @@ class OrderManagementApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    async def run_allocation_service_async(self, resource_id: List[ResourceId], allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, **kwargs) -> AllocationServiceRunResponse:
+    async def run_allocation_service_async(self, resource_id: List[ResourceId], allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, dry_run: Optional[bool] = None, **kwargs) -> AllocationServiceRunResponse:
             """RunAllocationService: Runs the Allocation Service  # noqa: E501
             Allocates Executions for a given list of placements back to their originating orders using one of the LUSID algorithms, creating Allocations to record the results.  # noqa: E501
             
@@ -3106,6 +3122,8 @@ class OrderManagementApi:
             :type allocation_algorithm: str
             :param cancel_and_correct: Whether to re-allocate allocations that already have booked transactions or to skip them.  The transactions booked against the re-allocated allocations are cancelled, and a subsequent call to  BookTransactions books corrected ones.  Defaults to true. Set to false to leave allocations with booked transactions untouched.
             :type cancel_and_correct: bool
+            :param dry_run: When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \"preview-\" rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false.
+            :type dry_run: bool
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
             :type opts: ConfigurationOptions, optional
@@ -3116,11 +3134,11 @@ class OrderManagementApi:
                 message = "Error! Please call the run_allocation_service_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
                 raise ValueError(message)
 
-            response = await self.run_allocation_service_with_http_info_async(resource_id, allocation_algorithm, cancel_and_correct, **kwargs)
+            response = await self.run_allocation_service_with_http_info_async(resource_id, allocation_algorithm, cancel_and_correct, dry_run, **kwargs)
             return response.data
 
     @validate_call
-    async def run_allocation_service_with_http_info_async(self, resource_id: List[ResourceId], allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, **kwargs) -> ApiResponse[AllocationServiceRunResponse]:
+    async def run_allocation_service_with_http_info_async(self, resource_id: List[ResourceId], allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, dry_run: Optional[bool] = None, **kwargs) -> ApiResponse[AllocationServiceRunResponse]:
             """RunAllocationService: Runs the Allocation Service  # noqa: E501
 
             Allocates Executions for a given list of placements back to their originating orders using one of the LUSID algorithms, creating Allocations to record the results.  # noqa: E501
@@ -3131,6 +3149,8 @@ class OrderManagementApi:
             :type allocation_algorithm: str
             :param cancel_and_correct: Whether to re-allocate allocations that already have booked transactions or to skip them.  The transactions booked against the re-allocated allocations are cancelled, and a subsequent call to  BookTransactions books corrected ones.  Defaults to true. Set to false to leave allocations with booked transactions untouched.
             :type cancel_and_correct: bool
+            :param dry_run: When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \"preview-\" rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false.
+            :type dry_run: bool
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the
                                     HTTP response body without reading/decoding.
@@ -3156,7 +3176,8 @@ class OrderManagementApi:
             _all_params = [
                 'resource_id',
                 'allocation_algorithm',
-                'cancel_and_correct'
+                'cancel_and_correct',
+                'dry_run'
             ]
             _all_params.extend(
                 [
@@ -3192,6 +3213,9 @@ class OrderManagementApi:
 
             if _params.get('cancel_and_correct') is not None:  # noqa: E501
                 _query_params.append(('cancelAndCorrect', _params['cancel_and_correct']))
+
+            if _params.get('dry_run') is not None:  # noqa: E501
+                _query_params.append(('dryRun', _params['dry_run']))
 
             # process the header parameters
             _header_params = dict(_params.get('_headers', {}))
@@ -3240,7 +3264,7 @@ class OrderManagementApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    async def run_allocation_service_with_weights_async(self, weighted_allocation_service_run_request: WeightedAllocationServiceRunRequest, allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, **kwargs) -> AllocationServiceRunResponse:
+    async def run_allocation_service_with_weights_async(self, weighted_allocation_service_run_request: WeightedAllocationServiceRunRequest, allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, dry_run: Optional[bool] = None, **kwargs) -> AllocationServiceRunResponse:
             """RunAllocationServiceWithWeights: Runs the Allocation Service with portfolio weights  # noqa: E501
             Allocates Executions for a given list of placements to a specified set of portfolios by weight,  creating Allocations to record the results. Used for the unsolicited Block and Block Trade booking flows where no Orders exist against the Block.  Weights are relative to each other and are not required to sum to 1 or 100.  # noqa: E501
             
@@ -3250,6 +3274,8 @@ class OrderManagementApi:
             :type allocation_algorithm: str
             :param cancel_and_correct: Whether to cancel the transactions booked against this placement's allocations once the run has re-split the  full executed quantity by the weights. A subsequent call to BookTransactions then books corrected ones.  Defaults to true. Set to false to leave the booked transactions in place.
             :type cancel_and_correct: bool
+            :param dry_run: When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \"preview-\" rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false.
+            :type dry_run: bool
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
             :type opts: ConfigurationOptions, optional
@@ -3260,11 +3286,11 @@ class OrderManagementApi:
                 message = "Error! Please call the run_allocation_service_with_weights_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
                 raise ValueError(message)
 
-            response = await self.run_allocation_service_with_weights_with_http_info_async(weighted_allocation_service_run_request, allocation_algorithm, cancel_and_correct, **kwargs)
+            response = await self.run_allocation_service_with_weights_with_http_info_async(weighted_allocation_service_run_request, allocation_algorithm, cancel_and_correct, dry_run, **kwargs)
             return response.data
 
     @validate_call
-    async def run_allocation_service_with_weights_with_http_info_async(self, weighted_allocation_service_run_request: WeightedAllocationServiceRunRequest, allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, **kwargs) -> ApiResponse[AllocationServiceRunResponse]:
+    async def run_allocation_service_with_weights_with_http_info_async(self, weighted_allocation_service_run_request: WeightedAllocationServiceRunRequest, allocation_algorithm: Optional[StrictStr] = None, cancel_and_correct: Optional[bool] = None, dry_run: Optional[bool] = None, **kwargs) -> ApiResponse[AllocationServiceRunResponse]:
             """RunAllocationServiceWithWeights: Runs the Allocation Service with portfolio weights  # noqa: E501
 
             Allocates Executions for a given list of placements to a specified set of portfolios by weight,  creating Allocations to record the results. Used for the unsolicited Block and Block Trade booking flows where no Orders exist against the Block.  Weights are relative to each other and are not required to sum to 1 or 100.  # noqa: E501
@@ -3275,6 +3301,8 @@ class OrderManagementApi:
             :type allocation_algorithm: str
             :param cancel_and_correct: Whether to cancel the transactions booked against this placement's allocations once the run has re-split the  full executed quantity by the weights. A subsequent call to BookTransactions then books corrected ones.  Defaults to true. Set to false to leave the booked transactions in place.
             :type cancel_and_correct: bool
+            :param dry_run: When true, the allocations are computed and returned as the run would create them, but nothing is written  and no booked transactions are cancelled. Allocations the run would create carry placeholder identifiers  prefixed \"preview-\" rather than the identifiers a real run would assign. Because nothing is written, the  property entitlement and validation checks made when allocations are stored do not run, so a dry run can  succeed where the real run would be refused, and property values are returned as computed rather than as  their property definitions type them. Defaults to false.
+            :type dry_run: bool
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the
                                     HTTP response body without reading/decoding.
@@ -3300,7 +3328,8 @@ class OrderManagementApi:
             _all_params = [
                 'weighted_allocation_service_run_request',
                 'allocation_algorithm',
-                'cancel_and_correct'
+                'cancel_and_correct',
+                'dry_run'
             ]
             _all_params.extend(
                 [
@@ -3336,6 +3365,9 @@ class OrderManagementApi:
 
             if _params.get('cancel_and_correct') is not None:  # noqa: E501
                 _query_params.append(('cancelAndCorrect', _params['cancel_and_correct']))
+
+            if _params.get('dry_run') is not None:  # noqa: E501
+                _query_params.append(('dryRun', _params['dry_run']))
 
             # process the header parameters
             _header_params = dict(_params.get('_headers', {}))
@@ -3495,7 +3527,7 @@ class OrderManagementApi:
             }
 
             return await self.api_client.call_api_async(
-                '/api/api/ordermanagement/SweepBlocks', 'POST',
+                '/api/api/ordermanagement/sweepblocks', 'POST',
                 _path_params,
                 _query_params,
                 _header_params,

@@ -25,6 +25,7 @@ from finbourne.sdk.services.lusid.models.allocation_event_notice_cumulative impo
 from finbourne.sdk.services.lusid.models.allocation_event_notice_event import AllocationEventNoticeEvent
 from finbourne.sdk.services.lusid.models.allocation_event_notice_line import AllocationEventNoticeLine
 from finbourne.sdk.services.lusid.models.allocation_event_notice_partner import AllocationEventNoticePartner
+from finbourne.sdk.services.lusid.models.allocation_event_notice_transfer import AllocationEventNoticeTransfer
 from finbourne.sdk.services.lusid.models.allocation_event_notice_unfunded_reconciliation import AllocationEventNoticeUnfundedReconciliation
 from finbourne.sdk.services.lusid.models.allocation_event_notice_wire import AllocationEventNoticeWire
 from finbourne.sdk.services.lusid.models.allocation_payment_hold import AllocationPaymentHold
@@ -39,15 +40,18 @@ class AllocationEventNotice(BaseModel):
     event: AllocationEventNoticeEvent
     partner: AllocationEventNoticePartner
     currency:  StrictStr = Field(...,alias="currency", description="The currency the notice amounts are expressed in.") 
-    lines: List[AllocationEventNoticeLine] = Field(description="The notice lines, one per component of the partner's allocation.")
-    net_amount_due: Union[StrictFloat, StrictInt] = Field(description="The net amount due, positive when the partner pays the fund and negative when the fund pays the partner.", alias="netAmountDue")
+    lines: List[AllocationEventNoticeLine] = Field(description="The notice lines, one per component of the partner's allocation. Tax withheld from a distribution on the partner's behalf is its own line, under the Distribution: Withholding Tax transaction type, as part of what is distributed.")
+    net_amount_due: Union[StrictFloat, StrictInt] = Field(description="The net amount due, positive when the partner pays the fund and negative when the fund pays the partner. On a distribution it is what the partner is paid: the lines less any tax withheld on the partner's behalf.", alias="netAmountDue")
+    tax_withheld: Union[StrictFloat, StrictInt] = Field(description="Tax withheld from the distribution on the partner's behalf: distributed to the partner but paid to the tax authority rather than to them, so it is not in the net amount due. Zero when nothing was withheld.", alias="taxWithheld")
     unfunded_reconciliation: AllocationEventNoticeUnfundedReconciliation = Field(alias="unfundedReconciliation")
     cumulative: AllocationEventNoticeCumulative
     gp_column: Optional[AllocationEventNoticeCumulative] = Field(default=None, alias="gpColumn")
     wire: Optional[AllocationEventNoticeWire] = None
     payment_hold: Optional[AllocationPaymentHold] = Field(default=None, alias="paymentHold")
+    transfer: Optional[AllocationEventNoticeTransfer] = None
     watermark:  Optional[StrictStr] = Field(default=None,alias="watermark", description="DRAFT until the allocation event is booked, otherwise null.") 
-    __properties: ClassVar[List[str]] = ["fund", "event", "partner", "currency", "lines", "netAmountDue", "unfundedReconciliation", "cumulative", "gpColumn", "wire", "paymentHold", "watermark"]
+    call_credit_applied: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The call credit an earlier equalisation kept for the partner that this call draws on, as a positive amount. The lines show the partner's gross share; the net amount due is that share less the credit applied. Zero when no credit was applied.", alias="callCreditApplied")
+    __properties: ClassVar[List[str]] = ["fund", "event", "partner", "currency", "lines", "netAmountDue", "taxWithheld", "unfundedReconciliation", "cumulative", "gpColumn", "wire", "paymentHold", "transfer", "watermark", "callCreditApplied"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -114,6 +118,9 @@ class AllocationEventNotice(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of payment_hold
         if self.payment_hold:
             _dict['paymentHold'] = self.payment_hold.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of transfer
+        if self.transfer:
+            _dict['transfer'] = self.transfer.to_dict(by_alias=by_alias)
         # set to None if watermark (nullable) is None
         # and model_fields_set contains the field
         if self.watermark is None and "watermark" in self.model_fields_set:
@@ -137,12 +144,15 @@ class AllocationEventNotice(BaseModel):
             "currency": obj.get("currency"),
             "lines": [AllocationEventNoticeLine.from_dict(_item) for _item in _v] if (_v := obj.get("lines")) is not None else None,
             "net_amount_due": obj.get("netAmountDue"),
+            "tax_withheld": obj.get("taxWithheld"),
             "unfunded_reconciliation": AllocationEventNoticeUnfundedReconciliation.from_dict(_v) if (_v := obj.get("unfundedReconciliation")) is not None else None,
             "cumulative": AllocationEventNoticeCumulative.from_dict(_v) if (_v := obj.get("cumulative")) is not None else None,
             "gp_column": AllocationEventNoticeCumulative.from_dict(_v) if (_v := obj.get("gpColumn")) is not None else None,
             "wire": AllocationEventNoticeWire.from_dict(_v) if (_v := obj.get("wire")) is not None else None,
             "payment_hold": AllocationPaymentHold.from_dict(_v) if (_v := obj.get("paymentHold")) is not None else None,
-            "watermark": obj.get("watermark")
+            "transfer": AllocationEventNoticeTransfer.from_dict(_v) if (_v := obj.get("transfer")) is not None else None,
+            "watermark": obj.get("watermark"),
+            "call_credit_applied": obj.get("callCreditApplied")
         })
         return _obj
 

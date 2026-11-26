@@ -1,6 +1,6 @@
 # ReplayTransactionsResponse
 
-Response from a replay transactions operation. For DryRun, Finbourne.Horizon.Integrations.Web.Dto.Integrations.TradePublicationFramework.Response.ReplayTransactionsResponse.PayloadOutput carries the preview payload in the instance's configured output format (CSV or XML); for Committed it is empty.
+Response from a replay transactions operation. For DryRun, `PayloadOutput` carries the preview payload in the instance's configured output format (CSV or XML) and `Outcomes` holds one entry per requested item; for Committed both are empty.
 ## Properties
 
 | Name | Type | Required | Description |
@@ -10,6 +10,7 @@ Response from a replay transactions operation. For DryRun, Finbourne.Horizon.Int
 | **transaction_count** | **int** | Required | *No description available.* |
 | **payload_output** | **str** | Required | *No description available.* |
 | **message** | **str** | Required | *No description available.* |
+| **outcomes** | [List[ReplayTransactionOutcome]](ReplayTransactionOutcome.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -24,10 +25,12 @@ instance = ReplayTransactionsResponse(
     mode="...",  # required
     transaction_count=0,  # required
     payload_output="...",  # required
-    message="..."  # required
+    message="...",  # required
+    outcomes=[]  # optional
 )
 ```
 
+- [ReplayTransactionOutcome](ReplayTransactionOutcome.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

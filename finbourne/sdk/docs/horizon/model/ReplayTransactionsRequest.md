@@ -5,9 +5,8 @@ Request to replay one or more transactions through a TPF instance. The instance 
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **transaction_ids** | **List[str]** | Required | List of transaction IDs to replay. |
+| **transactions** | [List[ReplayTransactionItem]](ReplayTransactionItem.md) | Required | The transactions to replay, each named by its portfolio. |
 | **mode** | **str** | Required | Replay mode - DryRun (preview only) or Committed (real send). |
-| **options** | [ReplayOptions](ReplayOptions.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -18,13 +17,15 @@ Request to replay one or more transactions through a TPF instance. The instance 
 from finbourne.sdk.services.horizon.models.ReplayTransactionsRequest import ReplayTransactionsRequest
 
 instance = ReplayTransactionsRequest(
-    transaction_ids=,  # required — List of transaction IDs to replay.
-    mode="...",  # required — Replay mode - DryRun (preview only) or Committed (real send).
-    options=ReplayOptions(...)  # optional
+    transactions=[],  # required — The transactions to replay, each named by its portfolio.
+    mode="..."  # required — Replay mode - DryRun (preview only) or Committed (real send).
 )
 ```
 
-- [ReplayOptions](ReplayOptions.md)
+
+## Related Models
+
+- [ReplayTransactionItem](ReplayTransactionItem.md) — used in `transactions`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

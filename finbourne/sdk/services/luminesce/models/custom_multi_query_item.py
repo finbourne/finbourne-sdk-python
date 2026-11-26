@@ -31,7 +31,8 @@ class CustomMultiQueryItem(BaseModel):
     sql:  Optional[StrictStr] = Field(default=None,alias="sql", description="The LuminesceSql to run.  Exactly one of this and `SavedQuery` must be given.") 
     saved_query:  Optional[StrictStr] = Field(default=None,alias="savedQuery", description="A key within the Saved Queries (of the Workspaces API) to load the SQL from.  Exactly one of this and `Sql` must be given. e.g. `personal/YourUserId/items/queries/SomeQuery` or `shared/SomeWorkspace/items/queries/SomeQuery`.") 
     is_external_result: Optional[StrictBool] = Field(default=None, description="Should the results of this query be fetchable / exported?  If false it is only an intermediate step for later queries.", alias="isExternalResult")
-    __properties: ClassVar[List[str]] = ["name", "sql", "savedQuery", "isExternalResult"]
+    grid_state: Optional[Any] = Field(default=None, description="How its result is shown, as the grid saves it (as a Saved Query keeps its `gridState`: the grid's `context` and `table`), as a custom multi-query saved in Workspaces keeps it for each of its queries. It is only read by an `export` that `includeFormatting`, formatting the result as a `gridState` of the `queries` of `PUT {executionId}/download` does (so one that cannot be read never stops the queries running otherwise). Not given for a query of a Saved Query, the result is formatted as that Saved Query's `gridState` says; an empty one exports it as it is.", alias="gridState")
+    __properties: ClassVar[List[str]] = ["name", "sql", "savedQuery", "isExternalResult", "gridState"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -77,6 +78,11 @@ class CustomMultiQueryItem(BaseModel):
         if self.saved_query is None and "saved_query" in self.model_fields_set:
             _dict['savedQuery'] = None
 
+        # set to None if grid_state (nullable) is None
+        # and model_fields_set contains the field
+        if self.grid_state is None and "grid_state" in self.model_fields_set:
+            _dict['gridState'] = None
+
         return _dict
 
     @classmethod
@@ -92,7 +98,8 @@ class CustomMultiQueryItem(BaseModel):
             "name": obj.get("name"),
             "sql": obj.get("sql"),
             "saved_query": obj.get("savedQuery"),
-            "is_external_result": obj.get("isExternalResult")
+            "is_external_result": obj.get("isExternalResult"),
+            "grid_state": obj.get("gridState")
         })
         return _obj
 

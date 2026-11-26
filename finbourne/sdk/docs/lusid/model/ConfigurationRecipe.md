@@ -13,6 +13,7 @@ The Configuration or Calculation Recipe controls how LUSID processes a given req
 | **description** | **str** | Optional | User can assign a description to understand more humanly the recipe. |
 | **holding** | [HoldingContext](HoldingContext.md) | Optional | *No description available.* |
 | **translation** | [TranslationContext](TranslationContext.md) | Optional | *No description available.* |
+| **loan_options** | [LoanOptions](LoanOptions.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -30,7 +31,8 @@ instance = ConfigurationRecipe(
     aggregation=AggregationContext(...),  # optional
     description="...",  # optional — User can assign a description to understand more humanly the recipe.
     holding=HoldingContext(...),  # optional
-    translation=TranslationContext(...)  # optional
+    translation=TranslationContext(...),  # optional
+    loan_options=LoanOptions(...)  # optional
 )
 ```
 
@@ -39,6 +41,7 @@ instance = ConfigurationRecipe(
 - [AggregationContext](AggregationContext.md)
 - [HoldingContext](HoldingContext.md)
 - [TranslationContext](TranslationContext.md)
+- [LoanOptions](LoanOptions.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

@@ -6,6 +6,7 @@ ResourceList with extra header fields used by the various ValuationPoint endpoin
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **start_valuation_point** | [DiaryEntry](DiaryEntry.md) | Optional | *No description available.* |
+| **diagnostics** | [List[ValuationPointDiagnostic]](ValuationPointDiagnostic.md) | Optional | *No description available.* |
 | **version** | [Version](Version.md) | Required | *No description available.* |
 | **values** | [List[PnlJournalEntryLine]](PnlJournalEntryLine.md) | Required | *No description available.* |
 | **href** | **str** | Optional | *No description available.* |
@@ -23,6 +24,7 @@ from finbourne.sdk.services.lusid.models.ValuationPointResourceListOfPnlJournalE
 
 instance = ValuationPointResourceListOfPnlJournalEntryLine(
     start_valuation_point=DiaryEntry(...),  # optional
+    diagnostics=[],  # optional
     version=Version(...),  # required
     values=[],  # required
     href="...",  # optional
@@ -36,6 +38,7 @@ instance = ValuationPointResourceListOfPnlJournalEntryLine(
 ## Related Models
 
 - [DiaryEntry](DiaryEntry.md)
+- [ValuationPointDiagnostic](ValuationPointDiagnostic.md)
 - [Version](Version.md)
 - [PnlJournalEntryLine](PnlJournalEntryLine.md)
 - [Link](Link.md)

@@ -37,6 +37,8 @@ One economic event shared across the participants of an Allocation Map: raised a
 | **due_date** | **datetime** | Optional | The date the investors&#39; cash is due. |
 | **settlement_date** | **datetime** | Optional | The date the postings settle. Defaults to the event date. |
 | **receipts** | [List[AllocationEventReceipt]](AllocationEventReceipt.md) | Optional | The cash received against the event, in the order it was recorded. |
+| **refund_payments** | [List[AllocationEventRefundPayment]](AllocationEventRefundPayment.md) | Optional | The refunds paid out against the event to investors whose receipts exceeded what they owed, in the order they were recorded. |
+| **transferees** | [List[AllocationEventTransferee]](AllocationEventTransferee.md) | Optional | For a Transfer event, each transferee the booking gives a line: the line, and the investment account it is opened under. On a dry run, the account and line the booking would create; on a booking, what it created. Empty on every other event. |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -80,6 +82,8 @@ instance = AllocationEvent(
     due_date=datetime.now(),  # optional — The date the investors&#39; cash is due.
     settlement_date=datetime.now(),  # optional — The date the postings settle. Defaults to the event date.
     receipts=[],  # optional — The cash received against the event, in the order it was recorded.
+    refund_payments=[],  # optional — The refunds paid out against the event to investors whose receipts exceeded what they owed, in the order they were recorded.
+    transferees=[],  # optional — For a Transfer event, each transferee the booking gives a line: the line, and the investment account it is opened under. On a dry run, the account and line the booking would create; on a booking, what it created. Empty on every other event.
     links=[]  # optional
 )
 ```
@@ -101,6 +105,8 @@ instance = AllocationEvent(
 - [ResourceId](ResourceId.md)
 - [AllocationEventReversal](AllocationEventReversal.md)
 - [AllocationEventReceipt](AllocationEventReceipt.md) — used in `receipts`
+- [AllocationEventRefundPayment](AllocationEventRefundPayment.md) — used in `refund_payments`
+- [AllocationEventTransferee](AllocationEventTransferee.md) — used in `transferees`
 - [Link](Link.md)
 
 

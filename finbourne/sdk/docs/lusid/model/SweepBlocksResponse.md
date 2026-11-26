@@ -4,7 +4,7 @@
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **values** | [Dict[str, ResourceId]](ResourceId.md) | Optional | The identifiers of blocks which have been successfully swept, indexed by ephemeral request-lived id. |
+| **values** | [List[ResourceId]](ResourceId.md) | Optional | The identifiers of blocks which have been successfully swept. |
 | **failed** | [Dict[str, ErrorDetail]](ErrorDetail.md) | Optional | The identifiers of blocks that could not be swept, along with a reason for their failure. |
 
 
@@ -16,7 +16,7 @@
 from finbourne.sdk.services.lusid.models.SweepBlocksResponse import SweepBlocksResponse
 
 instance = SweepBlocksResponse(
-    values=ResourceId(...),  # optional — The identifiers of blocks which have been successfully swept, indexed by ephemeral request-lived id.
+    values=[],  # optional — The identifiers of blocks which have been successfully swept.
     failed=ErrorDetail(...)  # optional — The identifiers of blocks that could not be swept, along with a reason for their failure.
 )
 ```

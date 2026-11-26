@@ -11,6 +11,7 @@ A bucket's balances for one payment currency, summed across portfolios and sub-h
 | **open** | [BucketAmounts](BucketAmounts.md) | Optional | *No description available.* |
 | **activity_total** | [BucketAmounts](BucketAmounts.md) | Optional | *No description available.* |
 | **close** | [BucketAmounts](BucketAmounts.md) | Optional | *No description available.* |
+| **fx_translation** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -28,6 +29,7 @@ instance = BucketCurrencySubtotal(
     open=BucketAmounts(...),  # optional
     activity_total=BucketAmounts(...),  # optional
     close=BucketAmounts(...),  # optional
+    fx_translation=CurrencyAndAmount(...),  # optional
     links=[]  # optional
 )
 ```
@@ -35,6 +37,7 @@ instance = BucketCurrencySubtotal(
 - [BucketAmounts](BucketAmounts.md)
 - [BucketAmounts](BucketAmounts.md)
 - [BucketAmounts](BucketAmounts.md)
+- [CurrencyAndAmount](CurrencyAndAmount.md)
 - [Link](Link.md)
 
 

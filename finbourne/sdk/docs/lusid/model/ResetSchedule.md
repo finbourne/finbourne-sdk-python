@@ -10,6 +10,7 @@ The schedule on which the price return of the asset leg of a total return swap i
 | **frequency** | **str** | Required | The frequency at which the asset price is reset and the price return is exchanged, e.g. 3M. |
 | **funding_start_lag** | [RelativeDateOffset](RelativeDateOffset.md) | Optional | *No description available.* |
 | **last_reset_date** | **datetime** | Optional | The date of the last price reset. Optional; when absent the reset dates are rolled forward until the swap maturity date. |
+| **payment_lag** | [RelativeDateOffset](RelativeDateOffset.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -24,7 +25,8 @@ instance = ResetSchedule(
     first_reset_date=datetime.now(),  # optional — The date of the first price reset. Optional; when absent the reset dates are rolled forward from the swap start date.
     frequency="...",  # required — The frequency at which the asset price is reset and the price return is exchanged, e.g. 3M.
     funding_start_lag=RelativeDateOffset(...),  # optional
-    last_reset_date=datetime.now()  # optional — The date of the last price reset. Optional; when absent the reset dates are rolled forward until the swap maturity date.
+    last_reset_date=datetime.now(),  # optional — The date of the last price reset. Optional; when absent the reset dates are rolled forward until the swap maturity date.
+    payment_lag=RelativeDateOffset(...)  # optional
 )
 ```
 
@@ -32,6 +34,7 @@ instance = ResetSchedule(
 ## Related Models
 
 - [FlowConventions](FlowConventions.md)
+- [RelativeDateOffset](RelativeDateOffset.md)
 - [RelativeDateOffset](RelativeDateOffset.md)
 
 

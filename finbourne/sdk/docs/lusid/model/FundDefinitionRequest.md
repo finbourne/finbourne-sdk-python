@@ -30,6 +30,7 @@ The request used to create a Fund.
 | **dealing_estimates** | [DealingEstimates](DealingEstimates.md) | Optional | *No description available.* |
 | **wht_parameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
 | **valuation_template_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **partnership_accounting_portfolio_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -64,7 +65,8 @@ instance = FundDefinitionRequest(
     reporting_prices=[],  # optional — Share class prices the Fund publishes at each valuation point under labels of its own, alongside the dealing price, for example a mid price for performance reporting. Optional. Each source other than Mid must be published by the valuation recipe of every active NAV type. Labels must be unique and cannot be dealingPrice, dealingBid or dealingOffer. Patch the list whole at /reportingPrices.
     dealing_estimates=DealingEstimates(...),  # optional
     wht_parameters=WhtParameters(...),  # optional
-    valuation_template_id=ResourceId(...)  # optional
+    valuation_template_id=ResourceId(...),  # optional
+    partnership_accounting_portfolio_id=ResourceId(...)  # optional
 )
 ```
 
@@ -79,6 +81,7 @@ instance = FundDefinitionRequest(
 - [ReportingPrice](ReportingPrice.md) — used in `reporting_prices`
 - [DealingEstimates](DealingEstimates.md)
 - [WhtParameters](WhtParameters.md)
+- [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
 
 

@@ -25,7 +25,7 @@ from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictF
 
 class InstanceRunResponse(BaseModel):
     """
-    Response containing details of a single run for an instance. The transaction and file figures describe the batch as it stands now, so they are reported on the latest attempt only and are null on earlier attempts of a retried run. Message explains a failed attempt and what will happen or must be done next; it is null for completed, running and queued attempts.  # noqa: E501
+    Response containing details of a single run for an instance. The transaction and file figures describe the batch as it stands now, so they are reported on the latest attempt only and are null on earlier attempts of a run with more than one attempt. Message explains a failed attempt and what will happen or must be done next; it is null for completed, running and queued attempts.  # noqa: E501
     """
     run_id:  StrictStr = Field(...,alias="runId") 
     reference_id:  StrictStr = Field(...,alias="referenceId") 

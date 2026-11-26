@@ -10,6 +10,7 @@ Everything booking an Allocation Event writes, in write order: the investors' li
 | **fund_side** | [List[AllocationPostingFundLine]](AllocationPostingFundLine.md) | Optional | The transactions written on the fund&#39;s own books. |
 | **counts** | [AllocationPostingCounts](AllocationPostingCounts.md) | Optional | *No description available.* |
 | **warnings** | [List[AllocationEventBookingWarning]](AllocationEventBookingWarning.md) | Optional | The validation rules the booking would be allowed to proceed through under the map&#39;s policy. |
+| **transferees** | [List[AllocationEventTransferee]](AllocationEventTransferee.md) | Optional | For a Transfer, each transferee the booking would give a line, with the investment account the line would be opened under and whether the booking would open that account too. |
 
 
 ## Usage
@@ -24,7 +25,8 @@ instance = AllocationPostingPlan(
     roll_ups=[],  # optional — The roll-ups written on each vehicle&#39;s line on the register above it, summing the lines beneath.
     fund_side=[],  # optional — The transactions written on the fund&#39;s own books.
     counts=AllocationPostingCounts(...),  # optional
-    warnings=[]  # optional — The validation rules the booking would be allowed to proceed through under the map&#39;s policy.
+    warnings=[],  # optional — The validation rules the booking would be allowed to proceed through under the map&#39;s policy.
+    transferees=[]  # optional — For a Transfer, each transferee the booking would give a line, with the investment account the line would be opened under and whether the booking would open that account too.
 )
 ```
 
@@ -36,6 +38,7 @@ instance = AllocationPostingPlan(
 - [AllocationPostingFundLine](AllocationPostingFundLine.md) — used in `fund_side`
 - [AllocationPostingCounts](AllocationPostingCounts.md)
 - [AllocationEventBookingWarning](AllocationEventBookingWarning.md) — used in `warnings`
+- [AllocationEventTransferee](AllocationEventTransferee.md) — used in `transferees`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

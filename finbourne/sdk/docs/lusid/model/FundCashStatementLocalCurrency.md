@@ -1,6 +1,6 @@
 # FundCashStatementLocalCurrency
 
-A single row in the local-currency Fund Cash Statement report. Each row is a settled cash  movement with a running balance in local currency only; base-currency columns are out of  scope for this variant and are not returned.
+A single row in the local-currency Fund Cash Statement report. Each row is a settled cash  movement with a running balance in local currency, and the base-currency cash flow, realised FX  (split into its trade-date-to-settlement-date and cash pool parts), cost basis, balance at the  recipe's rate on the row's date and the unrealised FX between the two.
 ## Properties
 
 | Name | Type | Required | Description |
@@ -21,6 +21,16 @@ A single row in the local-currency Fund Cash Statement report. Each row is a set
 | **cashflow_local** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
 | **balance_local** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
 | **properties** | [Dict[str, ModelProperty]](ModelProperty.md) | Optional | The requested properties decorated onto the cash statement row. |
+| **cashflow_base** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
+| **trade_date_to_settlement_date_fx_pnl_base** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
+| **cash_pool_fx_pnl_base** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
+| **cost_basis_base** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
+| **balance_base** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
+| **unrealised_fx_pnl_base** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
+| **balance_fx_rate** | **float** | Optional | The FX rate BalanceBase was struck at, from the row&#39;s currency to the base currency, or 1 for a balance already in the base currency. Not returned when BalanceBase is not, nor when BalanceLocal is zero and no rate was found. |
+| **balance_base_failure_reason** | **str** | Optional | Why BalanceBase, BalanceFxRate and UnrealisedFxPnlBase are not returned on this row: no FX rate was found for the row&#39;s currency at its accounting date within the recipe&#39;s quote interval, the rate found was not positive, or the rates could not be read. Null when the balance was struck, and on a row whose BalanceLocal is zero, which is zero in the base currency without a rate. |
+| **avg_rate** | **float** | Optional | Weighted average FX rate (costBasisBase / balanceLocal). Null when balance is zero. |
+| **fx_rate_movement** | **float** | Optional | FX rate for this specific movement (CashflowBase / CashFlowLocal). Null when localAmount is zero. |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -48,6 +58,16 @@ instance = FundCashStatementLocalCurrency(
     cashflow_local=CurrencyAndAmount(...),  # optional
     balance_local=CurrencyAndAmount(...),  # optional
     properties=ModelProperty(...),  # optional — The requested properties decorated onto the cash statement row.
+    cashflow_base=CurrencyAndAmount(...),  # optional
+    trade_date_to_settlement_date_fx_pnl_base=CurrencyAndAmount(...),  # optional
+    cash_pool_fx_pnl_base=CurrencyAndAmount(...),  # optional
+    cost_basis_base=CurrencyAndAmount(...),  # optional
+    balance_base=CurrencyAndAmount(...),  # optional
+    unrealised_fx_pnl_base=CurrencyAndAmount(...),  # optional
+    balance_fx_rate=0.0,  # optional — The FX rate BalanceBase was struck at, from the row&#39;s currency to the base currency, or 1 for a balance already in the base currency. Not returned when BalanceBase is not, nor when BalanceLocal is zero and no rate was found.
+    balance_base_failure_reason="...",  # optional — Why BalanceBase, BalanceFxRate and UnrealisedFxPnlBase are not returned on this row: no FX rate was found for the row&#39;s currency at its accounting date within the recipe&#39;s quote interval, the rate found was not positive, or the rates could not be read. Null when the balance was struck, and on a row whose BalanceLocal is zero, which is zero in the base currency without a rate.
+    avg_rate=0.0,  # optional — Weighted average FX rate (costBasisBase / balanceLocal). Null when balance is zero.
+    fx_rate_movement=0.0,  # optional — FX rate for this specific movement (CashflowBase / CashFlowLocal). Null when localAmount is zero.
     links=[]  # optional
 )
 ```
@@ -57,6 +77,12 @@ instance = FundCashStatementLocalCurrency(
 - [CurrencyAndAmount](CurrencyAndAmount.md)
 - [CurrencyAndAmount](CurrencyAndAmount.md)
 - [ModelProperty](ModelProperty.md) — used in `properties`
+- [CurrencyAndAmount](CurrencyAndAmount.md)
+- [CurrencyAndAmount](CurrencyAndAmount.md)
+- [CurrencyAndAmount](CurrencyAndAmount.md)
+- [CurrencyAndAmount](CurrencyAndAmount.md)
+- [CurrencyAndAmount](CurrencyAndAmount.md)
+- [CurrencyAndAmount](CurrencyAndAmount.md)
 - [Link](Link.md)
 
 

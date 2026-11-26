@@ -42,7 +42,8 @@ class UpsertComplianceRuleV3Request(BaseModel):
     measure: ComplianceRuleV3Measure
     check: ComplianceRuleV3Check
     computed_filter: Optional[ComplianceRuleV3ComputedFilter] = Field(default=None, alias="computedFilter")
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "active", "subject", "filter", "groupBy", "measure", "check", "computedFilter"]
+    schedule:  Optional[StrictStr] = Field(default=None,alias="schedule", description="Available values: PreTrade, PostTrade, PreAndPostTrade.") 
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "active", "subject", "filter", "groupBy", "measure", "check", "computedFilter", "schedule"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -108,6 +109,11 @@ class UpsertComplianceRuleV3Request(BaseModel):
         if self.group_by is None and "group_by" in self.model_fields_set:
             _dict['groupBy'] = None
 
+        # set to None if schedule (nullable) is None
+        # and model_fields_set contains the field
+        if self.schedule is None and "schedule" in self.model_fields_set:
+            _dict['schedule'] = None
+
         return _dict
 
     @classmethod
@@ -129,7 +135,8 @@ class UpsertComplianceRuleV3Request(BaseModel):
             "group_by": obj.get("groupBy"),
             "measure": ComplianceRuleV3Measure.from_dict(_v) if (_v := obj.get("measure")) is not None else None,
             "check": ComplianceRuleV3Check.from_dict(_v) if (_v := obj.get("check")) is not None else None,
-            "computed_filter": ComplianceRuleV3ComputedFilter.from_dict(_v) if (_v := obj.get("computedFilter")) is not None else None
+            "computed_filter": ComplianceRuleV3ComputedFilter.from_dict(_v) if (_v := obj.get("computedFilter")) is not None else None,
+            "schedule": obj.get("schedule")
         })
         return _obj
 

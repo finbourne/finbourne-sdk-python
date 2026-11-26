@@ -21,7 +21,8 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
-from finbourne.sdk.services.luminesce.models.table_export import TableExport
+from finbourne.sdk.services.luminesce.models.export_context import ExportContext
+from finbourne.sdk.services.luminesce.models.export_table import ExportTable
 
 
 class ExportFormatting(BaseModel):
@@ -30,8 +31,10 @@ class ExportFormatting(BaseModel):
     """
     timezone:  Optional[StrictStr] = Field(default=None,alias="timezone") 
     locale:  Optional[StrictStr] = Field(default=None,alias="locale") 
-    tables: Optional[List[TableExport]] = None
-    __properties: ClassVar[List[str]] = ["timezone", "locale", "tables"]
+    context: Optional[ExportContext] = None
+    table: Optional[ExportTable] = None
+    features:  Optional[StrictStr] = Field(default=None,alias="features", description="Any combination of `none`, `sort`, `filter`, `links`, `textAndNumeric`, `fullColumnAggregations`, `grouping`, `columnProperties`, `colors`, separated by commas (e.g. `sort, filter`).") 
+    __properties: ClassVar[List[str]] = ["timezone", "locale", "context", "table", "features"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -67,13 +70,12 @@ class ExportFormatting(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
-        # override the default output from pydantic by calling `to_dict()` of each item in tables (list)
-        _items = []
-        if self.tables:
-            for _item in self.tables:
-                if _item:
-                    _items.append(_item.to_dict(by_alias=by_alias))
-            _dict['tables'] = _items
+        # override the default output from pydantic by calling `to_dict()` of context
+        if self.context:
+            _dict['context'] = self.context.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of table
+        if self.table:
+            _dict['table'] = self.table.to_dict(by_alias=by_alias)
         # set to None if timezone (nullable) is None
         # and model_fields_set contains the field
         if self.timezone is None and "timezone" in self.model_fields_set:
@@ -83,11 +85,6 @@ class ExportFormatting(BaseModel):
         # and model_fields_set contains the field
         if self.locale is None and "locale" in self.model_fields_set:
             _dict['locale'] = None
-
-        # set to None if tables (nullable) is None
-        # and model_fields_set contains the field
-        if self.tables is None and "tables" in self.model_fields_set:
-            _dict['tables'] = None
 
         return _dict
 
@@ -103,7 +100,9 @@ class ExportFormatting(BaseModel):
         _obj = ExportFormatting.model_validate({
             "timezone": obj.get("timezone"),
             "locale": obj.get("locale"),
-            "tables": [TableExport.from_dict(_item) for _item in _v] if (_v := obj.get("tables")) is not None else None
+            "context": ExportContext.from_dict(_v) if (_v := obj.get("context")) is not None else None,
+            "table": ExportTable.from_dict(_v) if (_v := obj.get("table")) is not None else None,
+            "features": obj.get("features")
         })
         return _obj
 

@@ -6,12 +6,13 @@ A list of portfolios.
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **id** | [ResourceId](ResourceId.md) | Required | *No description available.* |
-| **type** | **str** | Required | The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition. |
+| **type** | **str** | Required | The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition, Composite. |
 | **display_name** | **str** | Required | The name of the portfolio. |
 | **description** | **str** | Optional | The long form description of the portfolio. |
 | **created** | **datetime** | Required | The effective datetime at which the portfolio was created. No transactions or constituents can be added to the portfolio before this date. |
 | **enablement_date** | **datetime** | Optional | The effective datetime from which instrument events and corporate actions are generated and applied to the portfolio. Transactions and holdings booked to the portfolio contribute to holdings, valuations and other computed results from its creation date whatever the enablement date. Defaults to the portfolio&#39;s creation date when not explicitly set. |
 | **parent_portfolio_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **parent_portfolio_ids** | [List[ResourceId]](ResourceId.md) | Optional | The scope and code of each portfolio this portfolio takes its contents from: the parent of a derived transaction portfolio, or the constituents of a composite portfolio at the effective date. Empty for a portfolio with no parent. |
 | **version** | [Version](Version.md) | Optional | *No description available.* |
 | **staged_modifications** | [StagedModificationsInfo](StagedModificationsInfo.md) | Optional | *No description available.* |
 | **is_derived** | **bool** | Optional | Whether or not this is a derived portfolio. |
@@ -32,6 +33,7 @@ A list of portfolios.
 | **fractional_units_true_up_configuration** | [FractionalUnitsTrueUpConfiguration](FractionalUnitsTrueUpConfiguration.md) | Optional | *No description available.* |
 | **holdings_fungibility** | **str** | Optional | Whether the portfolio&#39;s holdings are fungible across the currencies of a currency group. This can be: Default or Enabled. Defaults to Default if not specified, which currently means holdings fungibility is not applied. Supply Default to explicitly reset it; a reset or never-configured flag reads back as absent. Available values: Default, Enabled. |
 | **chargeable_gains_regime** | **str** | Optional | The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio&#39;s accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains. |
+| **amortisation_horizon** | [AmortisationHorizon](AmortisationHorizon.md) | Optional | *No description available.* |
 | **wht_parameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
@@ -45,12 +47,13 @@ from finbourne.sdk.services.lusid.models.PortfolioWithoutHref import PortfolioWi
 
 instance = PortfolioWithoutHref(
     id=ResourceId(...),  # required
-    type="...",  # required — The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition.
+    type="...",  # required — The type of the portfolio. Available values: Transaction, Reference, DerivedTransaction, SimplePosition, Composite.
     display_name="...",  # required — The name of the portfolio.
     description="...",  # optional — The long form description of the portfolio.
     created=datetime.now(),  # required — The effective datetime at which the portfolio was created. No transactions or constituents can be added to the portfolio before this date.
     enablement_date=datetime.now(),  # optional — The effective datetime from which instrument events and corporate actions are generated and applied to the portfolio. Transactions and holdings booked to the portfolio contribute to holdings, valuations and other computed results from its creation date whatever the enablement date. Defaults to the portfolio&#39;s creation date when not explicitly set.
     parent_portfolio_id=ResourceId(...),  # optional
+    parent_portfolio_ids=[],  # optional — The scope and code of each portfolio this portfolio takes its contents from: the parent of a derived transaction portfolio, or the constituents of a composite portfolio at the effective date. Empty for a portfolio with no parent.
     version=Version(...),  # optional
     staged_modifications=StagedModificationsInfo(...),  # optional
     is_derived=True,  # optional — Whether or not this is a derived portfolio.
@@ -71,6 +74,7 @@ instance = PortfolioWithoutHref(
     fractional_units_true_up_configuration=FractionalUnitsTrueUpConfiguration(...),  # optional
     holdings_fungibility="...",  # optional — Whether the portfolio&#39;s holdings are fungible across the currencies of a currency group. This can be: Default or Enabled. Defaults to Default if not specified, which currently means holdings fungibility is not applied. Supply Default to explicitly reset it; a reset or never-configured flag reads back as absent. Available values: Default, Enabled.
     chargeable_gains_regime="...",  # optional — The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio&#39;s accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.
+    amortisation_horizon=AmortisationHorizon(...),  # optional
     wht_parameters=WhtParameters(...),  # optional
     links=[]  # optional
 )
@@ -81,6 +85,7 @@ instance = PortfolioWithoutHref(
 
 - [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
+- [ResourceId](ResourceId.md) — used in `parent_portfolio_ids`
 - [Version](Version.md)
 - [StagedModificationsInfo](StagedModificationsInfo.md)
 - [ModelProperty](ModelProperty.md) — used in `properties`
@@ -89,6 +94,7 @@ instance = PortfolioWithoutHref(
 - [ResourceId](ResourceId.md)
 - [PortfolioSettlementConfiguration](PortfolioSettlementConfiguration.md)
 - [FractionalUnitsTrueUpConfiguration](FractionalUnitsTrueUpConfiguration.md)
+- [AmortisationHorizon](AmortisationHorizon.md)
 - [WhtParameters](WhtParameters.md)
 - [Link](Link.md)
 

@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**get_allocation_event_receivables**](AllocationEventsApi.md#get_allocation_event_receivables) | **GET** /api/api/allocationevents/{scope}/{code}/receivables | [EARLY ACCESS] GetAllocationEventReceivables: Get the receivables of an Allocation Event.
 [**list_allocation_events**](AllocationEventsApi.md#list_allocation_events) | **GET** /api/api/allocationevents | [EARLY ACCESS] ListAllocationEvents: List Allocation Events.
 [**list_allocation_payment_holds**](AllocationEventsApi.md#list_allocation_payment_holds) | **GET** /api/api/allocationevents/{scope}/{code}/allocations/{investorRecordId}/holds | [EARLY ACCESS] ListAllocationPaymentHolds: [EARLY ACCESS] ListAllocationPaymentHolds: List the holds placed on a partner&#39;s payment.
+[**pay_allocation_event_refund**](AllocationEventsApi.md#pay_allocation_event_refund) | **POST** /api/api/allocationevents/{scope}/{code}/refunds | [EARLY ACCESS] PayAllocationEventRefund: Pay out a refund owed on an Allocation Event.
 [**plan_allocation_event_booking**](AllocationEventsApi.md#plan_allocation_event_booking) | **POST** /api/api/allocationevents/{scope}/{code}/plan | [EARLY ACCESS] PlanAllocationEventBooking: Plan the booking of an Allocation Event.
 [**put_allocation_payment_hold**](AllocationEventsApi.md#put_allocation_payment_hold) | **PUT** /api/api/allocationevents/{scope}/{code}/allocations/{investorRecordId}/hold | [EARLY ACCESS] PutAllocationPaymentHold: [EARLY ACCESS] PutAllocationPaymentHold: Place, move or release a hold on a partner&#39;s payment.
 [**reallocate_allocation_event**](AllocationEventsApi.md#reallocate_allocation_event) | **POST** /api/api/allocationevents/{scope}/{code}/reallocate | [EARLY ACCESS] ReallocateAllocationEvent: Reallocate an Allocation Event.
@@ -421,6 +422,54 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | The holds placed on the partner&#39;s payment. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+# **pay_allocation_event_refund**
+> AllocationEvent payAllocationEventRefund = pay_allocation_event_refund(scope, code, allocation_event_refund_payment_request, effective_at=effective_at)
+
+[EARLY ACCESS] PayAllocationEventRefund: Pay out a refund owed on an Allocation Event.
+
+Pay out part or all of the refund owed to an investor whose receipt against a booked capital call exceeded  what it owed. The cash leaves the fund against the refund payable the receipt recorded; no register balance  moves, since the excess was never paid-in capital. The amount may not exceed what is still payable, may be no  finer than the event currency's minor unit, and may not be dated before the receipt that created the payable.  Posting the same reference again returns the event unchanged.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(AllocationEventsApi)
+scope = 'scope_example' # str
+code = 'code_example' # str
+allocation_event_refund_payment_request = AllocationEventRefundPaymentRequest()
+effective_at = 'effective_at_example' # str (optional)
+api_response = api_instance.pay_allocation_event_refund(scope, code, allocation_event_refund_payment_request, effective_at=effective_at)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| The scope of the Allocation Event. | [required] 
+ **code** | **str**| The code of the Allocation Event. Together with the scope this uniquely identifies the Allocation Event. | [required] 
+ **allocation_event_refund_payment_request** | [**AllocationEventRefundPaymentRequest**](../model/AllocationEventRefundPaymentRequest.md)| The investor, amount, date and reference of the payment. | [required] 
+ **effective_at** | **str**| The effective datetime or cut label at which to read the Allocation Event paying the refund. The payment is recorded on the version in force at that time, from that version&#39;s own effective date; the payment posting is dated by the request. Defaults to the current LUSID system datetime if not specified. | [optional] 
+
+### Return type
+
+[**AllocationEvent**](../model/AllocationEvent.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The Allocation Event with the refund payment recorded. |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 

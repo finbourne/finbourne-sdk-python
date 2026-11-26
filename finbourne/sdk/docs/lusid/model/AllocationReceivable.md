@@ -13,6 +13,7 @@ One investor's position on a booked capital call, on one register.
 | **bucket** | **str** | Optional | The ageing bucket: Current, 1-30, 31-60, 61-90 or 90+. |
 | **portfolio** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **side** | **str** | Optional | Whether the record owes on its own line (LP) or as a feeder&#39;s roll-up on the master (ROLLUP). |
+| **refund_payable** | **float** | Optional | What the fund still owes the investor record back: receipts beyond what it owed, less the refunds paid out. Zero once the event is reversed, when the reversal&#39;s own refund takes over. |
 
 
 ## Usage
@@ -30,7 +31,8 @@ instance = AllocationReceivable(
     days_past_due=0,  # optional — How many days past the due date the outstanding amount is, or zero when not yet due or nothing is owed.
     bucket="...",  # optional — The ageing bucket: Current, 1-30, 31-60, 61-90 or 90+.
     portfolio=ResourceId(...),  # optional
-    side="..."  # optional — Whether the record owes on its own line (LP) or as a feeder&#39;s roll-up on the master (ROLLUP).
+    side="...",  # optional — Whether the record owes on its own line (LP) or as a feeder&#39;s roll-up on the master (ROLLUP).
+    refund_payable=0.0  # optional — What the fund still owes the investor record back: receipts beyond what it owed, less the refunds paid out. Zero once the event is reversed, when the reversal&#39;s own refund takes over.
 )
 ```
 

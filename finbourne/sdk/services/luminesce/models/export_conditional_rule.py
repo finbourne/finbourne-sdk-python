@@ -38,11 +38,11 @@ class ExportConditionalRule(BaseModel):
     source_column:  Optional[StrictStr] = Field(default=None,alias="sourceColumn") 
     effect: ExportRuleEffect
     color: Optional[ExportRuleColor] = None
-    hex:  Optional[StrictStr] = Field(default=None,alias="hex") 
+    custom_color:  Optional[StrictStr] = Field(default=None,alias="customColor") 
     text:  Optional[StrictStr] = Field(default=None,alias="text") 
     format:  Optional[StrictStr] = Field(default=None,alias="format") 
     include_aggregates: Optional[StrictBool] = Field(default=None, alias="includeAggregates")
-    __properties: ClassVar[List[str]] = ["operator", "value", "valueTo", "valueColumn", "valueToColumn", "sourceColumn", "effect", "color", "hex", "text", "format", "includeAggregates"]
+    __properties: ClassVar[List[str]] = ["operator", "value", "valueTo", "valueColumn", "valueToColumn", "sourceColumn", "effect", "color", "customColor", "text", "format", "includeAggregates"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -103,10 +103,10 @@ class ExportConditionalRule(BaseModel):
         if self.source_column is None and "source_column" in self.model_fields_set:
             _dict['sourceColumn'] = None
 
-        # set to None if hex (nullable) is None
+        # set to None if custom_color (nullable) is None
         # and model_fields_set contains the field
-        if self.hex is None and "hex" in self.model_fields_set:
-            _dict['hex'] = None
+        if self.custom_color is None and "custom_color" in self.model_fields_set:
+            _dict['customColor'] = None
 
         # set to None if text (nullable) is None
         # and model_fields_set contains the field
@@ -138,7 +138,7 @@ class ExportConditionalRule(BaseModel):
             "source_column": obj.get("sourceColumn"),
             "effect": obj.get("effect"),
             "color": obj.get("color"),
-            "hex": obj.get("hex"),
+            "custom_color": obj.get("customColor"),
             "text": obj.get("text"),
             "format": obj.get("format"),
             "include_aggregates": obj.get("includeAggregates")

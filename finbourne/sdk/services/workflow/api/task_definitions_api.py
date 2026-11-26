@@ -909,7 +909,7 @@ class TaskDefinitionsApi:
 
     @validate_call
     def upsert_task_definition_properties(self, scope: StrictStr, code: StrictStr, request_body: Dict[str, PerpetualProperty], success_mode: Optional[StrictStr] = None, **kwargs) -> BatchUpsertTaskDefinitionPropertiesResponse:
-        """[EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.  # noqa: E501
+        """UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.  # noqa: E501
 
         :param scope: The scope that identifies a Task Definition (required)
         :type scope: str
@@ -934,7 +934,7 @@ class TaskDefinitionsApi:
 
     @validate_call
     def upsert_task_definition_properties_with_http_info(self, scope: StrictStr, code: StrictStr, request_body: Dict[str, PerpetualProperty], success_mode: Optional[StrictStr] = None, **kwargs) -> ApiResponse[BatchUpsertTaskDefinitionPropertiesResponse]:
-        """[EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.  # noqa: E501
+        """UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.  # noqa: E501
 
         :param scope: The scope that identifies a Task Definition (required)
         :type scope: str
@@ -1921,7 +1921,7 @@ class TaskDefinitionsApi:
 
     @validate_call
     async def upsert_task_definition_properties_async(self, scope: StrictStr, code: StrictStr, request_body: Dict[str, PerpetualProperty], success_mode: Optional[StrictStr] = None, **kwargs) -> BatchUpsertTaskDefinitionPropertiesResponse:
-            """[EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.  # noqa: E501
+            """UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.  # noqa: E501
             
             :param scope: The scope that identifies a Task Definition (required)
             :type scope: str
@@ -1946,7 +1946,7 @@ class TaskDefinitionsApi:
 
     @validate_call
     async def upsert_task_definition_properties_with_http_info_async(self, scope: StrictStr, code: StrictStr, request_body: Dict[str, PerpetualProperty], success_mode: Optional[StrictStr] = None, **kwargs) -> ApiResponse[BatchUpsertTaskDefinitionPropertiesResponse]:
-            """[EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.  # noqa: E501
+            """UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.  # noqa: E501
 
 
             :param scope: The scope that identifies a Task Definition (required)

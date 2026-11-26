@@ -27,7 +27,7 @@ from finbourne.sdk.services.luminesce.models.export_type import ExportType
 
 class DownloadQueryResultRequest(BaseModel):
     """
-    How to download the results of a background query: in what format, which of them, and (so far for csv, pipe and json only) formatted as the grid shows them.  # noqa: E501
+    How to download the results of a background query: in what format, which of them, and formatted as the grid shows them (as far as the format supports it).  # noqa: E501
     """
     format: Optional[ExportType] = None
     sort_by:  Optional[StrictStr] = Field(default=None,alias="sortBy", description="Order the results by these fields. Use the `-` sign to denote descending order, e.g. `-MyFieldName`.  Numeric indexes may be used also, e.g. `2,-3`. Multiple fields can be denoted by a comma e.g. `-MyFieldName,AnotherFieldName,-AFurtherFieldName`. Default is null, the sort order specified in the query itself.") 
@@ -38,7 +38,9 @@ class DownloadQueryResultRequest(BaseModel):
     date_time_format:  Optional[StrictStr] = Field(default=None,alias="dateTimeFormat", description="Format to apply for DateTime data not otherwise formatted, leaving blank gives the Luminesce Exporter default, currently `yyyy-MM-dd HH:mm:ss.fff`") 
     load_wait_milliseconds: Optional[StrictInt] = Field(default=None, description="Optional maximum additional wait period for post execution platform processing.", alias="loadWaitMilliseconds")
     formatting: Optional[ExportFormatting] = None
-    __properties: ClassVar[List[str]] = ["format", "sortBy", "filter", "sqlFilter", "select", "groupBy", "dateTimeFormat", "loadWaitMilliseconds", "formatting"]
+    limit: Optional[StrictInt] = Field(default=None, description="When paginating, only this number of rows are exported (every row when less than 1), `page` choosing which: grouped, the groups and their totals are of these rows alone")
+    page: Optional[StrictInt] = Field(default=None, description="Which page (0 based) of `limit` rows is exported, ignored when `limit` is less than 1")
+    __properties: ClassVar[List[str]] = ["format", "sortBy", "filter", "sqlFilter", "select", "groupBy", "dateTimeFormat", "loadWaitMilliseconds", "formatting", "limit", "page"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -127,7 +129,9 @@ class DownloadQueryResultRequest(BaseModel):
             "group_by": obj.get("groupBy"),
             "date_time_format": obj.get("dateTimeFormat"),
             "load_wait_milliseconds": obj.get("loadWaitMilliseconds"),
-            "formatting": ExportFormatting.from_dict(_v) if (_v := obj.get("formatting")) is not None else None
+            "formatting": ExportFormatting.from_dict(_v) if (_v := obj.get("formatting")) is not None else None,
+            "limit": obj.get("limit"),
+            "page": obj.get("page")
         })
         return _obj
 

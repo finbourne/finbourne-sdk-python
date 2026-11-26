@@ -20,8 +20,8 @@ from typing_extensions import Annotated
 
 import finbourne.sdk.services.lusid.models as packageModels
 from datetime import datetime
-from pydantic import Field, field_validator
-from typing import Optional
+from pydantic import Field, StrictStr, field_validator
+from typing import List, Optional
 from typing_extensions import Annotated
 from finbourne.sdk.services.lusid.models.annul_single_structured_data_response import AnnulSingleStructuredDataResponse
 from finbourne.sdk.services.lusid.models.get_recipe_composer_response import GetRecipeComposerResponse
@@ -987,14 +987,16 @@ class ConfigurationRecipeApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    def list_derived_recipes(self, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, **kwargs) -> ResourceListOfGetRecipeResponse:
+    def list_derived_recipes(self, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, **kwargs) -> ResourceListOfGetRecipeResponse:
         """ListDerivedRecipes: List the complete set of all Configuration Recipes, both from the configuration recipe store and also from expanded recipe composers.  # noqa: E501
 
         This endpoints returns a union of the output of ListConfigurationRecipes and the resolved Recipe Composers from the ListRecipeComposers endpoints.  Recipe Composers that fail to generate a valid Configuration Recipe will not be reported.  # noqa: E501
         :param as_at: The asAt datetime at which to list the Configuration Recipes. Defaults to latest if not specified.
         :type as_at: datetime
-        :param filter: Expression to filter the result set, note this functionality is not yet enabled for this endpoint.
+        :param filter: Expression to filter the result set. Read more about filtering results from LUSID here:              https://support.lusid.com/filtering-results-from-lusid.
         :type filter: str
+        :param sort_by: A list of field names to sort by, each suffixed by \" ASC\" or \" DESC\".
+        :type sort_by: List[str]
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
         :type opts: ConfigurationOptions, optional
@@ -1005,18 +1007,20 @@ class ConfigurationRecipeApi:
             message = "Error! Please call the list_derived_recipes_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
             raise ValueError(message)
 
-        response = self.list_derived_recipes_with_http_info(as_at, filter, **kwargs)
+        response = self.list_derived_recipes_with_http_info(as_at, filter, sort_by, **kwargs)
         return response.data
 
     @validate_call
-    def list_derived_recipes_with_http_info(self, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, **kwargs) -> ApiResponse[ResourceListOfGetRecipeResponse]:
+    def list_derived_recipes_with_http_info(self, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, **kwargs) -> ApiResponse[ResourceListOfGetRecipeResponse]:
         """ListDerivedRecipes: List the complete set of all Configuration Recipes, both from the configuration recipe store and also from expanded recipe composers.  # noqa: E501
 
         This endpoints returns a union of the output of ListConfigurationRecipes and the resolved Recipe Composers from the ListRecipeComposers endpoints.  Recipe Composers that fail to generate a valid Configuration Recipe will not be reported.  # noqa: E501
         :param as_at: The asAt datetime at which to list the Configuration Recipes. Defaults to latest if not specified.
         :type as_at: datetime
-        :param filter: Expression to filter the result set, note this functionality is not yet enabled for this endpoint.
+        :param filter: Expression to filter the result set. Read more about filtering results from LUSID here:              https://support.lusid.com/filtering-results-from-lusid.
         :type filter: str
+        :param sort_by: A list of field names to sort by, each suffixed by \" ASC\" or \" DESC\".
+        :type sort_by: List[str]
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
                                  HTTP response body without reading/decoding.
@@ -1041,7 +1045,8 @@ class ConfigurationRecipeApi:
 
         _all_params = [
             'as_at',
-            'filter'
+            'filter',
+            'sort_by'
         ]
         _all_params.extend(
             [
@@ -1080,6 +1085,10 @@ class ConfigurationRecipeApi:
 
         if _params.get('filter') is not None:  # noqa: E501
             _query_params.append(('filter', _params['filter']))
+
+        if _params.get('sort_by') is not None:  # noqa: E501
+            _query_params.append(('sortBy', _params['sort_by']))
+            _collection_formats['sortBy'] = 'multi'
 
         # process the header parameters
         _header_params = dict(_params.get('_headers', {}))
@@ -2445,14 +2454,16 @@ class ConfigurationRecipeApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    async def list_derived_recipes_async(self, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, **kwargs) -> ResourceListOfGetRecipeResponse:
+    async def list_derived_recipes_async(self, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, **kwargs) -> ResourceListOfGetRecipeResponse:
             """ListDerivedRecipes: List the complete set of all Configuration Recipes, both from the configuration recipe store and also from expanded recipe composers.  # noqa: E501
             This endpoints returns a union of the output of ListConfigurationRecipes and the resolved Recipe Composers from the ListRecipeComposers endpoints.  Recipe Composers that fail to generate a valid Configuration Recipe will not be reported.  # noqa: E501
             
             :param as_at: The asAt datetime at which to list the Configuration Recipes. Defaults to latest if not specified.
             :type as_at: datetime
-            :param filter: Expression to filter the result set, note this functionality is not yet enabled for this endpoint.
+            :param filter: Expression to filter the result set. Read more about filtering results from LUSID here:              https://support.lusid.com/filtering-results-from-lusid.
             :type filter: str
+            :param sort_by: A list of field names to sort by, each suffixed by \" ASC\" or \" DESC\".
+            :type sort_by: List[str]
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
             :type opts: ConfigurationOptions, optional
@@ -2463,19 +2474,21 @@ class ConfigurationRecipeApi:
                 message = "Error! Please call the list_derived_recipes_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
                 raise ValueError(message)
 
-            response = await self.list_derived_recipes_with_http_info_async(as_at, filter, **kwargs)
+            response = await self.list_derived_recipes_with_http_info_async(as_at, filter, sort_by, **kwargs)
             return response.data
 
     @validate_call
-    async def list_derived_recipes_with_http_info_async(self, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, **kwargs) -> ApiResponse[ResourceListOfGetRecipeResponse]:
+    async def list_derived_recipes_with_http_info_async(self, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, **kwargs) -> ApiResponse[ResourceListOfGetRecipeResponse]:
             """ListDerivedRecipes: List the complete set of all Configuration Recipes, both from the configuration recipe store and also from expanded recipe composers.  # noqa: E501
 
             This endpoints returns a union of the output of ListConfigurationRecipes and the resolved Recipe Composers from the ListRecipeComposers endpoints.  Recipe Composers that fail to generate a valid Configuration Recipe will not be reported.  # noqa: E501
 
             :param as_at: The asAt datetime at which to list the Configuration Recipes. Defaults to latest if not specified.
             :type as_at: datetime
-            :param filter: Expression to filter the result set, note this functionality is not yet enabled for this endpoint.
+            :param filter: Expression to filter the result set. Read more about filtering results from LUSID here:              https://support.lusid.com/filtering-results-from-lusid.
             :type filter: str
+            :param sort_by: A list of field names to sort by, each suffixed by \" ASC\" or \" DESC\".
+            :type sort_by: List[str]
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the
                                     HTTP response body without reading/decoding.
@@ -2500,7 +2513,8 @@ class ConfigurationRecipeApi:
 
             _all_params = [
                 'as_at',
-                'filter'
+                'filter',
+                'sort_by'
             ]
             _all_params.extend(
                 [
@@ -2539,6 +2553,10 @@ class ConfigurationRecipeApi:
 
             if _params.get('filter') is not None:  # noqa: E501
                 _query_params.append(('filter', _params['filter']))
+
+            if _params.get('sort_by') is not None:  # noqa: E501
+                _query_params.append(('sortBy', _params['sort_by']))
+                _collection_formats['sortBy'] = 'multi'
 
             # process the header parameters
             _header_params = dict(_params.get('_headers', {}))

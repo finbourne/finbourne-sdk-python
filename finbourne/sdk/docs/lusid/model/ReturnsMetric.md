@@ -1,28 +1,40 @@
 # ReturnsMetric
 
-A metric requested from the aggregated-returns (TWR) endpoint. Supports only the  period `Return` (the grid granularity is set on the request via Period, not per metric);  `Alias` is the key the metric appears under in the response's metricsValue dictionary.
-## Properties
+Base class for a metric requested from the aggregated-returns (TWR) endpoint, measured over each period of  the grid (the grid granularity is set on the request via Period, not per metric). Polymorphic by type;  each supported type has a corresponding inherited class carrying the inputs only that metric takes.
 
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| **type** | **str** | Optional | Available values: Return. |
-| **alias** | **str** | Optional | *No description available.* |
+## oneOf Type
 
+`ReturnsMetric` can be one of the following types:
+
+* [IndicativeAmountMetric](./IndicativeAmountMetric.md)
+* [ReturnMetric](./ReturnMetric.md)
+* [VolatilityMetric](./VolatilityMetric.md)
 
 ## Usage
 
-### Creating from keyword arguments
+### Creating from a compatible type
 
 ```python
 from finbourne.sdk.services.lusid.models.ReturnsMetric import ReturnsMetric
 
-instance = ReturnsMetric(
-    type="...",  # optional — Available values: Return.
-    alias="..."  # optional
-)
+# Construct using any of the compatible types above
+indicative_amount_metric_instance = lusid.models.indicative_amount_metric.IndicativeAmountMetric(
+                        seed_amount = '', 
+                        window = lusid.models.returns_metric_window.ReturnsMetricWindow(
+                            lookback = '', 
+                            allow_partial = True, 
+                            annualised = True, ), 
+                        type = '', 
+                        alias = '', )
+
+instance = ReturnsMetric(indicative_amount_metric_instance)
 ```
 
+## Related Models
 
+- [IndicativeAmountMetric](./IndicativeAmountMetric.md)
+- [ReturnMetric](./ReturnMetric.md)
+- [VolatilityMetric](./VolatilityMetric.md)
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)
 

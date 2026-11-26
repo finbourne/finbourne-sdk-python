@@ -10,7 +10,7 @@ Method | HTTP request | Description
 [**list_task_definitions**](TaskDefinitionsApi.md#list_task_definitions) | **GET** /workflow/api/taskdefinitions | ListTaskDefinitions: List Task Definitions
 [**list_tasks_for_task_definition**](TaskDefinitionsApi.md#list_tasks_for_task_definition) | **GET** /workflow/api/taskdefinitions/{scope}/{code}/tasks | ListTasksForTaskDefinition: List Tasks for a Task Definition
 [**update_task_definition**](TaskDefinitionsApi.md#update_task_definition) | **PUT** /workflow/api/taskdefinitions/{scope}/{code} | UpdateTaskDefinition: Update an existing Task Definition
-[**upsert_task_definition_properties**](TaskDefinitionsApi.md#upsert_task_definition_properties) | **POST** /workflow/api/taskdefinitions/{scope}/{code}/properties | [EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
+[**upsert_task_definition_properties**](TaskDefinitionsApi.md#upsert_task_definition_properties) | **POST** /workflow/api/taskdefinitions/{scope}/{code}/properties | UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
 
 
 ### Example
@@ -314,7 +314,7 @@ Name | Type | Description  | Notes
 # **upsert_task_definition_properties**
 > BatchUpsertTaskDefinitionPropertiesResponse upsertTaskDefinitionProperties = upsert_task_definition_properties(scope, code, request_body, success_mode=success_mode)
 
-[EXPERIMENTAL] UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
+UpsertTaskDefinitionProperties: Add, update and remove properties on an existing Task Definition in bulk.
 
 ### Example
 

@@ -54,7 +54,7 @@ class LaunchersApi:
 
     @validate_call
     def create_launcher(self, scope: StrictStr, code: StrictStr, create_launcher_request: CreateLauncherRequest, **kwargs) -> LauncherResponse:
-        """[EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow  # noqa: E501
+        """CreateLauncher: Create a new Launcher on a Workflow  # noqa: E501
 
         :param scope: The scope that identifies the Workflow that owns the Launcher (required)
         :type scope: str
@@ -77,7 +77,7 @@ class LaunchersApi:
 
     @validate_call
     def create_launcher_with_http_info(self, scope: StrictStr, code: StrictStr, create_launcher_request: CreateLauncherRequest, **kwargs) -> ApiResponse[LauncherResponse]:
-        """[EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow  # noqa: E501
+        """CreateLauncher: Create a new Launcher on a Workflow  # noqa: E501
 
         :param scope: The scope that identifies the Workflow that owns the Launcher (required)
         :type scope: str
@@ -197,7 +197,7 @@ class LaunchersApi:
 
     @validate_call
     def delete_launcher(self, scope: StrictStr, code: StrictStr, launcher_id: StrictStr, **kwargs) -> DeletedEntityResponse:
-        """[EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow  # noqa: E501
+        """DeleteLauncher: Delete a Launcher of a Workflow  # noqa: E501
 
         If the Launcher does not exist a failure will be returned  # noqa: E501
         :param scope: The scope that identifies the Workflow that owns the Launcher (required)
@@ -221,7 +221,7 @@ class LaunchersApi:
 
     @validate_call
     def delete_launcher_with_http_info(self, scope: StrictStr, code: StrictStr, launcher_id: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
-        """[EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow  # noqa: E501
+        """DeleteLauncher: Delete a Launcher of a Workflow  # noqa: E501
 
         If the Launcher does not exist a failure will be returned  # noqa: E501
         :param scope: The scope that identifies the Workflow that owns the Launcher (required)
@@ -334,7 +334,7 @@ class LaunchersApi:
 
     @validate_call
     def get_launcher(self, scope: StrictStr, code: StrictStr, launcher_id: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> LauncherResponse:
-        """[EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow  # noqa: E501
+        """GetLauncher: Get a Launcher of a Workflow  # noqa: E501
 
         :param scope: The scope that identifies the Workflow that owns the Launcher (required)
         :type scope: str
@@ -359,7 +359,7 @@ class LaunchersApi:
 
     @validate_call
     def get_launcher_with_http_info(self, scope: StrictStr, code: StrictStr, launcher_id: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> ApiResponse[LauncherResponse]:
-        """[EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow  # noqa: E501
+        """GetLauncher: Get a Launcher of a Workflow  # noqa: E501
 
         :param scope: The scope that identifies the Workflow that owns the Launcher (required)
         :type scope: str
@@ -480,7 +480,7 @@ class LaunchersApi:
 
     @validate_call
     def list_launchers(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, **kwargs) -> PagedResourceListOfLauncherResponse:
-        """[EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow  # noqa: E501
+        """ListLaunchers: List the Launchers of a Workflow  # noqa: E501
 
         :param scope: The scope that identifies the Workflow that owns the Launchers (required)
         :type scope: str
@@ -511,7 +511,7 @@ class LaunchersApi:
 
     @validate_call
     def list_launchers_with_http_info(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, **kwargs) -> ApiResponse[PagedResourceListOfLauncherResponse]:
-        """[EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow  # noqa: E501
+        """ListLaunchers: List the Launchers of a Workflow  # noqa: E501
 
         :param scope: The scope that identifies the Workflow that owns the Launchers (required)
         :type scope: str
@@ -651,7 +651,7 @@ class LaunchersApi:
 
     @validate_call
     def update_launcher(self, scope: StrictStr, code: StrictStr, launcher_id: StrictStr, update_launcher_request: UpdateLauncherRequest, **kwargs) -> LauncherResponse:
-        """[EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow  # noqa: E501
+        """UpdateLauncher: Update an existing Launcher of a Workflow  # noqa: E501
 
         The type of a Launcher cannot be changed  # noqa: E501
         :param scope: The scope that identifies the Workflow that owns the Launcher (required)
@@ -677,7 +677,7 @@ class LaunchersApi:
 
     @validate_call
     def update_launcher_with_http_info(self, scope: StrictStr, code: StrictStr, launcher_id: StrictStr, update_launcher_request: UpdateLauncherRequest, **kwargs) -> ApiResponse[LauncherResponse]:
-        """[EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow  # noqa: E501
+        """UpdateLauncher: Update an existing Launcher of a Workflow  # noqa: E501
 
         The type of a Launcher cannot be changed  # noqa: E501
         :param scope: The scope that identifies the Workflow that owns the Launcher (required)
@@ -807,7 +807,7 @@ class LaunchersApi:
 
     @validate_call
     async def create_launcher_async(self, scope: StrictStr, code: StrictStr, create_launcher_request: CreateLauncherRequest, **kwargs) -> LauncherResponse:
-            """[EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow  # noqa: E501
+            """CreateLauncher: Create a new Launcher on a Workflow  # noqa: E501
             
             :param scope: The scope that identifies the Workflow that owns the Launcher (required)
             :type scope: str
@@ -830,7 +830,7 @@ class LaunchersApi:
 
     @validate_call
     async def create_launcher_with_http_info_async(self, scope: StrictStr, code: StrictStr, create_launcher_request: CreateLauncherRequest, **kwargs) -> ApiResponse[LauncherResponse]:
-            """[EXPERIMENTAL] CreateLauncher: Create a new Launcher on a Workflow  # noqa: E501
+            """CreateLauncher: Create a new Launcher on a Workflow  # noqa: E501
 
 
             :param scope: The scope that identifies the Workflow that owns the Launcher (required)
@@ -951,7 +951,7 @@ class LaunchersApi:
 
     @validate_call
     async def delete_launcher_async(self, scope: StrictStr, code: StrictStr, launcher_id: StrictStr, **kwargs) -> DeletedEntityResponse:
-            """[EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow  # noqa: E501
+            """DeleteLauncher: Delete a Launcher of a Workflow  # noqa: E501
             If the Launcher does not exist a failure will be returned  # noqa: E501
             
             :param scope: The scope that identifies the Workflow that owns the Launcher (required)
@@ -975,7 +975,7 @@ class LaunchersApi:
 
     @validate_call
     async def delete_launcher_with_http_info_async(self, scope: StrictStr, code: StrictStr, launcher_id: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
-            """[EXPERIMENTAL] DeleteLauncher: Delete a Launcher of a Workflow  # noqa: E501
+            """DeleteLauncher: Delete a Launcher of a Workflow  # noqa: E501
 
             If the Launcher does not exist a failure will be returned  # noqa: E501
 
@@ -1089,7 +1089,7 @@ class LaunchersApi:
 
     @validate_call
     async def get_launcher_async(self, scope: StrictStr, code: StrictStr, launcher_id: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> LauncherResponse:
-            """[EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow  # noqa: E501
+            """GetLauncher: Get a Launcher of a Workflow  # noqa: E501
             
             :param scope: The scope that identifies the Workflow that owns the Launcher (required)
             :type scope: str
@@ -1114,7 +1114,7 @@ class LaunchersApi:
 
     @validate_call
     async def get_launcher_with_http_info_async(self, scope: StrictStr, code: StrictStr, launcher_id: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> ApiResponse[LauncherResponse]:
-            """[EXPERIMENTAL] GetLauncher: Get a Launcher of a Workflow  # noqa: E501
+            """GetLauncher: Get a Launcher of a Workflow  # noqa: E501
 
 
             :param scope: The scope that identifies the Workflow that owns the Launcher (required)
@@ -1236,7 +1236,7 @@ class LaunchersApi:
 
     @validate_call
     async def list_launchers_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, **kwargs) -> PagedResourceListOfLauncherResponse:
-            """[EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow  # noqa: E501
+            """ListLaunchers: List the Launchers of a Workflow  # noqa: E501
             
             :param scope: The scope that identifies the Workflow that owns the Launchers (required)
             :type scope: str
@@ -1267,7 +1267,7 @@ class LaunchersApi:
 
     @validate_call
     async def list_launchers_with_http_info_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, **kwargs) -> ApiResponse[PagedResourceListOfLauncherResponse]:
-            """[EXPERIMENTAL] ListLaunchers: List the Launchers of a Workflow  # noqa: E501
+            """ListLaunchers: List the Launchers of a Workflow  # noqa: E501
 
 
             :param scope: The scope that identifies the Workflow that owns the Launchers (required)
@@ -1408,7 +1408,7 @@ class LaunchersApi:
 
     @validate_call
     async def update_launcher_async(self, scope: StrictStr, code: StrictStr, launcher_id: StrictStr, update_launcher_request: UpdateLauncherRequest, **kwargs) -> LauncherResponse:
-            """[EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow  # noqa: E501
+            """UpdateLauncher: Update an existing Launcher of a Workflow  # noqa: E501
             The type of a Launcher cannot be changed  # noqa: E501
             
             :param scope: The scope that identifies the Workflow that owns the Launcher (required)
@@ -1434,7 +1434,7 @@ class LaunchersApi:
 
     @validate_call
     async def update_launcher_with_http_info_async(self, scope: StrictStr, code: StrictStr, launcher_id: StrictStr, update_launcher_request: UpdateLauncherRequest, **kwargs) -> ApiResponse[LauncherResponse]:
-            """[EXPERIMENTAL] UpdateLauncher: Update an existing Launcher of a Workflow  # noqa: E501
+            """UpdateLauncher: Update an existing Launcher of a Workflow  # noqa: E501
 
             The type of a Launcher cannot be changed  # noqa: E501
 

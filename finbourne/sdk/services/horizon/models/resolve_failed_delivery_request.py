@@ -25,9 +25,9 @@ from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictF
 
 class ResolveFailedDeliveryRequest(BaseModel):
     """
-    Request to resolve a failed delivery without retry.  # noqa: E501
+    Request to resolve a failed delivery without resending.  # noqa: E501
     """
-    reason:  StrictStr = Field(...,alias="reason", description="The reason for resolving the failed delivery without retrying.") 
+    reason:  StrictStr = Field(...,alias="reason", description="The reason for resolving the failed delivery without resending.") 
     __properties: ClassVar[List[str]] = ["reason"]
 
     model_config = ConfigDict(

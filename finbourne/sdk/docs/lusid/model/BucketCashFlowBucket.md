@@ -15,6 +15,8 @@ One tenor bucket for one portfolio, payment currency and set of sub-holding keys
 | **activity_total** | [BucketAmounts](BucketAmounts.md) | Optional | *No description available.* |
 | **activity** | [List[CashFlowDetail]](CashFlowDetail.md) | Optional | The cash flows in the bucket, with the attributes a cash flow has in Values. |
 | **close** | [BucketAmounts](BucketAmounts.md) | Optional | *No description available.* |
+| **starting_balance_rate** | **float** | Optional | The spot rate the starting balance (the holdings&#39; cash at the window start) was converted at to open the report currency balances, under a rate type other than FxSpot. Absent under FxSpot, when the starting balance is zero, or when no report currency was requested. |
+| **fx_translation** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -36,6 +38,8 @@ instance = BucketCashFlowBucket(
     activity_total=BucketAmounts(...),  # optional
     activity=[],  # optional — The cash flows in the bucket, with the attributes a cash flow has in Values.
     close=BucketAmounts(...),  # optional
+    starting_balance_rate=0.0,  # optional — The spot rate the starting balance (the holdings&#39; cash at the window start) was converted at to open the report currency balances, under a rate type other than FxSpot. Absent under FxSpot, when the starting balance is zero, or when no report currency was requested.
+    fx_translation=CurrencyAndAmount(...),  # optional
     links=[]  # optional
 )
 ```
@@ -46,6 +50,7 @@ instance = BucketCashFlowBucket(
 - [BucketAmounts](BucketAmounts.md)
 - [CashFlowDetail](CashFlowDetail.md) — used in `activity`
 - [BucketAmounts](BucketAmounts.md)
+- [CurrencyAndAmount](CurrencyAndAmount.md)
 - [Link](Link.md)
 
 

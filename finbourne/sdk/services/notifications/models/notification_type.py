@@ -69,12 +69,26 @@ class NotificationType(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def _coerce_variant_dict(cls, value: Any) -> Any:
-        # When callers (or a parent model's pydantic validation) pass a raw
-        # dict of variant fields instead of an already-wrapped instance, route
-        # it through from_dict so the concrete oneOf variant is selected.
-        if isinstance(value, dict) and "actual_instance" not in value:
-            return {"actual_instance": cls.from_dict(value).actual_instance}
-        return value
+        # When callers (or a parent model's pydantic validation) pass raw
+        # variant data instead of an already-wrapped instance - a dict of a
+        # model variant's fields, or the value of a primitive variant (e.g. a
+        # str) - route it through from_json so the concrete oneOf variant is
+        # selected. A variant's model instance is wrapped as it is.
+        if value is None or isinstance(value, cls):
+            return value
+        # A dict of this wrapper's own fields is not a variant: pydantic passes
+        # one when validating an assignment (e.g. of a primitive variant's
+        # `oneof_schema_N_validator` in from_json), which from_json would
+        # otherwise route back here forever.
+        if isinstance(value, dict) and value.keys() & cls.model_fields.keys():
+            return value
+        if isinstance(value, BaseModel):
+            return {"actual_instance": value}
+        try:
+            json_str = json.dumps(value)
+        except TypeError:
+            return value
+        return {"actual_instance": cls.from_json(json_str).actual_instance}
 
     @field_validator('actual_instance')
     def actual_instance_must_validate_oneof(cls, v):

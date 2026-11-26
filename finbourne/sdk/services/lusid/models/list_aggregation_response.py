@@ -27,6 +27,7 @@ from finbourne.sdk.services.lusid.models.recipe_provenance import RecipeProvenan
 from finbourne.sdk.services.lusid.models.resource_id import ResourceId
 from finbourne.sdk.services.lusid.models.result_data_schema import ResultDataSchema
 from finbourne.sdk.services.lusid.models.scenario_diagnostics import ScenarioDiagnostics
+from finbourne.sdk.services.lusid.models.warning import Warning
 
 
 class ListAggregationResponse(BaseModel):
@@ -43,8 +44,9 @@ class ListAggregationResponse(BaseModel):
     recipe_id: Optional[ResourceId] = Field(default=None, alias="recipeId")
     scenario_diagnostics: Optional[ScenarioDiagnostics] = Field(default=None, alias="scenarioDiagnostics")
     recipe_provenance: Optional[RecipeProvenance] = Field(default=None, alias="recipeProvenance")
+    warnings: Optional[List[Warning]] = None
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["aggregationEffectiveAt", "aggregationAsAt", "href", "data", "aggregationCurrency", "dataSchema", "aggregationFailures", "recipeId", "scenarioDiagnostics", "recipeProvenance", "links"]
+    __properties: ClassVar[List[str]] = ["aggregationEffectiveAt", "aggregationAsAt", "href", "data", "aggregationCurrency", "dataSchema", "aggregationFailures", "recipeId", "scenarioDiagnostics", "recipeProvenance", "warnings", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -99,6 +101,13 @@ class ListAggregationResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of recipe_provenance
         if self.recipe_provenance:
             _dict['recipeProvenance'] = self.recipe_provenance.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of each item in warnings (list)
+        _items = []
+        if self.warnings:
+            for _item in self.warnings:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['warnings'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -125,6 +134,11 @@ class ListAggregationResponse(BaseModel):
         # and model_fields_set contains the field
         if self.aggregation_failures is None and "aggregation_failures" in self.model_fields_set:
             _dict['aggregationFailures'] = None
+
+        # set to None if warnings (nullable) is None
+        # and model_fields_set contains the field
+        if self.warnings is None and "warnings" in self.model_fields_set:
+            _dict['warnings'] = None
 
         # set to None if links (nullable) is None
         # and model_fields_set contains the field
@@ -153,6 +167,7 @@ class ListAggregationResponse(BaseModel):
             "recipe_id": ResourceId.from_dict(_v) if (_v := obj.get("recipeId")) is not None else None,
             "scenario_diagnostics": ScenarioDiagnostics.from_dict(_v) if (_v := obj.get("scenarioDiagnostics")) is not None else None,
             "recipe_provenance": RecipeProvenance.from_dict(_v) if (_v := obj.get("recipeProvenance")) is not None else None,
+            "warnings": [Warning.from_dict(_item) for _item in _v] if (_v := obj.get("warnings")) is not None else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })
         return _obj

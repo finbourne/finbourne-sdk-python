@@ -7,7 +7,7 @@ The Recurrence Pattern
 |------|------|----------|-------------|
 | **time_constraints** | [TimeConstraints](TimeConstraints.md) | Required | *No description available.* |
 | **date_regularity** | [DateRegularity](DateRegularity.md) | Required | *No description available.* |
-| **business_day_adjustment** | **str** | Required | The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest |
+| **business_day_adjustment** | **str** | Optional | The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest. Defaults to None, which leaves the day as it is |
 
 
 ## Usage
@@ -20,7 +20,7 @@ from finbourne.sdk.services.workflow.models.RecurrencePattern import RecurrenceP
 instance = RecurrencePattern(
     time_constraints=TimeConstraints(...),  # required
     date_regularity=DateRegularity(...),  # required
-    business_day_adjustment="..."  # required — The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest
+    business_day_adjustment="..."  # optional — The Business Day Adjustment. One of None, Previous, Following, ModifiedPrevious, ModifiedFollowing, HalfMonthModifiedFollowing, Nearest. Defaults to None, which leaves the day as it is
 )
 ```
 
