@@ -31,7 +31,7 @@ class TraceDiagramNode(BaseModel):
     display_name:  Optional[StrictStr] = Field(default=None,alias="displayName", description="Display name of the node.") 
     level: Optional[StrictInt] = Field(default=None, description="Depth level of the node within the diagram.")
     parent:  Optional[StrictStr] = Field(default=None,alias="parent", description="Identifier of the node's parent. This is null for the root node.") 
-    type:  Optional[StrictStr] = Field(default=None,alias="type", description="Type classification of the node: `UserInput`, `Agent`, `Tool`, `AgentTransition`, or `IncompleteAgentTransition` (a handoff to another agent whose completion was not recorded).") 
+    type:  Optional[StrictStr] = Field(default=None,alias="type", description="Type classification of the node: `UserInput`, `Agent`, `Tool`, `AgentTransition`, `IncompleteAgentTransition` (a handoff to another agent whose completion was not recorded), or `AppTool` (a call an MCP App made itself, not the model).") 
     agent_scope:  Optional[StrictStr] = Field(default=None,alias="agentScope", description="The scope of the agent.") 
     agent_version: Optional[StrictInt] = Field(default=None, description="The version of the agent.", alias="agentVersion")
     __properties: ClassVar[List[str]] = ["id", "displayName", "level", "parent", "type", "agentScope", "agentVersion"]
@@ -44,7 +44,7 @@ class TraceDiagramNode(BaseModel):
 
     def __str__(self):
         """For `print` and `pprint`"""
-        return pprint.pformat(self. model_dump(by_alias=False))
+        return pprint.pformat(self.model_dump(by_alias=False, serialize_as_any=True))
 
     def __repr__(self):
         """For `print` and `pprint`"""
@@ -52,7 +52,7 @@ class TraceDiagramNode(BaseModel):
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
-        return pprint.pformat(self. model_dump(by_alias=True))
+        return pprint.pformat(self.model_dump(by_alias=True, serialize_as_any=True))
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
