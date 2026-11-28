@@ -32,7 +32,8 @@ class DecoratedComplianceRunSummaryRequest(BaseModel):
     run_id: ResourceId = Field(alias="runId")
     portfolio_entity_ids: Optional[List[PortfolioEntityId]] = Field(default=None, alias="portfolioEntityIds")
     property_keys: Optional[List[StrictStr]] = Field(default=None, alias="propertyKeys")
-    __properties: ClassVar[List[str]] = ["runId", "portfolioEntityIds", "propertyKeys"]
+    include_portfolio_results: Optional[StrictBool] = Field(default=None, alias="includePortfolioResults")
+    __properties: ClassVar[List[str]] = ["runId", "portfolioEntityIds", "propertyKeys", "includePortfolioResults"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -88,6 +89,11 @@ class DecoratedComplianceRunSummaryRequest(BaseModel):
         if self.property_keys is None and "property_keys" in self.model_fields_set:
             _dict['propertyKeys'] = None
 
+        # set to None if include_portfolio_results (nullable) is None
+        # and model_fields_set contains the field
+        if self.include_portfolio_results is None and "include_portfolio_results" in self.model_fields_set:
+            _dict['includePortfolioResults'] = None
+
         return _dict
 
     @classmethod
@@ -102,7 +108,8 @@ class DecoratedComplianceRunSummaryRequest(BaseModel):
         _obj = DecoratedComplianceRunSummaryRequest.model_validate({
             "run_id": ResourceId.from_dict(_v) if (_v := obj.get("runId")) is not None else None,
             "portfolio_entity_ids": [PortfolioEntityId.from_dict(_item) for _item in _v] if (_v := obj.get("portfolioEntityIds")) is not None else None,
-            "property_keys": obj.get("propertyKeys")
+            "property_keys": obj.get("propertyKeys"),
+            "include_portfolio_results": obj.get("includePortfolioResults")
         })
         return _obj
 

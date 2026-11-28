@@ -10,7 +10,7 @@
 | **previous_entry** | [PreviousFundCalendarEntry](PreviousFundCalendarEntry.md) | Optional | *No description available.* |
 | **effective_at** | **datetime** | Optional | The effective at of the Calendar Entry. |
 | **entry_type** | **str** | Required | The type of the Fund Calendar Entry. Available values: FinalisedValuationPoint, FundEstimateValuationPoint, FundBookmark. |
-| **status** | **str** | Optional | The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39; or &#39;Final&#39;. |
+| **status** | **str** | Optional | The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39;, &#39;Final&#39; or, on a back-filled follower Nav Type&#39;s reporting-from point, &#39;Initialising&#39;. |
 | **apply_clear_down** | **bool** | Optional | Set to true if that closed period should have the clear down applied. |
 | **leader_nav_type_code** | **str** | Optional | The code of the Nav Type that this Nav Type will follow when set. |
 | **variants** | [List[EstimateVariant]](EstimateVariant.md) | Optional | The variants of the Estimate Valuation Point.  |
@@ -31,7 +31,7 @@ instance = FundEstimateValuationPoint(
     previous_entry=PreviousFundCalendarEntry(...),  # optional
     effective_at=datetime.now(),  # optional — The effective at of the Calendar Entry.
     entry_type="...",  # required — The type of the Fund Calendar Entry. Available values: FinalisedValuationPoint, FundEstimateValuationPoint, FundBookmark.
-    status="...",  # optional — The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39; or &#39;Final&#39;.
+    status="...",  # optional — The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39;, &#39;Final&#39; or, on a back-filled follower Nav Type&#39;s reporting-from point, &#39;Initialising&#39;.
     apply_clear_down=True,  # optional — Set to true if that closed period should have the clear down applied.
     leader_nav_type_code="...",  # optional — The code of the Nav Type that this Nav Type will follow when set.
     variants=[],  # optional — The variants of the Estimate Valuation Point. 

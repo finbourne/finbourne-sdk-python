@@ -9,7 +9,7 @@ An entry in the append-only log of approver decisions.
 | **decision** | **str** | Required | The decision made. Available values: Approve, RequestRevisions. |
 | **reason** | **str** | Optional | Rationale for the decision. |
 | **user_id** | **str** | Required | The approver who made the decision. |
-| **as_at_decided** | **datetime** | Required | The asAt datetime at which the decision was made. |
+| **as_at_decided** | **datetime** | Required | The asAt the decision used. This is the latest asAt when it was requested. |
 | **as_at_superseded** | **datetime** | Optional | The asAt datetime at which this entry was superseded. Null when it is the current standing entry. |
 
 
@@ -25,7 +25,7 @@ instance = RecApprovalDecision(
     decision="...",  # required — The decision made. Available values: Approve, RequestRevisions.
     reason="...",  # optional — Rationale for the decision.
     user_id="...",  # required — The approver who made the decision.
-    as_at_decided=datetime.now(),  # required — The asAt datetime at which the decision was made.
+    as_at_decided=datetime.now(),  # required — The asAt the decision used. This is the latest asAt when it was requested.
     as_at_superseded=datetime.now()  # optional — The asAt datetime at which this entry was superseded. Null when it is the current standing entry.
 )
 ```

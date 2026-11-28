@@ -20,7 +20,7 @@ from typing_extensions import Annotated
 
 import finbourne.sdk.services.luminesce.models as packageModels
 from pydantic import Field, StrictBool, StrictBytes, StrictInt, StrictStr
-from typing import List, Optional, Tuple, Union
+from typing import Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 from finbourne.sdk.services.luminesce.models.case_statement_design import CaseStatementDesign
 from finbourne.sdk.services.luminesce.models.convert_to_view_data import ConvertToViewData
@@ -448,12 +448,14 @@ class SqlDesignApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    def put_custom_queries_to_extract_scalar_parameters(self, custom_multi_query_request: CustomMultiQueryRequest, **kwargs) -> List[ScalarParameter]:
+    def put_custom_queries_to_extract_scalar_parameters(self, custom_multi_query_request: CustomMultiQueryRequest, new_work_only: Optional[bool] = None, **kwargs) -> List[ScalarParameter]:
         """PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query  # noqa: E501
 
-         Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request's own `scalarParameters` are ignored.  Given `queriesFromWorkspace` rather than `queries`, the queries are those of the custom multi-query saved there, and the `value` of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named `Result`.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
+         Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request's own `scalarParameters` are the values chosen so far, see below.  Given `queriesFromWorkspace` rather than `queries`, the queries are those of the custom multi-query saved there, and the `value` of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named `Result`.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. `:p2:{(select x from Abc where y = :p1:)}`) may refer to other parameters, which are listed in its `dependsOn`, and it is only run once values for all of those are given; until then its `valueOptions` are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as `:p1:` it is given as Text, so to be given as another type it is referred to with only that type, e.g. `:p1:int` or `:p1:date` (or cast).  Each given value is used as that parameter's `value` (where it is one of the options, if it must be).  One that will not convert to its parameter's type is not given at all: neither its `value`, nor given to the options queries of those depending on it. Given `newWorkOnly`, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
         :param custom_multi_query_request: The same set of queries as would be given to start them via `api/MultiQueryBackground/custom` (required)
         :type custom_multi_query_request: CustomMultiQueryRequest
+        :param new_work_only: Give only the parameters whose options have just become possible to work out (see the description)
+        :type new_work_only: bool
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
         :type opts: ConfigurationOptions, optional
@@ -464,16 +466,18 @@ class SqlDesignApi:
             message = "Error! Please call the put_custom_queries_to_extract_scalar_parameters_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
             raise ValueError(message)
 
-        response = self.put_custom_queries_to_extract_scalar_parameters_with_http_info(custom_multi_query_request, **kwargs)
+        response = self.put_custom_queries_to_extract_scalar_parameters_with_http_info(custom_multi_query_request, new_work_only, **kwargs)
         return response.data
 
     @validate_call
-    def put_custom_queries_to_extract_scalar_parameters_with_http_info(self, custom_multi_query_request: CustomMultiQueryRequest, **kwargs) -> ApiResponse[List[ScalarParameter]]:
+    def put_custom_queries_to_extract_scalar_parameters_with_http_info(self, custom_multi_query_request: CustomMultiQueryRequest, new_work_only: Optional[bool] = None, **kwargs) -> ApiResponse[List[ScalarParameter]]:
         """PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query  # noqa: E501
 
-         Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request's own `scalarParameters` are ignored.  Given `queriesFromWorkspace` rather than `queries`, the queries are those of the custom multi-query saved there, and the `value` of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named `Result`.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
+         Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request's own `scalarParameters` are the values chosen so far, see below.  Given `queriesFromWorkspace` rather than `queries`, the queries are those of the custom multi-query saved there, and the `value` of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named `Result`.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. `:p2:{(select x from Abc where y = :p1:)}`) may refer to other parameters, which are listed in its `dependsOn`, and it is only run once values for all of those are given; until then its `valueOptions` are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as `:p1:` it is given as Text, so to be given as another type it is referred to with only that type, e.g. `:p1:int` or `:p1:date` (or cast).  Each given value is used as that parameter's `value` (where it is one of the options, if it must be).  One that will not convert to its parameter's type is not given at all: neither its `value`, nor given to the options queries of those depending on it. Given `newWorkOnly`, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
         :param custom_multi_query_request: The same set of queries as would be given to start them via `api/MultiQueryBackground/custom` (required)
         :type custom_multi_query_request: CustomMultiQueryRequest
+        :param new_work_only: Give only the parameters whose options have just become possible to work out (see the description)
+        :type new_work_only: bool
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
                                  HTTP response body without reading/decoding.
@@ -497,7 +501,8 @@ class SqlDesignApi:
         _params = locals()
 
         _all_params = [
-            'custom_multi_query_request'
+            'custom_multi_query_request',
+            'new_work_only'
         ]
         _all_params.extend(
             [
@@ -528,6 +533,9 @@ class SqlDesignApi:
 
         # process the query parameters
         _query_params = []
+        if _params.get('new_work_only') is not None:  # noqa: E501
+            _query_params.append(('newWorkOnly', _params['new_work_only']))
+
         # process the header parameters
         _header_params = dict(_params.get('_headers', {}))
         # process the form parameters
@@ -1839,12 +1847,16 @@ class SqlDesignApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    def put_sql_to_extract_scalar_parameters(self, body: StrictStr, **kwargs) -> List[ScalarParameter]:
+    def put_sql_to_extract_scalar_parameters(self, body: StrictStr, scalar_parameters: Optional[Dict[str, str]] = None, new_work_only: Optional[bool] = None, **kwargs) -> List[ScalarParameter]:
         """PutSqlToExtractScalarParameters: Extract scalar parameter information from SQL  # noqa: E501
 
-        Extracts information about all the scalar parameters defined in the given SQL statement  > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
+        Extracts information about all the scalar parameters defined in the given SQL statement.  The options query of a parameter (e.g. `:p2:{(select x from Abc where y = :p1:)}`) may refer to other parameters, which are listed in its `dependsOn`, and it is only run once values for all of those are given; until then its `valueOptions` are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as `:p1:` it is given as Text, so to be given as another type it is referred to with only that type, e.g. `:p1:int` or `:p1:date` (or cast).  Each given value is used as that parameter's `value` (where it is one of the options, if it must be).  One that will not convert to its parameter's type is not given at all: neither its `value`, nor given to the options queries of those depending on it. Given `newWorkOnly`, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
         :param body: SQL query to generate the design object from (required)
         :type body: str
+        :param scalar_parameters: Values chosen so far for the scalar parameters, each its own query string value (as with `api/SqlBackground`)
+        :type scalar_parameters: Dict[str, str]
+        :param new_work_only: Give only the parameters whose options have just become possible to work out (see the description)
+        :type new_work_only: bool
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
         :type opts: ConfigurationOptions, optional
@@ -1855,16 +1867,20 @@ class SqlDesignApi:
             message = "Error! Please call the put_sql_to_extract_scalar_parameters_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
             raise ValueError(message)
 
-        response = self.put_sql_to_extract_scalar_parameters_with_http_info(body, **kwargs)
+        response = self.put_sql_to_extract_scalar_parameters_with_http_info(body, scalar_parameters, new_work_only, **kwargs)
         return response.data
 
     @validate_call
-    def put_sql_to_extract_scalar_parameters_with_http_info(self, body: StrictStr, **kwargs) -> ApiResponse[List[ScalarParameter]]:
+    def put_sql_to_extract_scalar_parameters_with_http_info(self, body: StrictStr, scalar_parameters: Optional[Dict[str, str]] = None, new_work_only: Optional[bool] = None, **kwargs) -> ApiResponse[List[ScalarParameter]]:
         """PutSqlToExtractScalarParameters: Extract scalar parameter information from SQL  # noqa: E501
 
-        Extracts information about all the scalar parameters defined in the given SQL statement  > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
+        Extracts information about all the scalar parameters defined in the given SQL statement.  The options query of a parameter (e.g. `:p2:{(select x from Abc where y = :p1:)}`) may refer to other parameters, which are listed in its `dependsOn`, and it is only run once values for all of those are given; until then its `valueOptions` are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as `:p1:` it is given as Text, so to be given as another type it is referred to with only that type, e.g. `:p1:int` or `:p1:date` (or cast).  Each given value is used as that parameter's `value` (where it is one of the options, if it must be).  One that will not convert to its parameter's type is not given at all: neither its `value`, nor given to the options queries of those depending on it. Given `newWorkOnly`, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
         :param body: SQL query to generate the design object from (required)
         :type body: str
+        :param scalar_parameters: Values chosen so far for the scalar parameters, each its own query string value (as with `api/SqlBackground`)
+        :type scalar_parameters: Dict[str, str]
+        :param new_work_only: Give only the parameters whose options have just become possible to work out (see the description)
+        :type new_work_only: bool
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
                                  HTTP response body without reading/decoding.
@@ -1888,7 +1904,9 @@ class SqlDesignApi:
         _params = locals()
 
         _all_params = [
-            'body'
+            'body',
+            'scalar_parameters',
+            'new_work_only'
         ]
         _all_params.extend(
             [
@@ -1919,6 +1937,13 @@ class SqlDesignApi:
 
         # process the query parameters
         _query_params = []
+        if _params.get('scalar_parameters') is not None:  # noqa: E501
+            for _scalar_key, _scalar_value in _params['scalar_parameters'].items():
+                _query_params.append((_scalar_key, _scalar_value))
+
+        if _params.get('new_work_only') is not None:  # noqa: E501
+            _query_params.append(('newWorkOnly', _params['new_work_only']))
+
         # process the header parameters
         _header_params = dict(_params.get('_headers', {}))
         # process the form parameters
@@ -3286,12 +3311,14 @@ class SqlDesignApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    async def put_custom_queries_to_extract_scalar_parameters_async(self, custom_multi_query_request: CustomMultiQueryRequest, **kwargs) -> List[ScalarParameter]:
+    async def put_custom_queries_to_extract_scalar_parameters_async(self, custom_multi_query_request: CustomMultiQueryRequest, new_work_only: Optional[bool] = None, **kwargs) -> List[ScalarParameter]:
             """PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query  # noqa: E501
-             Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request's own `scalarParameters` are ignored.  Given `queriesFromWorkspace` rather than `queries`, the queries are those of the custom multi-query saved there, and the `value` of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named `Result`.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
+             Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request's own `scalarParameters` are the values chosen so far, see below.  Given `queriesFromWorkspace` rather than `queries`, the queries are those of the custom multi-query saved there, and the `value` of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named `Result`.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. `:p2:{(select x from Abc where y = :p1:)}`) may refer to other parameters, which are listed in its `dependsOn`, and it is only run once values for all of those are given; until then its `valueOptions` are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as `:p1:` it is given as Text, so to be given as another type it is referred to with only that type, e.g. `:p1:int` or `:p1:date` (or cast).  Each given value is used as that parameter's `value` (where it is one of the options, if it must be).  One that will not convert to its parameter's type is not given at all: neither its `value`, nor given to the options queries of those depending on it. Given `newWorkOnly`, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
             
             :param custom_multi_query_request: The same set of queries as would be given to start them via `api/MultiQueryBackground/custom` (required)
             :type custom_multi_query_request: CustomMultiQueryRequest
+            :param new_work_only: Give only the parameters whose options have just become possible to work out (see the description)
+            :type new_work_only: bool
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
             :type opts: ConfigurationOptions, optional
@@ -3302,17 +3329,19 @@ class SqlDesignApi:
                 message = "Error! Please call the put_custom_queries_to_extract_scalar_parameters_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
                 raise ValueError(message)
 
-            response = await self.put_custom_queries_to_extract_scalar_parameters_with_http_info_async(custom_multi_query_request, **kwargs)
+            response = await self.put_custom_queries_to_extract_scalar_parameters_with_http_info_async(custom_multi_query_request, new_work_only, **kwargs)
             return response.data
 
     @validate_call
-    async def put_custom_queries_to_extract_scalar_parameters_with_http_info_async(self, custom_multi_query_request: CustomMultiQueryRequest, **kwargs) -> ApiResponse[List[ScalarParameter]]:
+    async def put_custom_queries_to_extract_scalar_parameters_with_http_info_async(self, custom_multi_query_request: CustomMultiQueryRequest, new_work_only: Optional[bool] = None, **kwargs) -> ApiResponse[List[ScalarParameter]]:
             """PutCustomQueriesToExtractScalarParameters: Extract scalar parameter information from all the queries of a custom multi-query  # noqa: E501
 
-             Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request's own `scalarParameters` are ignored.  Given `queriesFromWorkspace` rather than `queries`, the queries are those of the custom multi-query saved there, and the `value` of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named `Result`.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
+             Extracts information about all the scalar parameters defined across the queries of a custom multi-query, loading the SQL of any given as Saved Queries. Each name is given only once (the first found of it, in query order), as the same value of it is given to every query that is run. The request's own `scalarParameters` are the values chosen so far, see below.  Given `queriesFromWorkspace` rather than `queries`, the queries are those of the custom multi-query saved there, and the `value` of each scalar parameter is that saved with it (where there is one, and it is allowed) rather than the default in the SQL: the value a run of it without one of its own is given.  A Saved Query there is the one query, named `Result`.  The following error codes are to be anticipated with standard Problem Detail reports: - 400 BadRequest - the request was invalid, its queries could not be loaded from Workspaces, a Saved Query could not be loaded, or there was something wrong with the syntax of a query - 401 Unauthorized - 403 Forbidden   The options query of a parameter (e.g. `:p2:{(select x from Abc where y = :p1:)}`) may refer to other parameters, which are listed in its `dependsOn`, and it is only run once values for all of those are given; until then its `valueOptions` are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as `:p1:` it is given as Text, so to be given as another type it is referred to with only that type, e.g. `:p1:int` or `:p1:date` (or cast).  Each given value is used as that parameter's `value` (where it is one of the options, if it must be).  One that will not convert to its parameter's type is not given at all: neither its `value`, nor given to the options queries of those depending on it. Given `newWorkOnly`, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
 
             :param custom_multi_query_request: The same set of queries as would be given to start them via `api/MultiQueryBackground/custom` (required)
             :type custom_multi_query_request: CustomMultiQueryRequest
+            :param new_work_only: Give only the parameters whose options have just become possible to work out (see the description)
+            :type new_work_only: bool
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the
                                     HTTP response body without reading/decoding.
@@ -3336,7 +3365,8 @@ class SqlDesignApi:
             _params = locals()
 
             _all_params = [
-                'custom_multi_query_request'
+                'custom_multi_query_request',
+                'new_work_only'
             ]
             _all_params.extend(
                 [
@@ -3367,6 +3397,9 @@ class SqlDesignApi:
 
             # process the query parameters
             _query_params = []
+            if _params.get('new_work_only') is not None:  # noqa: E501
+                _query_params.append(('newWorkOnly', _params['new_work_only']))
+
             # process the header parameters
             _header_params = dict(_params.get('_headers', {}))
             # process the form parameters
@@ -4687,12 +4720,16 @@ class SqlDesignApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    async def put_sql_to_extract_scalar_parameters_async(self, body: StrictStr, **kwargs) -> List[ScalarParameter]:
+    async def put_sql_to_extract_scalar_parameters_async(self, body: StrictStr, scalar_parameters: Optional[Dict[str, str]] = None, new_work_only: Optional[bool] = None, **kwargs) -> List[ScalarParameter]:
             """PutSqlToExtractScalarParameters: Extract scalar parameter information from SQL  # noqa: E501
-            Extracts information about all the scalar parameters defined in the given SQL statement  > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
+            Extracts information about all the scalar parameters defined in the given SQL statement.  The options query of a parameter (e.g. `:p2:{(select x from Abc where y = :p1:)}`) may refer to other parameters, which are listed in its `dependsOn`, and it is only run once values for all of those are given; until then its `valueOptions` are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as `:p1:` it is given as Text, so to be given as another type it is referred to with only that type, e.g. `:p1:int` or `:p1:date` (or cast).  Each given value is used as that parameter's `value` (where it is one of the options, if it must be).  One that will not convert to its parameter's type is not given at all: neither its `value`, nor given to the options queries of those depending on it. Given `newWorkOnly`, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
             
             :param body: SQL query to generate the design object from (required)
             :type body: str
+            :param scalar_parameters: Values chosen so far for the scalar parameters, each its own query string value (as with `api/SqlBackground`)
+            :type scalar_parameters: Dict[str, str]
+            :param new_work_only: Give only the parameters whose options have just become possible to work out (see the description)
+            :type new_work_only: bool
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
             :type opts: ConfigurationOptions, optional
@@ -4703,17 +4740,21 @@ class SqlDesignApi:
                 message = "Error! Please call the put_sql_to_extract_scalar_parameters_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
                 raise ValueError(message)
 
-            response = await self.put_sql_to_extract_scalar_parameters_with_http_info_async(body, **kwargs)
+            response = await self.put_sql_to_extract_scalar_parameters_with_http_info_async(body, scalar_parameters, new_work_only, **kwargs)
             return response.data
 
     @validate_call
-    async def put_sql_to_extract_scalar_parameters_with_http_info_async(self, body: StrictStr, **kwargs) -> ApiResponse[List[ScalarParameter]]:
+    async def put_sql_to_extract_scalar_parameters_with_http_info_async(self, body: StrictStr, scalar_parameters: Optional[Dict[str, str]] = None, new_work_only: Optional[bool] = None, **kwargs) -> ApiResponse[List[ScalarParameter]]:
             """PutSqlToExtractScalarParameters: Extract scalar parameter information from SQL  # noqa: E501
 
-            Extracts information about all the scalar parameters defined in the given SQL statement  > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
+            Extracts information about all the scalar parameters defined in the given SQL statement.  The options query of a parameter (e.g. `:p2:{(select x from Abc where y = :p1:)}`) may refer to other parameters, which are listed in its `dependsOn`, and it is only run once values for all of those are given; until then its `valueOptions` are unset. Each parameter comes after all those it depends on.  A reference to a parameter that is not defined, or references that are circular, are a 400 BadRequest.  A reference may not define the parameter (with a value, options or query of its own): as `:p1:` it is given as Text, so to be given as another type it is referred to with only that type, e.g. `:p1:int` or `:p1:date` (or cast).  Each given value is used as that parameter's `value` (where it is one of the options, if it must be).  One that will not convert to its parameter's type is not given at all: neither its `value`, nor given to the options queries of those depending on it. Given `newWorkOnly`, only the parameters that depend on others, all of which are given, while they are not themselves given, are returned: those whose options have just become possible to work out.  Having changed a value, drop those of all the parameters that depend on it (directly or not) before calling again, as their options are worked out again only once they are not given.   > This method is generally only intended for IDE generation purposes.  > It is largely internal to the Finbourne web user interfaces and subject to change without notice.   # noqa: E501
 
             :param body: SQL query to generate the design object from (required)
             :type body: str
+            :param scalar_parameters: Values chosen so far for the scalar parameters, each its own query string value (as with `api/SqlBackground`)
+            :type scalar_parameters: Dict[str, str]
+            :param new_work_only: Give only the parameters whose options have just become possible to work out (see the description)
+            :type new_work_only: bool
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the
                                     HTTP response body without reading/decoding.
@@ -4737,7 +4778,9 @@ class SqlDesignApi:
             _params = locals()
 
             _all_params = [
-                'body'
+                'body',
+                'scalar_parameters',
+                'new_work_only'
             ]
             _all_params.extend(
                 [
@@ -4768,6 +4811,13 @@ class SqlDesignApi:
 
             # process the query parameters
             _query_params = []
+            if _params.get('scalar_parameters') is not None:  # noqa: E501
+                for _scalar_key, _scalar_value in _params['scalar_parameters'].items():
+                    _query_params.append((_scalar_key, _scalar_value))
+
+            if _params.get('new_work_only') is not None:  # noqa: E501
+                _query_params.append(('newWorkOnly', _params['new_work_only']))
+
             # process the header parameters
             _header_params = dict(_params.get('_headers', {}))
             # process the form parameters

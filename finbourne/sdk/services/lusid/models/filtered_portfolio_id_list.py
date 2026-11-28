@@ -31,7 +31,7 @@ class FilteredPortfolioIdList(ReferenceList):
     """
     filter:  StrictStr = Field(...,alias="filter", description="The filter that selects the portfolios in the list. It is stored as given and resolved against the portfolios the caller is entitled to see each time the list is read. Supports portfolio fields (e.g. id.scope, displayName, type) and portfolio properties (e.g. properties[Portfolio/MyScope/Strategy] eq 'Equity'). Relationship filters are not supported. Time-variant properties are evaluated at the asAt of the request; there is no effectiveAt. On upsert the filter must resolve successfully.") 
     values: Optional[List[ResourceId]] = Field(default=None, description="The ids of the portfolios the filter resolved to when the list was read. Read only; must not be supplied on upsert.")
-    reference_list_type:  StrictStr = Field(...,alias="referenceListType", description="The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList.") 
+    reference_list_type:  StrictStr = Field(...,alias="referenceListType", description="The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList, StringMapList.") 
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["referenceListType", "filter", "values"]
 
@@ -45,7 +45,7 @@ class FilteredPortfolioIdList(ReferenceList):
         # which pydantic uses to route the union. We detect that shape by
         # allowable-value count alone (single value → treat as discriminator).
 
-        _allowed = ['PortfolioGroupIdList', 'PortfolioIdList', 'AddressKeyList', 'StringList', 'InstrumentList', 'DecimalList', 'PropertyList', 'FundIdList', 'FilteredFundIdList', 'FilteredPortfolioIdList']
+        _allowed = ['PortfolioGroupIdList', 'PortfolioIdList', 'AddressKeyList', 'StringList', 'InstrumentList', 'DecimalList', 'PropertyList', 'FundIdList', 'FilteredFundIdList', 'FilteredPortfolioIdList', 'StringMapList']
         if len(_allowed) != 1:
             return value
         if value not in _allowed:

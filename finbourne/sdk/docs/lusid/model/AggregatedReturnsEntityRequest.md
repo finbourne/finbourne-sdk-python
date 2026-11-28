@@ -13,6 +13,7 @@ The request body for the aggregated-returns endpoint: the entity to report retur
 | **to_effective_at** | **str** | Optional | *No description available.* |
 | **as_at** | **datetime** | Optional | *No description available.* |
 | **currency** | **str** | Optional | *No description available.* |
+| **output_frequency** | **str** | Optional | Available values: Daily, Weekly, Monthly, Quarterly, HalfYearly, Yearly. |
 
 
 ## Usage
@@ -30,7 +31,8 @@ instance = AggregatedReturnsEntityRequest(
     from_effective_at="...",  # optional
     to_effective_at="...",  # optional
     as_at=datetime.now(),  # optional
-    currency="..."  # optional
+    currency="...",  # optional
+    output_frequency="..."  # optional — Available values: Daily, Weekly, Monthly, Quarterly, HalfYearly, Yearly.
 )
 ```
 

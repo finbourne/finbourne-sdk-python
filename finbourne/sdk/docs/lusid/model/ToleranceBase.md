@@ -27,7 +27,8 @@ aggregate_numeric_tolerance_instance = lusid.models.aggregate_numeric_tolerance.
                         threshold_priority = '', 
                         offset = '', 
                         tolerance_type = '', 
-                        rule_name = '', )
+                        rule_name = '', 
+                        condition = '', )
 
 instance = ToleranceBase(aggregate_numeric_tolerance_instance)
 ```

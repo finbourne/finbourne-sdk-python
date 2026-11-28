@@ -483,6 +483,7 @@ from finbourne.sdk.services.lusid.models.complex_market_data_activity import Com
 from finbourne.sdk.services.lusid.models.complex_market_data_activity_adjustment import ComplexMarketDataActivityAdjustment
 from finbourne.sdk.services.lusid.models.complex_market_data_id import ComplexMarketDataId
 from finbourne.sdk.services.lusid.models.compliance_breached_order_info import ComplianceBreachedOrderInfo
+from finbourne.sdk.services.lusid.models.compliance_breakdown_group_counts import ComplianceBreakdownGroupCounts
 from finbourne.sdk.services.lusid.models.compliance_comparison import ComplianceComparison
 from finbourne.sdk.services.lusid.models.compliance_comparison_operand import ComplianceComparisonOperand
 from finbourne.sdk.services.lusid.models.compliance_group_key import ComplianceGroupKey
@@ -495,6 +496,8 @@ from finbourne.sdk.services.lusid.models.compliance_rule_breakdown_request impor
 from finbourne.sdk.services.lusid.models.compliance_rule_breakdown_with_contributions import ComplianceRuleBreakdownWithContributions
 from finbourne.sdk.services.lusid.models.compliance_rule_contribution import ComplianceRuleContribution
 from finbourne.sdk.services.lusid.models.compliance_rule_entity import ComplianceRuleEntity
+from finbourne.sdk.services.lusid.models.compliance_rule_group_v3_response import ComplianceRuleGroupV3Response
+from finbourne.sdk.services.lusid.models.compliance_rule_portfolio_result import ComplianceRulePortfolioResult
 from finbourne.sdk.services.lusid.models.compliance_rule_response import ComplianceRuleResponse
 from finbourne.sdk.services.lusid.models.compliance_rule_result import ComplianceRuleResult
 from finbourne.sdk.services.lusid.models.compliance_rule_result_detail import ComplianceRuleResultDetail
@@ -688,6 +691,7 @@ from finbourne.sdk.services.lusid.models.decimal_list import DecimalList
 from finbourne.sdk.services.lusid.models.decimal_list_compliance_parameter import DecimalListComplianceParameter
 from finbourne.sdk.services.lusid.models.decorated_compliance_run_summary import DecoratedComplianceRunSummary
 from finbourne.sdk.services.lusid.models.decorated_compliance_run_summary_request import DecoratedComplianceRunSummaryRequest
+from finbourne.sdk.services.lusid.models.decrease_in_value_event import DecreaseInValueEvent
 from finbourne.sdk.services.lusid.models.deemed_disposal_definition import DeemedDisposalDefinition
 from finbourne.sdk.services.lusid.models.deemed_disposal_definition_request import DeemedDisposalDefinitionRequest
 from finbourne.sdk.services.lusid.models.delete_accounts_response import DeleteAccountsResponse
@@ -720,6 +724,7 @@ from finbourne.sdk.services.lusid.models.dialect_id import DialectId
 from finbourne.sdk.services.lusid.models.dialect_schema import DialectSchema
 from finbourne.sdk.services.lusid.models.diary_entry import DiaryEntry
 from finbourne.sdk.services.lusid.models.diary_entry_request import DiaryEntryRequest
+from finbourne.sdk.services.lusid.models.dilution_of_nav_measurement import DilutionOfNavMeasurement
 from finbourne.sdk.services.lusid.models.direction_spreads import DirectionSpreads
 from finbourne.sdk.services.lusid.models.discount_factor_curve_data import DiscountFactorCurveData
 from finbourne.sdk.services.lusid.models.discounting_dependency import DiscountingDependency
@@ -1132,6 +1137,7 @@ from finbourne.sdk.services.lusid.models.lusid_problem_details import LusidProbl
 from finbourne.sdk.services.lusid.models.lusid_trade_ticket import LusidTradeTicket
 from finbourne.sdk.services.lusid.models.lusid_unique_id import LusidUniqueId
 from finbourne.sdk.services.lusid.models.lusid_validation_problem_details import LusidValidationProblemDetails
+from finbourne.sdk.services.lusid.models.management_fee_currency_totals import ManagementFeeCurrencyTotals
 from finbourne.sdk.services.lusid.models.management_fee_line import ManagementFeeLine
 from finbourne.sdk.services.lusid.models.management_fee_offset import ManagementFeeOffset
 from finbourne.sdk.services.lusid.models.management_fee_prepaid_split import ManagementFeePrepaidSplit
@@ -1225,6 +1231,7 @@ from finbourne.sdk.services.lusid.models.new_instrument import NewInstrument
 from finbourne.sdk.services.lusid.models.next_value_in_sequence_response import NextValueInSequenceResponse
 from finbourne.sdk.services.lusid.models.notice_convention import NoticeConvention
 from finbourne.sdk.services.lusid.models.numeric_comparison_type import NumericComparisonType
+from finbourne.sdk.services.lusid.models.odd_lot_sale_purchase_event import OddLotSalePurchaseEvent
 from finbourne.sdk.services.lusid.models.opaque_dependency import OpaqueDependency
 from finbourne.sdk.services.lusid.models.opaque_market_data import OpaqueMarketData
 from finbourne.sdk.services.lusid.models.opaque_model_options import OpaqueModelOptions
@@ -1572,6 +1579,7 @@ from finbourne.sdk.services.lusid.models.query_fund_cash_statement_parameters im
 from finbourne.sdk.services.lusid.models.query_instrument_events_request import QueryInstrumentEventsRequest
 from finbourne.sdk.services.lusid.models.query_relational_dataset_request import QueryRelationalDatasetRequest
 from finbourne.sdk.services.lusid.models.query_trade_tickets_request import QueryTradeTicketsRequest
+from finbourne.sdk.services.lusid.models.query_withholding_tax_claims_request import QueryWithholdingTaxClaimsRequest
 from finbourne.sdk.services.lusid.models.queryable_key import QueryableKey
 from finbourne.sdk.services.lusid.models.queryable_keys_for_metrics_request import QueryableKeysForMetricsRequest
 from finbourne.sdk.services.lusid.models.queryable_keys_for_metrics_response import QueryableKeysForMetricsResponse
@@ -1820,6 +1828,7 @@ from finbourne.sdk.services.lusid.models.resource_list_of_transaction_type impor
 from finbourne.sdk.services.lusid.models.resource_list_of_transfer import ResourceListOfTransfer
 from finbourne.sdk.services.lusid.models.resource_list_of_value_type import ResourceListOfValueType
 from finbourne.sdk.services.lusid.models.resource_list_of_virtual_transaction_override_record import ResourceListOfVirtualTransactionOverrideRecord
+from finbourne.sdk.services.lusid.models.resource_list_of_withholding_tax_claim import ResourceListOfWithholdingTaxClaim
 from finbourne.sdk.services.lusid.models.resource_list_with_post_bodies_of_settlement_activity_to_settlement_activity_query import ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery
 from finbourne.sdk.services.lusid.models.resource_list_with_warnings_of_fund_partner import ResourceListWithWarningsOfFundPartner
 from finbourne.sdk.services.lusid.models.resource_list_with_warnings_of_partner_capital_account import ResourceListWithWarningsOfPartnerCapitalAccount
@@ -1966,6 +1975,8 @@ from finbourne.sdk.services.lusid.models.string_comparison_type import StringCom
 from finbourne.sdk.services.lusid.models.string_compliance_parameter import StringComplianceParameter
 from finbourne.sdk.services.lusid.models.string_list import StringList
 from finbourne.sdk.services.lusid.models.string_list_compliance_parameter import StringListComplianceParameter
+from finbourne.sdk.services.lusid.models.string_map_list import StringMapList
+from finbourne.sdk.services.lusid.models.string_map_pair import StringMapPair
 from finbourne.sdk.services.lusid.models.strip_bond import StripBond
 from finbourne.sdk.services.lusid.models.strip_bond_cashflow_event import StripBondCashflowEvent
 from finbourne.sdk.services.lusid.models.strip_bond_model_options import StripBondModelOptions
@@ -2182,6 +2193,7 @@ from finbourne.sdk.services.lusid.models.upsert_address_key_alias_request import
 from finbourne.sdk.services.lusid.models.upsert_cds_flow_conventions_request import UpsertCdsFlowConventionsRequest
 from finbourne.sdk.services.lusid.models.upsert_collateral_agreement_request import UpsertCollateralAgreementRequest
 from finbourne.sdk.services.lusid.models.upsert_complex_market_data_request import UpsertComplexMarketDataRequest
+from finbourne.sdk.services.lusid.models.upsert_compliance_rule_group_v3_request import UpsertComplianceRuleGroupV3Request
 from finbourne.sdk.services.lusid.models.upsert_compliance_rule_request import UpsertComplianceRuleRequest
 from finbourne.sdk.services.lusid.models.upsert_compliance_rule_v3_request import UpsertComplianceRuleV3Request
 from finbourne.sdk.services.lusid.models.upsert_compliance_run_summary_request import UpsertComplianceRunSummaryRequest
@@ -2315,6 +2327,7 @@ from finbourne.sdk.services.lusid.models.weighted_instruments import WeightedIns
 from finbourne.sdk.services.lusid.models.whole_loan_facility import WholeLoanFacility
 from finbourne.sdk.services.lusid.models.wht_parameters import WhtParameters
 from finbourne.sdk.services.lusid.models.withholding_tax_alternative_match import WithholdingTaxAlternativeMatch
+from finbourne.sdk.services.lusid.models.withholding_tax_claim import WithholdingTaxClaim
 from finbourne.sdk.services.lusid.models.withholding_tax_configuration import WithholdingTaxConfiguration
 from finbourne.sdk.services.lusid.models.withholding_tax_dataset import WithholdingTaxDataset
 from finbourne.sdk.services.lusid.models.withholding_tax_dataset_definitions import WithholdingTaxDatasetDefinitions
@@ -2811,6 +2824,7 @@ __all__ = [
     "ComplexMarketDataActivityAdjustment",
     "ComplexMarketDataId",
     "ComplianceBreachedOrderInfo",
+    "ComplianceBreakdownGroupCounts",
     "ComplianceComparison",
     "ComplianceComparisonOperand",
     "ComplianceGroupKey",
@@ -2823,6 +2837,8 @@ __all__ = [
     "ComplianceRuleBreakdownWithContributions",
     "ComplianceRuleContribution",
     "ComplianceRuleEntity",
+    "ComplianceRuleGroupV3Response",
+    "ComplianceRulePortfolioResult",
     "ComplianceRuleResponse",
     "ComplianceRuleResult",
     "ComplianceRuleResultDetail",
@@ -3016,6 +3032,7 @@ __all__ = [
     "DecimalListComplianceParameter",
     "DecoratedComplianceRunSummary",
     "DecoratedComplianceRunSummaryRequest",
+    "DecreaseInValueEvent",
     "DeemedDisposalDefinition",
     "DeemedDisposalDefinitionRequest",
     "DeleteAccountsResponse",
@@ -3048,6 +3065,7 @@ __all__ = [
     "DialectSchema",
     "DiaryEntry",
     "DiaryEntryRequest",
+    "DilutionOfNavMeasurement",
     "DirectionSpreads",
     "DiscountFactorCurveData",
     "DiscountingDependency",
@@ -3460,6 +3478,7 @@ __all__ = [
     "LusidTradeTicket",
     "LusidUniqueId",
     "LusidValidationProblemDetails",
+    "ManagementFeeCurrencyTotals",
     "ManagementFeeLine",
     "ManagementFeeOffset",
     "ManagementFeePrepaidSplit",
@@ -3553,6 +3572,7 @@ __all__ = [
     "NextValueInSequenceResponse",
     "NoticeConvention",
     "NumericComparisonType",
+    "OddLotSalePurchaseEvent",
     "OpaqueDependency",
     "OpaqueMarketData",
     "OpaqueModelOptions",
@@ -3900,6 +3920,7 @@ __all__ = [
     "QueryInstrumentEventsRequest",
     "QueryRelationalDatasetRequest",
     "QueryTradeTicketsRequest",
+    "QueryWithholdingTaxClaimsRequest",
     "QueryableKey",
     "QueryableKeysForMetricsRequest",
     "QueryableKeysForMetricsResponse",
@@ -4148,6 +4169,7 @@ __all__ = [
     "ResourceListOfTransfer",
     "ResourceListOfValueType",
     "ResourceListOfVirtualTransactionOverrideRecord",
+    "ResourceListOfWithholdingTaxClaim",
     "ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery",
     "ResourceListWithWarningsOfFundPartner",
     "ResourceListWithWarningsOfPartnerCapitalAccount",
@@ -4294,6 +4316,8 @@ __all__ = [
     "StringComplianceParameter",
     "StringList",
     "StringListComplianceParameter",
+    "StringMapList",
+    "StringMapPair",
     "StripBond",
     "StripBondCashflowEvent",
     "StripBondModelOptions",
@@ -4510,6 +4534,7 @@ __all__ = [
     "UpsertCdsFlowConventionsRequest",
     "UpsertCollateralAgreementRequest",
     "UpsertComplexMarketDataRequest",
+    "UpsertComplianceRuleGroupV3Request",
     "UpsertComplianceRuleRequest",
     "UpsertComplianceRuleV3Request",
     "UpsertComplianceRunSummaryRequest",
@@ -4643,6 +4668,7 @@ __all__ = [
     "WholeLoanFacility",
     "WhtParameters",
     "WithholdingTaxAlternativeMatch",
+    "WithholdingTaxClaim",
     "WithholdingTaxConfiguration",
     "WithholdingTaxDataset",
     "WithholdingTaxDatasetDefinitions",

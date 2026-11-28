@@ -29,7 +29,7 @@ class ReplayTransactionsRequest(BaseModel):
     Request to replay one or more transactions through a TPF instance. The instance ID is specified in the route path.  # noqa: E501
     """
     transactions: List[ReplayTransactionItem] = Field(description="The transactions to replay, each named by its portfolio.")
-    mode:  StrictStr = Field(...,alias="mode", description="Replay mode - DryRun (preview only) or Committed (real send).") 
+    mode:  StrictStr = Field(...,alias="mode", description="Replay mode - DryRun (preview only) or Committed (real send). A DryRun previews at most 50 transactions.") 
     __properties: ClassVar[List[str]] = ["transactions", "mode"]
 
     model_config = ConfigDict(

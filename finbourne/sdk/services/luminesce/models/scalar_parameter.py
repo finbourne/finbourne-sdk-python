@@ -32,10 +32,13 @@ class ScalarParameter(BaseModel):
     type: DataType
     value: Optional[Any] = Field(default=None, description="the default value of the parameter")
     value_options: Optional[List[Any]] = Field(default=None, description="Values of the parameter listed as being available for choosing from.", alias="valueOptions")
+    value_options_columns: Optional[List[StrictStr]] = Field(default=None, description="Names of the columns describing each of ValueOptions, where ParameterValueOptionsQuery gave more than the one column of values (otherwise unset). The value is always the first column, these the up to 5 after it.", alias="valueOptionsColumns")
+    value_options_details: Optional[List[List[Any]]] = Field(default=None, description="What describes each of ValueOptions (in the same order), one value per ValueOptionsColumns: e.g. the name of what an id is the id of, for showing as the option rather than (or as well as) the id itself. Unset when ValueOptionsColumns is.", alias="valueOptionsDetails")
     value_must_be_from_options: Optional[StrictBool] = Field(default=None, description="Must Value be one of ValueOptions (if any)?", alias="valueMustBeFromOptions")
     parameter_value_options_query:  Optional[StrictStr] = Field(default=None,alias="parameterValueOptionsQuery", description="SQL that might have been used for generating the options list") 
     parameter_value_options_query_error:  Optional[StrictStr] = Field(default=None,alias="parameterValueOptionsQueryError", description="Error generated but executing ParameterValueOptionsQuery, if any") 
-    __properties: ClassVar[List[str]] = ["name", "type", "value", "valueOptions", "valueMustBeFromOptions", "parameterValueOptionsQuery", "parameterValueOptionsQueryError"]
+    depends_on: Optional[List[StrictStr]] = Field(default=None, description="Names of the other scalar parameters that ParameterValueOptionsQuery refers to (none if it refers to none). Until values for all of them are given, it is not run and ValueOptions remains unset.", alias="dependsOn")
+    __properties: ClassVar[List[str]] = ["name", "type", "value", "valueOptions", "valueOptionsColumns", "valueOptionsDetails", "valueMustBeFromOptions", "parameterValueOptionsQuery", "parameterValueOptionsQueryError", "dependsOn"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -81,6 +84,16 @@ class ScalarParameter(BaseModel):
         if self.value_options is None and "value_options" in self.model_fields_set:
             _dict['valueOptions'] = None
 
+        # set to None if value_options_columns (nullable) is None
+        # and model_fields_set contains the field
+        if self.value_options_columns is None and "value_options_columns" in self.model_fields_set:
+            _dict['valueOptionsColumns'] = None
+
+        # set to None if value_options_details (nullable) is None
+        # and model_fields_set contains the field
+        if self.value_options_details is None and "value_options_details" in self.model_fields_set:
+            _dict['valueOptionsDetails'] = None
+
         # set to None if parameter_value_options_query (nullable) is None
         # and model_fields_set contains the field
         if self.parameter_value_options_query is None and "parameter_value_options_query" in self.model_fields_set:
@@ -90,6 +103,11 @@ class ScalarParameter(BaseModel):
         # and model_fields_set contains the field
         if self.parameter_value_options_query_error is None and "parameter_value_options_query_error" in self.model_fields_set:
             _dict['parameterValueOptionsQueryError'] = None
+
+        # set to None if depends_on (nullable) is None
+        # and model_fields_set contains the field
+        if self.depends_on is None and "depends_on" in self.model_fields_set:
+            _dict['dependsOn'] = None
 
         return _dict
 
@@ -107,9 +125,12 @@ class ScalarParameter(BaseModel):
             "type": obj.get("type"),
             "value": obj.get("value"),
             "value_options": obj.get("valueOptions"),
+            "value_options_columns": obj.get("valueOptionsColumns"),
+            "value_options_details": obj.get("valueOptionsDetails"),
             "value_must_be_from_options": obj.get("valueMustBeFromOptions"),
             "parameter_value_options_query": obj.get("parameterValueOptionsQuery"),
-            "parameter_value_options_query_error": obj.get("parameterValueOptionsQueryError")
+            "parameter_value_options_query_error": obj.get("parameterValueOptionsQueryError"),
+            "depends_on": obj.get("dependsOn")
         })
         return _obj
 

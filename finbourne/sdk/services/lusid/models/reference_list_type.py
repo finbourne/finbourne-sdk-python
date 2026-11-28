@@ -38,6 +38,7 @@ class ReferenceListType(str, Enum):  # type: ignore[misc]
     FUNDIDLIST = 'FundIdList'
     FILTEREDFUNDIDLIST = 'FilteredFundIdList'
     FILTEREDPORTFOLIOIDLIST = 'FilteredPortfolioIdList'
+    STRINGMAPLIST = 'StringMapList'
 
     @classmethod
     def from_json(cls, json_str: str) -> ReferenceListType:

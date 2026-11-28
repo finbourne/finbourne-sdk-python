@@ -29,8 +29,9 @@ class SwingTriggerEvaluation(BaseModel):
     """
     fired: StrictBool = Field(description="Whether the net cashflow was in the trigger's direction and above its threshold.")
     threshold: Union[StrictFloat, StrictInt] = Field(description="The trigger's threshold.")
-    metric:  StrictStr = Field(...,alias="metric", description="What the threshold measured: NetCashflowAbsolute or NetCashflowPctOfNav.") 
-    __properties: ClassVar[List[str]] = ["fired", "threshold", "metric"]
+    metric:  StrictStr = Field(...,alias="metric", description="What the threshold measured: NetCashflowAbsolute, NetCashflowPctOfNav or DilutionOfNav.") 
+    measure: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="For a DilutionOfNav trigger in the net cashflow's direction, the dilution of NAV measured, as a percentage of the previous valuation point's NAV. Absent when it could not be measured, for a trigger against the flow's direction, and for the other metrics, whose measure is the audit's netCashflow or netCashflowPctOfNav.")
+    __properties: ClassVar[List[str]] = ["fired", "threshold", "metric", "measure"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -66,6 +67,11 @@ class SwingTriggerEvaluation(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # set to None if measure (nullable) is None
+        # and model_fields_set contains the field
+        if self.measure is None and "measure" in self.model_fields_set:
+            _dict['measure'] = None
+
         return _dict
 
     @classmethod
@@ -80,7 +86,8 @@ class SwingTriggerEvaluation(BaseModel):
         _obj = SwingTriggerEvaluation.model_validate({
             "fired": obj.get("fired"),
             "threshold": obj.get("threshold"),
-            "metric": obj.get("metric")
+            "metric": obj.get("metric"),
+            "measure": obj.get("measure")
         })
         return _obj
 

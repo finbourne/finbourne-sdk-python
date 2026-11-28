@@ -23,6 +23,7 @@ from datetime import datetime
 from pydantic import Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
+from finbourne.sdk.services.lusid.models.compliance_rule_group_v3_response import ComplianceRuleGroupV3Response
 from finbourne.sdk.services.lusid.models.compliance_rule_response import ComplianceRuleResponse
 from finbourne.sdk.services.lusid.models.compliance_rule_result_v2 import ComplianceRuleResultV2
 from finbourne.sdk.services.lusid.models.compliance_rule_result_v2_with_contributions import ComplianceRuleResultV2WithContributions
@@ -44,6 +45,7 @@ from finbourne.sdk.services.lusid.models.paged_resource_list_of_compliance_templ
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_order_breach_history import PagedResourceListOfOrderBreachHistory
 from finbourne.sdk.services.lusid.models.run_compliance_v3_request import RunComplianceV3Request
 from finbourne.sdk.services.lusid.models.update_compliance_template_request import UpdateComplianceTemplateRequest
+from finbourne.sdk.services.lusid.models.upsert_compliance_rule_group_v3_request import UpsertComplianceRuleGroupV3Request
 from finbourne.sdk.services.lusid.models.upsert_compliance_rule_request import UpsertComplianceRuleRequest
 from finbourne.sdk.services.lusid.models.upsert_compliance_rule_v3_request import UpsertComplianceRuleV3Request
 from finbourne.sdk.services.lusid.models.upsert_compliance_run_summary_request import UpsertComplianceRunSummaryRequest
@@ -320,6 +322,134 @@ class ComplianceApi:
 
         return self.sync_api_client.call_api(
             '/api/api/compliance/rules/{scope}/{code}', 'DELETE',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
+    def delete_compliance_rule_group_v3(self, scope: StrictStr, code: StrictStr, **kwargs) -> DeletedEntityResponse:
+        """[EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group.  # noqa: E501
+
+        Use this endpoint to delete a V3 compliance rule group.  # noqa: E501
+        :param scope: The rule group's scope. (required)
+        :type scope: str
+        :param code: The rule group's code. (required)
+        :type code: str
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+        :rtype: DeletedEntityResponse
+        """
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the delete_compliance_rule_group_v3_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+
+        response = self.delete_compliance_rule_group_v3_with_http_info(scope, code, **kwargs)
+        return response.data
+
+    @validate_call
+    def delete_compliance_rule_group_v3_with_http_info(self, scope: StrictStr, code: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
+        """[EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group.  # noqa: E501
+
+        Use this endpoint to delete a V3 compliance rule group.  # noqa: E501
+        :param scope: The rule group's scope. (required)
+        :type scope: str
+        :param code: The rule group's code. (required)
+        :type code: str
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+        :rtype: tuple(DeletedEntityResponse, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'scope',
+            'code'
+        ]
+        _all_params.extend(
+            [
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method delete_compliance_rule_group_v3" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['scope'] is not None:
+            _path_params['scope'] = _params['scope']
+
+        if _params['code'] is not None:
+            _path_params['code'] = _params['code']
+
+
+        # process the query parameters
+        _query_params = []
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.sync_api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "DeletedEntityResponse",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.sync_api_client.call_api(
+            '/api/api/compliance/v3/rulegroups/{scope}/{code}', 'DELETE',
             _path_params,
             _query_params,
             _header_params,
@@ -1023,6 +1153,145 @@ class ComplianceApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
+    def get_compliance_rule_group_v3(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> ComplianceRuleGroupV3Response:
+        """[EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group.  # noqa: E501
+
+        Use this endpoint to retrieve a single V3 compliance rule group.  # noqa: E501
+        :param scope: The rule group's scope. (required)
+        :type scope: str
+        :param code: The rule group's code. (required)
+        :type code: str
+        :param as_at: Optional. The asAt datetime at which to retrieve the rule group. Default: latest.
+        :type as_at: datetime
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+        :rtype: ComplianceRuleGroupV3Response
+        """
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the get_compliance_rule_group_v3_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+
+        response = self.get_compliance_rule_group_v3_with_http_info(scope, code, as_at, **kwargs)
+        return response.data
+
+    @validate_call
+    def get_compliance_rule_group_v3_with_http_info(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> ApiResponse[ComplianceRuleGroupV3Response]:
+        """[EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group.  # noqa: E501
+
+        Use this endpoint to retrieve a single V3 compliance rule group.  # noqa: E501
+        :param scope: The rule group's scope. (required)
+        :type scope: str
+        :param code: The rule group's code. (required)
+        :type code: str
+        :param as_at: Optional. The asAt datetime at which to retrieve the rule group. Default: latest.
+        :type as_at: datetime
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+        :rtype: tuple(ComplianceRuleGroupV3Response, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'scope',
+            'code',
+            'as_at'
+        ]
+        _all_params.extend(
+            [
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method get_compliance_rule_group_v3" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['scope'] is not None:
+            _path_params['scope'] = _params['scope']
+
+        if _params['code'] is not None:
+            _path_params['code'] = _params['code']
+
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('as_at') is not None:  # noqa: E501
+            if isinstance(_params['as_at'], datetime):
+                _query_params.append(('asAt', _params['as_at'].strftime(self.sync_api_client.configuration.datetime_format)))
+            else:
+                _query_params.append(('asAt', _params['as_at']))
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.sync_api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "ComplianceRuleGroupV3Response",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.sync_api_client.call_api(
+            '/api/api/compliance/v3/rulegroups/{scope}/{code}', 'GET',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
     def get_compliance_rule_result(self, run_scope: StrictStr, run_code: StrictStr, rule_scope: StrictStr, rule_code: StrictStr, **kwargs) -> ComplianceRuleResultV2:
         """[EARLY ACCESS] GetComplianceRuleResult: Get detailed results for a specific rule within a compliance run.  # noqa: E501
 
@@ -1448,7 +1717,7 @@ class ComplianceApi:
     def get_decorated_compliance_run_summary(self, scope: StrictStr, code: StrictStr, property_keys: Optional[List[str]] = None, **kwargs) -> DecoratedComplianceRunSummary:
         """[EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.  # noqa: E501
 
-        Specify a run scope and code from a previously run compliance check to get an overview of result details.  # noqa: E501
+        Specify a run scope and code from a previously run compliance check to get an overview of result details.  portfolioResultsAvailable says whether the run recorded per-portfolio results; to get them, use  GetFilteredDecoratedComplianceRunSummary with includePortfolioResults.  # noqa: E501
         :param scope: Required: Run Scope. (required)
         :type scope: str
         :param code: Required: Run Code. (required)
@@ -1472,7 +1741,7 @@ class ComplianceApi:
     def get_decorated_compliance_run_summary_with_http_info(self, scope: StrictStr, code: StrictStr, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[DecoratedComplianceRunSummary]:
         """[EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.  # noqa: E501
 
-        Specify a run scope and code from a previously run compliance check to get an overview of result details.  # noqa: E501
+        Specify a run scope and code from a previously run compliance check to get an overview of result details.  portfolioResultsAvailable says whether the run recorded per-portfolio results; to get them, use  GetFilteredDecoratedComplianceRunSummary with includePortfolioResults.  # noqa: E501
         :param scope: Required: Run Scope. (required)
         :type scope: str
         :param code: Required: Run Code. (required)
@@ -1585,7 +1854,7 @@ class ComplianceApi:
     def get_filtered_decorated_compliance_run_summary(self, decorated_compliance_run_summary_request: Optional[DecoratedComplianceRunSummaryRequest] = None, **kwargs) -> DecoratedComplianceRunSummary:
         """[EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups.  # noqa: E501
 
-        Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results affecting them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.  # noqa: E501
+        Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results for them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.  For a run that records per-portfolio results (portfolioResultsAvailable is true), a rule is kept when it was  assigned to or measured on a filtered portfolio, whatever its status. For an earlier run, a rule is kept when a  filtered portfolio is among its affected portfolios.  Set includePortfolioResults to return each rule's status for every portfolio it was assigned to in  portfolioResults, limited to the filtered portfolios when the request filters. It is left out otherwise, as it  grows with the number of rules and portfolios.  # noqa: E501
         :param decorated_compliance_run_summary_request: The run to summarise, the optional portfolio/portfolio-group filter, and the property keys to decorate.
         :type decorated_compliance_run_summary_request: DecoratedComplianceRunSummaryRequest
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
@@ -1605,7 +1874,7 @@ class ComplianceApi:
     def get_filtered_decorated_compliance_run_summary_with_http_info(self, decorated_compliance_run_summary_request: Optional[DecoratedComplianceRunSummaryRequest] = None, **kwargs) -> ApiResponse[DecoratedComplianceRunSummary]:
         """[EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups.  # noqa: E501
 
-        Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results affecting them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.  # noqa: E501
+        Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results for them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.  For a run that records per-portfolio results (portfolioResultsAvailable is true), a rule is kept when it was  assigned to or measured on a filtered portfolio, whatever its status. For an earlier run, a rule is kept when a  filtered portfolio is among its affected portfolios.  Set includePortfolioResults to return each rule's status for every portfolio it was assigned to in  portfolioResults, limited to the filtered portfolios when the request filters. It is left out otherwise, as it  grows with the number of rules and portfolios.  # noqa: E501
         :param decorated_compliance_run_summary_request: The run to summarise, the optional portfolio/portfolio-group filter, and the property keys to decorate.
         :type decorated_compliance_run_summary_request: DecoratedComplianceRunSummaryRequest
         :param _preload_content: if False, the ApiResponse.data will
@@ -3315,6 +3584,133 @@ class ComplianceApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
+    def upsert_compliance_rule_group_v3(self, upsert_compliance_rule_group_v3_request: Optional[UpsertComplianceRuleGroupV3Request] = None, **kwargs) -> ComplianceRuleGroupV3Response:
+        """[EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group.  # noqa: E501
+
+        Use this endpoint to create or update a single V3 compliance rule group.  # noqa: E501
+        :param upsert_compliance_rule_group_v3_request:
+        :type upsert_compliance_rule_group_v3_request: UpsertComplianceRuleGroupV3Request
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+        :rtype: ComplianceRuleGroupV3Response
+        """
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the upsert_compliance_rule_group_v3_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+
+        response = self.upsert_compliance_rule_group_v3_with_http_info(upsert_compliance_rule_group_v3_request, **kwargs)
+        return response.data
+
+    @validate_call
+    def upsert_compliance_rule_group_v3_with_http_info(self, upsert_compliance_rule_group_v3_request: Optional[UpsertComplianceRuleGroupV3Request] = None, **kwargs) -> ApiResponse[ComplianceRuleGroupV3Response]:
+        """[EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group.  # noqa: E501
+
+        Use this endpoint to create or update a single V3 compliance rule group.  # noqa: E501
+        :param upsert_compliance_rule_group_v3_request:
+        :type upsert_compliance_rule_group_v3_request: UpsertComplianceRuleGroupV3Request
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+        :rtype: tuple(ComplianceRuleGroupV3Response, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'upsert_compliance_rule_group_v3_request'
+        ]
+        _all_params.extend(
+            [
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method upsert_compliance_rule_group_v3" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+
+        # process the query parameters
+        _query_params = []
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        if _params['upsert_compliance_rule_group_v3_request'] is not None:
+            _body_params = _params['upsert_compliance_rule_group_v3_request']
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.sync_api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # set the HTTP header `Content-Type`
+        _content_types_list = _params.get('_content_type',
+            self.sync_api_client.select_header_content_type(
+                ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+        if _content_types_list:
+                _header_params['Content-Type'] = _content_types_list
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "ComplianceRuleGroupV3Response",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.sync_api_client.call_api(
+            '/api/api/compliance/v3/rulegroups', 'POST',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
     def upsert_compliance_rule_v3(self, upsert_compliance_rule_v3_request: Optional[UpsertComplianceRuleV3Request] = None, **kwargs) -> ComplianceRuleV3Response:
         """[EXPERIMENTAL] UpsertComplianceRuleV3: [EXPERIMENTAL] Upsert a V3 compliance rule.  # noqa: E501
 
@@ -3949,6 +4345,135 @@ class ComplianceApi:
 
             return await self.api_client.call_api_async(
                 '/api/api/compliance/rules/{scope}/{code}', 'DELETE',
+                _path_params,
+                _query_params,
+                _header_params,
+                body=_body_params,
+                post_params=_form_params,
+                files=_files,
+                response_types_map=_response_types_map,
+                auth_settings=_auth_settings,
+                _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+                _preload_content=_params.get('_preload_content', True),
+                _request_timeout=_params.get('_request_timeout'),
+                opts=_params.get('opts'),
+                collection_formats=_collection_formats,
+                _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
+    async def delete_compliance_rule_group_v3_async(self, scope: StrictStr, code: StrictStr, **kwargs) -> DeletedEntityResponse:
+            """[EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group.  # noqa: E501
+            Use this endpoint to delete a V3 compliance rule group.  # noqa: E501
+            
+            :param scope: The rule group's scope. (required)
+            :type scope: str
+            :param code: The rule group's code. (required)
+            :type code: str
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: DeletedEntityResponse
+            """
+            if '_preload_content' in kwargs:
+                message = "Error! Please call the delete_compliance_rule_group_v3_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+                raise ValueError(message)
+
+            response = await self.delete_compliance_rule_group_v3_with_http_info_async(scope, code, **kwargs)
+            return response.data
+
+    @validate_call
+    async def delete_compliance_rule_group_v3_with_http_info_async(self, scope: StrictStr, code: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
+            """[EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group.  # noqa: E501
+
+            Use this endpoint to delete a V3 compliance rule group.  # noqa: E501
+
+            :param scope: The rule group's scope. (required)
+            :type scope: str
+            :param code: The rule group's code. (required)
+            :type code: str
+            :param _preload_content: if False, the ApiResponse.data will
+                                    be set to none and raw_data will store the
+                                    HTTP response body without reading/decoding.
+                                    Default is True.
+            :type _preload_content: bool, optional
+            :param _return_http_data_only: response data instead of ApiResponse
+                                          object with status code, headers, etc
+            :type _return_http_data_only: bool, optional
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :param _request_auth: set to override the auth_settings for an a single
+                                  request; this effectively ignores the authentication
+                                  in the spec for a single request.
+            :type _request_auth: dict, optional
+            :type _content_type: string, optional: force content-type for the request
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: tuple(DeletedEntityResponse, status_code(int), headers(HTTPHeaderDict))
+            """
+
+            _params = locals()
+
+            _all_params = [
+                'scope',
+                'code'
+            ]
+            _all_params.extend(
+                [
+                    '_return_http_data_only',
+                    '_preload_content',
+                    '_request_timeout',
+                    '_request_auth',
+                    '_content_type',
+                    '_headers',
+                    'opts'
+                ]
+            )
+
+            # validate the arguments
+            for _key, _val in _params['kwargs'].items():
+                if _key not in _all_params:
+                    raise ApiTypeError(
+                        "Got an unexpected keyword argument '%s'"
+                        " to method delete_compliance_rule_group_v3" % _key
+                    )
+                _params[_key] = _val
+            del _params['kwargs']
+
+            _collection_formats = {}
+
+            # process the path parameters
+            _path_params = {}
+            if _params['scope'] is not None:
+                _path_params['scope'] = _params['scope']
+
+            if _params['code'] is not None:
+                _path_params['code'] = _params['code']
+
+
+            # process the query parameters
+            _query_params = []
+            # process the header parameters
+            _header_params = dict(_params.get('_headers', {}))
+            # process the form parameters
+            _form_params = []
+            _files = {}
+            # process the body parameter
+            _body_params = None
+            # set the HTTP header `Accept`
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+            # authentication setting
+            _auth_settings = ['oauth2']  # noqa: E501
+
+            _response_types_map = {
+                '200': "DeletedEntityResponse",
+                '400': "LusidValidationProblemDetails",
+            }
+
+            return await self.api_client.call_api_async(
+                '/api/api/compliance/v3/rulegroups/{scope}/{code}', 'DELETE',
                 _path_params,
                 _query_params,
                 _header_params,
@@ -4657,6 +5182,146 @@ class ComplianceApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
+    async def get_compliance_rule_group_v3_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> ComplianceRuleGroupV3Response:
+            """[EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group.  # noqa: E501
+            Use this endpoint to retrieve a single V3 compliance rule group.  # noqa: E501
+            
+            :param scope: The rule group's scope. (required)
+            :type scope: str
+            :param code: The rule group's code. (required)
+            :type code: str
+            :param as_at: Optional. The asAt datetime at which to retrieve the rule group. Default: latest.
+            :type as_at: datetime
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: ComplianceRuleGroupV3Response
+            """
+            if '_preload_content' in kwargs:
+                message = "Error! Please call the get_compliance_rule_group_v3_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+                raise ValueError(message)
+
+            response = await self.get_compliance_rule_group_v3_with_http_info_async(scope, code, as_at, **kwargs)
+            return response.data
+
+    @validate_call
+    async def get_compliance_rule_group_v3_with_http_info_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> ApiResponse[ComplianceRuleGroupV3Response]:
+            """[EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group.  # noqa: E501
+
+            Use this endpoint to retrieve a single V3 compliance rule group.  # noqa: E501
+
+            :param scope: The rule group's scope. (required)
+            :type scope: str
+            :param code: The rule group's code. (required)
+            :type code: str
+            :param as_at: Optional. The asAt datetime at which to retrieve the rule group. Default: latest.
+            :type as_at: datetime
+            :param _preload_content: if False, the ApiResponse.data will
+                                    be set to none and raw_data will store the
+                                    HTTP response body without reading/decoding.
+                                    Default is True.
+            :type _preload_content: bool, optional
+            :param _return_http_data_only: response data instead of ApiResponse
+                                          object with status code, headers, etc
+            :type _return_http_data_only: bool, optional
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :param _request_auth: set to override the auth_settings for an a single
+                                  request; this effectively ignores the authentication
+                                  in the spec for a single request.
+            :type _request_auth: dict, optional
+            :type _content_type: string, optional: force content-type for the request
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: tuple(ComplianceRuleGroupV3Response, status_code(int), headers(HTTPHeaderDict))
+            """
+
+            _params = locals()
+
+            _all_params = [
+                'scope',
+                'code',
+                'as_at'
+            ]
+            _all_params.extend(
+                [
+                    '_return_http_data_only',
+                    '_preload_content',
+                    '_request_timeout',
+                    '_request_auth',
+                    '_content_type',
+                    '_headers',
+                    'opts'
+                ]
+            )
+
+            # validate the arguments
+            for _key, _val in _params['kwargs'].items():
+                if _key not in _all_params:
+                    raise ApiTypeError(
+                        "Got an unexpected keyword argument '%s'"
+                        " to method get_compliance_rule_group_v3" % _key
+                    )
+                _params[_key] = _val
+            del _params['kwargs']
+
+            _collection_formats = {}
+
+            # process the path parameters
+            _path_params = {}
+            if _params['scope'] is not None:
+                _path_params['scope'] = _params['scope']
+
+            if _params['code'] is not None:
+                _path_params['code'] = _params['code']
+
+
+            # process the query parameters
+            _query_params = []
+            if _params.get('as_at') is not None:  # noqa: E501
+                if isinstance(_params['as_at'], datetime):
+                    _query_params.append(('asAt', _params['as_at'].strftime(self.api_client.configuration.datetime_format)))
+                else:
+                    _query_params.append(('asAt', _params['as_at']))
+
+            # process the header parameters
+            _header_params = dict(_params.get('_headers', {}))
+            # process the form parameters
+            _form_params = []
+            _files = {}
+            # process the body parameter
+            _body_params = None
+            # set the HTTP header `Accept`
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+            # authentication setting
+            _auth_settings = ['oauth2']  # noqa: E501
+
+            _response_types_map = {
+                '200': "ComplianceRuleGroupV3Response",
+                '400': "LusidValidationProblemDetails",
+            }
+
+            return await self.api_client.call_api_async(
+                '/api/api/compliance/v3/rulegroups/{scope}/{code}', 'GET',
+                _path_params,
+                _query_params,
+                _header_params,
+                body=_body_params,
+                post_params=_form_params,
+                files=_files,
+                response_types_map=_response_types_map,
+                auth_settings=_auth_settings,
+                _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+                _preload_content=_params.get('_preload_content', True),
+                _request_timeout=_params.get('_request_timeout'),
+                opts=_params.get('opts'),
+                collection_formats=_collection_formats,
+                _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
     async def get_compliance_rule_result_async(self, run_scope: StrictStr, run_code: StrictStr, rule_scope: StrictStr, rule_code: StrictStr, **kwargs) -> ComplianceRuleResultV2:
             """[EARLY ACCESS] GetComplianceRuleResult: Get detailed results for a specific rule within a compliance run.  # noqa: E501
             Specify a run scope and code from a previously run compliance check, and the scope and code of a rule within that run, to get detailed results for that rule.  # noqa: E501
@@ -5084,7 +5749,7 @@ class ComplianceApi:
     @validate_call
     async def get_decorated_compliance_run_summary_async(self, scope: StrictStr, code: StrictStr, property_keys: Optional[List[str]] = None, **kwargs) -> DecoratedComplianceRunSummary:
             """[EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.  # noqa: E501
-            Specify a run scope and code from a previously run compliance check to get an overview of result details.  # noqa: E501
+            Specify a run scope and code from a previously run compliance check to get an overview of result details.  portfolioResultsAvailable says whether the run recorded per-portfolio results; to get them, use  GetFilteredDecoratedComplianceRunSummary with includePortfolioResults.  # noqa: E501
             
             :param scope: Required: Run Scope. (required)
             :type scope: str
@@ -5109,7 +5774,7 @@ class ComplianceApi:
     async def get_decorated_compliance_run_summary_with_http_info_async(self, scope: StrictStr, code: StrictStr, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[DecoratedComplianceRunSummary]:
             """[EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.  # noqa: E501
 
-            Specify a run scope and code from a previously run compliance check to get an overview of result details.  # noqa: E501
+            Specify a run scope and code from a previously run compliance check to get an overview of result details.  portfolioResultsAvailable says whether the run recorded per-portfolio results; to get them, use  GetFilteredDecoratedComplianceRunSummary with includePortfolioResults.  # noqa: E501
 
             :param scope: Required: Run Scope. (required)
             :type scope: str
@@ -5222,7 +5887,7 @@ class ComplianceApi:
     @validate_call
     async def get_filtered_decorated_compliance_run_summary_async(self, decorated_compliance_run_summary_request: Optional[DecoratedComplianceRunSummaryRequest] = None, **kwargs) -> DecoratedComplianceRunSummary:
             """[EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups.  # noqa: E501
-            Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results affecting them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.  # noqa: E501
+            Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results for them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.  For a run that records per-portfolio results (portfolioResultsAvailable is true), a rule is kept when it was  assigned to or measured on a filtered portfolio, whatever its status. For an earlier run, a rule is kept when a  filtered portfolio is among its affected portfolios.  Set includePortfolioResults to return each rule's status for every portfolio it was assigned to in  portfolioResults, limited to the filtered portfolios when the request filters. It is left out otherwise, as it  grows with the number of rules and portfolios.  # noqa: E501
             
             :param decorated_compliance_run_summary_request: The run to summarise, the optional portfolio/portfolio-group filter, and the property keys to decorate.
             :type decorated_compliance_run_summary_request: DecoratedComplianceRunSummaryRequest
@@ -5243,7 +5908,7 @@ class ComplianceApi:
     async def get_filtered_decorated_compliance_run_summary_with_http_info_async(self, decorated_compliance_run_summary_request: Optional[DecoratedComplianceRunSummaryRequest] = None, **kwargs) -> ApiResponse[DecoratedComplianceRunSummary]:
             """[EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups.  # noqa: E501
 
-            Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results affecting them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.  # noqa: E501
+            Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results for them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.  For a run that records per-portfolio results (portfolioResultsAvailable is true), a rule is kept when it was  assigned to or measured on a filtered portfolio, whatever its status. For an earlier run, a rule is kept when a  filtered portfolio is among its affected portfolios.  Set includePortfolioResults to return each rule's status for every portfolio it was assigned to in  portfolioResults, limited to the filtered portfolios when the request filters. It is left out otherwise, as it  grows with the number of rules and portfolios.  # noqa: E501
 
             :param decorated_compliance_run_summary_request: The run to summarise, the optional portfolio/portfolio-group filter, and the property keys to decorate.
             :type decorated_compliance_run_summary_request: DecoratedComplianceRunSummaryRequest
@@ -6949,6 +7614,134 @@ class ComplianceApi:
 
             return await self.api_client.call_api_async(
                 '/api/api/compliance/rules', 'POST',
+                _path_params,
+                _query_params,
+                _header_params,
+                body=_body_params,
+                post_params=_form_params,
+                files=_files,
+                response_types_map=_response_types_map,
+                auth_settings=_auth_settings,
+                _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+                _preload_content=_params.get('_preload_content', True),
+                _request_timeout=_params.get('_request_timeout'),
+                opts=_params.get('opts'),
+                collection_formats=_collection_formats,
+                _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
+    async def upsert_compliance_rule_group_v3_async(self, upsert_compliance_rule_group_v3_request: Optional[UpsertComplianceRuleGroupV3Request] = None, **kwargs) -> ComplianceRuleGroupV3Response:
+            """[EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group.  # noqa: E501
+            Use this endpoint to create or update a single V3 compliance rule group.  # noqa: E501
+            
+            :param upsert_compliance_rule_group_v3_request:
+            :type upsert_compliance_rule_group_v3_request: UpsertComplianceRuleGroupV3Request
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: ComplianceRuleGroupV3Response
+            """
+            if '_preload_content' in kwargs:
+                message = "Error! Please call the upsert_compliance_rule_group_v3_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+                raise ValueError(message)
+
+            response = await self.upsert_compliance_rule_group_v3_with_http_info_async(upsert_compliance_rule_group_v3_request, **kwargs)
+            return response.data
+
+    @validate_call
+    async def upsert_compliance_rule_group_v3_with_http_info_async(self, upsert_compliance_rule_group_v3_request: Optional[UpsertComplianceRuleGroupV3Request] = None, **kwargs) -> ApiResponse[ComplianceRuleGroupV3Response]:
+            """[EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group.  # noqa: E501
+
+            Use this endpoint to create or update a single V3 compliance rule group.  # noqa: E501
+
+            :param upsert_compliance_rule_group_v3_request:
+            :type upsert_compliance_rule_group_v3_request: UpsertComplianceRuleGroupV3Request
+            :param _preload_content: if False, the ApiResponse.data will
+                                    be set to none and raw_data will store the
+                                    HTTP response body without reading/decoding.
+                                    Default is True.
+            :type _preload_content: bool, optional
+            :param _return_http_data_only: response data instead of ApiResponse
+                                          object with status code, headers, etc
+            :type _return_http_data_only: bool, optional
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :param _request_auth: set to override the auth_settings for an a single
+                                  request; this effectively ignores the authentication
+                                  in the spec for a single request.
+            :type _request_auth: dict, optional
+            :type _content_type: string, optional: force content-type for the request
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: tuple(ComplianceRuleGroupV3Response, status_code(int), headers(HTTPHeaderDict))
+            """
+
+            _params = locals()
+
+            _all_params = [
+                'upsert_compliance_rule_group_v3_request'
+            ]
+            _all_params.extend(
+                [
+                    '_return_http_data_only',
+                    '_preload_content',
+                    '_request_timeout',
+                    '_request_auth',
+                    '_content_type',
+                    '_headers',
+                    'opts'
+                ]
+            )
+
+            # validate the arguments
+            for _key, _val in _params['kwargs'].items():
+                if _key not in _all_params:
+                    raise ApiTypeError(
+                        "Got an unexpected keyword argument '%s'"
+                        " to method upsert_compliance_rule_group_v3" % _key
+                    )
+                _params[_key] = _val
+            del _params['kwargs']
+
+            _collection_formats = {}
+
+            # process the path parameters
+            _path_params = {}
+
+            # process the query parameters
+            _query_params = []
+            # process the header parameters
+            _header_params = dict(_params.get('_headers', {}))
+            # process the form parameters
+            _form_params = []
+            _files = {}
+            # process the body parameter
+            _body_params = None
+            if _params['upsert_compliance_rule_group_v3_request'] is not None:
+                _body_params = _params['upsert_compliance_rule_group_v3_request']
+
+            # set the HTTP header `Accept`
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+            # set the HTTP header `Content-Type`
+            _content_types_list = _params.get('_content_type',
+                self.api_client.select_header_content_type(
+                    ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+            if _content_types_list:
+                    _header_params['Content-Type'] = _content_types_list
+
+            # authentication setting
+            _auth_settings = ['oauth2']  # noqa: E501
+
+            _response_types_map = {
+                '200': "ComplianceRuleGroupV3Response",
+                '400': "LusidValidationProblemDetails",
+            }
+
+            return await self.api_client.call_api_async(
+                '/api/api/compliance/v3/rulegroups', 'POST',
                 _path_params,
                 _query_params,
                 _header_params,

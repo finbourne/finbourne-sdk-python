@@ -15,6 +15,8 @@
 | **rule_description** | **str** | Required | *No description available.* |
 | **outcome** | **str** | Required | *No description available.* |
 | **properties** | [Dict[str, PerpetualProperty]](PerpetualProperty.md) | Optional | *No description available.* |
+| **portfolio_results** | [List[ComplianceRulePortfolioResult]](ComplianceRulePortfolioResult.md) | Optional | *No description available.* |
+| **portfolio_results_available** | **bool** | Required | *No description available.* |
 
 
 ## Usage
@@ -35,7 +37,9 @@ instance = ComplianceRuleResultDetail(
     rule_name="...",  # required
     rule_description="...",  # required
     outcome="...",  # required
-    properties=PerpetualProperty(...)  # optional
+    properties=PerpetualProperty(...),  # optional
+    portfolio_results=[],  # optional
+    portfolio_results_available=True  # required
 )
 ```
 
@@ -47,6 +51,7 @@ instance = ComplianceRuleResultDetail(
 - [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
 - [PerpetualProperty](PerpetualProperty.md)
+- [ComplianceRulePortfolioResult](ComplianceRulePortfolioResult.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

@@ -6,11 +6,13 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_compliance_template**](ComplianceApi.md#create_compliance_template) | **POST** /api/api/compliance/templates/{scope} | [EARLY ACCESS] CreateComplianceTemplate: Create a Compliance Rule Template
 [**delete_compliance_rule**](ComplianceApi.md#delete_compliance_rule) | **DELETE** /api/api/compliance/rules/{scope}/{code} | [EARLY ACCESS] DeleteComplianceRule: Delete compliance rule.
+[**delete_compliance_rule_group_v3**](ComplianceApi.md#delete_compliance_rule_group_v3) | **DELETE** /api/api/compliance/v3/rulegroups/{scope}/{code} | [EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group.
 [**delete_compliance_rule_v3**](ComplianceApi.md#delete_compliance_rule_v3) | **DELETE** /api/api/compliance/v3/rules/{scope}/{code} | [EXPERIMENTAL] DeleteComplianceRuleV3: [EXPERIMENTAL] Delete a V3 compliance rule.
 [**delete_compliance_template**](ComplianceApi.md#delete_compliance_template) | **DELETE** /api/api/compliance/templates/{scope}/{code} | [EARLY ACCESS] DeleteComplianceTemplate: Delete a ComplianceRuleTemplate
 [**describe_compliance_rule_v3**](ComplianceApi.md#describe_compliance_rule_v3) | **GET** /api/api/compliance/v3/rules/{scope}/{code}/$describe | [EXPERIMENTAL] DescribeComplianceRuleV3: [EXPERIMENTAL] Describe a V3 compliance rule in plain English.
 [**get_compliance_rule**](ComplianceApi.md#get_compliance_rule) | **GET** /api/api/compliance/rules/{scope}/{code} | [EARLY ACCESS] GetComplianceRule: Get compliance rule.
 [**get_compliance_rule_breakdown**](ComplianceApi.md#get_compliance_rule_breakdown) | **GET** /api/api/compliance/runs/breakdown/{runScope}/{runCode}/{ruleScope}/{ruleCode} | [EARLY ACCESS] GetComplianceRuleBreakdown: Get the position-level breakdown for a single rule of a compliance run.
+[**get_compliance_rule_group_v3**](ComplianceApi.md#get_compliance_rule_group_v3) | **GET** /api/api/compliance/v3/rulegroups/{scope}/{code} | [EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group.
 [**get_compliance_rule_result**](ComplianceApi.md#get_compliance_rule_result) | **GET** /api/api/compliance/runs/summary/{runScope}/{runCode}/{ruleScope}/{ruleCode} | [EARLY ACCESS] GetComplianceRuleResult: Get detailed results for a specific rule within a compliance run.
 [**get_compliance_rule_v3**](ComplianceApi.md#get_compliance_rule_v3) | **GET** /api/api/compliance/v3/rules/{scope}/{code} | [EXPERIMENTAL] GetComplianceRuleV3: [EXPERIMENTAL] Get a V3 compliance rule.
 [**get_compliance_template**](ComplianceApi.md#get_compliance_template) | **GET** /api/api/compliance/templates/{scope}/{code} | [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template.
@@ -27,6 +29,7 @@ Method | HTTP request | Description
 [**run_compliance_v3_pre_trade**](ComplianceApi.md#run_compliance_v3_pre_trade) | **POST** /api/api/compliance/v3/runs/$pretrade | [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.
 [**update_compliance_template**](ComplianceApi.md#update_compliance_template) | **PUT** /api/api/compliance/templates/{scope}/{code} | [EARLY ACCESS] UpdateComplianceTemplate: Update a ComplianceRuleTemplate
 [**upsert_compliance_rule**](ComplianceApi.md#upsert_compliance_rule) | **POST** /api/api/compliance/rules | [EARLY ACCESS] UpsertComplianceRule: Upsert a compliance rule.
+[**upsert_compliance_rule_group_v3**](ComplianceApi.md#upsert_compliance_rule_group_v3) | **POST** /api/api/compliance/v3/rulegroups | [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group.
 [**upsert_compliance_rule_v3**](ComplianceApi.md#upsert_compliance_rule_v3) | **POST** /api/api/compliance/v3/rules | [EXPERIMENTAL] UpsertComplianceRuleV3: [EXPERIMENTAL] Upsert a V3 compliance rule.
 [**upsert_compliance_run_summary**](ComplianceApi.md#upsert_compliance_run_summary) | **POST** /api/api/compliance/runs/summary | [EARLY ACCESS] UpsertComplianceRunSummary: Upsert a compliance run summary.
 [**validate_compliance_rule_v3**](ComplianceApi.md#validate_compliance_rule_v3) | **POST** /api/api/compliance/v3/rules/$validate | [EXPERIMENTAL] ValidateComplianceRuleV3: [EXPERIMENTAL] Validate a V3 compliance rule definition.
@@ -138,6 +141,50 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+# **delete_compliance_rule_group_v3**
+> DeletedEntityResponse deleteComplianceRuleGroupV3 = delete_compliance_rule_group_v3(scope, code)
+
+[EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group.
+
+Use this endpoint to delete a V3 compliance rule group.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(ComplianceApi)
+scope = 'scope_example' # str
+code = 'code_example' # str
+api_response = api_instance.delete_compliance_rule_group_v3(scope, code)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| The rule group&#39;s scope. | [required] 
+ **code** | **str**| The rule group&#39;s code. | [required] 
+
+### Return type
+
+[**DeletedEntityResponse**](../model/DeletedEntityResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The response from deleting a V3 compliance rule group. |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 
@@ -375,6 +422,52 @@ Name | Type | Description  | Notes
 
 ---
 
+# **get_compliance_rule_group_v3**
+> ComplianceRuleGroupV3Response getComplianceRuleGroupV3 = get_compliance_rule_group_v3(scope, code, as_at=as_at)
+
+[EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group.
+
+Use this endpoint to retrieve a single V3 compliance rule group.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(ComplianceApi)
+scope = 'scope_example' # str
+code = 'code_example' # str
+as_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
+api_response = api_instance.get_compliance_rule_group_v3(scope, code, as_at=as_at)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| The rule group&#39;s scope. | [required] 
+ **code** | **str**| The rule group&#39;s code. | [required] 
+ **as_at** | **datetime**| Optional. The asAt datetime at which to retrieve the rule group. Default: latest. | [optional] 
+
+### Return type
+
+[**ComplianceRuleGroupV3Response**](../model/ComplianceRuleGroupV3Response.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The requested V3 compliance rule group. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 # **get_compliance_rule_result**
 > ComplianceRuleResultV2 getComplianceRuleResult = get_compliance_rule_result(run_scope, run_code, rule_scope, rule_code)
 
@@ -520,7 +613,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.
 
-Specify a run scope and code from a previously run compliance check to get an overview of result details.
+Specify a run scope and code from a previously run compliance check to get an overview of result details.  portfolioResultsAvailable says whether the run recorded per-portfolio results; to get them, use  GetFilteredDecoratedComplianceRunSummary with includePortfolioResults.
 
 ### Example
 
@@ -566,7 +659,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups.
 
-Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results affecting them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.
+Specify a run scope and code from a previously run compliance check to get an overview of result details.  Supply an optional list of portfolios and/or portfolio groups to return only the rule results for them;  portfolio groups are expanded to their member portfolios (including nested groups). An empty or omitted list  returns the full, unfiltered summary.  For a run that records per-portfolio results (portfolioResultsAvailable is true), a rule is kept when it was  assigned to or measured on a filtered portfolio, whatever its status. For an earlier run, a rule is kept when a  filtered portfolio is among its affected portfolios.  Set includePortfolioResults to return each rule's status for every portfolio it was assigned to in  portfolioResults, limited to the filtered portfolios when the request filters. It is left out otherwise, as it  grows with the number of rules and portfolios.
 
 ### Example
 
@@ -1116,6 +1209,48 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | The upserted compliance rule. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+# **upsert_compliance_rule_group_v3**
+> ComplianceRuleGroupV3Response upsertComplianceRuleGroupV3 = upsert_compliance_rule_group_v3(upsert_compliance_rule_group_v3_request=upsert_compliance_rule_group_v3_request)
+
+[EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group.
+
+Use this endpoint to create or update a single V3 compliance rule group.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(ComplianceApi)
+upsert_compliance_rule_group_v3_request = UpsertComplianceRuleGroupV3Request()
+api_response = api_instance.upsert_compliance_rule_group_v3(upsert_compliance_rule_group_v3_request=upsert_compliance_rule_group_v3_request)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **upsert_compliance_rule_group_v3_request** | [**UpsertComplianceRuleGroupV3Request**](../model/UpsertComplianceRuleGroupV3Request.md)|  | [optional] 
+
+### Return type
+
+[**ComplianceRuleGroupV3Response**](../model/ComplianceRuleGroupV3Response.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The upserted V3 compliance rule group. |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 

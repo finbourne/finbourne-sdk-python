@@ -4,7 +4,8 @@
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **status** | **str** | Required | The Status of the Nav Type. Available values: Active, Inactive. |
+| **status** | **str** | Required | The Status of the Nav Type: Active, Inactive or InFlux. A follower added to a leader that already has finalised valuation points is InFlux until those points have been back-filled for it; it cannot be reported on while InFlux. Available values: Active, Inactive, InFlux. |
+| **reporting_from_valuation_point_code** | **str** | Optional | The code of the earliest of the leader&#39;s finalised valuation points a back-filled follower Nav Type can be reported from. That point carries the true-up of every earlier period the back-fill could not value and is reported with the status Initialising. Read-only; not set on a leader, on a follower that needed no back-fill, or while the follower is InFlux. |
 | **code** | **str** | Optional | The Code for the Nav Type. Must be unique within the Fund. |
 | **display_name** | **str** | Optional | The Display Name for the Nav Type. Must be unique within the Fund. |
 | **description** | **str** | Optional | The Description for the Nav Type. |
@@ -39,7 +40,8 @@
 from finbourne.sdk.services.lusid.models.NavType import NavType
 
 instance = NavType(
-    status="...",  # required — The Status of the Nav Type. Available values: Active, Inactive.
+    status="...",  # required — The Status of the Nav Type: Active, Inactive or InFlux. A follower added to a leader that already has finalised valuation points is InFlux until those points have been back-filled for it; it cannot be reported on while InFlux. Available values: Active, Inactive, InFlux.
+    reporting_from_valuation_point_code="...",  # optional — The code of the earliest of the leader&#39;s finalised valuation points a back-filled follower Nav Type can be reported from. That point carries the true-up of every earlier period the back-fill could not value and is reported with the status Initialising. Read-only; not set on a leader, on a follower that needed no back-fill, or while the follower is InFlux.
     code="...",  # optional — The Code for the Nav Type. Must be unique within the Fund.
     display_name="...",  # optional — The Display Name for the Nav Type. Must be unique within the Fund.
     description="...",  # optional — The Description for the Nav Type.

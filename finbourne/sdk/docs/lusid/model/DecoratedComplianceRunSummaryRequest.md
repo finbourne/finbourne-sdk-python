@@ -8,6 +8,7 @@ Specification for retrieving a decorated compliance run summary, optionally rest
 | **run_id** | [ResourceId](ResourceId.md) | Required | *No description available.* |
 | **portfolio_entity_ids** | [List[PortfolioEntityId]](PortfolioEntityId.md) | Optional | *No description available.* |
 | **property_keys** | **List[str]** | Optional | *No description available.* |
+| **include_portfolio_results** | **bool** | Optional | *No description available.* |
 
 
 ## Usage
@@ -20,7 +21,8 @@ from finbourne.sdk.services.lusid.models.DecoratedComplianceRunSummaryRequest im
 instance = DecoratedComplianceRunSummaryRequest(
     run_id=ResourceId(...),  # required
     portfolio_entity_ids=[],  # optional
-    property_keys=  # optional
+    property_keys=,  # optional
+    include_portfolio_results=True  # optional
 )
 ```
 

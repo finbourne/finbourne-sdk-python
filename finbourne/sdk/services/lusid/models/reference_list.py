@@ -26,14 +26,14 @@ import finbourne.sdk.services.lusid.models
 if TYPE_CHECKING:
 
     from finbourne.sdk.services.lusid.models import (
-        AddressKeyList, DecimalList, FilteredFundIdList, FilteredPortfolioIdList, FundIdList, InstrumentList, PortfolioGroupIdList, PortfolioIdList, PropertyList, StringList)
+        AddressKeyList, DecimalList, FilteredFundIdList, FilteredPortfolioIdList, FundIdList, InstrumentList, PortfolioGroupIdList, PortfolioIdList, PropertyList, StringList, StringMapList)
 
 
 class ReferenceList(BaseModel):
     """
     ReferenceList
     """
-    reference_list_type:  StrictStr = Field(...,alias="referenceListType", description="The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList.") 
+    reference_list_type:  StrictStr = Field(...,alias="referenceListType", description="The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList, StringMapList.") 
     __properties: ClassVar[List[str]] = ["referenceListType"]
 
     @field_validator('reference_list_type')
@@ -46,7 +46,7 @@ class ReferenceList(BaseModel):
         # which pydantic uses to route the union. We detect that shape by
         # allowable-value count alone (single value → treat as discriminator).
 
-        _allowed = ['PortfolioGroupIdList', 'PortfolioIdList', 'AddressKeyList', 'StringList', 'InstrumentList', 'DecimalList', 'PropertyList', 'FundIdList', 'FilteredFundIdList', 'FilteredPortfolioIdList']
+        _allowed = ['PortfolioGroupIdList', 'PortfolioIdList', 'AddressKeyList', 'StringList', 'InstrumentList', 'DecimalList', 'PropertyList', 'FundIdList', 'FilteredFundIdList', 'FilteredPortfolioIdList', 'StringMapList']
         if len(_allowed) != 1:
             return value
         if value not in _allowed:
@@ -73,7 +73,8 @@ class ReferenceList(BaseModel):
         'PortfolioGroupIdList': 'PortfolioGroupIdList',
         'PortfolioIdList': 'PortfolioIdList',
         'PropertyList': 'PropertyList',
-        'StringList': 'StringList'
+        'StringList': 'StringList',
+        'StringMapList': 'StringMapList'
     }
 
     @classmethod
@@ -102,7 +103,7 @@ class ReferenceList(BaseModel):
         return json.dumps(self.to_dict())
 
     @classmethod
-    def from_json(cls, json_str: str) -> Union[AddressKeyList, DecimalList, FilteredFundIdList, FilteredPortfolioIdList, FundIdList, InstrumentList, PortfolioGroupIdList, PortfolioIdList, PropertyList, StringList, ReferenceList]:
+    def from_json(cls, json_str: str) -> Union[AddressKeyList, DecimalList, FilteredFundIdList, FilteredPortfolioIdList, FundIdList, InstrumentList, PortfolioGroupIdList, PortfolioIdList, PropertyList, StringList, StringMapList, ReferenceList]:
         """Create an instance of ReferenceList from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
@@ -116,7 +117,7 @@ class ReferenceList(BaseModel):
         return _dict
 
     @classmethod
-    def from_dict(cls, obj: dict) -> Union[AddressKeyList, DecimalList, FilteredFundIdList, FilteredPortfolioIdList, FundIdList, InstrumentList, PortfolioGroupIdList, PortfolioIdList, PropertyList, StringList, ReferenceList]:
+    def from_dict(cls, obj: dict) -> Union[AddressKeyList, DecimalList, FilteredFundIdList, FilteredPortfolioIdList, FundIdList, InstrumentList, PortfolioGroupIdList, PortfolioIdList, PropertyList, StringList, StringMapList, ReferenceList]:
         """Create an instance of ReferenceList from a dict"""
         # look up the object type based on discriminator mapping
         object_type = cls.get_discriminator_value(obj)

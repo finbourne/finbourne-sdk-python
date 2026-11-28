@@ -1,0 +1,62 @@
+# WithholdingTaxClaim
+
+## Properties
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| **claim_id** | **str** | Required | The id of the claim: the id of the dividend transaction that created it. A dividend with more than one reclaim leg has one claim for each sub-holding key. |
+| **portfolio_id** | [ResourceId](ResourceId.md) | Required | *No description available.* |
+| **fund_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **lusid_instrument_id** | **str** | Required | The LUSID instrument id of the instrument that paid the dividend. |
+| **sub_holding_keys** | [Dict[str, PerpetualProperty]](PerpetualProperty.md) | Optional | The sub-holding keys of the claim. |
+| **currency** | **str** | Required | The currency of the claim. |
+| **claim_amount** | **float** | Required | The amount of tax to reclaim, in the claim currency. |
+| **base_currency** | **str** | Required | The base currency of the portfolio. |
+| **base_amount_at_creation** | **float** | Optional | The claim amount in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate. |
+| **base_outstanding_at_creation** | **float** | Optional | The amount still owed in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate. |
+| **trade_date** | **datetime** | Required | The trade date of the dividend that created the claim. |
+| **pay_date** | **datetime** | Required | The datetime at which the claim falls due: the contractual settlement date of its reclaim leg. |
+| **status** | **str** | Required | The status of the claim. Available values: Open, PartiallyReceived, FullyReceived, WrittenOff. |
+| **received** | **float** | Required | The amount received in cash, in the claim currency. |
+| **written_off** | **float** | Required | The amount written off, in the claim currency. |
+| **outstanding** | **float** | Required | The amount still owed, in the claim currency. |
+| **age_in_days** | **int** | Required | The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date. |
+| **instruction_ids** | **List[str]** | Required | The ids of the settlement instructions that settled or wrote off the claim, in settlement date order. |
+
+
+## Usage
+
+### Creating from keyword arguments
+
+```python
+from finbourne.sdk.services.lusid.models.WithholdingTaxClaim import WithholdingTaxClaim
+
+instance = WithholdingTaxClaim(
+    claim_id="...",  # required — The id of the claim: the id of the dividend transaction that created it. A dividend with more than one reclaim leg has one claim for each sub-holding key.
+    portfolio_id=ResourceId(...),  # required
+    fund_id=ResourceId(...),  # optional
+    lusid_instrument_id="...",  # required — The LUSID instrument id of the instrument that paid the dividend.
+    sub_holding_keys=PerpetualProperty(...),  # optional — The sub-holding keys of the claim.
+    currency="...",  # required — The currency of the claim.
+    claim_amount=0.0,  # required — The amount of tax to reclaim, in the claim currency.
+    base_currency="...",  # required — The base currency of the portfolio.
+    base_amount_at_creation=0.0,  # optional — The claim amount in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate.
+    base_outstanding_at_creation=0.0,  # optional — The amount still owed in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate.
+    trade_date=datetime.now(),  # required — The trade date of the dividend that created the claim.
+    pay_date=datetime.now(),  # required — The datetime at which the claim falls due: the contractual settlement date of its reclaim leg.
+    status="...",  # required — The status of the claim. Available values: Open, PartiallyReceived, FullyReceived, WrittenOff.
+    received=0.0,  # required — The amount received in cash, in the claim currency.
+    written_off=0.0,  # required — The amount written off, in the claim currency.
+    outstanding=0.0,  # required — The amount still owed, in the claim currency.
+    age_in_days=0,  # required — The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date.
+    instruction_ids=  # required — The ids of the settlement instructions that settled or wrote off the claim, in settlement date order.
+)
+```
+
+- [ResourceId](ResourceId.md)
+- [ResourceId](ResourceId.md)
+- [PerpetualProperty](PerpetualProperty.md) — used in `sub_holding_keys`
+
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)
+

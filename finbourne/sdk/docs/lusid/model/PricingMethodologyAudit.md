@@ -17,6 +17,7 @@ The working behind a share class's dealing price: the net cashflow it was decide
 | **approval_status** | **str** | Optional | Where a manually approved swing decision stands. Pending until a manager approves or overrides the engine&#39;s proposal, or when the proposal has changed since the decision was taken; Approved when the decision equals the proposal; Overridden when it differs. Absent when the swing policy approves automatically. |
 | **dealing_lines_not_valued** | [List[DealingLineNotValued]](DealingLineNotValued.md) | Optional | The dealing lines read for the swing decision that could not be valued into the share class currency: an amount in a currency that is neither the fund&#39;s nor any share class&#39;s, or a weight-only line. While any are present and no pricingMethodologyOverride has been submitted, no swing decision is taken, the dealing price is absent and the valuation point cannot be finalised; under an override the override&#39;s price stands and the lines remain listed here. Absent when every line was valued or the methodology does not swing. |
 | **completeness** | [DealingBookCompleteness](DealingBookCompleteness.md) | Optional | *No description available.* |
+| **dilution_of_nav** | [DilutionOfNavMeasurement](DilutionOfNavMeasurement.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -38,7 +39,8 @@ instance = PricingMethodologyAudit(
     estimate_valuation=EstimateValuation(...),  # optional
     approval_status="...",  # optional — Where a manually approved swing decision stands. Pending until a manager approves or overrides the engine&#39;s proposal, or when the proposal has changed since the decision was taken; Approved when the decision equals the proposal; Overridden when it differs. Absent when the swing policy approves automatically.
     dealing_lines_not_valued=[],  # optional — The dealing lines read for the swing decision that could not be valued into the share class currency: an amount in a currency that is neither the fund&#39;s nor any share class&#39;s, or a weight-only line. While any are present and no pricingMethodologyOverride has been submitted, no swing decision is taken, the dealing price is absent and the valuation point cannot be finalised; under an override the override&#39;s price stands and the lines remain listed here. Absent when every line was valued or the methodology does not swing.
-    completeness=DealingBookCompleteness(...)  # optional
+    completeness=DealingBookCompleteness(...),  # optional
+    dilution_of_nav=DilutionOfNavMeasurement(...)  # optional
 )
 ```
 
@@ -51,6 +53,7 @@ instance = PricingMethodologyAudit(
 - [EstimateValuation](EstimateValuation.md)
 - [DealingLineNotValued](DealingLineNotValued.md) — used in `dealing_lines_not_valued`
 - [DealingBookCompleteness](DealingBookCompleteness.md)
+- [DilutionOfNavMeasurement](DilutionOfNavMeasurement.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

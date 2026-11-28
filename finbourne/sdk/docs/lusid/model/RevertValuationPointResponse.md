@@ -8,7 +8,7 @@ A Valuation Point reverted to Estimate, with all of its variants. Any variant th
 | **href** | **str** | Optional | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. |
 | **valuation_point_code** | **str** | Optional | The code of the Valuation Point. |
 | **nav_type_code** | **str** | Optional | The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with. |
-| **status** | **str** | Required | The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Unofficial. |
+| **status** | **str** | Required | The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial. |
 | **apply_clear_down** | **bool** | Optional | Indicates whether a clear down was applied when the Valuation Point was created. |
 | **effective_at** | **datetime** | Required | The effective time of the Valuation Point. |
 | **previous** | [PreviousValuationPoint](PreviousValuationPoint.md) | Optional | *No description available.* |
@@ -28,7 +28,7 @@ instance = RevertValuationPointResponse(
     href="...",  # optional — The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.
     valuation_point_code="...",  # optional — The code of the Valuation Point.
     nav_type_code="...",  # optional — The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with.
-    status="...",  # required — The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Unofficial.
+    status="...",  # required — The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial.
     apply_clear_down=True,  # optional — Indicates whether a clear down was applied when the Valuation Point was created.
     effective_at=datetime.now(),  # required — The effective time of the Valuation Point.
     previous=PreviousValuationPoint(...),  # optional

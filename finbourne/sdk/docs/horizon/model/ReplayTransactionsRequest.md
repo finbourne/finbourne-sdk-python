@@ -6,7 +6,7 @@ Request to replay one or more transactions through a TPF instance. The instance 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **transactions** | [List[ReplayTransactionItem]](ReplayTransactionItem.md) | Required | The transactions to replay, each named by its portfolio. |
-| **mode** | **str** | Required | Replay mode - DryRun (preview only) or Committed (real send). |
+| **mode** | **str** | Required | Replay mode - DryRun (preview only) or Committed (real send). A DryRun previews at most 50 transactions. |
 
 
 ## Usage
@@ -18,7 +18,7 @@ from finbourne.sdk.services.horizon.models.ReplayTransactionsRequest import Repl
 
 instance = ReplayTransactionsRequest(
     transactions=[],  # required — The transactions to replay, each named by its portfolio.
-    mode="..."  # required — Replay mode - DryRun (preview only) or Committed (real send).
+    mode="..."  # required — Replay mode - DryRun (preview only) or Committed (real send). A DryRun previews at most 50 transactions.
 )
 ```
 
