@@ -7,7 +7,7 @@ The stored spread applied to a share class's baseline price and the tier it came
 |------|------|----------|-------------|
 | **bps** | **float** | Required | The spread applied, in basis points. |
 | **tier_matched** | [SwingSpreadTierBounds](SwingSpreadTierBounds.md) | Required | *No description available.* |
-| **measure** | **float** | Optional | For a DilutionOfNav basis, the dilution of NAV the tier was matched on, as a percentage of the previous valuation point&#39;s NAV. Absent for the other bases, whose measure is the audit&#39;s netCashflow or netCashflowPctOfNav, and when an override fell back to the first tier because the dilution could not be measured. |
+| **measure** | **float** | Optional | For a DilutionOfNav basis, the dilution of NAV the tier was matched on, as a percentage of the previous valuation point&#39;s NAV. Absent for the other bases, whose measure is the audit&#39;s netCashflow or netCashflowPctOfNav, and under an override that chose its tier. |
 
 
 ## Usage
@@ -20,7 +20,7 @@ from finbourne.sdk.services.lusid.models.SwingSpreadApplied import SwingSpreadAp
 instance = SwingSpreadApplied(
     bps=0.0,  # required — The spread applied, in basis points.
     tier_matched=SwingSpreadTierBounds(...),  # required
-    measure=0.0  # optional — For a DilutionOfNav basis, the dilution of NAV the tier was matched on, as a percentage of the previous valuation point&#39;s NAV. Absent for the other bases, whose measure is the audit&#39;s netCashflow or netCashflowPctOfNav, and when an override fell back to the first tier because the dilution could not be measured.
+    measure=0.0  # optional — For a DilutionOfNav basis, the dilution of NAV the tier was matched on, as a percentage of the previous valuation point&#39;s NAV. Absent for the other bases, whose measure is the audit&#39;s netCashflow or netCashflowPctOfNav, and under an override that chose its tier.
 )
 ```
 

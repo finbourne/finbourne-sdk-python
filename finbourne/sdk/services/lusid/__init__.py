@@ -1533,6 +1533,7 @@ from finbourne.sdk.services.lusid.models.pricing_methodology_audit import Pricin
 from finbourne.sdk.services.lusid.models.pricing_methodology_engine_proposal import PricingMethodologyEngineProposal
 from finbourne.sdk.services.lusid.models.pricing_methodology_override import PricingMethodologyOverride
 from finbourne.sdk.services.lusid.models.pricing_methodology_override_request import PricingMethodologyOverrideRequest
+from finbourne.sdk.services.lusid.models.pricing_methodology_override_tier import PricingMethodologyOverrideTier
 from finbourne.sdk.services.lusid.models.pricing_methodology_result import PricingMethodologyResult
 from finbourne.sdk.services.lusid.models.pricing_model import PricingModel
 from finbourne.sdk.services.lusid.models.pricing_options import PricingOptions
@@ -3874,6 +3875,7 @@ __all__ = [
     "PricingMethodologyEngineProposal",
     "PricingMethodologyOverride",
     "PricingMethodologyOverrideRequest",
+    "PricingMethodologyOverrideTier",
     "PricingMethodologyResult",
     "PricingModel",
     "PricingOptions",

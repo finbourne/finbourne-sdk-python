@@ -35,7 +35,7 @@ class FxForwardSettlementEvent(InstrumentEvent):
     fgn_ccy:  StrictStr = Field(...,alias="fgnCcy", description="The foreign currency of the forward.") 
     is_ndf: StrictBool = Field(description="Is this settlement corresponding to a deliverable forward, or an NDF", alias="isNdf")
     fixing_date: Optional[datetime] = Field(default=None, description="Optional.  Required if the event is an NDF (i.e. if IsNdf = true).  Date of the FxRate fixings.", alias="fixingDate")
-    settlement_ccy:  Optional[StrictStr] = Field(default=None,alias="settlementCcy", description="Optional.  Required if the event is an NDF (i.e. if IsNdf = true).  May be set to either DomCcy or FgnCcy, or a third currency.") 
+    settlement_ccy:  Optional[StrictStr] = Field(default=None,alias="settlementCcy", description="Optional.  If omitted, the domestic currency (DomCcy) is used.  May be set to either DomCcy or FgnCcy, or a third currency.") 
     cash_flow_per_unit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Optional.  Required if the event is an NDF (i.e. if IsNdf = true).  CashFlow per unit.  Paid in the SettlementCcy.", alias="cashFlowPerUnit")
     domestic_to_foreign_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Domestic currency to foreign currency FX rate.  Not required, only used to override quotes.", alias="domesticToForeignRate")
     domestic_to_settlement_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Domestic currency to settlement currency FX rate  Not required, only used to override quotes.", alias="domesticToSettlementRate")

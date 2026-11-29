@@ -12,7 +12,7 @@ Settlement for FX Forward, including NDF and deliverable.
 | **fgn_ccy** | **str** | Required | The foreign currency of the forward. |
 | **is_ndf** | **bool** | Required | Is this settlement corresponding to a deliverable forward, or an NDF |
 | **fixing_date** | **datetime** | Optional | Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  Date of the FxRate fixings. |
-| **settlement_ccy** | **str** | Optional | Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  May be set to either DomCcy or FgnCcy, or a third currency. |
+| **settlement_ccy** | **str** | Optional | Optional.  If omitted, the domestic currency (DomCcy) is used.  May be set to either DomCcy or FgnCcy, or a third currency. |
 | **cash_flow_per_unit** | **float** | Optional | Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  CashFlow per unit.  Paid in the SettlementCcy. |
 | **domestic_to_foreign_rate** | **float** | Optional | Domestic currency to foreign currency FX rate.  Not required, only used to override quotes. |
 | **domestic_to_settlement_rate** | **float** | Optional | Domestic currency to settlement currency FX rate  Not required, only used to override quotes. |
@@ -35,7 +35,7 @@ instance = FxForwardSettlementEvent(
     fgn_ccy="...",  # required — The foreign currency of the forward.
     is_ndf=True,  # required — Is this settlement corresponding to a deliverable forward, or an NDF
     fixing_date=datetime.now(),  # optional — Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  Date of the FxRate fixings.
-    settlement_ccy="...",  # optional — Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  May be set to either DomCcy or FgnCcy, or a third currency.
+    settlement_ccy="...",  # optional — Optional.  If omitted, the domestic currency (DomCcy) is used.  May be set to either DomCcy or FgnCcy, or a third currency.
     cash_flow_per_unit=0.0,  # optional — Optional.  Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  CashFlow per unit.  Paid in the SettlementCcy.
     domestic_to_foreign_rate=0.0,  # optional — Domestic currency to foreign currency FX rate.  Not required, only used to override quotes.
     domestic_to_settlement_rate=0.0,  # optional — Domestic currency to settlement currency FX rate  Not required, only used to override quotes.

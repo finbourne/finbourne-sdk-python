@@ -5596,7 +5596,7 @@ class TransactionPortfoliosApi:
         :type filter: str
         :param property_keys: A list of property keys from the \"Instrument\" or \"Holding\" domain to decorate onto              the lines. These must have the format {domain}/{scope}/{code}, for example \"Instrument/system/Name\" or \"Holding/system/CommittedCapital\".
         :type property_keys: List[str]
-        :param investor_record_id: When provided, only the lines of this investor record are returned.
+        :param investor_record_id: When provided, only the lines of this investor record are returned, named as the lines' investorRecordId serves it.
         :type investor_record_id: str
         :param commitment_line_id: When provided, only the lines of this commitment line are returned.
         :type commitment_line_id: str
@@ -5634,7 +5634,7 @@ class TransactionPortfoliosApi:
         :type filter: str
         :param property_keys: A list of property keys from the \"Instrument\" or \"Holding\" domain to decorate onto              the lines. These must have the format {domain}/{scope}/{code}, for example \"Instrument/system/Name\" or \"Holding/system/CommittedCapital\".
         :type property_keys: List[str]
-        :param investor_record_id: When provided, only the lines of this investor record are returned.
+        :param investor_record_id: When provided, only the lines of this investor record are returned, named as the lines' investorRecordId serves it.
         :type investor_record_id: str
         :param commitment_line_id: When provided, only the lines of this commitment line are returned.
         :type commitment_line_id: str
@@ -14687,7 +14687,7 @@ class TransactionPortfoliosApi:
             :type filter: str
             :param property_keys: A list of property keys from the \"Instrument\" or \"Holding\" domain to decorate onto              the lines. These must have the format {domain}/{scope}/{code}, for example \"Instrument/system/Name\" or \"Holding/system/CommittedCapital\".
             :type property_keys: List[str]
-            :param investor_record_id: When provided, only the lines of this investor record are returned.
+            :param investor_record_id: When provided, only the lines of this investor record are returned, named as the lines' investorRecordId serves it.
             :type investor_record_id: str
             :param commitment_line_id: When provided, only the lines of this commitment line are returned.
             :type commitment_line_id: str
@@ -14726,7 +14726,7 @@ class TransactionPortfoliosApi:
             :type filter: str
             :param property_keys: A list of property keys from the \"Instrument\" or \"Holding\" domain to decorate onto              the lines. These must have the format {domain}/{scope}/{code}, for example \"Instrument/system/Name\" or \"Holding/system/CommittedCapital\".
             :type property_keys: List[str]
-            :param investor_record_id: When provided, only the lines of this investor record are returned.
+            :param investor_record_id: When provided, only the lines of this investor record are returned, named as the lines' investorRecordId serves it.
             :type investor_record_id: str
             :param commitment_line_id: When provided, only the lines of this commitment line are returned.
             :type commitment_line_id: str

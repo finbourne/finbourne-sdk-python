@@ -1945,6 +1945,7 @@
 * [PricingMethodologyEngineProposal](lusid/model/PricingMethodologyEngineProposal.md)
 * [PricingMethodologyOverride](lusid/model/PricingMethodologyOverride.md)
 * [PricingMethodologyOverrideRequest](lusid/model/PricingMethodologyOverrideRequest.md)
+* [PricingMethodologyOverrideTier](lusid/model/PricingMethodologyOverrideTier.md)
 * [PricingMethodologyResult](lusid/model/PricingMethodologyResult.md)
 * [PricingModel](lusid/model/PricingModel.md)
 * [PricingOptions](lusid/model/PricingOptions.md)

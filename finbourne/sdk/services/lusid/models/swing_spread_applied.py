@@ -30,7 +30,7 @@ class SwingSpreadApplied(BaseModel):
     """
     bps: Union[StrictFloat, StrictInt] = Field(description="The spread applied, in basis points.")
     tier_matched: SwingSpreadTierBounds = Field(alias="tierMatched")
-    measure: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="For a DilutionOfNav basis, the dilution of NAV the tier was matched on, as a percentage of the previous valuation point's NAV. Absent for the other bases, whose measure is the audit's netCashflow or netCashflowPctOfNav, and when an override fell back to the first tier because the dilution could not be measured.")
+    measure: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="For a DilutionOfNav basis, the dilution of NAV the tier was matched on, as a percentage of the previous valuation point's NAV. Absent for the other bases, whose measure is the audit's netCashflow or netCashflowPctOfNav, and under an override that chose its tier.")
     __properties: ClassVar[List[str]] = ["bps", "tierMatched", "measure"]
 
     model_config = ConfigDict(

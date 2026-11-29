@@ -6781,7 +6781,7 @@ class FundsApi:
         :type property_keys: List[str]
         :param nav_type_code: When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.
         :type nav_type_code: str
-        :param investor_record_id: When provided, only the lines of this investor record are returned.
+        :param investor_record_id: When provided, only the lines of this investor record are returned, named as the lines' investorRecordId serves it.
         :type investor_record_id: str
         :param commitment_line_id: When provided, only the lines of this commitment line are returned.
         :type commitment_line_id: str
@@ -6821,7 +6821,7 @@ class FundsApi:
         :type property_keys: List[str]
         :param nav_type_code: When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.
         :type nav_type_code: str
-        :param investor_record_id: When provided, only the lines of this investor record are returned.
+        :param investor_record_id: When provided, only the lines of this investor record are returned, named as the lines' investorRecordId serves it.
         :type investor_record_id: str
         :param commitment_line_id: When provided, only the lines of this commitment line are returned.
         :type commitment_line_id: str
@@ -23105,7 +23105,7 @@ class FundsApi:
             :type property_keys: List[str]
             :param nav_type_code: When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.
             :type nav_type_code: str
-            :param investor_record_id: When provided, only the lines of this investor record are returned.
+            :param investor_record_id: When provided, only the lines of this investor record are returned, named as the lines' investorRecordId serves it.
             :type investor_record_id: str
             :param commitment_line_id: When provided, only the lines of this commitment line are returned.
             :type commitment_line_id: str
@@ -23146,7 +23146,7 @@ class FundsApi:
             :type property_keys: List[str]
             :param nav_type_code: When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.
             :type nav_type_code: str
-            :param investor_record_id: When provided, only the lines of this investor record are returned.
+            :param investor_record_id: When provided, only the lines of this investor record are returned, named as the lines' investorRecordId serves it.
             :type investor_record_id: str
             :param commitment_line_id: When provided, only the lines of this commitment line are returned.
             :type commitment_line_id: str

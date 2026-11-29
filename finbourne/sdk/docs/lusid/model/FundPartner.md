@@ -5,7 +5,7 @@ A register line of a partnership fund: one partner's commitment and its capital 
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **investor_record_id** | **str** | Required | The identifier of the investor record this register line belongs to. |
+| **investor_record_id** | **str** | Required | The identifier of the investor record this register line belongs to: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the &#39;idTypeScope/idTypeCode/value&#39; form is served as the LUSID instrument id until the partner routes accept that form. |
 | **display_name** | **str** | Optional | The display name of the partner. |
 | **commitment_line_id** | **str** | Required | The identifier of the commitment (register) line. |
 | **lusid_instrument_id** | **str** | Required | The LUSID instrument identifier of the register line&#39;s capital-interest instrument. |
@@ -28,7 +28,7 @@ A register line of a partnership fund: one partner's commitment and its capital 
 from finbourne.sdk.services.lusid.models.FundPartner import FundPartner
 
 instance = FundPartner(
-    investor_record_id="...",  # required — The identifier of the investor record this register line belongs to.
+    investor_record_id="...",  # required — The identifier of the investor record this register line belongs to: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the &#39;idTypeScope/idTypeCode/value&#39; form is served as the LUSID instrument id until the partner routes accept that form.
     display_name="...",  # optional — The display name of the partner.
     commitment_line_id="...",  # required — The identifier of the commitment (register) line.
     lusid_instrument_id="...",  # required — The LUSID instrument identifier of the register line&#39;s capital-interest instrument.
