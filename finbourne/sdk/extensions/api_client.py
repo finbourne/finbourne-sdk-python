@@ -239,7 +239,7 @@ class SyncApiClient:
               # if not found, look for '1XX', '2XX', etc.
               response_type = response_types_map.get(str(response_data.status)[0] + "XX", None) if response_types_map else None
 
-          if response_type == "bytearray":
+          if response_type in ("bytearray", "bytes"):
               response_data.data = response_data.data
           else:
               match = None
@@ -250,7 +250,7 @@ class SyncApiClient:
               response_data.data = response_data.data.decode(encoding)
 
           # deserialize response data
-          if response_type == "bytearray":
+          if response_type in ("bytearray", "bytes"):
               return_data = response_data.data
           elif response_type:
               return_data = self.deserialize(response_data, response_type, model_klass=model_klass)
