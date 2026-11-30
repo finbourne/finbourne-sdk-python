@@ -3034,11 +3034,11 @@ Name | Type | Description  | Notes
 ---
 
 # **get_valuation_point_quotes**
-> ValuationPointResourceListOfAccountedQuote getValuationPointQuotes = get_valuation_point_quotes(scope, code, valuation_point_data_query_parameters, as_at=as_at, limit=limit, page=page, nav_type_code=nav_type_code)
+> ValuationPointResourceListOfAccountedQuote getValuationPointQuotes = get_valuation_point_quotes(scope, code, valuation_point_data_query_parameters, as_at=as_at, limit=limit, page=page, nav_type_code=nav_type_code, time_zone=time_zone)
 
 [EARLY ACCESS] GetValuationPointQuotes: Get the Quotes for the given Fund and Valuation Point.
 
-Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).
+Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).                Quotes are returned ordered by quote series (provider, price source, instrument identifier type, instrument identifier, quote type and field, comparing text ordinally) and then by effective date, so the order is stable across pages.
 
 ### Example
 
@@ -3051,7 +3051,8 @@ as_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
 limit = 56 # int (optional)
 page = 'page_example' # str (optional)
 nav_type_code = 'nav_type_code_example' # str (optional)
-api_response = api_instance.get_valuation_point_quotes(scope, code, valuation_point_data_query_parameters, as_at=as_at, limit=limit, page=page, nav_type_code=nav_type_code)
+time_zone = 'time_zone_example' # str (optional)
+api_response = api_instance.get_valuation_point_quotes(scope, code, valuation_point_data_query_parameters, as_at=as_at, limit=limit, page=page, nav_type_code=nav_type_code, time_zone=time_zone)
 pprint(api_response)
 ```
 
@@ -3062,10 +3063,11 @@ Name | Type | Description  | Notes
  **scope** | **str**| The scope of the Fund. | [required] 
  **code** | **str**| The code of the Fund. Together with the scope this uniquely identifies the Fund. | [required] 
  **valuation_point_data_query_parameters** | [**ValuationPointDataQueryParameters**](../model/ValuationPointDataQueryParameters.md)| The arguments to use for querying the quotes. | [required] 
- **as_at** | **datetime**| The asAt datetime at which to retrieve quotes. Defaults to returning the latest version              of each quote if not specified. | [optional] 
+ **as_at** | **datetime**| The asAt datetime at which to retrieve quotes. Defaults to returning the latest version               of each quote if not specified. | [optional] 
  **limit** | **int**| When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. | [optional] 
  **page** | **str**| The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes. | [optional] 
  **nav_type_code** | **str**| When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. | [optional] 
+ **time_zone** | **str**| The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. | [optional] 
 
 ### Return type
 
@@ -3309,7 +3311,7 @@ Name | Type | Description  | Notes
  **page** | **str**| The pagination token to use to continue listing facilities; this              value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt              and asAt fields must not have changed since the original request. | [optional] 
  **limit** | **int**| When paginating, limit the results to this number. Defaults to 100 if not specified. | [optional] 
  **filter** | **str**| Expression to filter the results.              For example, to filter on the lender, specify \&quot;lender eq &#39;Bank&#39;\&quot;. For more information about filtering              results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. | [optional] 
- **sort_by** | [**List[str]**](../model/str.md)| A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; | [optional] 
+ **sort_by** | [**List[str]**](../model/str.md)| A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.              The fields that can be sorted on are FacilityCode, DisplayName, Description, Lender, Limit, Currency,              RateReference, Margin, CommitmentFeeRate and DayCountConvention.              Sorting on any other field of a Facility returns a 400 that names the field. | [optional] 
 
 ### Return type
 
@@ -3918,7 +3920,7 @@ Name | Type | Description  | Notes
 ---
 
 # **list_valuation_point_complex_market_data**
-> ValuationPointResourceListOfAccountedComplexMarketData listValuationPointComplexMarketData = list_valuation_point_complex_market_data(scope, code, valuation_point_data_query_parameters, as_at=as_at, limit=limit, page=page, nav_type_code=nav_type_code)
+> ValuationPointResourceListOfAccountedComplexMarketData listValuationPointComplexMarketData = list_valuation_point_complex_market_data(scope, code, valuation_point_data_query_parameters, as_at=as_at, limit=limit, page=page, nav_type_code=nav_type_code, time_zone=time_zone)
 
 [EARLY ACCESS] ListValuationPointComplexMarketData: List the Complex Market Data for the given Fund and Valuation Point.
 
@@ -3935,7 +3937,8 @@ as_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
 limit = 56 # int (optional)
 page = 'page_example' # str (optional)
 nav_type_code = 'nav_type_code_example' # str (optional)
-api_response = api_instance.list_valuation_point_complex_market_data(scope, code, valuation_point_data_query_parameters, as_at=as_at, limit=limit, page=page, nav_type_code=nav_type_code)
+time_zone = 'time_zone_example' # str (optional)
+api_response = api_instance.list_valuation_point_complex_market_data(scope, code, valuation_point_data_query_parameters, as_at=as_at, limit=limit, page=page, nav_type_code=nav_type_code, time_zone=time_zone)
 pprint(api_response)
 ```
 
@@ -3950,6 +3953,7 @@ Name | Type | Description  | Notes
  **limit** | **int**| When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. | [optional] 
  **page** | **str**| The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData. | [optional] 
  **nav_type_code** | **str**| When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. | [optional] 
+ **time_zone** | **str**| The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.               Defaults to UTC. The time zones of the portfolios of the Fund are not used. | [optional] 
 
 ### Return type
 

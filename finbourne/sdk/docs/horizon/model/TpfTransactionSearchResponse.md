@@ -16,8 +16,8 @@ TPF send history record
 | **event_type** | **str** | Optional | The TPF event type that triggered this publication (New, Amended, Cancelled, NothingToDo, InstrumentMatured, InstrumentPartialClosure, InstrumentFullClosure, InstrumentInterestPayment, LastSentPropertyUpdated). Null for rows persisted before it was recorded, for transactions skipped as excluded, and for rows written before the build computed it (for example a transaction not found in LUSID). Never Queued: the search returns built rows only. Distinct from PublicationStatus, which says what happened to the row. |
 | **instrument_name** | **str** | Required | Instrument name |
 | **instrument_type** | **str** | Required | Instrument type |
-| **trade_date** | **datetime** | Required | Trade date of the transaction |
-| **settlement_date** | **datetime** | Optional | Settlement date of the transaction |
+| **trade_date** | **datetime** | Optional | Trade date and time of the transaction, which From and To match on; for an instrument event, that of the transaction it belongs to. A generated term deposit leg (interest or principal) is a transaction of its own and carries the leg&#39;s own date, which for the principal leg is the maturity day. Null when the run read no transaction. Rows recorded before this release hold, as midnight UTC, the day the run then stored, which was mostly when LUSID recorded the transaction or, for a maturity, its maturity date |
+| **settlement_date** | **datetime** | Optional | Settlement date and time of the transaction; null when it has none or the run read no transaction. Rows recorded before this release hold midnight UTC of the day stored |
 | **skip_reason** | **str** | Optional | Reason the transaction was skipped (if applicable) |
 | **file_name** | **str** | Optional | Output file associated with the publication run |
 | **destinations** | **List[str]** | Optional | Destinations to which the transaction was published |
@@ -28,6 +28,7 @@ TPF send history record
 | **sent_at** | **datetime** | Optional | When the transaction was sent, which is when its file reached a destination. Empty for Skipped and Failed rows |
 | **instrument_id** | **str** | Optional | InstrumentId showing instrument id of transaction |
 | **instrument_scope** | **str** | Optional | The scope the build resolved the instrument in; null for rows built before it was recorded |
+| **latest_entry_time** | **datetime** | Optional | When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement&#39;s cancel time. Not to be compared for equality with LUSID&#39;s entryDateTime. Null when the run read no transaction, and for older rows |
 
 
 ## Usage
@@ -49,8 +50,8 @@ instance = TpfTransactionSearchResponse(
     event_type="...",  # optional — The TPF event type that triggered this publication (New, Amended, Cancelled, NothingToDo, InstrumentMatured, InstrumentPartialClosure, InstrumentFullClosure, InstrumentInterestPayment, LastSentPropertyUpdated). Null for rows persisted before it was recorded, for transactions skipped as excluded, and for rows written before the build computed it (for example a transaction not found in LUSID). Never Queued: the search returns built rows only. Distinct from PublicationStatus, which says what happened to the row.
     instrument_name="...",  # required — Instrument name
     instrument_type="...",  # required — Instrument type
-    trade_date=datetime.now(),  # required — Trade date of the transaction
-    settlement_date=datetime.now(),  # optional — Settlement date of the transaction
+    trade_date=datetime.now(),  # optional — Trade date and time of the transaction, which From and To match on; for an instrument event, that of the transaction it belongs to. A generated term deposit leg (interest or principal) is a transaction of its own and carries the leg&#39;s own date, which for the principal leg is the maturity day. Null when the run read no transaction. Rows recorded before this release hold, as midnight UTC, the day the run then stored, which was mostly when LUSID recorded the transaction or, for a maturity, its maturity date
+    settlement_date=datetime.now(),  # optional — Settlement date and time of the transaction; null when it has none or the run read no transaction. Rows recorded before this release hold midnight UTC of the day stored
     skip_reason="...",  # optional — Reason the transaction was skipped (if applicable)
     file_name="...",  # optional — Output file associated with the publication run
     destinations=,  # optional — Destinations to which the transaction was published
@@ -60,7 +61,8 @@ instance = TpfTransactionSearchResponse(
     failure_stage="...",  # optional — Stage at which a failed transaction failed: Build or Delivery
     sent_at=datetime.now(),  # optional — When the transaction was sent, which is when its file reached a destination. Empty for Skipped and Failed rows
     instrument_id="...",  # optional — InstrumentId showing instrument id of transaction
-    instrument_scope="..."  # optional — The scope the build resolved the instrument in; null for rows built before it was recorded
+    instrument_scope="...",  # optional — The scope the build resolved the instrument in; null for rows built before it was recorded
+    latest_entry_time=datetime.now()  # optional — When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement&#39;s cancel time. Not to be compared for equality with LUSID&#39;s entryDateTime. Null when the run read no transaction, and for older rows
 )
 ```
 

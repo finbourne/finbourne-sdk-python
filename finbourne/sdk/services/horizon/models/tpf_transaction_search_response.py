@@ -38,8 +38,8 @@ class TpfTransactionSearchResponse(BaseModel):
     event_type:  Optional[StrictStr] = Field(default=None,alias="eventType", description="The TPF event type that triggered this publication (New, Amended, Cancelled, NothingToDo, InstrumentMatured, InstrumentPartialClosure, InstrumentFullClosure, InstrumentInterestPayment, LastSentPropertyUpdated). Null for rows persisted before it was recorded, for transactions skipped as excluded, and for rows written before the build computed it (for example a transaction not found in LUSID). Never Queued: the search returns built rows only. Distinct from PublicationStatus, which says what happened to the row.") 
     instrument_name:  StrictStr = Field(...,alias="instrumentName", description="Instrument name") 
     instrument_type:  StrictStr = Field(...,alias="instrumentType", description="Instrument type") 
-    trade_date: datetime = Field(description="Trade date of the transaction", alias="tradeDate")
-    settlement_date: Optional[datetime] = Field(default=None, description="Settlement date of the transaction", alias="settlementDate")
+    trade_date: Optional[datetime] = Field(default=None, description="Trade date and time of the transaction, which From and To match on; for an instrument event, that of the transaction it belongs to. A generated term deposit leg (interest or principal) is a transaction of its own and carries the leg's own date, which for the principal leg is the maturity day. Null when the run read no transaction. Rows recorded before this release hold, as midnight UTC, the day the run then stored, which was mostly when LUSID recorded the transaction or, for a maturity, its maturity date", alias="tradeDate")
+    settlement_date: Optional[datetime] = Field(default=None, description="Settlement date and time of the transaction; null when it has none or the run read no transaction. Rows recorded before this release hold midnight UTC of the day stored", alias="settlementDate")
     skip_reason:  Optional[StrictStr] = Field(default=None,alias="skipReason", description="Reason the transaction was skipped (if applicable)") 
     file_name:  Optional[StrictStr] = Field(default=None,alias="fileName", description="Output file associated with the publication run") 
     destinations: Optional[List[StrictStr]] = Field(default=None, description="Destinations to which the transaction was published")
@@ -50,7 +50,8 @@ class TpfTransactionSearchResponse(BaseModel):
     sent_at: Optional[datetime] = Field(default=None, description="When the transaction was sent, which is when its file reached a destination. Empty for Skipped and Failed rows", alias="sentAt")
     instrument_id:  Optional[StrictStr] = Field(default=None,alias="instrumentId", description="InstrumentId showing instrument id of transaction") 
     instrument_scope:  Optional[StrictStr] = Field(default=None,alias="instrumentScope", description="The scope the build resolved the instrument in; null for rows built before it was recorded") 
-    __properties: ClassVar[List[str]] = ["transactionId", "instanceId", "instanceName", "batchId", "runId", "runStartTime", "publicationStatus", "outcome", "eventType", "instrumentName", "instrumentType", "tradeDate", "settlementDate", "skipReason", "fileName", "destinations", "portfolioCode", "portfolioScope", "failureReason", "failureStage", "sentAt", "instrumentId", "instrumentScope"]
+    latest_entry_time: Optional[datetime] = Field(default=None, description="When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement's cancel time. Not to be compared for equality with LUSID's entryDateTime. Null when the run read no transaction, and for older rows", alias="latestEntryTime")
+    __properties: ClassVar[List[str]] = ["transactionId", "instanceId", "instanceName", "batchId", "runId", "runStartTime", "publicationStatus", "outcome", "eventType", "instrumentName", "instrumentType", "tradeDate", "settlementDate", "skipReason", "fileName", "destinations", "portfolioCode", "portfolioScope", "failureReason", "failureStage", "sentAt", "instrumentId", "instrumentScope", "latestEntryTime"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -90,6 +91,11 @@ class TpfTransactionSearchResponse(BaseModel):
         # and model_fields_set contains the field
         if self.event_type is None and "event_type" in self.model_fields_set:
             _dict['eventType'] = None
+
+        # set to None if trade_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.trade_date is None and "trade_date" in self.model_fields_set:
+            _dict['tradeDate'] = None
 
         # set to None if settlement_date (nullable) is None
         # and model_fields_set contains the field
@@ -146,6 +152,11 @@ class TpfTransactionSearchResponse(BaseModel):
         if self.instrument_scope is None and "instrument_scope" in self.model_fields_set:
             _dict['instrumentScope'] = None
 
+        # set to None if latest_entry_time (nullable) is None
+        # and model_fields_set contains the field
+        if self.latest_entry_time is None and "latest_entry_time" in self.model_fields_set:
+            _dict['latestEntryTime'] = None
+
         return _dict
 
     @classmethod
@@ -180,7 +191,8 @@ class TpfTransactionSearchResponse(BaseModel):
             "failure_stage": obj.get("failureStage"),
             "sent_at": obj.get("sentAt"),
             "instrument_id": obj.get("instrumentId"),
-            "instrument_scope": obj.get("instrumentScope")
+            "instrument_scope": obj.get("instrumentScope"),
+            "latest_entry_time": obj.get("latestEntryTime")
         })
         return _obj
 

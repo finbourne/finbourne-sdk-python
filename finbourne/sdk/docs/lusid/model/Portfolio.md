@@ -36,6 +36,7 @@ A portfolio of a particular type.
 | **chargeable_gains_regime** | **str** | Optional | The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio&#39;s accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains. |
 | **amortisation_horizon** | [AmortisationHorizon](AmortisationHorizon.md) | Optional | *No description available.* |
 | **wht_parameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
+| **time_zone_conventions** | [PortfolioTimeZoneConventions](PortfolioTimeZoneConventions.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -78,6 +79,7 @@ instance = Portfolio(
     chargeable_gains_regime="...",  # optional — The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio&#39;s accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.
     amortisation_horizon=AmortisationHorizon(...),  # optional
     wht_parameters=WhtParameters(...),  # optional
+    time_zone_conventions=PortfolioTimeZoneConventions(...),  # optional
     links=[]  # optional
 )
 ```
@@ -95,6 +97,7 @@ instance = Portfolio(
 - [FractionalUnitsTrueUpConfiguration](FractionalUnitsTrueUpConfiguration.md)
 - [AmortisationHorizon](AmortisationHorizon.md)
 - [WhtParameters](WhtParameters.md)
+- [PortfolioTimeZoneConventions](PortfolioTimeZoneConventions.md)
 - [Link](Link.md)
 
 

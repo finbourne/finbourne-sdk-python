@@ -35,8 +35,8 @@ class TransactionResponse(BaseModel):
     instrument_id:  Optional[StrictStr] = Field(default=None,alias="instrumentId") 
     instrument_type:  Optional[StrictStr] = Field(default=None,alias="instrumentType") 
     instrument_name:  Optional[StrictStr] = Field(default=None,alias="instrumentName") 
-    trade_date: Optional[datetime] = Field(default=None, alias="tradeDate")
-    settlement_date: Optional[datetime] = Field(default=None, alias="settlementDate")
+    trade_date: Optional[datetime] = Field(default=None, description="Trade date and time of the transaction, in UTC; for an instrument event, that of the transaction it belongs to. A generated term deposit leg (interest or principal) is a transaction of its own and carries the leg's own date, which for the principal leg is the maturity day. Null when the run read no transaction or the element was not built. Rows recorded before this release hold midnight UTC of the day the run then stored.", alias="tradeDate")
+    settlement_date: Optional[datetime] = Field(default=None, description="Settlement date and time of the transaction, in UTC; null when it has none, the run read no transaction or the element was not built. Rows recorded before this release hold midnight UTC of the day stored.", alias="settlementDate")
     status:  StrictStr = Field(...,alias="status", description="The batch element's processing state as the worker left it, not the outcome; read PublicationStatus for that.") 
     skip_reason:  Optional[StrictStr] = Field(default=None,alias="skipReason") 
     failure_reason:  Optional[StrictStr] = Field(default=None,alias="failureReason") 
@@ -47,7 +47,8 @@ class TransactionResponse(BaseModel):
     instrument_scope:  Optional[StrictStr] = Field(default=None,alias="instrumentScope", description="The scope the build resolved the instrument in; null for rows built before it was recorded.") 
     outcome:  StrictStr = Field(...,alias="outcome", description="The same value as PublicationStatus under the name the screens use; PublicationStatus stays for existing clients.") 
     event_type:  Optional[StrictStr] = Field(default=None,alias="eventType", description="The TPF event type that triggered this publication (New, Amended, Cancelled, ...); Queued for an element not yet built; null otherwise.") 
-    __properties: ClassVar[List[str]] = ["transactionId", "publicationStatus", "portfolioScope", "portfolioCode", "instrumentId", "instrumentType", "instrumentName", "tradeDate", "settlementDate", "status", "skipReason", "failureReason", "outputFileName", "sentAt", "destinations", "failureStage", "instrumentScope", "outcome", "eventType"]
+    latest_entry_time: Optional[datetime] = Field(default=None, description="When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement's cancel time. Not to be compared for equality with LUSID's entryDateTime. Null when the run read no transaction, for an element not built yet, and for older rows.", alias="latestEntryTime")
+    __properties: ClassVar[List[str]] = ["transactionId", "publicationStatus", "portfolioScope", "portfolioCode", "instrumentId", "instrumentType", "instrumentName", "tradeDate", "settlementDate", "status", "skipReason", "failureReason", "outputFileName", "sentAt", "destinations", "failureStage", "instrumentScope", "outcome", "eventType", "latestEntryTime"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -160,6 +161,11 @@ class TransactionResponse(BaseModel):
         if self.event_type is None and "event_type" in self.model_fields_set:
             _dict['eventType'] = None
 
+        # set to None if latest_entry_time (nullable) is None
+        # and model_fields_set contains the field
+        if self.latest_entry_time is None and "latest_entry_time" in self.model_fields_set:
+            _dict['latestEntryTime'] = None
+
         return _dict
 
     @classmethod
@@ -190,7 +196,8 @@ class TransactionResponse(BaseModel):
             "failure_stage": obj.get("failureStage"),
             "instrument_scope": obj.get("instrumentScope"),
             "outcome": obj.get("outcome"),
-            "event_type": obj.get("eventType")
+            "event_type": obj.get("eventType"),
+            "latest_entry_time": obj.get("latestEntryTime")
         })
         return _obj
 

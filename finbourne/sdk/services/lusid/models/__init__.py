@@ -203,6 +203,7 @@ from finbourne.sdk.services.lusid.models.batch_upsert_portfolio_transactions_res
 from finbourne.sdk.services.lusid.models.batch_upsert_property_definition_properties_response import BatchUpsertPropertyDefinitionPropertiesResponse
 from finbourne.sdk.services.lusid.models.batch_upsert_relational_datasets_response import BatchUpsertRelationalDatasetsResponse
 from finbourne.sdk.services.lusid.models.batch_upsert_transaction_settlement_instruction_response import BatchUpsertTransactionSettlementInstructionResponse
+from finbourne.sdk.services.lusid.models.batch_upsert_withholding_tax_de_minimis_cut_offs_response import BatchUpsertWithholdingTaxDeMinimisCutOffsResponse
 from finbourne.sdk.services.lusid.models.batch_upsert_withholding_tax_rates_response import BatchUpsertWithholdingTaxRatesResponse
 from finbourne.sdk.services.lusid.models.block import Block
 from finbourne.sdk.services.lusid.models.block_and_order_id_request import BlockAndOrderIdRequest
@@ -516,6 +517,7 @@ from finbourne.sdk.services.lusid.models.create_unit_definition import CreateUni
 from finbourne.sdk.services.lusid.models.create_valuation_point_request import CreateValuationPointRequest
 from finbourne.sdk.services.lusid.models.create_withholding_tax_dataset import CreateWithholdingTaxDataset
 from finbourne.sdk.services.lusid.models.create_withholding_tax_dataset_definitions_request import CreateWithholdingTaxDatasetDefinitionsRequest
+from finbourne.sdk.services.lusid.models.create_withholding_tax_de_minimis_cut_off_dataset_request import CreateWithholdingTaxDeMinimisCutOffDatasetRequest
 from finbourne.sdk.services.lusid.models.credit_default_swap import CreditDefaultSwap
 from finbourne.sdk.services.lusid.models.credit_premium_cash_flow_event import CreditPremiumCashFlowEvent
 from finbourne.sdk.services.lusid.models.credit_rating import CreditRating
@@ -599,6 +601,7 @@ from finbourne.sdk.services.lusid.models.delete_relationship_request import Dele
 from finbourne.sdk.services.lusid.models.delete_transfer_agency_order_request import DeleteTransferAgencyOrderRequest
 from finbourne.sdk.services.lusid.models.delete_transfer_agency_order_result import DeleteTransferAgencyOrderResult
 from finbourne.sdk.services.lusid.models.delete_transfer_agency_orders_response import DeleteTransferAgencyOrdersResponse
+from finbourne.sdk.services.lusid.models.delete_withholding_tax_de_minimis_cut_off_request import DeleteWithholdingTaxDeMinimisCutOffRequest
 from finbourne.sdk.services.lusid.models.delete_withholding_tax_rate_request import DeleteWithholdingTaxRateRequest
 from finbourne.sdk.services.lusid.models.deleted_entity_response import DeletedEntityResponse
 from finbourne.sdk.services.lusid.models.delisting_event import DelistingEvent
@@ -707,8 +710,10 @@ from finbourne.sdk.services.lusid.models.facility_reseed_flow import FacilityRes
 from finbourne.sdk.services.lusid.models.facility_reseed_result import FacilityReseedResult
 from finbourne.sdk.services.lusid.models.fee import Fee
 from finbourne.sdk.services.lusid.models.fee_accrual import FeeAccrual
+from finbourne.sdk.services.lusid.models.fee_calculation_details import FeeCalculationDetails
 from finbourne.sdk.services.lusid.models.fee_calculation_request import FeeCalculationRequest
 from finbourne.sdk.services.lusid.models.fee_definition import FeeDefinition
+from finbourne.sdk.services.lusid.models.fee_holding_contribution import FeeHoldingContribution
 from finbourne.sdk.services.lusid.models.fee_properties import FeeProperties
 from finbourne.sdk.services.lusid.models.fee_rate_tier import FeeRateTier
 from finbourne.sdk.services.lusid.models.fee_request import FeeRequest
@@ -1388,6 +1393,7 @@ from finbourne.sdk.services.lusid.models.portfolio_search_result import Portfoli
 from finbourne.sdk.services.lusid.models.portfolio_settlement_configuration import PortfolioSettlementConfiguration
 from finbourne.sdk.services.lusid.models.portfolio_settlement_instruction import PortfolioSettlementInstruction
 from finbourne.sdk.services.lusid.models.portfolio_settlement_instruction_adjustment import PortfolioSettlementInstructionAdjustment
+from finbourne.sdk.services.lusid.models.portfolio_time_zone_conventions import PortfolioTimeZoneConventions
 from finbourne.sdk.services.lusid.models.portfolio_trade_ticket import PortfolioTradeTicket
 from finbourne.sdk.services.lusid.models.portfolio_transaction import PortfolioTransaction
 from finbourne.sdk.services.lusid.models.portfolio_transaction_adjustment import PortfolioTransactionAdjustment
@@ -2156,6 +2162,7 @@ from finbourne.sdk.services.lusid.models.upsert_valuation_address_key_template_r
 from finbourne.sdk.services.lusid.models.upsert_valuation_point_request import UpsertValuationPointRequest
 from finbourne.sdk.services.lusid.models.upsert_virtual_transaction_override_response import UpsertVirtualTransactionOverrideResponse
 from finbourne.sdk.services.lusid.models.upsert_withholding_tax_configuration_request import UpsertWithholdingTaxConfigurationRequest
+from finbourne.sdk.services.lusid.models.upsert_withholding_tax_de_minimis_cut_off_request import UpsertWithholdingTaxDeMinimisCutOffRequest
 from finbourne.sdk.services.lusid.models.upsert_withholding_tax_rate_request import UpsertWithholdingTaxRateRequest
 from finbourne.sdk.services.lusid.models.user import User
 from finbourne.sdk.services.lusid.models.valuation_address_key_template import ValuationAddressKeyTemplate
@@ -2224,6 +2231,7 @@ from finbourne.sdk.services.lusid.models.withholding_tax_claim import Withholdin
 from finbourne.sdk.services.lusid.models.withholding_tax_configuration import WithholdingTaxConfiguration
 from finbourne.sdk.services.lusid.models.withholding_tax_dataset import WithholdingTaxDataset
 from finbourne.sdk.services.lusid.models.withholding_tax_dataset_definitions import WithholdingTaxDatasetDefinitions
+from finbourne.sdk.services.lusid.models.withholding_tax_de_minimis_cut_off import WithholdingTaxDeMinimisCutOff
 from finbourne.sdk.services.lusid.models.withholding_tax_matched_rule import WithholdingTaxMatchedRule
 from finbourne.sdk.services.lusid.models.withholding_tax_rate_response import WithholdingTaxRateResponse
 from finbourne.sdk.services.lusid.models.withholding_tax_rate_split import WithholdingTaxRateSplit
@@ -2441,6 +2449,7 @@ __all__ = [
     "BatchUpsertPropertyDefinitionPropertiesResponse",
     "BatchUpsertRelationalDatasetsResponse",
     "BatchUpsertTransactionSettlementInstructionResponse",
+    "BatchUpsertWithholdingTaxDeMinimisCutOffsResponse",
     "BatchUpsertWithholdingTaxRatesResponse",
     "Block",
     "BlockAndOrderIdRequest",
@@ -2754,6 +2763,7 @@ __all__ = [
     "CreateValuationPointRequest",
     "CreateWithholdingTaxDataset",
     "CreateWithholdingTaxDatasetDefinitionsRequest",
+    "CreateWithholdingTaxDeMinimisCutOffDatasetRequest",
     "CreditDefaultSwap",
     "CreditPremiumCashFlowEvent",
     "CreditRating",
@@ -2837,6 +2847,7 @@ __all__ = [
     "DeleteTransferAgencyOrderRequest",
     "DeleteTransferAgencyOrderResult",
     "DeleteTransferAgencyOrdersResponse",
+    "DeleteWithholdingTaxDeMinimisCutOffRequest",
     "DeleteWithholdingTaxRateRequest",
     "DeletedEntityResponse",
     "DelistingEvent",
@@ -2945,8 +2956,10 @@ __all__ = [
     "FacilityReseedResult",
     "Fee",
     "FeeAccrual",
+    "FeeCalculationDetails",
     "FeeCalculationRequest",
     "FeeDefinition",
+    "FeeHoldingContribution",
     "FeeProperties",
     "FeeRateTier",
     "FeeRequest",
@@ -3626,6 +3639,7 @@ __all__ = [
     "PortfolioSettlementConfiguration",
     "PortfolioSettlementInstruction",
     "PortfolioSettlementInstructionAdjustment",
+    "PortfolioTimeZoneConventions",
     "PortfolioTradeTicket",
     "PortfolioTransaction",
     "PortfolioTransactionAdjustment",
@@ -4394,6 +4408,7 @@ __all__ = [
     "UpsertValuationPointRequest",
     "UpsertVirtualTransactionOverrideResponse",
     "UpsertWithholdingTaxConfigurationRequest",
+    "UpsertWithholdingTaxDeMinimisCutOffRequest",
     "UpsertWithholdingTaxRateRequest",
     "User",
     "ValuationAddressKeyTemplate",
@@ -4462,6 +4477,7 @@ __all__ = [
     "WithholdingTaxConfiguration",
     "WithholdingTaxDataset",
     "WithholdingTaxDatasetDefinitions",
+    "WithholdingTaxDeMinimisCutOff",
     "WithholdingTaxMatchedRule",
     "WithholdingTaxRateResponse",
     "WithholdingTaxRateSplit",
