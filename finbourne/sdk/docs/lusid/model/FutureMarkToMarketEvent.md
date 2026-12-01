@@ -5,7 +5,7 @@ Definition of a Future Mark to Market Event.  Represents 'Mark to Market' daily 
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **effective_date** | **datetime** | Optional | The date of the mark to market event. |
+| **effective_date** | **datetime** | Optional | The date of the mark to market event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **settlement_currency** | **str** | Required | The currency in which the Future contract is paid. |
 | **notional_amount_per_unit** | **float** | Optional | The notional value of the contract on the effective date. |
 | **payment_date** | **datetime** | Optional | The date the variation margin is paid: the effective date plus the future&#39;s mark to market settlement offset.  This is an optional field; when absent the variation margin is paid on the effective date. |
@@ -20,7 +20,7 @@ Definition of a Future Mark to Market Event.  Represents 'Mark to Market' daily 
 from finbourne.sdk.services.lusid.models.FutureMarkToMarketEvent import FutureMarkToMarketEvent
 
 instance = FutureMarkToMarketEvent(
-    effective_date=datetime.now(),  # optional — The date of the mark to market event.
+    effective_date=datetime.now(),  # optional — The date of the mark to market event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     settlement_currency="...",  # required — The currency in which the Future contract is paid.
     notional_amount_per_unit=0.0,  # optional — The notional value of the contract on the effective date.
     payment_date=datetime.now(),  # optional — The date the variation margin is paid: the effective date plus the future&#39;s mark to market settlement offset.  This is an optional field; when absent the variation margin is paid on the effective date.

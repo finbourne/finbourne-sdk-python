@@ -5,8 +5,8 @@ Mandatory partial bond redemption (DRAW) where the issuer lottery-selects specif
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **payment_date** | **datetime** | Optional | Date the cash actually flows for the drawn portion of the holding. |
-| **effective_date** | **datetime** | Optional | Lottery Date (&#x3D; Record Date). Holdings are snapshotted at the close of this date to determine the affected balance. |
+| **payment_date** | **datetime** | Optional | Date the cash actually flows for the drawn portion of the holding.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **effective_date** | **datetime** | Optional | Lottery Date (&#x3D; Record Date). Holdings are snapshotted at the close of this date to determine the affected balance.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **affected_amount** | **float** | Optional | Affected face amount (AFFB) — the lottery-selected portion of the holding that is redeemed, applied uniformly  to every portfolio holding the instrument. Optional: because the lottery selects per holder, AFFB is normally  supplied per portfolio via an instrument event instruction instead. When supplied it must be strictly positive.  A portfolio with neither an instruction nor an event-level value is treated as unaffected (UNAF). |
 | **price_per_unit** | **float** | Optional | Redemption price per unit of face (OFFR / 100). A clean price: accrued interest is paid separately and is set by  AccruedInterestPerUnit, never folded into this price.  Optional: AFFB is typically known before the issuer publishes OFFR, so a null price is permitted on upsert. |
 | **currency** | **str** | Required | Settlement currency for the redemption. |
@@ -22,8 +22,8 @@ Mandatory partial bond redemption (DRAW) where the issuer lottery-selects specif
 from finbourne.sdk.services.lusid.models.DrawingEvent import DrawingEvent
 
 instance = DrawingEvent(
-    payment_date=datetime.now(),  # optional — Date the cash actually flows for the drawn portion of the holding.
-    effective_date=datetime.now(),  # optional — Lottery Date (&#x3D; Record Date). Holdings are snapshotted at the close of this date to determine the affected balance.
+    payment_date=datetime.now(),  # optional — Date the cash actually flows for the drawn portion of the holding.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    effective_date=datetime.now(),  # optional — Lottery Date (&#x3D; Record Date). Holdings are snapshotted at the close of this date to determine the affected balance.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     affected_amount=0.0,  # optional — Affected face amount (AFFB) — the lottery-selected portion of the holding that is redeemed, applied uniformly  to every portfolio holding the instrument. Optional: because the lottery selects per holder, AFFB is normally  supplied per portfolio via an instrument event instruction instead. When supplied it must be strictly positive.  A portfolio with neither an instruction nor an event-level value is treated as unaffected (UNAF).
     price_per_unit=0.0,  # optional — Redemption price per unit of face (OFFR / 100). A clean price: accrued interest is paid separately and is set by  AccruedInterestPerUnit, never folded into this price.  Optional: AFFB is typically known before the issuer publishes OFFR, so a null price is permitted on upsert.
     currency="...",  # required — Settlement currency for the redemption.

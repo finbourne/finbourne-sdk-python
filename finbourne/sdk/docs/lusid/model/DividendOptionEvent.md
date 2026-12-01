@@ -7,8 +7,8 @@ DVOP
 |------|------|----------|-------------|
 | **announcement_date** | **datetime** | Optional | Date on which the dividend was announced / declared. |
 | **cash_elections** | [List[CashElection]](CashElection.md) | Required | CashElection for this DividendReinvestmentEvent |
-| **ex_date** | **datetime** | Optional | The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate. |
-| **payment_date** | **datetime** | Optional | The date the company pays out dividends to shareholders. |
+| **ex_date** | **datetime** | Optional | The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **payment_date** | **datetime** | Optional | The date the company pays out dividends to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **record_date** | **datetime** | Optional | Date you have to be the holder of record in order to participate in the tender. |
 | **security_elections** | [List[SecurityElection]](SecurityElection.md) | Required | SecurityElection for this DividendReinvestmentEvent |
 | **security_settlement_date** | **datetime** | Optional | The settlement date of the additional units.  Equal to the PaymentDate if not provided. |
@@ -25,8 +25,8 @@ from finbourne.sdk.services.lusid.models.DividendOptionEvent import DividendOpti
 instance = DividendOptionEvent(
     announcement_date=datetime.now(),  # optional — Date on which the dividend was announced / declared.
     cash_elections=[],  # required — CashElection for this DividendReinvestmentEvent
-    ex_date=datetime.now(),  # optional — The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.
-    payment_date=datetime.now(),  # optional — The date the company pays out dividends to shareholders.
+    ex_date=datetime.now(),  # optional — The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    payment_date=datetime.now(),  # optional — The date the company pays out dividends to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     record_date=datetime.now(),  # optional — Date you have to be the holder of record in order to participate in the tender.
     security_elections=[],  # required — SecurityElection for this DividendReinvestmentEvent
     security_settlement_date=datetime.now(),  # optional — The settlement date of the additional units.  Equal to the PaymentDate if not provided.

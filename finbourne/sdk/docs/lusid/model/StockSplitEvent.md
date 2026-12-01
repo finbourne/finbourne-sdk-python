@@ -5,8 +5,8 @@ A split in the company's shares. Shareholders are given additional company share
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **payment_date** | **datetime** | Optional | Date on which the stock split takes effect. |
-| **ex_date** | **datetime** | Optional | The first date on which the shares will trade at the post-split price. |
+| **payment_date** | **datetime** | Optional | Date on which the stock split takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **ex_date** | **datetime** | Optional | The first date on which the shares will trade at the post-split price.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **units_ratio** | [UnitsRatio](UnitsRatio.md) | Required | *No description available.* |
 | **record_date** | **datetime** | Optional | Date you have to be the holder of record in order to receive the additional shares. |
 | **announcement_date** | **datetime** | Optional | Date the stock split was announced. |
@@ -26,8 +26,8 @@ A split in the company's shares. Shareholders are given additional company share
 from finbourne.sdk.services.lusid.models.StockSplitEvent import StockSplitEvent
 
 instance = StockSplitEvent(
-    payment_date=datetime.now(),  # optional — Date on which the stock split takes effect.
-    ex_date=datetime.now(),  # optional — The first date on which the shares will trade at the post-split price.
+    payment_date=datetime.now(),  # optional — Date on which the stock split takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    ex_date=datetime.now(),  # optional — The first date on which the shares will trade at the post-split price.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     units_ratio=UnitsRatio(...),  # required
     record_date=datetime.now(),  # optional — Date you have to be the holder of record in order to receive the additional shares.
     announcement_date=datetime.now(),  # optional — Date the stock split was announced.

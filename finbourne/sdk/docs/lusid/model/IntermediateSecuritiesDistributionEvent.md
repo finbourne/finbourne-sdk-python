@@ -6,9 +6,9 @@ IntermediateSecuritiesDistribution event (RHDI), representing the distribution o
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **announcement_date** | **datetime** | Optional | Optional.  The date the spin-off is announced. |
-| **ex_date** | **datetime** | Optional | The first date on which the holder of record has entitled ownership of the new shares. |
+| **ex_date** | **datetime** | Optional | The first date on which the holder of record has entitled ownership of the new shares.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **record_date** | **datetime** | Optional | Optional.  Date you have to be the holder of record in order to receive the additional shares. |
-| **payment_date** | **datetime** | Optional | Date on which the distribution of shares takes place. |
+| **payment_date** | **datetime** | Optional | Date on which the distribution of shares takes place.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **new_instrument** | [NewInstrument](NewInstrument.md) | Required | *No description available.* |
 | **units_ratio** | [UnitsRatio](UnitsRatio.md) | Required | *No description available.* |
 | **cost_factor** | **float** | Optional | Optional. The fraction of cost that is transferred from the existing shares to the new shares. |
@@ -28,9 +28,9 @@ from finbourne.sdk.services.lusid.models.IntermediateSecuritiesDistributionEvent
 
 instance = IntermediateSecuritiesDistributionEvent(
     announcement_date=datetime.now(),  # optional — Optional.  The date the spin-off is announced.
-    ex_date=datetime.now(),  # optional — The first date on which the holder of record has entitled ownership of the new shares.
+    ex_date=datetime.now(),  # optional — The first date on which the holder of record has entitled ownership of the new shares.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     record_date=datetime.now(),  # optional — Optional.  Date you have to be the holder of record in order to receive the additional shares.
-    payment_date=datetime.now(),  # optional — Date on which the distribution of shares takes place.
+    payment_date=datetime.now(),  # optional — Date on which the distribution of shares takes place.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     new_instrument=NewInstrument(...),  # required
     units_ratio=UnitsRatio(...),  # required
     cost_factor=0.0,  # optional — Optional. The fraction of cost that is transferred from the existing shares to the new shares.

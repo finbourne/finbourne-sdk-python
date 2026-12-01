@@ -54,7 +54,7 @@ class OrdersApi:
 
     @validate_call
     def delete_order(self, scope: StrictStr, code: StrictStr, **kwargs) -> DeletedEntityResponse:
-        """[EARLY ACCESS] DeleteOrder: Delete order  # noqa: E501
+        """DeleteOrder: Delete order  # noqa: E501
 
         Delete an order. Deletion will be valid from the order's creation datetime.  This means that the order will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         :param scope: The order scope. (required)
@@ -76,7 +76,7 @@ class OrdersApi:
 
     @validate_call
     def delete_order_with_http_info(self, scope: StrictStr, code: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
-        """[EARLY ACCESS] DeleteOrder: Delete order  # noqa: E501
+        """DeleteOrder: Delete order  # noqa: E501
 
         Delete an order. Deletion will be valid from the order's creation datetime.  This means that the order will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         :param scope: The order scope. (required)
@@ -182,7 +182,7 @@ class OrdersApi:
 
     @validate_call
     def get_order(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> Order:
-        """[EARLY ACCESS] GetOrder: Get Order  # noqa: E501
+        """GetOrder: Get Order  # noqa: E501
 
         Fetch an Order that matches the specified identifier.  # noqa: E501
         :param scope: The scope to which the order belongs. (required)
@@ -208,7 +208,7 @@ class OrdersApi:
 
     @validate_call
     def get_order_with_http_info(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[Order]:
-        """[EARLY ACCESS] GetOrder: Get Order  # noqa: E501
+        """GetOrder: Get Order  # noqa: E501
 
         Fetch an Order that matches the specified identifier.  # noqa: E501
         :param scope: The scope to which the order belongs. (required)
@@ -674,7 +674,7 @@ class OrdersApi:
 
     @validate_call
     async def delete_order_async(self, scope: StrictStr, code: StrictStr, **kwargs) -> DeletedEntityResponse:
-            """[EARLY ACCESS] DeleteOrder: Delete order  # noqa: E501
+            """DeleteOrder: Delete order  # noqa: E501
             Delete an order. Deletion will be valid from the order's creation datetime.  This means that the order will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
             
             :param scope: The order scope. (required)
@@ -696,7 +696,7 @@ class OrdersApi:
 
     @validate_call
     async def delete_order_with_http_info_async(self, scope: StrictStr, code: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
-            """[EARLY ACCESS] DeleteOrder: Delete order  # noqa: E501
+            """DeleteOrder: Delete order  # noqa: E501
 
             Delete an order. Deletion will be valid from the order's creation datetime.  This means that the order will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
 
@@ -803,7 +803,7 @@ class OrdersApi:
 
     @validate_call
     async def get_order_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> Order:
-            """[EARLY ACCESS] GetOrder: Get Order  # noqa: E501
+            """GetOrder: Get Order  # noqa: E501
             Fetch an Order that matches the specified identifier.  # noqa: E501
             
             :param scope: The scope to which the order belongs. (required)
@@ -829,7 +829,7 @@ class OrdersApi:
 
     @validate_call
     async def get_order_with_http_info_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[Order]:
-            """[EARLY ACCESS] GetOrder: Get Order  # noqa: E501
+            """GetOrder: Get Order  # noqa: E501
 
             Fetch an Order that matches the specified identifier.  # noqa: E501
 

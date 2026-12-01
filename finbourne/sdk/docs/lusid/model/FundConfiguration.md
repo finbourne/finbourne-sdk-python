@@ -20,6 +20,7 @@
 | **partnership_accounting** | [PartnershipAccountingConfiguration](PartnershipAccountingConfiguration.md) | Optional | *No description available.* |
 | **fund_terms** | [FundTerms](FundTerms.md) | Optional | *No description available.* |
 | **closings** | [List[FundClosing]](FundClosing.md) | Optional | The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration. |
+| **split_mappings** | [List[SplitMapping]](SplitMapping.md) | Optional | How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split. |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -47,6 +48,7 @@ instance = FundConfiguration(
     partnership_accounting=PartnershipAccountingConfiguration(...),  # optional
     fund_terms=FundTerms(...),  # optional
     closings=[],  # optional — The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration.
+    split_mappings=[],  # optional — How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.
     links=[]  # optional
 )
 ```
@@ -63,6 +65,7 @@ instance = FundConfiguration(
 - [PartnershipAccountingConfiguration](PartnershipAccountingConfiguration.md)
 - [FundTerms](FundTerms.md)
 - [FundClosing](FundClosing.md) — used in `closings`
+- [SplitMapping](SplitMapping.md) — used in `split_mappings`
 - [Link](Link.md)
 
 

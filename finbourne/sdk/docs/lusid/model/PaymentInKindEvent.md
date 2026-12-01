@@ -5,8 +5,8 @@ A Payment in Kind (PINK) event recording that a ComplexBond has paid a coupon in
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **ex_date** | **datetime** | Optional | The first business day on which the in-kind coupon is not owed to the buying party. Anchors the  lifecycle; must be on or before PaymentDate. |
-| **payment_date** | **datetime** | Optional | The payment date of the in-kind coupon this marker records. |
+| **ex_date** | **datetime** | Optional | The first business day on which the in-kind coupon is not owed to the buying party. Anchors the  lifecycle; must be on or before PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **payment_date** | **datetime** | Optional | The payment date of the in-kind coupon this marker records.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **announcement_date** | **datetime** | Optional | Date on which the issuer announced the payment in kind. Optional and informational. |
 | **record_date** | **datetime** | Optional | Date on which the holder of record is struck. Optional and informational; when supplied it must fall  on or between ExDate and PaymentDate. |
 | **currency** | **str** | Optional | Currency of the coupon that was paid in kind. Optional and informational. |
@@ -21,8 +21,8 @@ A Payment in Kind (PINK) event recording that a ComplexBond has paid a coupon in
 from finbourne.sdk.services.lusid.models.PaymentInKindEvent import PaymentInKindEvent
 
 instance = PaymentInKindEvent(
-    ex_date=datetime.now(),  # optional — The first business day on which the in-kind coupon is not owed to the buying party. Anchors the  lifecycle; must be on or before PaymentDate.
-    payment_date=datetime.now(),  # optional — The payment date of the in-kind coupon this marker records.
+    ex_date=datetime.now(),  # optional — The first business day on which the in-kind coupon is not owed to the buying party. Anchors the  lifecycle; must be on or before PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    payment_date=datetime.now(),  # optional — The payment date of the in-kind coupon this marker records.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     announcement_date=datetime.now(),  # optional — Date on which the issuer announced the payment in kind. Optional and informational.
     record_date=datetime.now(),  # optional — Date on which the holder of record is struck. Optional and informational; when supplied it must fall  on or between ExDate and PaymentDate.
     currency="...",  # optional — Currency of the coupon that was paid in kind. Optional and informational.

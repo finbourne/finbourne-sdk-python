@@ -5,7 +5,7 @@ Instalment Call Event (PPMT) — the issuer calls the next instalment due on a p
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **payment_date** | **datetime** | Optional | The date on which the call cash and the replacement units settle. |
+| **payment_date** | **datetime** | Optional | The date on which the call cash and the replacement units settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **record_date** | **datetime** | Optional | The date on which entitlement is struck. Optional; when absent, entitlement strikes on the payment date. |
 | **response_deadline_date** | **datetime** | Optional | The deadline by which the holder must instruct. Required when the participation type is  MandatoryWithChoices; must be null when it is Mandatory. |
 | **market_deadline_date** | **datetime** | Optional | The deadline by which the custodian must forward instructions to the market. Required when the  participation type is MandatoryWithChoices; must be null when it is Mandatory. |
@@ -28,7 +28,7 @@ Instalment Call Event (PPMT) — the issuer calls the next instalment due on a p
 from finbourne.sdk.services.lusid.models.InstalmentCallEvent import InstalmentCallEvent
 
 instance = InstalmentCallEvent(
-    payment_date=datetime.now(),  # optional — The date on which the call cash and the replacement units settle.
+    payment_date=datetime.now(),  # optional — The date on which the call cash and the replacement units settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     record_date=datetime.now(),  # optional — The date on which entitlement is struck. Optional; when absent, entitlement strikes on the payment date.
     response_deadline_date=datetime.now(),  # optional — The deadline by which the holder must instruct. Required when the participation type is  MandatoryWithChoices; must be null when it is Mandatory.
     market_deadline_date=datetime.now(),  # optional — The deadline by which the custodian must forward instructions to the market. Required when the  participation type is MandatoryWithChoices; must be null when it is Mandatory.

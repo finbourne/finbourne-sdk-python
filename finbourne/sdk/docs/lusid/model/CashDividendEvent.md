@@ -5,8 +5,8 @@ A cash distribution paid out to shareholders.
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **payment_date** | **datetime** | Optional | The date the company begins distributing the dividend. |
-| **ex_date** | **datetime** | Optional | The first business day on which the dividend is not owed to the buying party. |
+| **payment_date** | **datetime** | Optional | The date the company begins distributing the dividend. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request. |
+| **ex_date** | **datetime** | Optional | The first business day on which the dividend is not owed to the buying party. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request. |
 | **cash_elections** | [List[CashElection]](CashElection.md) | Required | Possible elections for this event, each keyed with a unique identifier. |
 | **announcement_date** | **datetime** | Optional | Date on which the dividend is announced by the company. |
 | **record_date** | **datetime** | Optional | Date you have to be the holder of record in order to participate in the tender. |
@@ -21,8 +21,8 @@ A cash distribution paid out to shareholders.
 from finbourne.sdk.services.lusid.models.CashDividendEvent import CashDividendEvent
 
 instance = CashDividendEvent(
-    payment_date=datetime.now(),  # optional — The date the company begins distributing the dividend.
-    ex_date=datetime.now(),  # optional — The first business day on which the dividend is not owed to the buying party.
+    payment_date=datetime.now(),  # optional — The date the company begins distributing the dividend. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request.
+    ex_date=datetime.now(),  # optional — The first business day on which the dividend is not owed to the buying party. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request.
     cash_elections=[],  # required — Possible elections for this event, each keyed with a unique identifier.
     announcement_date=datetime.now(),  # optional — Date on which the dividend is announced by the company.
     record_date=datetime.now(),  # optional — Date you have to be the holder of record in order to participate in the tender.

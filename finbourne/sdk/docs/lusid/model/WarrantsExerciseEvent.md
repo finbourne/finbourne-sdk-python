@@ -5,9 +5,9 @@ Warrants Exercise (EXWA) — the holder's election to exercise an outstanding wa
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **payment_date** | **datetime** | Optional | The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd. |
-| **period_of_action_start** | **datetime** | Optional | Start of the exercise window. |
-| **period_of_action_end** | **datetime** | Optional | End of the exercise window. |
+| **payment_date** | **datetime** | Optional | The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **period_of_action_start** | **datetime** | Optional | Start of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **period_of_action_end** | **datetime** | Optional | End of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **response_deadline_date** | **datetime** | Optional | Holder response deadline. Required when participation is MandatoryWithChoices. |
 | **market_deadline_date** | **datetime** | Optional | Market deadline. Required when participation is MandatoryWithChoices. |
 | **early_response_deadline** | **datetime** | Optional | Early response deadline. Optional; populated by some vendor wires. |
@@ -30,9 +30,9 @@ Warrants Exercise (EXWA) — the holder's election to exercise an outstanding wa
 from finbourne.sdk.services.lusid.models.WarrantsExerciseEvent import WarrantsExerciseEvent
 
 instance = WarrantsExerciseEvent(
-    payment_date=datetime.now(),  # optional — The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.
-    period_of_action_start=datetime.now(),  # optional — Start of the exercise window.
-    period_of_action_end=datetime.now(),  # optional — End of the exercise window.
+    payment_date=datetime.now(),  # optional — The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    period_of_action_start=datetime.now(),  # optional — Start of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    period_of_action_end=datetime.now(),  # optional — End of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     response_deadline_date=datetime.now(),  # optional — Holder response deadline. Required when participation is MandatoryWithChoices.
     market_deadline_date=datetime.now(),  # optional — Market deadline. Required when participation is MandatoryWithChoices.
     early_response_deadline=datetime.now(),  # optional — Early response deadline. Optional; populated by some vendor wires.

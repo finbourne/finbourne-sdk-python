@@ -31,6 +31,7 @@ from finbourne.sdk.services.lusid.models.link import Link
 from finbourne.sdk.services.lusid.models.model_property import ModelProperty
 from finbourne.sdk.services.lusid.models.partnership_accounting_configuration import PartnershipAccountingConfiguration
 from finbourne.sdk.services.lusid.models.resource_id import ResourceId
+from finbourne.sdk.services.lusid.models.split_mapping import SplitMapping
 from finbourne.sdk.services.lusid.models.version import Version
 
 
@@ -54,8 +55,9 @@ class FundConfiguration(BaseModel):
     partnership_accounting: Optional[PartnershipAccountingConfiguration] = Field(default=None, alias="partnershipAccounting")
     fund_terms: Optional[FundTerms] = Field(default=None, alias="fundTerms")
     closings: Optional[List[FundClosing]] = Field(default=None, description="The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration.")
+    split_mappings: Optional[List[SplitMapping]] = Field(default=None, description="How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.", alias="splitMappings")
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["href", "id", "displayName", "description", "dealingFilters", "pnlFilters", "backOutFilters", "externalFeeFilters", "properties", "version", "bucketSets", "apportionmentBucketSet", "apportionmentMethodProperty", "partnershipAccounting", "fundTerms", "closings", "links"]
+    __properties: ClassVar[List[str]] = ["href", "id", "displayName", "description", "dealingFilters", "pnlFilters", "backOutFilters", "externalFeeFilters", "properties", "version", "bucketSets", "apportionmentBucketSet", "apportionmentMethodProperty", "partnershipAccounting", "fundTerms", "closings", "splitMappings", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -155,6 +157,13 @@ class FundConfiguration(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['closings'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in split_mappings (list)
+        _items = []
+        if self.split_mappings:
+            for _item in self.split_mappings:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['splitMappings'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -217,6 +226,11 @@ class FundConfiguration(BaseModel):
         if self.closings is None and "closings" in self.model_fields_set:
             _dict['closings'] = None
 
+        # set to None if split_mappings (nullable) is None
+        # and model_fields_set contains the field
+        if self.split_mappings is None and "split_mappings" in self.model_fields_set:
+            _dict['splitMappings'] = None
+
         # set to None if links (nullable) is None
         # and model_fields_set contains the field
         if self.links is None and "links" in self.model_fields_set:
@@ -255,6 +269,7 @@ class FundConfiguration(BaseModel):
             "partnership_accounting": PartnershipAccountingConfiguration.from_dict(_v) if (_v := obj.get("partnershipAccounting")) is not None else None,
             "fund_terms": FundTerms.from_dict(_v) if (_v := obj.get("fundTerms")) is not None else None,
             "closings": [FundClosing.from_dict(_item) for _item in _v] if (_v := obj.get("closings")) is not None else None,
+            "split_mappings": [SplitMapping.from_dict(_item) for _item in _v] if (_v := obj.get("splitMappings")) is not None else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })
         return _obj

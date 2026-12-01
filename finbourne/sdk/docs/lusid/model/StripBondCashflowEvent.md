@@ -5,8 +5,8 @@ A StripBond's receipt of one (payment date, ex date) pair of its parent's flows:
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **ex_date** | **datetime** | Optional | The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled. Required. |
-| **payment_date** | **datetime** | Optional | The payment date. Required. |
+| **ex_date** | **datetime** | Optional | The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **payment_date** | **datetime** | Optional | The payment date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **currency** | **str** | Required | The parent&#39;s payment currency. Required. |
 | **cash_flow_per_unit** | **float** | Required | The strip&#39;s cash per unit of original face on this date: the summed parent amount divided by the parent&#39;s  initial notional. Required. |
 | **payments_per_year** | **int** | Required | The parent&#39;s payments per year, 12 for a monthly parent. The nominal annual yield over this is the  periodic yield a receipt is split on. Required. |
@@ -24,8 +24,8 @@ A StripBond's receipt of one (payment date, ex date) pair of its parent's flows:
 from finbourne.sdk.services.lusid.models.StripBondCashflowEvent import StripBondCashflowEvent
 
 instance = StripBondCashflowEvent(
-    ex_date=datetime.now(),  # optional — The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled. Required.
-    payment_date=datetime.now(),  # optional — The payment date. Required.
+    ex_date=datetime.now(),  # optional — The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    payment_date=datetime.now(),  # optional — The payment date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     currency="...",  # required — The parent&#39;s payment currency. Required.
     cash_flow_per_unit=0.0,  # required — The strip&#39;s cash per unit of original face on this date: the summed parent amount divided by the parent&#39;s  initial notional. Required.
     payments_per_year=0,  # required — The parent&#39;s payments per year, 12 for a monthly parent. The nominal annual yield over this is the  periodic yield a receipt is split on. Required.

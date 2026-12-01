@@ -5,7 +5,7 @@ Definition of a credit event for credit default swap index (CDX) instruments.
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **effective_date** | **datetime** | Optional | The date of the credit default - i.e. date on which the debt issuer defaulted on its repayment obligation. |
+| **effective_date** | **datetime** | Optional | The date of the credit default - i.e. date on which the debt issuer defaulted on its repayment obligation.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **auction_date** | **datetime** | Optional | The date of the credit event auction - i.e. date on which the defaulted debt is sold via auction, and a recovery rate determined. |
 | **recovery_rate** | **float** | Optional | The fraction of the defaulted debt that can be recovered. |
 | **constituent_weight** | **float** | Required | The relative weight of the CDX constituent. |
@@ -22,7 +22,7 @@ Definition of a credit event for credit default swap index (CDX) instruments.
 from finbourne.sdk.services.lusid.models.CdxCreditEvent import CdxCreditEvent
 
 instance = CdxCreditEvent(
-    effective_date=datetime.now(),  # optional — The date of the credit default - i.e. date on which the debt issuer defaulted on its repayment obligation.
+    effective_date=datetime.now(),  # optional — The date of the credit default - i.e. date on which the debt issuer defaulted on its repayment obligation.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     auction_date=datetime.now(),  # optional — The date of the credit event auction - i.e. date on which the defaulted debt is sold via auction, and a recovery rate determined.
     recovery_rate=0.0,  # optional — The fraction of the defaulted debt that can be recovered.
     constituent_weight=0.0,  # required — The relative weight of the CDX constituent.

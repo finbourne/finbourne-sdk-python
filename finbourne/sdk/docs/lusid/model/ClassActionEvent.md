@@ -5,10 +5,10 @@ Class Action Event (CLSA) — a voluntary corporate action under which security 
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **payment_date** | **datetime** | Optional | Date on which the settlement distribution is paid to the holder. |
-| **filing_deadline** | **datetime** | Optional | Court-set deadline for submitting a proof of claim. |
-| **class_period_start** | **datetime** | Optional | Lower bound of the eligibility window (inclusive). |
-| **class_period_end** | **datetime** | Optional | Upper bound of the eligibility window (inclusive). |
+| **payment_date** | **datetime** | Optional | Date on which the settlement distribution is paid to the holder.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **filing_deadline** | **datetime** | Optional | Court-set deadline for submitting a proof of claim.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **class_period_start** | **datetime** | Optional | Lower bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **class_period_end** | **datetime** | Optional | Upper bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **ex_date** | **datetime** | Optional | Date from which the security trades without the settlement right.  Null for most class actions where no ex date is defined. |
 | **record_date** | **datetime** | Optional | Date at which positions are struck for notification scope. Informational only. |
 | **announcement_date** | **datetime** | Optional | Settlement public-announcement or court-approval date. |
@@ -26,10 +26,10 @@ Class Action Event (CLSA) — a voluntary corporate action under which security 
 from finbourne.sdk.services.lusid.models.ClassActionEvent import ClassActionEvent
 
 instance = ClassActionEvent(
-    payment_date=datetime.now(),  # optional — Date on which the settlement distribution is paid to the holder.
-    filing_deadline=datetime.now(),  # optional — Court-set deadline for submitting a proof of claim.
-    class_period_start=datetime.now(),  # optional — Lower bound of the eligibility window (inclusive).
-    class_period_end=datetime.now(),  # optional — Upper bound of the eligibility window (inclusive).
+    payment_date=datetime.now(),  # optional — Date on which the settlement distribution is paid to the holder.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    filing_deadline=datetime.now(),  # optional — Court-set deadline for submitting a proof of claim.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    class_period_start=datetime.now(),  # optional — Lower bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    class_period_end=datetime.now(),  # optional — Upper bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     ex_date=datetime.now(),  # optional — Date from which the security trades without the settlement right.  Null for most class actions where no ex date is defined.
     record_date=datetime.now(),  # optional — Date at which positions are struck for notification scope. Informational only.
     announcement_date=datetime.now(),  # optional — Settlement public-announcement or court-approval date.

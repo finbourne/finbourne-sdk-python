@@ -6,9 +6,9 @@ A consent solicitation (CONS) or a bondholder meeting's fee (BMET): voluntary wh
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **consent_type** | **str** | Optional | The type of consent solicitation. Optional; omitting it records Unknown.                Supported string (enumeration) values are: [ChangeInTerms, DueAndPayable, Unknown]. Available values: ChangeInTerms, DueAndPayable, Unknown. |
-| **record_date** | **datetime** | Optional | The entitlement determination date. |
-| **response_deadline** | **datetime** | Optional | The last date to submit instructions. |
-| **market_deadline** | **datetime** | Optional | The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline. |
+| **record_date** | **datetime** | Optional | The entitlement determination date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **response_deadline** | **datetime** | Optional | The last date to submit instructions.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **market_deadline** | **datetime** | Optional | The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **early_response_deadline** | **datetime** | Optional | Deadline for instructions that qualify for an early fee. Optional. When set, must be earlier than ResponseDeadline. Must be null on a Mandatory event. |
 | **payment_date** | **datetime** | Optional | Date on which the fee is paid. Required when a CashOfferElection or a fee-bearing ConsentGrantedElection is offered; otherwise must be null. |
 | **cash_offer_elections** | [List[CashOfferElection]](CashOfferElection.md) | Optional | Options that pay a cash fee to the holder who chooses them, whatever the vote: for example a fee for voting against, for a split vote or for an ineligible-holder confirmation. Keys are free-form and unique across all election lists. The price is quoted per 1,000 of face for bonds (the current notional at the record date: amortised face for a ComplexBond, inflation-adjusted face for an InflationLinkedBond) and per unit for equities and simple instruments. On a Mandatory event, exactly one, both default and chosen. |
@@ -28,9 +28,9 @@ from finbourne.sdk.services.lusid.models.ConsentEvent import ConsentEvent
 
 instance = ConsentEvent(
     consent_type="...",  # optional — The type of consent solicitation. Optional; omitting it records Unknown.                Supported string (enumeration) values are: [ChangeInTerms, DueAndPayable, Unknown]. Available values: ChangeInTerms, DueAndPayable, Unknown.
-    record_date=datetime.now(),  # optional — The entitlement determination date.
-    response_deadline=datetime.now(),  # optional — The last date to submit instructions.
-    market_deadline=datetime.now(),  # optional — The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline.
+    record_date=datetime.now(),  # optional — The entitlement determination date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    response_deadline=datetime.now(),  # optional — The last date to submit instructions.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    market_deadline=datetime.now(),  # optional — The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     early_response_deadline=datetime.now(),  # optional — Deadline for instructions that qualify for an early fee. Optional. When set, must be earlier than ResponseDeadline. Must be null on a Mandatory event.
     payment_date=datetime.now(),  # optional — Date on which the fee is paid. Required when a CashOfferElection or a fee-bearing ConsentGrantedElection is offered; otherwise must be null.
     cash_offer_elections=[],  # optional — Options that pay a cash fee to the holder who chooses them, whatever the vote: for example a fee for voting against, for a split vote or for an ineligible-holder confirmation. Keys are free-form and unique across all election lists. The price is quoted per 1,000 of face for bonds (the current notional at the record date: amortised face for a ComplexBond, inflation-adjusted face for an InflationLinkedBond) and per unit for equities and simple instruments. On a Mandatory event, exactly one, both default and chosen.

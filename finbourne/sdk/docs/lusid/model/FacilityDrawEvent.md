@@ -6,7 +6,7 @@ A drawdown on a fund-level credit facility recorded against a CapitalInterest: c
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **facility_id** | **str** | Required | The code of the facility on the fund that the event relates to. |
-| **var_date** | **datetime** | Optional | The date the draw is made. |
+| **var_date** | **datetime** | Optional | The date the draw is made.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **amount** | **float** | Required | The principal drawn, in the facility currency. Must be positive. |
 | **currency** | **str** | Required | The currency of the facility, in which the amount is denominated. |
 | **purpose** | **str** | Optional | What the draw funds: a deal identifier or an expense description. Optional. |
@@ -22,7 +22,7 @@ from finbourne.sdk.services.lusid.models.FacilityDrawEvent import FacilityDrawEv
 
 instance = FacilityDrawEvent(
     facility_id="...",  # required — The code of the facility on the fund that the event relates to.
-    var_date=datetime.now(),  # optional — The date the draw is made.
+    var_date=datetime.now(),  # optional — The date the draw is made.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     amount=0.0,  # required — The principal drawn, in the facility currency. Must be positive.
     currency="...",  # required — The currency of the facility, in which the amount is denominated.
     purpose="...",  # optional — What the draw funds: a deal identifier or an expense description. Optional.

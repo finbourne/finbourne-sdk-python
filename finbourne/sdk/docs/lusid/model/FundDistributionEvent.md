@@ -5,7 +5,7 @@ A distribution from the fund to the holder of a CapitalInterest. A recallable di
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **var_date** | **datetime** | Optional | The date the distribution takes effect. |
+| **var_date** | **datetime** | Optional | The date the distribution takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **amount** | **float** | Required | The total amount distributed. Must be positive. When slot amounts are supplied they must sum to this total. |
 | **is_recallable** | **bool** | Optional | Legacy flag, used only when no slot amount is supplied: true when the fund may recall the whole  distributed amount, so the distribution restores unfunded capital rather than permanently returning  it. Defaults to false. Must not be combined with slot amounts. |
 | **return_of_capital_amount** | **float** | Optional | The part of the distribution that returns capital. Optional slot; must not be negative. |
@@ -36,7 +36,7 @@ A distribution from the fund to the holder of a CapitalInterest. A recallable di
 from finbourne.sdk.services.lusid.models.FundDistributionEvent import FundDistributionEvent
 
 instance = FundDistributionEvent(
-    var_date=datetime.now(),  # optional — The date the distribution takes effect.
+    var_date=datetime.now(),  # optional — The date the distribution takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     amount=0.0,  # required — The total amount distributed. Must be positive. When slot amounts are supplied they must sum to this total.
     is_recallable=True,  # optional — Legacy flag, used only when no slot amount is supplied: true when the fund may recall the whole  distributed amount, so the distribution restores unfunded capital rather than permanently returning  it. Defaults to false. Must not be combined with slot amounts.
     return_of_capital_amount=0.0,  # optional — The part of the distribution that returns capital. Optional slot; must not be negative.

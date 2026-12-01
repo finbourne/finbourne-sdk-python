@@ -4,8 +4,8 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**delete_allocation**](AllocationsApi.md#delete_allocation) | **DELETE** /api/api/allocations/{scope}/{code} | [EARLY ACCESS] DeleteAllocation: Delete allocation
-[**get_allocation**](AllocationsApi.md#get_allocation) | **GET** /api/api/allocations/{scope}/{code} | [EARLY ACCESS] GetAllocation: Get Allocation
+[**delete_allocation**](AllocationsApi.md#delete_allocation) | **DELETE** /api/api/allocations/{scope}/{code} | DeleteAllocation: Delete allocation
+[**get_allocation**](AllocationsApi.md#get_allocation) | **GET** /api/api/allocations/{scope}/{code} | GetAllocation: Get Allocation
 [**list_allocations**](AllocationsApi.md#list_allocations) | **GET** /api/api/allocations | ListAllocations: List Allocations
 [**upsert_allocations**](AllocationsApi.md#upsert_allocations) | **POST** /api/api/allocations | UpsertAllocations: Upsert Allocations
 
@@ -38,7 +38,7 @@ api_instance = api_client_factory.build(AllocationsApi)
 # **delete_allocation**
 > DeletedEntityResponse deleteAllocation = delete_allocation(scope, code)
 
-[EARLY ACCESS] DeleteAllocation: Delete allocation
+DeleteAllocation: Delete allocation
 
 Delete an allocation. Deletion will be valid from the allocation's creation datetime.  This means that the allocation will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -82,7 +82,7 @@ Name | Type | Description  | Notes
 # **get_allocation**
 > Allocation getAllocation = get_allocation(scope, code, as_at=as_at, property_keys=property_keys)
 
-[EARLY ACCESS] GetAllocation: Get Allocation
+GetAllocation: Get Allocation
 
 Fetch an Allocation matching the provided identifier
 

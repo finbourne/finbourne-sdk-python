@@ -5,7 +5,7 @@ The investor's payment against a capital call on a CapitalInterest. Booked separ
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **var_date** | **datetime** | Optional | The date the receipt is paid. |
+| **var_date** | **datetime** | Optional | The date the receipt is paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **amount** | **float** | Required | The total amount paid against the call. Must be positive. When slot amounts are supplied they  must sum to this total. |
 | **call_event_id** | **str** | Required | The identifier of the capital call event this receipt pays. |
 | **investment_amount** | **float** | Optional | The part of the receipt that pays the investment slot of the call. Optional slot; must not be negative. |
@@ -30,7 +30,7 @@ The investor's payment against a capital call on a CapitalInterest. Booked separ
 from finbourne.sdk.services.lusid.models.CapitalCallReceiptEvent import CapitalCallReceiptEvent
 
 instance = CapitalCallReceiptEvent(
-    var_date=datetime.now(),  # optional — The date the receipt is paid.
+    var_date=datetime.now(),  # optional — The date the receipt is paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     amount=0.0,  # required — The total amount paid against the call. Must be positive. When slot amounts are supplied they  must sum to this total.
     call_event_id="...",  # required — The identifier of the capital call event this receipt pays.
     investment_amount=0.0,  # optional — The part of the receipt that pays the investment slot of the call. Optional slot; must not be negative.

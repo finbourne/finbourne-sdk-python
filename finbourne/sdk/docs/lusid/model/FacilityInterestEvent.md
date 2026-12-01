@@ -6,8 +6,8 @@ Interest accrued on the drawn balance of a fund-level credit facility for a peri
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **facility_id** | **str** | Required | The code of the facility on the fund that the event relates to. |
-| **period_start** | **datetime** | Optional | The first day of the accrual period. |
-| **var_date** | **datetime** | Optional | The last day of the accrual period; the date the interest is booked. |
+| **period_start** | **datetime** | Optional | The first day of the accrual period.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **var_date** | **datetime** | Optional | The last day of the accrual period; the date the interest is booked.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **outstanding** | **float** | Required | The drawn balance the interest accrues on, in the facility currency. Must be positive. |
 | **rate** | **float** | Required | The annual interest rate of the facility (reference rate plus margin) as a decimal fraction, e.g. 0.06 for 6%. |
 | **day_count_convention** | **str** | Required | The day-count convention the accrual is calculated on, e.g. Act360, Act365 or Thirty360. |
@@ -24,8 +24,8 @@ from finbourne.sdk.services.lusid.models.FacilityInterestEvent import FacilityIn
 
 instance = FacilityInterestEvent(
     facility_id="...",  # required — The code of the facility on the fund that the event relates to.
-    period_start=datetime.now(),  # optional — The first day of the accrual period.
-    var_date=datetime.now(),  # optional — The last day of the accrual period; the date the interest is booked.
+    period_start=datetime.now(),  # optional — The first day of the accrual period.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    var_date=datetime.now(),  # optional — The last day of the accrual period; the date the interest is booked.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     outstanding=0.0,  # required — The drawn balance the interest accrues on, in the facility currency. Must be positive.
     rate=0.0,  # required — The annual interest rate of the facility (reference rate plus margin) as a decimal fraction, e.g. 0.06 for 6%.
     day_count_convention="...",  # required — The day-count convention the accrual is calculated on, e.g. Act360, Act365 or Thirty360.

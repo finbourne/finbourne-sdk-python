@@ -5,8 +5,8 @@ Definition of a PIK Bond Interest Event  This is an event that describes the pai
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **ex_date** | **datetime** | Optional | The ex date (entitlement date) of the interest |
-| **payment_date** | **datetime** | Optional | The date on which the securities are delivered |
+| **ex_date** | **datetime** | Optional | The ex date (entitlement date) of the interest  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **payment_date** | **datetime** | Optional | The date on which the securities are delivered  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **currency** | **str** | Required | The currency in which the interest amount is expressed |
 | **coupon_per_unit** | **float** | Optional | The interest amount, in cash terms, per unit of the held bond&#39;s current face |
 | **new_instrument** | [NewInstrument](NewInstrument.md) | Required | *No description available.* |
@@ -29,8 +29,8 @@ Definition of a PIK Bond Interest Event  This is an event that describes the pai
 from finbourne.sdk.services.lusid.models.PikBondInterestEvent import PikBondInterestEvent
 
 instance = PikBondInterestEvent(
-    ex_date=datetime.now(),  # optional — The ex date (entitlement date) of the interest
-    payment_date=datetime.now(),  # optional — The date on which the securities are delivered
+    ex_date=datetime.now(),  # optional — The ex date (entitlement date) of the interest  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    payment_date=datetime.now(),  # optional — The date on which the securities are delivered  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     currency="...",  # required — The currency in which the interest amount is expressed
     coupon_per_unit=0.0,  # optional — The interest amount, in cash terms, per unit of the held bond&#39;s current face
     new_instrument=NewInstrument(...),  # required

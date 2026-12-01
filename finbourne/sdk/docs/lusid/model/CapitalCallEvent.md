@@ -5,7 +5,7 @@ A call of committed capital on a CapitalInterest: a notice that reduces the inve
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **var_date** | **datetime** | Optional | The date the capital call takes effect. |
+| **var_date** | **datetime** | Optional | The date the capital call takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **amount** | **float** | Required | The total amount of committed capital called. Must be positive. When slot amounts are  supplied they must sum to this total. |
 | **investment_amount** | **float** | Optional | The part of the call that funds investments. Optional slot; must not be negative. |
 | **management_fee_amount** | **float** | Optional | The part of the call that pays management fees. Optional slot; must not be negative. |
@@ -30,7 +30,7 @@ A call of committed capital on a CapitalInterest: a notice that reduces the inve
 from finbourne.sdk.services.lusid.models.CapitalCallEvent import CapitalCallEvent
 
 instance = CapitalCallEvent(
-    var_date=datetime.now(),  # optional — The date the capital call takes effect.
+    var_date=datetime.now(),  # optional — The date the capital call takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     amount=0.0,  # required — The total amount of committed capital called. Must be positive. When slot amounts are  supplied they must sum to this total.
     investment_amount=0.0,  # optional — The part of the call that funds investments. Optional slot; must not be negative.
     management_fee_amount=0.0,  # optional — The part of the call that pays management fees. Optional slot; must not be negative.

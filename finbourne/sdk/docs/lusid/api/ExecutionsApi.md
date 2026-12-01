@@ -4,8 +4,8 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**delete_execution**](ExecutionsApi.md#delete_execution) | **DELETE** /api/api/executions/{scope}/{code} | [EARLY ACCESS] DeleteExecution: Delete execution
-[**get_execution**](ExecutionsApi.md#get_execution) | **GET** /api/api/executions/{scope}/{code} | [EARLY ACCESS] GetExecution: Get Execution
+[**delete_execution**](ExecutionsApi.md#delete_execution) | **DELETE** /api/api/executions/{scope}/{code} | DeleteExecution: Delete execution
+[**get_execution**](ExecutionsApi.md#get_execution) | **GET** /api/api/executions/{scope}/{code} | GetExecution: Get Execution
 [**list_executions**](ExecutionsApi.md#list_executions) | **GET** /api/api/executions | ListExecutions: List Executions
 [**upsert_executions**](ExecutionsApi.md#upsert_executions) | **POST** /api/api/executions | UpsertExecutions: Upsert Execution
 
@@ -38,7 +38,7 @@ api_instance = api_client_factory.build(ExecutionsApi)
 # **delete_execution**
 > DeletedEntityResponse deleteExecution = delete_execution(scope, code)
 
-[EARLY ACCESS] DeleteExecution: Delete execution
+DeleteExecution: Delete execution
 
 Delete an execution. Deletion will be valid from the execution's creation datetime.  This means that the execution will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -82,7 +82,7 @@ Name | Type | Description  | Notes
 # **get_execution**
 > Execution getExecution = get_execution(scope, code, as_at=as_at, property_keys=property_keys)
 
-[EARLY ACCESS] GetExecution: Get Execution
+GetExecution: Get Execution
 
 Fetch a Execution that matches the specified identifier
 

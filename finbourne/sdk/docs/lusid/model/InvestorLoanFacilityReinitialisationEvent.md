@@ -6,7 +6,7 @@ Sets one investor's loan-facility position at tax lot granularity - contract bal
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **contract_allocations** | [List[LoanFacilityTaxLotAllocation]](LoanFacilityTaxLotAllocation.md) | Optional | Investor-level state per contract per tax lot - the balance, and the accrued interest on it where  that is stated rather than derived. Each entry names its own contract, so a tax lot holding a balance  on two contracts appears twice. May be omitted for a fully undrawn lot named in TaxLotStates. |
-| **var_date** | **datetime** | Optional | Effective date of the reinitialisation. The tax lots it names must already have been opened, and  settled, by a trade dated no later than this. |
+| **var_date** | **datetime** | Optional | Effective date of the reinitialisation. The tax lots it names must already have been opened, and  settled, by a trade dated no later than this.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **portfolio_scope** | **str** | Required | Scope of the portfolio whose lots the event corrects. |
 | **portfolio_code** | **str** | Required | Code of the portfolio whose lots the event corrects. |
 | **tax_lot_states** | [List[LoanFacilityTaxLotState]](LoanFacilityTaxLotState.md) | Optional | Facility-level state per tax lot - cost, and the facility&#39;s own accrual on its undrawn amount. Keyed  on the tax lot alone, so a lot holding balances on several contracts has one entry here and one  ContractAllocation per contract. |
@@ -22,7 +22,7 @@ from finbourne.sdk.services.lusid.models.InvestorLoanFacilityReinitialisationEve
 
 instance = InvestorLoanFacilityReinitialisationEvent(
     contract_allocations=[],  # optional — Investor-level state per contract per tax lot - the balance, and the accrued interest on it where  that is stated rather than derived. Each entry names its own contract, so a tax lot holding a balance  on two contracts appears twice. May be omitted for a fully undrawn lot named in TaxLotStates.
-    var_date=datetime.now(),  # optional — Effective date of the reinitialisation. The tax lots it names must already have been opened, and  settled, by a trade dated no later than this.
+    var_date=datetime.now(),  # optional — Effective date of the reinitialisation. The tax lots it names must already have been opened, and  settled, by a trade dated no later than this.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     portfolio_scope="...",  # required — Scope of the portfolio whose lots the event corrects.
     portfolio_code="...",  # required — Code of the portfolio whose lots the event corrects.
     tax_lot_states=[],  # optional — Facility-level state per tax lot - cost, and the facility&#39;s own accrual on its undrawn amount. Keyed  on the tax lot alone, so a lot holding balances on several contracts has one entry here and one  ContractAllocation per contract.

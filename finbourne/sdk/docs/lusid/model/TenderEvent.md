@@ -8,7 +8,7 @@ Tender Event (TEND).
 | **announcement_date** | **datetime** | Optional | The date the tender is announced. |
 | **ex_date** | **datetime** | Optional | The ex date (entitlement date) of the event. Optional: if not supplied, it is set to the earliest of the record date, response deadline, market deadline and payment date that is present. |
 | **record_date** | **datetime** | Optional | Date you have to be the holder of record in order to participate in the tender. |
-| **payment_date** | **datetime** | Optional | The payment date of the event. |
+| **payment_date** | **datetime** | Optional | The payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **new_instrument** | [NewInstrument](NewInstrument.md) | Optional | *No description available.* |
 | **fractional_units_cash_price** | **float** | Optional | The cash price paid in lieu of fractionalUnits. |
 | **fractional_units_cash_currency** | **str** | Optional | The currency of the cash paid in lieu of fractionalUnits. |
@@ -45,7 +45,7 @@ instance = TenderEvent(
     announcement_date=datetime.now(),  # optional — The date the tender is announced.
     ex_date=datetime.now(),  # optional — The ex date (entitlement date) of the event. Optional: if not supplied, it is set to the earliest of the record date, response deadline, market deadline and payment date that is present.
     record_date=datetime.now(),  # optional — Date you have to be the holder of record in order to participate in the tender.
-    payment_date=datetime.now(),  # optional — The payment date of the event.
+    payment_date=datetime.now(),  # optional — The payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     new_instrument=NewInstrument(...),  # optional
     fractional_units_cash_price=0.0,  # optional — The cash price paid in lieu of fractionalUnits.
     fractional_units_cash_currency="...",  # optional — The currency of the cash paid in lieu of fractionalUnits.

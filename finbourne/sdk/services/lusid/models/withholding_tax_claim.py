@@ -47,7 +47,8 @@ class WithholdingTaxClaim(BaseModel):
     outstanding: Union[StrictFloat, StrictInt] = Field(description="The amount still owed, in the claim currency.")
     age_in_days: StrictInt = Field(description="The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date.", alias="ageInDays")
     instruction_ids: List[StrictStr] = Field(description="The ids of the settlement instructions that settled or wrote off the claim, in settlement date order.", alias="instructionIds")
-    __properties: ClassVar[List[str]] = ["claimId", "portfolioId", "fundId", "lusidInstrumentId", "subHoldingKeys", "currency", "claimAmount", "baseCurrency", "baseAmountAtCreation", "baseOutstandingAtCreation", "tradeDate", "payDate", "status", "received", "writtenOff", "outstanding", "ageInDays", "instructionIds"]
+    corrected_up_by: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes.", alias="correctedUpBy")
+    __properties: ClassVar[List[str]] = ["claimId", "portfolioId", "fundId", "lusidInstrumentId", "subHoldingKeys", "currency", "claimAmount", "baseCurrency", "baseAmountAtCreation", "baseOutstandingAtCreation", "tradeDate", "payDate", "status", "received", "writtenOff", "outstanding", "ageInDays", "instructionIds", "correctedUpBy"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -111,6 +112,11 @@ class WithholdingTaxClaim(BaseModel):
         if self.base_outstanding_at_creation is None and "base_outstanding_at_creation" in self.model_fields_set:
             _dict['baseOutstandingAtCreation'] = None
 
+        # set to None if corrected_up_by (nullable) is None
+        # and model_fields_set contains the field
+        if self.corrected_up_by is None and "corrected_up_by" in self.model_fields_set:
+            _dict['correctedUpBy'] = None
+
         return _dict
 
     @classmethod
@@ -145,7 +151,8 @@ class WithholdingTaxClaim(BaseModel):
             "written_off": obj.get("writtenOff"),
             "outstanding": obj.get("outstanding"),
             "age_in_days": obj.get("ageInDays"),
-            "instruction_ids": obj.get("instructionIds")
+            "instruction_ids": obj.get("instructionIds"),
+            "corrected_up_by": obj.get("correctedUpBy")
         })
         return _obj
 

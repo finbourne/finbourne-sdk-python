@@ -22,6 +22,7 @@
 | **outstanding** | **float** | Required | The amount still owed, in the claim currency. |
 | **age_in_days** | **int** | Required | The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date. |
 | **instruction_ids** | **List[str]** | Required | The ids of the settlement instructions that settled or wrote off the claim, in settlement date order. |
+| **corrected_up_by** | **float** | Optional | The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes. |
 
 
 ## Usage
@@ -49,7 +50,8 @@ instance = WithholdingTaxClaim(
     written_off=0.0,  # required — The amount written off, in the claim currency.
     outstanding=0.0,  # required — The amount still owed, in the claim currency.
     age_in_days=0,  # required — The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date.
-    instruction_ids=  # required — The ids of the settlement instructions that settled or wrote off the claim, in settlement date order.
+    instruction_ids=,  # required — The ids of the settlement instructions that settled or wrote off the claim, in settlement date order.
+    corrected_up_by=0.0  # optional — The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes.
 )
 ```
 

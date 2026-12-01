@@ -5,7 +5,7 @@ Put Redemption (BPUT) — early redemption of a bond at the holder's election un
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **payment_date** | **datetime** | Optional | Settlement date for the cash + security legs of the put redemption. |
+| **payment_date** | **datetime** | Optional | Settlement date for the cash + security legs of the put redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **offer_price** | **float** | Optional | Put price per unit of face value (AMI-SeCo OFFR). Per-100 PRCT semantics —  &#x60;OfferPrice &#x3D; 100.00&#x60; means par; &#x60;97.50&#x60; means 97.5% of par. Must be strictly positive.  Optional. When it is omitted, the cashOfferPrice of the sole CashOfferElection is the put price,  and it must be strictly positive. When both are set, this value is used. |
 | **currency** | **str** | Optional | Settlement currency of the cash leg (ISO 4217 3-letter code). Optional. When it is omitted, the  cashOfferCurrency of the sole CashOfferElection is the settlement currency. When both are set,  this value is used. |
 | **cash_offer_elections** | [List[CashOfferElection]](CashOfferElection.md) | Required | List of possible CashOfferElections. Exactly one entry per event in both Mandatory and Voluntary paths.  Its cashOfferPrice and cashOfferCurrency are the put price and the settlement currency when  offerPrice and currency are omitted. |
@@ -30,7 +30,7 @@ Put Redemption (BPUT) — early redemption of a bond at the holder's election un
 from finbourne.sdk.services.lusid.models.PutRedemptionEvent import PutRedemptionEvent
 
 instance = PutRedemptionEvent(
-    payment_date=datetime.now(),  # optional — Settlement date for the cash + security legs of the put redemption.
+    payment_date=datetime.now(),  # optional — Settlement date for the cash + security legs of the put redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     offer_price=0.0,  # optional — Put price per unit of face value (AMI-SeCo OFFR). Per-100 PRCT semantics —  &#x60;OfferPrice &#x3D; 100.00&#x60; means par; &#x60;97.50&#x60; means 97.5% of par. Must be strictly positive.  Optional. When it is omitted, the cashOfferPrice of the sole CashOfferElection is the put price,  and it must be strictly positive. When both are set, this value is used.
     currency="...",  # optional — Settlement currency of the cash leg (ISO 4217 3-letter code). Optional. When it is omitted, the  cashOfferCurrency of the sole CashOfferElection is the settlement currency. When both are set,  this value is used.
     cash_offer_elections=[],  # required — List of possible CashOfferElections. Exactly one entry per event in both Mandatory and Voluntary paths.  Its cashOfferPrice and cashOfferCurrency are the put price and the settlement currency when  offerPrice and currency are omitted.

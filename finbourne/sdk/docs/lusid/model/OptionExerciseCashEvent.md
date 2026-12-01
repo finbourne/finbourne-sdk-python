@@ -9,11 +9,11 @@ Event for cash option exercises.
 | **exercise_date** | **datetime** | Optional | The exercise date of the option. |
 | **delivery_date** | **datetime** | Optional | The delivery date of the option. |
 | **exercise_type** | **str** | Required | The optionality type of the underlying option. Available values: None, European, Bermudan, American. |
-| **maturity_date** | **datetime** | Optional | The maturity date of the option. |
+| **maturity_date** | **datetime** | Optional | The maturity date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **moneyness** | **str** | Optional | The moneyness of the option. Available values: Unknown, InTheMoney, OutOfTheMoney, AtTheMoney. |
-| **option_exercise_elections** | [List[OptionExerciseElection]](OptionExerciseElection.md) | Optional | Option exercise election for this OptionExercisePhysicalEvent. |
+| **option_exercise_elections** | [List[OptionExerciseElection]](OptionExerciseElection.md) | Required | Option exercise election for this OptionExercisePhysicalEvent. |
 | **option_type** | **str** | Required | Type of optionality that is present. Available values: None, Call, Put. |
-| **start_date** | **datetime** | Optional | The start date of the option. |
+| **start_date** | **datetime** | Optional | The start date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **strike_currency** | **str** | Required | The strike currency of the equity option. |
 | **strike_per_unit** | **float** | Required | The strike of the equity option times the number of shares to exchange if exercised. |
 | **underlying_value_per_unit** | **float** | Optional | The underlying price times the number of shares to exchange if exercised. |
@@ -32,11 +32,11 @@ instance = OptionExerciseCashEvent(
     exercise_date=datetime.now(),  # optional — The exercise date of the option.
     delivery_date=datetime.now(),  # optional — The delivery date of the option.
     exercise_type="...",  # required — The optionality type of the underlying option. Available values: None, European, Bermudan, American.
-    maturity_date=datetime.now(),  # optional — The maturity date of the option.
+    maturity_date=datetime.now(),  # optional — The maturity date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     moneyness="...",  # optional — The moneyness of the option. Available values: Unknown, InTheMoney, OutOfTheMoney, AtTheMoney.
-    option_exercise_elections=[],  # optional — Option exercise election for this OptionExercisePhysicalEvent.
+    option_exercise_elections=[],  # required — Option exercise election for this OptionExercisePhysicalEvent.
     option_type="...",  # required — Type of optionality that is present. Available values: None, Call, Put.
-    start_date=datetime.now(),  # optional — The start date of the option.
+    start_date=datetime.now(),  # optional — The start date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     strike_currency="...",  # required — The strike currency of the equity option.
     strike_per_unit=0.0,  # required — The strike of the equity option times the number of shares to exchange if exercised.
     underlying_value_per_unit=0.0,  # optional — The underlying price times the number of shares to exchange if exercised.

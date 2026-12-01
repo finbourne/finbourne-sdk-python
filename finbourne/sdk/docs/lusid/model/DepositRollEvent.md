@@ -5,8 +5,8 @@ Event used to represent a roll on a FlexibleDeposit instrument. Its interest upd
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **entitlement_date** | **datetime** | Optional | The entitlement date of the roll event. |
-| **settlement_date** | **datetime** | Optional | The settlement date of the roll event. |
+| **entitlement_date** | **datetime** | Optional | The entitlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **settlement_date** | **datetime** | Optional | The settlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **principal_updates** | [RollPrincipalUpdates](RollPrincipalUpdates.md) | Required | *No description available.* |
 | **interest_updates** | [RollInterestUpdates](RollInterestUpdates.md) | Required | *No description available.* |
 | **new_schedule** | [Schedule](Schedule.md) | Optional | *No description available.* |
@@ -21,8 +21,8 @@ Event used to represent a roll on a FlexibleDeposit instrument. Its interest upd
 from finbourne.sdk.services.lusid.models.DepositRollEvent import DepositRollEvent
 
 instance = DepositRollEvent(
-    entitlement_date=datetime.now(),  # optional — The entitlement date of the roll event.
-    settlement_date=datetime.now(),  # optional — The settlement date of the roll event.
+    entitlement_date=datetime.now(),  # optional — The entitlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    settlement_date=datetime.now(),  # optional — The settlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     principal_updates=RollPrincipalUpdates(...),  # required
     interest_updates=RollInterestUpdates(...),  # required
     new_schedule=Schedule(...),  # optional

@@ -54,7 +54,7 @@ class BlocksApi:
 
     @validate_call
     def delete_block(self, scope: StrictStr, code: StrictStr, **kwargs) -> DeletedEntityResponse:
-        """[EARLY ACCESS] DeleteBlock: Delete block  # noqa: E501
+        """DeleteBlock: Delete block  # noqa: E501
 
         Delete an block. Deletion will be valid from the block's creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         :param scope: The block scope. (required)
@@ -76,7 +76,7 @@ class BlocksApi:
 
     @validate_call
     def delete_block_with_http_info(self, scope: StrictStr, code: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
-        """[EARLY ACCESS] DeleteBlock: Delete block  # noqa: E501
+        """DeleteBlock: Delete block  # noqa: E501
 
         Delete an block. Deletion will be valid from the block's creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         :param scope: The block scope. (required)
@@ -182,7 +182,7 @@ class BlocksApi:
 
     @validate_call
     def get_block(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> Block:
-        """[EARLY ACCESS] GetBlock: Get Block  # noqa: E501
+        """GetBlock: Get Block  # noqa: E501
 
         Fetch a Block that matches the specified identifier  # noqa: E501
         :param scope: The scope to which the block belongs. (required)
@@ -208,7 +208,7 @@ class BlocksApi:
 
     @validate_call
     def get_block_with_http_info(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[Block]:
-        """[EARLY ACCESS] GetBlock: Get Block  # noqa: E501
+        """GetBlock: Get Block  # noqa: E501
 
         Fetch a Block that matches the specified identifier  # noqa: E501
         :param scope: The scope to which the block belongs. (required)
@@ -330,7 +330,7 @@ class BlocksApi:
 
     @validate_call
     def list_blocks(self, as_at: Optional[datetime] = None, page: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, filter: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, **kwargs) -> PagedResourceListOfBlock:
-        """[EARLY ACCESS] ListBlocks: List Blocks  # noqa: E501
+        """ListBlocks: List Blocks  # noqa: E501
 
         Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).  # noqa: E501
         :param as_at: The asAt datetime at which to retrieve the block. Defaults to return the latest version of the block if not specified.
@@ -360,7 +360,7 @@ class BlocksApi:
 
     @validate_call
     def list_blocks_with_http_info(self, as_at: Optional[datetime] = None, page: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, filter: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[PagedResourceListOfBlock]:
-        """[EARLY ACCESS] ListBlocks: List Blocks  # noqa: E501
+        """ListBlocks: List Blocks  # noqa: E501
 
         Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).  # noqa: E501
         :param as_at: The asAt datetime at which to retrieve the block. Defaults to return the latest version of the block if not specified.
@@ -495,7 +495,7 @@ class BlocksApi:
 
     @validate_call
     def upsert_blocks(self, block_set_request: Optional[BlockSetRequest] = None, **kwargs) -> ResourceListOfBlock:
-        """[EARLY ACCESS] UpsertBlocks: Upsert Block  # noqa: E501
+        """UpsertBlocks: Upsert Block  # noqa: E501
 
         Upsert; update existing blocks with given ids, or create new blocks otherwise.  # noqa: E501
         :param block_set_request: The collection of block requests.
@@ -515,7 +515,7 @@ class BlocksApi:
 
     @validate_call
     def upsert_blocks_with_http_info(self, block_set_request: Optional[BlockSetRequest] = None, **kwargs) -> ApiResponse[ResourceListOfBlock]:
-        """[EARLY ACCESS] UpsertBlocks: Upsert Block  # noqa: E501
+        """UpsertBlocks: Upsert Block  # noqa: E501
 
         Upsert; update existing blocks with given ids, or create new blocks otherwise.  # noqa: E501
         :param block_set_request: The collection of block requests.
@@ -626,7 +626,7 @@ class BlocksApi:
 
     @validate_call
     async def delete_block_async(self, scope: StrictStr, code: StrictStr, **kwargs) -> DeletedEntityResponse:
-            """[EARLY ACCESS] DeleteBlock: Delete block  # noqa: E501
+            """DeleteBlock: Delete block  # noqa: E501
             Delete an block. Deletion will be valid from the block's creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
             
             :param scope: The block scope. (required)
@@ -648,7 +648,7 @@ class BlocksApi:
 
     @validate_call
     async def delete_block_with_http_info_async(self, scope: StrictStr, code: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
-            """[EARLY ACCESS] DeleteBlock: Delete block  # noqa: E501
+            """DeleteBlock: Delete block  # noqa: E501
 
             Delete an block. Deletion will be valid from the block's creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
 
@@ -755,7 +755,7 @@ class BlocksApi:
 
     @validate_call
     async def get_block_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> Block:
-            """[EARLY ACCESS] GetBlock: Get Block  # noqa: E501
+            """GetBlock: Get Block  # noqa: E501
             Fetch a Block that matches the specified identifier  # noqa: E501
             
             :param scope: The scope to which the block belongs. (required)
@@ -781,7 +781,7 @@ class BlocksApi:
 
     @validate_call
     async def get_block_with_http_info_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[Block]:
-            """[EARLY ACCESS] GetBlock: Get Block  # noqa: E501
+            """GetBlock: Get Block  # noqa: E501
 
             Fetch a Block that matches the specified identifier  # noqa: E501
 
@@ -904,7 +904,7 @@ class BlocksApi:
 
     @validate_call
     async def list_blocks_async(self, as_at: Optional[datetime] = None, page: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, filter: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, **kwargs) -> PagedResourceListOfBlock:
-            """[EARLY ACCESS] ListBlocks: List Blocks  # noqa: E501
+            """ListBlocks: List Blocks  # noqa: E501
             Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).  # noqa: E501
             
             :param as_at: The asAt datetime at which to retrieve the block. Defaults to return the latest version of the block if not specified.
@@ -934,7 +934,7 @@ class BlocksApi:
 
     @validate_call
     async def list_blocks_with_http_info_async(self, as_at: Optional[datetime] = None, page: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, filter: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[PagedResourceListOfBlock]:
-            """[EARLY ACCESS] ListBlocks: List Blocks  # noqa: E501
+            """ListBlocks: List Blocks  # noqa: E501
 
             Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).  # noqa: E501
 
@@ -1070,7 +1070,7 @@ class BlocksApi:
 
     @validate_call
     async def upsert_blocks_async(self, block_set_request: Optional[BlockSetRequest] = None, **kwargs) -> ResourceListOfBlock:
-            """[EARLY ACCESS] UpsertBlocks: Upsert Block  # noqa: E501
+            """UpsertBlocks: Upsert Block  # noqa: E501
             Upsert; update existing blocks with given ids, or create new blocks otherwise.  # noqa: E501
             
             :param block_set_request: The collection of block requests.
@@ -1090,7 +1090,7 @@ class BlocksApi:
 
     @validate_call
     async def upsert_blocks_with_http_info_async(self, block_set_request: Optional[BlockSetRequest] = None, **kwargs) -> ApiResponse[ResourceListOfBlock]:
-            """[EARLY ACCESS] UpsertBlocks: Upsert Block  # noqa: E501
+            """UpsertBlocks: Upsert Block  # noqa: E501
 
             Upsert; update existing blocks with given ids, or create new blocks otherwise.  # noqa: E501
 

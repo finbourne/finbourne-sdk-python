@@ -7,7 +7,7 @@ How a rule reduces its filtered (and optionally grouped) subject rows to the sin
 |------|------|----------|-------------|
 | **metric** | **str** | Optional | *No description available.* |
 | **aggregate** | **str** | Required | Available values: Sum, Min, Max, Average, Count, CountDistinct, WeightedSum, SumAbsolute. |
-| **denominator** | **str** | Optional | Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal, GroupNav, GroupGrossExposure, GroupFilteredSubsetTotal. |
+| **denominator** | **str** | Optional | Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal. |
 | **denominator_metric** | **str** | Optional | *No description available.* |
 | **weight_metric** | **str** | Optional | *No description available.* |
 | **denominator_property** | **str** | Optional | *No description available.* |
@@ -24,7 +24,7 @@ from finbourne.sdk.services.lusid.models.ComplianceRuleV3Measure import Complian
 instance = ComplianceRuleV3Measure(
     metric="...",  # optional
     aggregate="...",  # required — Available values: Sum, Min, Max, Average, Count, CountDistinct, WeightedSum, SumAbsolute.
-    denominator="...",  # optional — Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal, GroupNav, GroupGrossExposure, GroupFilteredSubsetTotal.
+    denominator="...",  # optional — Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal.
     denominator_metric="...",  # optional
     weight_metric="...",  # optional
     denominator_property="...",  # optional

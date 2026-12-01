@@ -232,7 +232,7 @@ class OrderGraphApi:
 
     @validate_call
     def list_order_graph_placement_children(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, pagination_token: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, property_keys: Optional[List[str]] = None, **kwargs) -> PagedResourceListOfOrderGraphPlacement:
-        """[EARLY ACCESS] ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.  # noqa: E501
+        """ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.  # noqa: E501
 
         Lists all child order placements, for the specified parent placement, along with the IDs of the block and order that the  placement is for, each placement's quantity, the IDs of all allocations and executions in the placement  and the total quantities of those, and a simple text field describing the overall state of the placement.  # noqa: E501
         :param scope: The parent placement's scope (required)
@@ -264,7 +264,7 @@ class OrderGraphApi:
 
     @validate_call
     def list_order_graph_placement_children_with_http_info(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, pagination_token: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[PagedResourceListOfOrderGraphPlacement]:
-        """[EARLY ACCESS] ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.  # noqa: E501
+        """ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.  # noqa: E501
 
         Lists all child order placements, for the specified parent placement, along with the IDs of the block and order that the  placement is for, each placement's quantity, the IDs of all allocations and executions in the placement  and the total quantities of those, and a simple text field describing the overall state of the placement.  # noqa: E501
         :param scope: The parent placement's scope (required)
@@ -756,7 +756,7 @@ class OrderGraphApi:
 
     @validate_call
     async def list_order_graph_placement_children_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, pagination_token: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, property_keys: Optional[List[str]] = None, **kwargs) -> PagedResourceListOfOrderGraphPlacement:
-            """[EARLY ACCESS] ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.  # noqa: E501
+            """ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.  # noqa: E501
             Lists all child order placements, for the specified parent placement, along with the IDs of the block and order that the  placement is for, each placement's quantity, the IDs of all allocations and executions in the placement  and the total quantities of those, and a simple text field describing the overall state of the placement.  # noqa: E501
             
             :param scope: The parent placement's scope (required)
@@ -788,7 +788,7 @@ class OrderGraphApi:
 
     @validate_call
     async def list_order_graph_placement_children_with_http_info_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, pagination_token: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[PagedResourceListOfOrderGraphPlacement]:
-            """[EARLY ACCESS] ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.  # noqa: E501
+            """ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.  # noqa: E501
 
             Lists all child order placements, for the specified parent placement, along with the IDs of the block and order that the  placement is for, each placement's quantity, the IDs of all allocations and executions in the placement  and the total quantities of those, and a simple text field describing the overall state of the placement.  # noqa: E501
 

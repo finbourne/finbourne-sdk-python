@@ -5,7 +5,7 @@ A single transition component, when grouped with other components a corporate ac
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **instrument_scope** | **str** | Required | The scope in which the instrument lies. |
+| **instrument_scope** | **str** | Optional | The scope in which the instrument lies. Not set when the instrument identifiers did not resolve to an instrument. |
 | **instrument_identifiers** | **Dict[str, Optional[str]]** | Required | Unique instrument identifiers |
 | **instrument_uid** | **str** | Required | LUSID&#39;s internal unique instrument identifier, resolved from the instrument identifiers |
 | **units_factor** | **float** | Required | The factor to scale units by |
@@ -20,7 +20,7 @@ A single transition component, when grouped with other components a corporate ac
 from finbourne.sdk.services.lusid.models.CorporateActionTransitionComponent import CorporateActionTransitionComponent
 
 instance = CorporateActionTransitionComponent(
-    instrument_scope="...",  # required — The scope in which the instrument lies.
+    instrument_scope="...",  # optional — The scope in which the instrument lies. Not set when the instrument identifiers did not resolve to an instrument.
     instrument_identifiers=,  # required — Unique instrument identifiers
     instrument_uid="...",  # required — LUSID&#39;s internal unique instrument identifier, resolved from the instrument identifiers
     units_factor=0.0,  # required — The factor to scale units by

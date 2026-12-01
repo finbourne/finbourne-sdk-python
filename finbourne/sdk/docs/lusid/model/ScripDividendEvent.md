@@ -6,9 +6,9 @@ A scrip dividend issued to shareholders.
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **announcement_date** | **datetime** | Optional | Date on which the dividend was announced / declared. |
-| **ex_date** | **datetime** | Optional | The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate. |
+| **ex_date** | **datetime** | Optional | The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **record_date** | **datetime** | Optional | Date you have to be the holder of record in order to participate in the tender. |
-| **payment_date** | **datetime** | Optional | The date the company pays out dividends to shareholders. |
+| **payment_date** | **datetime** | Optional | The date the company pays out dividends to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **fractional_units_cash_price** | **float** | Optional | The cash price per unit paid in lieu when fractional units can not be distributed. |
 | **fractional_units_cash_currency** | **str** | Optional | The currency of the cash paid in lieu of fractional units. |
 | **fractional_units_rounding_convention** | **str** | Optional | The convention used to round the fractional units entitlement. Defaults to Floor. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding. |
@@ -26,9 +26,9 @@ from finbourne.sdk.services.lusid.models.ScripDividendEvent import ScripDividend
 
 instance = ScripDividendEvent(
     announcement_date=datetime.now(),  # optional — Date on which the dividend was announced / declared.
-    ex_date=datetime.now(),  # optional — The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.
+    ex_date=datetime.now(),  # optional — The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     record_date=datetime.now(),  # optional — Date you have to be the holder of record in order to participate in the tender.
-    payment_date=datetime.now(),  # optional — The date the company pays out dividends to shareholders.
+    payment_date=datetime.now(),  # optional — The date the company pays out dividends to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     fractional_units_cash_price=0.0,  # optional — The cash price per unit paid in lieu when fractional units can not be distributed.
     fractional_units_cash_currency="...",  # optional — The currency of the cash paid in lieu of fractional units.
     fractional_units_rounding_convention="...",  # optional — The convention used to round the fractional units entitlement. Defaults to Floor. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding.

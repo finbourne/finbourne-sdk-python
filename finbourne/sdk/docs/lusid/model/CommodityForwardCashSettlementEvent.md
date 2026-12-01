@@ -5,7 +5,7 @@ Cash settlement of a cash-delivery CommodityForward at maturity. The cash flow p
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **maturity_date** | **datetime** | Optional | The single settlement / maturity date of the forward. Required. |
+| **maturity_date** | **datetime** | Optional | The single settlement / maturity date of the forward.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **dom_ccy** | **str** | Required | Settlement currency of the forward. Required. |
 | **cash_flow_per_unit** | **float** | Optional | The pre-netted settlement amount per unit (current forward price minus strike), supplied  externally via the quote store, after the instrument price scale factor. Optional — absent until the  settlement price has been loaded.  Negative when the position is out of the money. |
 | **cash_flow_amount** | **float** | Optional | The realised cash amount, calculated as CashFlowPerUnit multiplied by the eligible balance.  Optional — it needs holdings-level data so it is never populated by the instrument layer.  Carries the sign of CashFlowPerUnit. |
@@ -21,7 +21,7 @@ Cash settlement of a cash-delivery CommodityForward at maturity. The cash flow p
 from finbourne.sdk.services.lusid.models.CommodityForwardCashSettlementEvent import CommodityForwardCashSettlementEvent
 
 instance = CommodityForwardCashSettlementEvent(
-    maturity_date=datetime.now(),  # optional — The single settlement / maturity date of the forward. Required.
+    maturity_date=datetime.now(),  # optional — The single settlement / maturity date of the forward.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     dom_ccy="...",  # required — Settlement currency of the forward. Required.
     cash_flow_per_unit=0.0,  # optional — The pre-netted settlement amount per unit (current forward price minus strike), supplied  externally via the quote store, after the instrument price scale factor. Optional — absent until the  settlement price has been loaded.  Negative when the position is out of the money.
     cash_flow_amount=0.0,  # optional — The realised cash amount, calculated as CashFlowPerUnit multiplied by the eligible balance.  Optional — it needs holdings-level data so it is never populated by the instrument layer.  Carries the sign of CashFlowPerUnit.

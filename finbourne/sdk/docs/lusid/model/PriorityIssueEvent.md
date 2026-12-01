@@ -7,14 +7,14 @@ Priority Issue Event (PRIO) — a voluntary corporate action in which an issuer 
 |------|------|----------|-------------|
 | **announcement_date** | **datetime** | Optional | Date on which the priority issue was announced. Optional, informational. |
 | **ex_date** | **datetime** | Optional | First business day on which the security trades without the entitlement. Optional.  When not supplied, transaction-template generation falls back to RecordDate |
-| **record_date** | **datetime** | Optional | The entitlement determination date — holders of record on this date are eligible to subscribe. |
-| **response_deadline** | **datetime** | Optional | The account-servicer instruction deadline. Must be less than or equal to MarketDeadline. |
-| **market_deadline** | **datetime** | Optional | The issuer-agent deadline. |
-| **payment_date** | **datetime** | Optional | Date on which cash is debited and the new securities are credited. |
+| **record_date** | **datetime** | Optional | The entitlement determination date — holders of record on this date are eligible to subscribe.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **response_deadline** | **datetime** | Optional | The account-servicer instruction deadline. Must be less than or equal to MarketDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **market_deadline** | **datetime** | Optional | The issuer-agent deadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **payment_date** | **datetime** | Optional | Date on which cash is debited and the new securities are credited.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **security_settlement_date** | **datetime** | Optional | Date the security leg settles when it differs from the cash leg. Optional.  When not supplied, transaction-template generation falls back to PaymentDate |
-| **subscription_price** | **float** | Optional | The subscription price per new unit. Applies to both SECU and OVER subscriptions.  Must be greater than zero. For Bond and ComplexBond it is per unit of face, e.g. 0.97 for 97% of par. |
-| **subscription_currency** | **str** | Optional | Currency of the SubscriptionPrice. |
-| **new_instrument** | [NewInstrument](NewInstrument.md) | Optional | *No description available.* |
+| **subscription_price** | **float** | Required | The subscription price per new unit. Applies to both SECU and OVER subscriptions.  Must be greater than zero. For Bond and ComplexBond it is per unit of face, e.g. 0.97 for 97% of par. |
+| **subscription_currency** | **str** | Required | Currency of the SubscriptionPrice. |
+| **new_instrument** | [NewInstrument](NewInstrument.md) | Required | *No description available.* |
 | **proration_rate** | **float** | Optional | The proration rate applied to OVER subscriptions when the offer is oversubscribed.  Treated as 1 (full allocation) when not supplied. Must be greater than 0 and less than  or equal to 1. SECU basic entitlement is never prorated. |
 | **fractional_units_cash_price** | **float** | Optional | Price per fractional unit used to compute cash-in-lieu for fractional entitlement remainders.  When not supplied, fractional residuals are discarded with no cash-in-lieu.  Forms an optional pair with FractionalUnitsCashCurrency — both must be supplied together. |
 | **fractional_units_cash_currency** | **str** | Optional | Currency of FractionalUnitsCashPrice. Required if and only if FractionalUnitsCashPrice is supplied. |
@@ -35,14 +35,14 @@ from finbourne.sdk.services.lusid.models.PriorityIssueEvent import PriorityIssue
 instance = PriorityIssueEvent(
     announcement_date=datetime.now(),  # optional — Date on which the priority issue was announced. Optional, informational.
     ex_date=datetime.now(),  # optional — First business day on which the security trades without the entitlement. Optional.  When not supplied, transaction-template generation falls back to RecordDate
-    record_date=datetime.now(),  # optional — The entitlement determination date — holders of record on this date are eligible to subscribe.
-    response_deadline=datetime.now(),  # optional — The account-servicer instruction deadline. Must be less than or equal to MarketDeadline.
-    market_deadline=datetime.now(),  # optional — The issuer-agent deadline.
-    payment_date=datetime.now(),  # optional — Date on which cash is debited and the new securities are credited.
+    record_date=datetime.now(),  # optional — The entitlement determination date — holders of record on this date are eligible to subscribe.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    response_deadline=datetime.now(),  # optional — The account-servicer instruction deadline. Must be less than or equal to MarketDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    market_deadline=datetime.now(),  # optional — The issuer-agent deadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    payment_date=datetime.now(),  # optional — Date on which cash is debited and the new securities are credited.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     security_settlement_date=datetime.now(),  # optional — Date the security leg settles when it differs from the cash leg. Optional.  When not supplied, transaction-template generation falls back to PaymentDate
-    subscription_price=0.0,  # optional — The subscription price per new unit. Applies to both SECU and OVER subscriptions.  Must be greater than zero. For Bond and ComplexBond it is per unit of face, e.g. 0.97 for 97% of par.
-    subscription_currency="...",  # optional — Currency of the SubscriptionPrice.
-    new_instrument=NewInstrument(...),  # optional
+    subscription_price=0.0,  # required — The subscription price per new unit. Applies to both SECU and OVER subscriptions.  Must be greater than zero. For Bond and ComplexBond it is per unit of face, e.g. 0.97 for 97% of par.
+    subscription_currency="...",  # required — Currency of the SubscriptionPrice.
+    new_instrument=NewInstrument(...),  # required
     proration_rate=0.0,  # optional — The proration rate applied to OVER subscriptions when the offer is oversubscribed.  Treated as 1 (full allocation) when not supplied. Must be greater than 0 and less than  or equal to 1. SECU basic entitlement is never prorated.
     fractional_units_cash_price=0.0,  # optional — Price per fractional unit used to compute cash-in-lieu for fractional entitlement remainders.  When not supplied, fractional residuals are discarded with no cash-in-lieu.  Forms an optional pair with FractionalUnitsCashCurrency — both must be supplied together.
     fractional_units_cash_currency="...",  # optional — Currency of FractionalUnitsCashPrice. Required if and only if FractionalUnitsCashPrice is supplied.

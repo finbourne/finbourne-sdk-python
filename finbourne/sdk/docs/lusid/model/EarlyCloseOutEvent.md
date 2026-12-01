@@ -8,7 +8,7 @@ Early close out event - Ending an OTC instrument early.
 | **close_out_amount** | **float** | Required | The amount to be closed out early. Required. Must be strictly positive. |
 | **close_out_ccy** | **str** | Required | The currency corresponding to the amount to be closed out early. Required. |
 | **close_out_to_other_rate** | **float** | Optional | The rate between close out amount and other amount. Optional. If provided, must be strictly positive. |
-| **effective_date** | **datetime** | Optional | The date of the event. |
+| **effective_date** | **datetime** | Optional | The date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **close_out_tolerance** | **float** | Optional | Tolerance for inferring a full close-out. Optional. When set, and the recomputed close-out quantity is  within this tolerance of the holding&#39;s units, the full holding is closed out so the holding nets to zero;  otherwise the recomputed quantity is used. When absent, the recomputed quantity is always used, which may  leave a residual holding.  For example, if the tolerance is set to 0.01 and the calculated value returns 99.99 against a true  sub-holding of 100, the full holding will be closed out and no residual will be produced. |
 | **other_amount** | **float** | Optional | The other amount to be closed out early. Optional. If provided, must be strictly positive. |
 | **other_ccy** | **str** | Optional | The currency corresponding to the other amount to be closed out early. Optional. |
@@ -28,7 +28,7 @@ instance = EarlyCloseOutEvent(
     close_out_amount=0.0,  # required — The amount to be closed out early. Required. Must be strictly positive.
     close_out_ccy="...",  # required — The currency corresponding to the amount to be closed out early. Required.
     close_out_to_other_rate=0.0,  # optional — The rate between close out amount and other amount. Optional. If provided, must be strictly positive.
-    effective_date=datetime.now(),  # optional — The date of the event.
+    effective_date=datetime.now(),  # optional — The date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     close_out_tolerance=0.0,  # optional — Tolerance for inferring a full close-out. Optional. When set, and the recomputed close-out quantity is  within this tolerance of the holding&#39;s units, the full holding is closed out so the holding nets to zero;  otherwise the recomputed quantity is used. When absent, the recomputed quantity is always used, which may  leave a residual holding.  For example, if the tolerance is set to 0.01 and the calculated value returns 99.99 against a true  sub-holding of 100, the full holding will be closed out and no residual will be produced.
     other_amount=0.0,  # optional — The other amount to be closed out early. Optional. If provided, must be strictly positive.
     other_ccy="...",  # optional — The currency corresponding to the other amount to be closed out early. Optional.

@@ -54,7 +54,7 @@ class PlacementsApi:
 
     @validate_call
     def delete_placement(self, scope: StrictStr, code: StrictStr, **kwargs) -> DeletedEntityResponse:
-        """[EARLY ACCESS] DeletePlacement: Delete placement  # noqa: E501
+        """DeletePlacement: Delete placement  # noqa: E501
 
         Delete an placement. Deletion will be valid from the placement's creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         :param scope: The placement scope. (required)
@@ -76,7 +76,7 @@ class PlacementsApi:
 
     @validate_call
     def delete_placement_with_http_info(self, scope: StrictStr, code: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
-        """[EARLY ACCESS] DeletePlacement: Delete placement  # noqa: E501
+        """DeletePlacement: Delete placement  # noqa: E501
 
         Delete an placement. Deletion will be valid from the placement's creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         :param scope: The placement scope. (required)
@@ -182,7 +182,7 @@ class PlacementsApi:
 
     @validate_call
     def get_placement(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> Placement:
-        """[EARLY ACCESS] GetPlacement: Get Placement  # noqa: E501
+        """GetPlacement: Get Placement  # noqa: E501
 
         Fetch a Placement that matches the specified identifier  # noqa: E501
         :param scope: The scope to which the placement belongs. (required)
@@ -208,7 +208,7 @@ class PlacementsApi:
 
     @validate_call
     def get_placement_with_http_info(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[Placement]:
-        """[EARLY ACCESS] GetPlacement: Get Placement  # noqa: E501
+        """GetPlacement: Get Placement  # noqa: E501
 
         Fetch a Placement that matches the specified identifier  # noqa: E501
         :param scope: The scope to which the placement belongs. (required)
@@ -330,7 +330,7 @@ class PlacementsApi:
 
     @validate_call
     def list_placements(self, as_at: Optional[datetime] = None, page: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, filter: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, **kwargs) -> PagedResourceListOfPlacement:
-        """[EARLY ACCESS] ListPlacements: List Placements  # noqa: E501
+        """ListPlacements: List Placements  # noqa: E501
 
         Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).  # noqa: E501
         :param as_at: The asAt datetime at which to retrieve the placement. Defaults to return the latest version of the placement if not specified.
@@ -360,7 +360,7 @@ class PlacementsApi:
 
     @validate_call
     def list_placements_with_http_info(self, as_at: Optional[datetime] = None, page: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, filter: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[PagedResourceListOfPlacement]:
-        """[EARLY ACCESS] ListPlacements: List Placements  # noqa: E501
+        """ListPlacements: List Placements  # noqa: E501
 
         Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).  # noqa: E501
         :param as_at: The asAt datetime at which to retrieve the placement. Defaults to return the latest version of the placement if not specified.
@@ -495,7 +495,7 @@ class PlacementsApi:
 
     @validate_call
     def upsert_placements(self, placement_set_request: Optional[PlacementSetRequest] = None, **kwargs) -> ResourceListOfPlacement:
-        """[EARLY ACCESS] UpsertPlacements: Upsert Placement  # noqa: E501
+        """UpsertPlacements: Upsert Placement  # noqa: E501
 
         Upsert; update existing placements with given ids, or create new placements otherwise.  # noqa: E501
         :param placement_set_request: The collection of placement requests.
@@ -515,7 +515,7 @@ class PlacementsApi:
 
     @validate_call
     def upsert_placements_with_http_info(self, placement_set_request: Optional[PlacementSetRequest] = None, **kwargs) -> ApiResponse[ResourceListOfPlacement]:
-        """[EARLY ACCESS] UpsertPlacements: Upsert Placement  # noqa: E501
+        """UpsertPlacements: Upsert Placement  # noqa: E501
 
         Upsert; update existing placements with given ids, or create new placements otherwise.  # noqa: E501
         :param placement_set_request: The collection of placement requests.
@@ -626,7 +626,7 @@ class PlacementsApi:
 
     @validate_call
     async def delete_placement_async(self, scope: StrictStr, code: StrictStr, **kwargs) -> DeletedEntityResponse:
-            """[EARLY ACCESS] DeletePlacement: Delete placement  # noqa: E501
+            """DeletePlacement: Delete placement  # noqa: E501
             Delete an placement. Deletion will be valid from the placement's creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
             
             :param scope: The placement scope. (required)
@@ -648,7 +648,7 @@ class PlacementsApi:
 
     @validate_call
     async def delete_placement_with_http_info_async(self, scope: StrictStr, code: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
-            """[EARLY ACCESS] DeletePlacement: Delete placement  # noqa: E501
+            """DeletePlacement: Delete placement  # noqa: E501
 
             Delete an placement. Deletion will be valid from the placement's creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
 
@@ -755,7 +755,7 @@ class PlacementsApi:
 
     @validate_call
     async def get_placement_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> Placement:
-            """[EARLY ACCESS] GetPlacement: Get Placement  # noqa: E501
+            """GetPlacement: Get Placement  # noqa: E501
             Fetch a Placement that matches the specified identifier  # noqa: E501
             
             :param scope: The scope to which the placement belongs. (required)
@@ -781,7 +781,7 @@ class PlacementsApi:
 
     @validate_call
     async def get_placement_with_http_info_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[Placement]:
-            """[EARLY ACCESS] GetPlacement: Get Placement  # noqa: E501
+            """GetPlacement: Get Placement  # noqa: E501
 
             Fetch a Placement that matches the specified identifier  # noqa: E501
 
@@ -904,7 +904,7 @@ class PlacementsApi:
 
     @validate_call
     async def list_placements_async(self, as_at: Optional[datetime] = None, page: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, filter: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, **kwargs) -> PagedResourceListOfPlacement:
-            """[EARLY ACCESS] ListPlacements: List Placements  # noqa: E501
+            """ListPlacements: List Placements  # noqa: E501
             Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).  # noqa: E501
             
             :param as_at: The asAt datetime at which to retrieve the placement. Defaults to return the latest version of the placement if not specified.
@@ -934,7 +934,7 @@ class PlacementsApi:
 
     @validate_call
     async def list_placements_with_http_info_async(self, as_at: Optional[datetime] = None, page: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, limit: Optional[int] = None, filter: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[PagedResourceListOfPlacement]:
-            """[EARLY ACCESS] ListPlacements: List Placements  # noqa: E501
+            """ListPlacements: List Placements  # noqa: E501
 
             Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).  # noqa: E501
 
@@ -1070,7 +1070,7 @@ class PlacementsApi:
 
     @validate_call
     async def upsert_placements_async(self, placement_set_request: Optional[PlacementSetRequest] = None, **kwargs) -> ResourceListOfPlacement:
-            """[EARLY ACCESS] UpsertPlacements: Upsert Placement  # noqa: E501
+            """UpsertPlacements: Upsert Placement  # noqa: E501
             Upsert; update existing placements with given ids, or create new placements otherwise.  # noqa: E501
             
             :param placement_set_request: The collection of placement requests.
@@ -1090,7 +1090,7 @@ class PlacementsApi:
 
     @validate_call
     async def upsert_placements_with_http_info_async(self, placement_set_request: Optional[PlacementSetRequest] = None, **kwargs) -> ApiResponse[ResourceListOfPlacement]:
-            """[EARLY ACCESS] UpsertPlacements: Upsert Placement  # noqa: E501
+            """UpsertPlacements: Upsert Placement  # noqa: E501
 
             Upsert; update existing placements with given ids, or create new placements otherwise.  # noqa: E501
 

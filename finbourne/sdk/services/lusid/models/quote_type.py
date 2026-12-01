@@ -50,6 +50,9 @@ class QuoteType(str, Enum):  # type: ignore[misc]
     DISCOUNTFACTOR = 'DiscountFactor'
     PRINCIPALDISTRIBUTED = 'PrincipalDistributed'
     EFFECTIVEYIELD = 'EffectiveYield'
+    WEIGHTEDAVERAGECOUPON = 'WeightedAverageCoupon'
+    WEIGHTEDAVERAGEMATURITY = 'WeightedAverageMaturity'
+    CONSTANTPREPAYMENTRATE = 'ConstantPrepaymentRate'
 
     @classmethod
     def from_json(cls, json_str: str) -> QuoteType:

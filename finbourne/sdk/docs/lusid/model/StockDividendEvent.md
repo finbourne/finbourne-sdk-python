@@ -6,8 +6,8 @@ A payment to shareholders that consists of additional shares rather than cash.
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **announcement_date** | **datetime** | Optional | Date on which the dividend was announced / declared. |
-| **ex_date** | **datetime** | Optional | The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate. |
-| **payment_date** | **datetime** | Optional | The date the company pays out dividends to shareholders. |
+| **ex_date** | **datetime** | Optional | The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **payment_date** | **datetime** | Optional | The date the company pays out dividends to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **record_date** | **datetime** | Optional | Date you have to be the holder of record in order to participate in the tender. |
 | **fractional_units_cash_price** | **float** | Optional | The cash price paid in lieu of fractionalUnits. |
 | **fractional_units_cash_currency** | **str** | Optional | The currency of the cash paid in lieu of fractionalUnits. |
@@ -26,8 +26,8 @@ from finbourne.sdk.services.lusid.models.StockDividendEvent import StockDividend
 
 instance = StockDividendEvent(
     announcement_date=datetime.now(),  # optional — Date on which the dividend was announced / declared.
-    ex_date=datetime.now(),  # optional — The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.
-    payment_date=datetime.now(),  # optional — The date the company pays out dividends to shareholders.
+    ex_date=datetime.now(),  # optional — The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    payment_date=datetime.now(),  # optional — The date the company pays out dividends to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     record_date=datetime.now(),  # optional — Date you have to be the holder of record in order to participate in the tender.
     fractional_units_cash_price=0.0,  # optional — The cash price paid in lieu of fractionalUnits.
     fractional_units_cash_currency="...",  # optional — The currency of the cash paid in lieu of fractionalUnits.

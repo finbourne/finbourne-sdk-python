@@ -5,8 +5,8 @@ Change event (CHAN) — a reorganisation in which an instrument's certificates, 
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **record_date** | **datetime** | Optional | The record date — the eligibility cutoff. Holders of record on this date enter the  change. |
-| **payment_date** | **datetime** | Optional | The payment date — the date the change fires and the paired StockMovement  transactions land. |
+| **record_date** | **datetime** | Optional | The record date — the eligibility cutoff. Holders of record on this date enter the  change.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **payment_date** | **datetime** | Optional | The payment date — the date the change fires and the paired StockMovement  transactions land.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **new_instrument** | [NewInstrument](NewInstrument.md) | Required | *No description available.* |
 | **units_ratio** | [UnitsRatio](UnitsRatio.md) | Required | *No description available.* |
 | **change_type** | **str** | Required | The nature of the change — one of \&quot;Certificates\&quot;, \&quot;Name\&quot;, or \&quot;Terms\&quot;. Available values: Certificates, Name, Terms. |
@@ -25,8 +25,8 @@ Change event (CHAN) — a reorganisation in which an instrument's certificates, 
 from finbourne.sdk.services.lusid.models.ChangeEvent import ChangeEvent
 
 instance = ChangeEvent(
-    record_date=datetime.now(),  # optional — The record date — the eligibility cutoff. Holders of record on this date enter the  change.
-    payment_date=datetime.now(),  # optional — The payment date — the date the change fires and the paired StockMovement  transactions land.
+    record_date=datetime.now(),  # optional — The record date — the eligibility cutoff. Holders of record on this date enter the  change.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    payment_date=datetime.now(),  # optional — The payment date — the date the change fires and the paired StockMovement  transactions land.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     new_instrument=NewInstrument(...),  # required
     units_ratio=UnitsRatio(...),  # required
     change_type="...",  # required — The nature of the change — one of \&quot;Certificates\&quot;, \&quot;Name\&quot;, or \&quot;Terms\&quot;. Available values: Certificates, Name, Terms.

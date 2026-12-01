@@ -5,8 +5,8 @@ Interest Payment event (INTR). A cash distribution of interest from a debt issue
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **record_date** | **datetime** | Optional | The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel). |
-| **payment_date** | **datetime** | Optional | The date the interest is paid to noteholders. Required. Also the effective date of the event. |
+| **record_date** | **datetime** | Optional | The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **payment_date** | **datetime** | Optional | The date the interest is paid to noteholders. Required. Also the effective date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **response_deadline** | **datetime** | Optional | The holder-instruction deadline. Required for MandatoryWithChoices; must be null for Mandatory. |
 | **market_deadline** | **datetime** | Optional | The market-organisation deadline. Required for MandatoryWithChoices; must be null for Mandatory. |
 | **announcement_date** | **datetime** | Optional | The date the event was announced by the issuer. Optional. |
@@ -23,8 +23,8 @@ Interest Payment event (INTR). A cash distribution of interest from a debt issue
 from finbourne.sdk.services.lusid.models.InterestPaymentEvent import InterestPaymentEvent
 
 instance = InterestPaymentEvent(
-    record_date=datetime.now(),  # optional — The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).
-    payment_date=datetime.now(),  # optional — The date the interest is paid to noteholders. Required. Also the effective date of the event.
+    record_date=datetime.now(),  # optional — The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    payment_date=datetime.now(),  # optional — The date the interest is paid to noteholders. Required. Also the effective date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     response_deadline=datetime.now(),  # optional — The holder-instruction deadline. Required for MandatoryWithChoices; must be null for Mandatory.
     market_deadline=datetime.now(),  # optional — The market-organisation deadline. Required for MandatoryWithChoices; must be null for Mandatory.
     announcement_date=datetime.now(),  # optional — The date the event was announced by the issuer. Optional.

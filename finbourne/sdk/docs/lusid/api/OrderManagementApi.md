@@ -5,19 +5,19 @@ All URIs are relative to *http://localhost*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**book_transactions**](OrderManagementApi.md#book_transactions) | **POST** /api/api/ordermanagement/booktransactions | BookTransactions: Books transactions using specific allocations as a source.
-[**cancel_orders**](OrderManagementApi.md#cancel_orders) | **POST** /api/api/ordermanagement/cancelorders | [EARLY ACCESS] CancelOrders: Cancel existing orders
-[**cancel_orders_and_move_remaining**](OrderManagementApi.md#cancel_orders_and_move_remaining) | **POST** /api/api/ordermanagement/cancelordersandmoveremaining | [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
-[**cancel_placements**](OrderManagementApi.md#cancel_placements) | **POST** /api/api/ordermanagement/$cancelplacements | [EARLY ACCESS] CancelPlacements: Cancel existing placements
+[**cancel_orders**](OrderManagementApi.md#cancel_orders) | **POST** /api/api/ordermanagement/cancelorders | CancelOrders: Cancel existing orders
+[**cancel_orders_and_move_remaining**](OrderManagementApi.md#cancel_orders_and_move_remaining) | **POST** /api/api/ordermanagement/cancelordersandmoveremaining | CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
+[**cancel_placements**](OrderManagementApi.md#cancel_placements) | **POST** /api/api/ordermanagement/$cancelplacements | CancelPlacements: Cancel existing placements
 [**create_orders**](OrderManagementApi.md#create_orders) | **POST** /api/api/ordermanagement/createorders | CreateOrders: Create Orders and create/update Block
 [**get_order_history**](OrderManagementApi.md#get_order_history) | **GET** /api/api/ordermanagement/order/{scope}/{code}/$history | GetOrderHistory: Get the history of an order and related entity changes
-[**move_orders**](OrderManagementApi.md#move_orders) | **POST** /api/api/ordermanagement/moveorders | [EARLY ACCESS] MoveOrders: Move orders to new or existing block
-[**place_blocks**](OrderManagementApi.md#place_blocks) | **POST** /api/api/ordermanagement/placeblocks | [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.
+[**move_orders**](OrderManagementApi.md#move_orders) | **POST** /api/api/ordermanagement/moveorders | MoveOrders: Move orders to new or existing block
+[**place_blocks**](OrderManagementApi.md#place_blocks) | **POST** /api/api/ordermanagement/placeblocks | PlaceBlocks: Places blocks for a given list of placement requests.
 [**preview_blocks**](OrderManagementApi.md#preview_blocks) | **POST** /api/api/ordermanagement/$previewblocks | PreviewBlocks: Preview the blocks a set of orders would form
 [**run_allocation_service**](OrderManagementApi.md#run_allocation_service) | **POST** /api/api/ordermanagement/allocate | RunAllocationService: Runs the Allocation Service
 [**run_allocation_service_with_weights**](OrderManagementApi.md#run_allocation_service_with_weights) | **POST** /api/api/ordermanagement/allocate/weighted | RunAllocationServiceWithWeights: Runs the Allocation Service with portfolio weights
 [**sweep_blocks**](OrderManagementApi.md#sweep_blocks) | **POST** /api/api/ordermanagement/sweepblocks | [EXPERIMENTAL] SweepBlocks: Sweeps specified blocks, for each block that meets the requirements. The request may be partially successful.
-[**update_orders**](OrderManagementApi.md#update_orders) | **POST** /api/api/ordermanagement/updateorders | [EARLY ACCESS] UpdateOrders: Update existing orders
-[**update_placements**](OrderManagementApi.md#update_placements) | **POST** /api/api/ordermanagement/$updateplacements | [EARLY ACCESS] UpdatePlacements: Update existing placements
+[**update_orders**](OrderManagementApi.md#update_orders) | **POST** /api/api/ordermanagement/updateorders | UpdateOrders: Update existing orders
+[**update_placements**](OrderManagementApi.md#update_placements) | **POST** /api/api/ordermanagement/$updateplacements | UpdatePlacements: Update existing placements
 
 
 ### Example
@@ -94,7 +94,7 @@ Name | Type | Description  | Notes
 # **cancel_orders**
 > CancelOrdersResponse cancelOrders = cancel_orders(request_body)
 
-[EARLY ACCESS] CancelOrders: Cancel existing orders
+CancelOrders: Cancel existing orders
 
 The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 
@@ -136,7 +136,7 @@ Name | Type | Description  | Notes
 # **cancel_orders_and_move_remaining**
 > CancelOrdersAndMoveRemainingResponse cancelOrdersAndMoveRemaining = cancel_orders_and_move_remaining(request_body)
 
-[EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
+CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
 
 Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
 
@@ -178,7 +178,7 @@ Name | Type | Description  | Notes
 # **cancel_placements**
 > CancelPlacementsResponse cancelPlacements = cancel_placements(request_body)
 
-[EARLY ACCESS] CancelPlacements: Cancel existing placements
+CancelPlacements: Cancel existing placements
 
 The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 
@@ -309,7 +309,7 @@ Name | Type | Description  | Notes
 # **move_orders**
 > ResourceListOfMovedOrderToDifferentBlockResponse moveOrders = move_orders(move_orders_to_different_blocks_request)
 
-[EARLY ACCESS] MoveOrders: Move orders to new or existing block
+MoveOrders: Move orders to new or existing block
 
 Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
 
@@ -351,7 +351,7 @@ Name | Type | Description  | Notes
 # **place_blocks**
 > ResourceListOfPlacement placeBlocks = place_blocks(place_blocks_request=place_blocks_request)
 
-[EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.
+PlaceBlocks: Places blocks for a given list of placement requests.
 
 The referenced block's existence will be verified.
 
@@ -573,7 +573,7 @@ Name | Type | Description  | Notes
 # **update_orders**
 > UpdateOrdersResponse updateOrders = update_orders(request_body)
 
-[EARLY ACCESS] UpdateOrders: Update existing orders
+UpdateOrders: Update existing orders
 
 The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 
@@ -615,7 +615,7 @@ Name | Type | Description  | Notes
 # **update_placements**
 > UpdatePlacementsResponse updatePlacements = update_placements(request_body)
 
-[EARLY ACCESS] UpdatePlacements: Update existing placements
+UpdatePlacements: Update existing placements
 
 The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 

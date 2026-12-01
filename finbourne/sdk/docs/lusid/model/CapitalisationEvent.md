@@ -5,7 +5,7 @@ Capitalisation (CAPI, AMI-SeCo SCoRE section 4.10): an increase in the current p
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **effective_date** | **datetime** | Optional | The date the next factor applies (:98A::EFFD). Required. |
+| **effective_date** | **datetime** | Optional | The date the next factor applies (:98A::EFFD).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **payment_date** | **datetime** | Optional | The payment date (:98A::PAYD). Optional and informational; it may fall before effectiveDate. |
 | **record_date** | **datetime** | Optional | The record date (:98A::RDTE). Optional and informational; when supplied it must not fall after  effectiveDate. |
 | **previous_factor** | **float** | Optional | The factor, current principal per unit of nominal, in force before the event (:92A::PRFC). Optional, but  supplied together with nextFactor or not at all; greater than 0 when supplied. An event without the  factors is stored as economically incomplete. |
@@ -23,7 +23,7 @@ Capitalisation (CAPI, AMI-SeCo SCoRE section 4.10): an increase in the current p
 from finbourne.sdk.services.lusid.models.CapitalisationEvent import CapitalisationEvent
 
 instance = CapitalisationEvent(
-    effective_date=datetime.now(),  # optional — The date the next factor applies (:98A::EFFD). Required.
+    effective_date=datetime.now(),  # optional — The date the next factor applies (:98A::EFFD).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     payment_date=datetime.now(),  # optional — The payment date (:98A::PAYD). Optional and informational; it may fall before effectiveDate.
     record_date=datetime.now(),  # optional — The record date (:98A::RDTE). Optional and informational; when supplied it must not fall after  effectiveDate.
     previous_factor=0.0,  # optional — The factor, current principal per unit of nominal, in force before the event (:92A::PRFC). Optional, but  supplied together with nextFactor or not at all; greater than 0 when supplied. An event without the  factors is stored as economically incomplete.

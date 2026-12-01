@@ -54,7 +54,7 @@ class ExecutionsApi:
 
     @validate_call
     def delete_execution(self, scope: StrictStr, code: StrictStr, **kwargs) -> DeletedEntityResponse:
-        """[EARLY ACCESS] DeleteExecution: Delete execution  # noqa: E501
+        """DeleteExecution: Delete execution  # noqa: E501
 
         Delete an execution. Deletion will be valid from the execution's creation datetime.  This means that the execution will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         :param scope: The execution scope. (required)
@@ -76,7 +76,7 @@ class ExecutionsApi:
 
     @validate_call
     def delete_execution_with_http_info(self, scope: StrictStr, code: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
-        """[EARLY ACCESS] DeleteExecution: Delete execution  # noqa: E501
+        """DeleteExecution: Delete execution  # noqa: E501
 
         Delete an execution. Deletion will be valid from the execution's creation datetime.  This means that the execution will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         :param scope: The execution scope. (required)
@@ -182,7 +182,7 @@ class ExecutionsApi:
 
     @validate_call
     def get_execution(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> Execution:
-        """[EARLY ACCESS] GetExecution: Get Execution  # noqa: E501
+        """GetExecution: Get Execution  # noqa: E501
 
         Fetch a Execution that matches the specified identifier  # noqa: E501
         :param scope: The scope to which the execution belongs. (required)
@@ -208,7 +208,7 @@ class ExecutionsApi:
 
     @validate_call
     def get_execution_with_http_info(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[Execution]:
-        """[EARLY ACCESS] GetExecution: Get Execution  # noqa: E501
+        """GetExecution: Get Execution  # noqa: E501
 
         Fetch a Execution that matches the specified identifier  # noqa: E501
         :param scope: The scope to which the execution belongs. (required)
@@ -626,7 +626,7 @@ class ExecutionsApi:
 
     @validate_call
     async def delete_execution_async(self, scope: StrictStr, code: StrictStr, **kwargs) -> DeletedEntityResponse:
-            """[EARLY ACCESS] DeleteExecution: Delete execution  # noqa: E501
+            """DeleteExecution: Delete execution  # noqa: E501
             Delete an execution. Deletion will be valid from the execution's creation datetime.  This means that the execution will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
             
             :param scope: The execution scope. (required)
@@ -648,7 +648,7 @@ class ExecutionsApi:
 
     @validate_call
     async def delete_execution_with_http_info_async(self, scope: StrictStr, code: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
-            """[EARLY ACCESS] DeleteExecution: Delete execution  # noqa: E501
+            """DeleteExecution: Delete execution  # noqa: E501
 
             Delete an execution. Deletion will be valid from the execution's creation datetime.  This means that the execution will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
 
@@ -755,7 +755,7 @@ class ExecutionsApi:
 
     @validate_call
     async def get_execution_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> Execution:
-            """[EARLY ACCESS] GetExecution: Get Execution  # noqa: E501
+            """GetExecution: Get Execution  # noqa: E501
             Fetch a Execution that matches the specified identifier  # noqa: E501
             
             :param scope: The scope to which the execution belongs. (required)
@@ -781,7 +781,7 @@ class ExecutionsApi:
 
     @validate_call
     async def get_execution_with_http_info_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[Execution]:
-            """[EARLY ACCESS] GetExecution: Get Execution  # noqa: E501
+            """GetExecution: Get Execution  # noqa: E501
 
             Fetch a Execution that matches the specified identifier  # noqa: E501
 

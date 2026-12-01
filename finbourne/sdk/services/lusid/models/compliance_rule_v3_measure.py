@@ -30,7 +30,7 @@ class ComplianceRuleV3Measure(BaseModel):
     """
     metric:  Optional[StrictStr] = Field(default=None,alias="metric") 
     aggregate:  StrictStr = Field(...,alias="aggregate", description="Available values: Sum, Min, Max, Average, Count, CountDistinct, WeightedSum, SumAbsolute.") 
-    denominator:  Optional[StrictStr] = Field(default=None,alias="denominator", description="Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal, GroupNav, GroupGrossExposure, GroupFilteredSubsetTotal.") 
+    denominator:  Optional[StrictStr] = Field(default=None,alias="denominator", description="Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal.") 
     denominator_metric:  Optional[StrictStr] = Field(default=None,alias="denominatorMetric") 
     weight_metric:  Optional[StrictStr] = Field(default=None,alias="weightMetric") 
     denominator_property:  Optional[StrictStr] = Field(default=None,alias="denominatorProperty") 

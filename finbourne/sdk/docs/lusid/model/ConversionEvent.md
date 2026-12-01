@@ -5,8 +5,8 @@ Conversion Event (CONV) - Conversion of securities (generally convertible bonds 
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **record_date** | **datetime** | Optional | Required.  Date at which positions are struck at the end of the day to  note which parties will receive the relevant amount of  entitlement, due to be distributed on the PaymentDate. |
-| **payment_date** | **datetime** | Optional | Required. Date on which the movement is due to take place (cash and/or securities). |
+| **record_date** | **datetime** | Optional | Required.  Date at which positions are struck at the end of the day to  note which parties will receive the relevant amount of  entitlement, due to be distributed on the PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **payment_date** | **datetime** | Optional | Required. Date on which the movement is due to take place (cash and/or securities).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **new_instrument** | [NewInstrument](NewInstrument.md) | Required | *No description available.* |
 | **response_deadline_date** | **datetime** | Optional | Date/time that the account servicer has set as the deadline to respond,  with instructions, to an outstanding event. Not required. |
 | **market_deadline_date** | **datetime** | Optional | Date/time which the issuer or issuer&#39;s agent has set as the deadline to respond,  with an instruction, to an outstanding offer or privilege. Not required. |
@@ -34,8 +34,8 @@ Conversion Event (CONV) - Conversion of securities (generally convertible bonds 
 from finbourne.sdk.services.lusid.models.ConversionEvent import ConversionEvent
 
 instance = ConversionEvent(
-    record_date=datetime.now(),  # optional — Required.  Date at which positions are struck at the end of the day to  note which parties will receive the relevant amount of  entitlement, due to be distributed on the PaymentDate.
-    payment_date=datetime.now(),  # optional — Required. Date on which the movement is due to take place (cash and/or securities).
+    record_date=datetime.now(),  # optional — Required.  Date at which positions are struck at the end of the day to  note which parties will receive the relevant amount of  entitlement, due to be distributed on the PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    payment_date=datetime.now(),  # optional — Required. Date on which the movement is due to take place (cash and/or securities).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     new_instrument=NewInstrument(...),  # required
     response_deadline_date=datetime.now(),  # optional — Date/time that the account servicer has set as the deadline to respond,  with instructions, to an outstanding event. Not required.
     market_deadline_date=datetime.now(),  # optional — Date/time which the issuer or issuer&#39;s agent has set as the deadline to respond,  with an instruction, to an outstanding offer or privilege. Not required.

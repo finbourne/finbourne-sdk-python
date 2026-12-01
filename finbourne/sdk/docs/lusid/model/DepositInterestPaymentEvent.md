@@ -5,8 +5,8 @@ Event to signify the repayment of interest accrued against a deposit holding. No
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **payment_date** | **datetime** | Optional | Date that the interest is due to be paid. |
-| **ex_date** | **datetime** | Optional | Date that the accrued interest is calculated up until. |
+| **payment_date** | **datetime** | Optional | Date that the interest is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
+| **ex_date** | **datetime** | Optional | Date that the accrued interest is calculated up until.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **currency** | **str** | Required | Currency of the repayment. |
 | **fraction** | **float** | Optional | Fraction of the accrued interest to be paid, between 0 and 1 inclusive. Defaults to 1 if not set. |
 | **lapse_elections** | [List[LapseElection]](LapseElection.md) | Optional | Election for controlling whether the interest is paid. Stored but not yet acted on, so a chosen  lapse election does not stop the payment. Optional; if provided, exactly one. |
@@ -21,8 +21,8 @@ Event to signify the repayment of interest accrued against a deposit holding. No
 from finbourne.sdk.services.lusid.models.DepositInterestPaymentEvent import DepositInterestPaymentEvent
 
 instance = DepositInterestPaymentEvent(
-    payment_date=datetime.now(),  # optional — Date that the interest is due to be paid.
-    ex_date=datetime.now(),  # optional — Date that the accrued interest is calculated up until.
+    payment_date=datetime.now(),  # optional — Date that the interest is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+    ex_date=datetime.now(),  # optional — Date that the accrued interest is calculated up until.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     currency="...",  # required — Currency of the repayment.
     fraction=0.0,  # optional — Fraction of the accrued interest to be paid, between 0 and 1 inclusive. Defaults to 1 if not set.
     lapse_elections=[],  # optional — Election for controlling whether the interest is paid. Stored but not yet acted on, so a chosen  lapse election does not stop the payment. Optional; if provided, exactly one.

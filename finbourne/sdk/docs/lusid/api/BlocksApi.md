@@ -4,10 +4,10 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**delete_block**](BlocksApi.md#delete_block) | **DELETE** /api/api/blocks/{scope}/{code} | [EARLY ACCESS] DeleteBlock: Delete block
-[**get_block**](BlocksApi.md#get_block) | **GET** /api/api/blocks/{scope}/{code} | [EARLY ACCESS] GetBlock: Get Block
-[**list_blocks**](BlocksApi.md#list_blocks) | **GET** /api/api/blocks | [EARLY ACCESS] ListBlocks: List Blocks
-[**upsert_blocks**](BlocksApi.md#upsert_blocks) | **POST** /api/api/blocks | [EARLY ACCESS] UpsertBlocks: Upsert Block
+[**delete_block**](BlocksApi.md#delete_block) | **DELETE** /api/api/blocks/{scope}/{code} | DeleteBlock: Delete block
+[**get_block**](BlocksApi.md#get_block) | **GET** /api/api/blocks/{scope}/{code} | GetBlock: Get Block
+[**list_blocks**](BlocksApi.md#list_blocks) | **GET** /api/api/blocks | ListBlocks: List Blocks
+[**upsert_blocks**](BlocksApi.md#upsert_blocks) | **POST** /api/api/blocks | UpsertBlocks: Upsert Block
 
 
 ### Example
@@ -38,7 +38,7 @@ api_instance = api_client_factory.build(BlocksApi)
 # **delete_block**
 > DeletedEntityResponse deleteBlock = delete_block(scope, code)
 
-[EARLY ACCESS] DeleteBlock: Delete block
+DeleteBlock: Delete block
 
 Delete an block. Deletion will be valid from the block's creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -82,7 +82,7 @@ Name | Type | Description  | Notes
 # **get_block**
 > Block getBlock = get_block(scope, code, as_at=as_at, property_keys=property_keys)
 
-[EARLY ACCESS] GetBlock: Get Block
+GetBlock: Get Block
 
 Fetch a Block that matches the specified identifier
 
@@ -130,7 +130,7 @@ Name | Type | Description  | Notes
 # **list_blocks**
 > PagedResourceListOfBlock listBlocks = list_blocks(as_at=as_at, page=page, sort_by=sort_by, limit=limit, filter=filter, property_keys=property_keys)
 
-[EARLY ACCESS] ListBlocks: List Blocks
+ListBlocks: List Blocks
 
 Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
 
@@ -182,7 +182,7 @@ Name | Type | Description  | Notes
 # **upsert_blocks**
 > ResourceListOfBlock upsertBlocks = upsert_blocks(block_set_request=block_set_request)
 
-[EARLY ACCESS] UpsertBlocks: Upsert Block
+UpsertBlocks: Upsert Block
 
 Upsert; update existing blocks with given ids, or create new blocks otherwise.
 

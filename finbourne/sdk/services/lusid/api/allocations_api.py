@@ -54,7 +54,7 @@ class AllocationsApi:
 
     @validate_call
     def delete_allocation(self, scope: StrictStr, code: StrictStr, **kwargs) -> DeletedEntityResponse:
-        """[EARLY ACCESS] DeleteAllocation: Delete allocation  # noqa: E501
+        """DeleteAllocation: Delete allocation  # noqa: E501
 
         Delete an allocation. Deletion will be valid from the allocation's creation datetime.  This means that the allocation will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         :param scope: The allocation scope. (required)
@@ -76,7 +76,7 @@ class AllocationsApi:
 
     @validate_call
     def delete_allocation_with_http_info(self, scope: StrictStr, code: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
-        """[EARLY ACCESS] DeleteAllocation: Delete allocation  # noqa: E501
+        """DeleteAllocation: Delete allocation  # noqa: E501
 
         Delete an allocation. Deletion will be valid from the allocation's creation datetime.  This means that the allocation will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
         :param scope: The allocation scope. (required)
@@ -182,7 +182,7 @@ class AllocationsApi:
 
     @validate_call
     def get_allocation(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> Allocation:
-        """[EARLY ACCESS] GetAllocation: Get Allocation  # noqa: E501
+        """GetAllocation: Get Allocation  # noqa: E501
 
         Fetch an Allocation matching the provided identifier  # noqa: E501
         :param scope: The scope to which the allocation belongs. (required)
@@ -208,7 +208,7 @@ class AllocationsApi:
 
     @validate_call
     def get_allocation_with_http_info(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[Allocation]:
-        """[EARLY ACCESS] GetAllocation: Get Allocation  # noqa: E501
+        """GetAllocation: Get Allocation  # noqa: E501
 
         Fetch an Allocation matching the provided identifier  # noqa: E501
         :param scope: The scope to which the allocation belongs. (required)
@@ -645,7 +645,7 @@ class AllocationsApi:
 
     @validate_call
     async def delete_allocation_async(self, scope: StrictStr, code: StrictStr, **kwargs) -> DeletedEntityResponse:
-            """[EARLY ACCESS] DeleteAllocation: Delete allocation  # noqa: E501
+            """DeleteAllocation: Delete allocation  # noqa: E501
             Delete an allocation. Deletion will be valid from the allocation's creation datetime.  This means that the allocation will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
             
             :param scope: The allocation scope. (required)
@@ -667,7 +667,7 @@ class AllocationsApi:
 
     @validate_call
     async def delete_allocation_with_http_info_async(self, scope: StrictStr, code: StrictStr, **kwargs) -> ApiResponse[DeletedEntityResponse]:
-            """[EARLY ACCESS] DeleteAllocation: Delete allocation  # noqa: E501
+            """DeleteAllocation: Delete allocation  # noqa: E501
 
             Delete an allocation. Deletion will be valid from the allocation's creation datetime.  This means that the allocation will no longer exist at any effective datetime from the asAt datetime of deletion.  # noqa: E501
 
@@ -774,7 +774,7 @@ class AllocationsApi:
 
     @validate_call
     async def get_allocation_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> Allocation:
-            """[EARLY ACCESS] GetAllocation: Get Allocation  # noqa: E501
+            """GetAllocation: Get Allocation  # noqa: E501
             Fetch an Allocation matching the provided identifier  # noqa: E501
             
             :param scope: The scope to which the allocation belongs. (required)
@@ -800,7 +800,7 @@ class AllocationsApi:
 
     @validate_call
     async def get_allocation_with_http_info_async(self, scope: StrictStr, code: StrictStr, as_at: Optional[datetime] = None, property_keys: Optional[List[str]] = None, **kwargs) -> ApiResponse[Allocation]:
-            """[EARLY ACCESS] GetAllocation: Get Allocation  # noqa: E501
+            """GetAllocation: Get Allocation  # noqa: E501
 
             Fetch an Allocation matching the provided identifier  # noqa: E501
 

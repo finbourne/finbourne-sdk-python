@@ -1960,6 +1960,8 @@ from finbourne.sdk.services.lusid.models.single_valuation_point_query_parameters
 from finbourne.sdk.services.lusid.models.sort_order import SortOrder
 from finbourne.sdk.services.lusid.models.specific_holding_pricing_info import SpecificHoldingPricingInfo
 from finbourne.sdk.services.lusid.models.spin_off_event import SpinOffEvent
+from finbourne.sdk.services.lusid.models.split_mapping import SplitMapping
+from finbourne.sdk.services.lusid.models.split_rate_rounding import SplitRateRounding
 from finbourne.sdk.services.lusid.models.staged_modification import StagedModification
 from finbourne.sdk.services.lusid.models.staged_modification_decision import StagedModificationDecision
 from finbourne.sdk.services.lusid.models.staged_modification_decision_request import StagedModificationDecisionRequest
@@ -4310,6 +4312,8 @@ __all__ = [
     "SortOrder",
     "SpecificHoldingPricingInfo",
     "SpinOffEvent",
+    "SplitMapping",
+    "SplitRateRounding",
     "StagedModification",
     "StagedModificationDecision",
     "StagedModificationDecisionRequest",

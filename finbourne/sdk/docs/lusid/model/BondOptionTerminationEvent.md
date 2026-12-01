@@ -5,7 +5,7 @@ Bond option termination — the underlying bond of a BondOption was redeemed ear
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **termination_date** | **datetime** | Optional | The date the option terminates, being the effective date of the underlying bond&#39;s early redemption. |
+| **termination_date** | **datetime** | Optional | The date the option terminates, being the effective date of the underlying bond&#39;s early redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. |
 | **call_price** | **float** | Required | The price the underlying bond was actually redeemed at, as a percentage of par. Must be supplied:  it comes from the underlying&#39;s own redemption and cannot be inferred from the option. |
 | **settlement_currency** | **str** | Required | The currency the residual settlement is paid in, being the option&#39;s domestic currency. |
 | **dom_ccy** | **str** | Required | The domestic currency of the option. |
@@ -21,7 +21,7 @@ Bond option termination — the underlying bond of a BondOption was redeemed ear
 from finbourne.sdk.services.lusid.models.BondOptionTerminationEvent import BondOptionTerminationEvent
 
 instance = BondOptionTerminationEvent(
-    termination_date=datetime.now(),  # optional — The date the option terminates, being the effective date of the underlying bond&#39;s early redemption.
+    termination_date=datetime.now(),  # optional — The date the option terminates, being the effective date of the underlying bond&#39;s early redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
     call_price=0.0,  # required — The price the underlying bond was actually redeemed at, as a percentage of par. Must be supplied:  it comes from the underlying&#39;s own redemption and cannot be inferred from the option.
     settlement_currency="...",  # required — The currency the residual settlement is paid in, being the option&#39;s domestic currency.
     dom_ccy="...",  # required — The domestic currency of the option.

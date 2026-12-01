@@ -216,7 +216,7 @@ class OrderManagementApi:
 
     @validate_call
     def cancel_orders(self, request_body: Dict[str, ResourceId], **kwargs) -> CancelOrdersResponse:
-        """[EARLY ACCESS] CancelOrders: Cancel existing orders  # noqa: E501
+        """CancelOrders: Cancel existing orders  # noqa: E501
 
         The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         :param request_body: The request containing the ids of the orders to be cancelled. (required)
@@ -236,7 +236,7 @@ class OrderManagementApi:
 
     @validate_call
     def cancel_orders_with_http_info(self, request_body: Dict[str, ResourceId], **kwargs) -> ApiResponse[CancelOrdersResponse]:
-        """[EARLY ACCESS] CancelOrders: Cancel existing orders  # noqa: E501
+        """CancelOrders: Cancel existing orders  # noqa: E501
 
         The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         :param request_body: The request containing the ids of the orders to be cancelled. (required)
@@ -343,7 +343,7 @@ class OrderManagementApi:
 
     @validate_call
     def cancel_orders_and_move_remaining(self, request_body: Dict[str, CancelOrdersAndMoveRemainingRequest], **kwargs) -> CancelOrdersAndMoveRemainingResponse:
-        """[EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks  # noqa: E501
+        """CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks  # noqa: E501
 
         Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.  # noqa: E501
         :param request_body: The request containing the orders to be cancelled, and the destinations of remaining quantities. (required)
@@ -363,7 +363,7 @@ class OrderManagementApi:
 
     @validate_call
     def cancel_orders_and_move_remaining_with_http_info(self, request_body: Dict[str, CancelOrdersAndMoveRemainingRequest], **kwargs) -> ApiResponse[CancelOrdersAndMoveRemainingResponse]:
-        """[EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks  # noqa: E501
+        """CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks  # noqa: E501
 
         Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.  # noqa: E501
         :param request_body: The request containing the orders to be cancelled, and the destinations of remaining quantities. (required)
@@ -470,7 +470,7 @@ class OrderManagementApi:
 
     @validate_call
     def cancel_placements(self, request_body: Dict[str, ResourceId], **kwargs) -> CancelPlacementsResponse:
-        """[EARLY ACCESS] CancelPlacements: Cancel existing placements  # noqa: E501
+        """CancelPlacements: Cancel existing placements  # noqa: E501
 
         The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         :param request_body: The request containing the ids of the placements to be cancelled. (required)
@@ -490,7 +490,7 @@ class OrderManagementApi:
 
     @validate_call
     def cancel_placements_with_http_info(self, request_body: Dict[str, ResourceId], **kwargs) -> ApiResponse[CancelPlacementsResponse]:
-        """[EARLY ACCESS] CancelPlacements: Cancel existing placements  # noqa: E501
+        """CancelPlacements: Cancel existing placements  # noqa: E501
 
         The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         :param request_body: The request containing the ids of the placements to be cancelled. (required)
@@ -864,7 +864,7 @@ class OrderManagementApi:
 
     @validate_call
     def move_orders(self, move_orders_to_different_blocks_request: MoveOrdersToDifferentBlocksRequest, **kwargs) -> ResourceListOfMovedOrderToDifferentBlockResponse:
-        """[EARLY ACCESS] MoveOrders: Move orders to new or existing block  # noqa: E501
+        """MoveOrders: Move orders to new or existing block  # noqa: E501
 
         Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.  # noqa: E501
         :param move_orders_to_different_blocks_request: The collection of order and destination block ids. (required)
@@ -884,7 +884,7 @@ class OrderManagementApi:
 
     @validate_call
     def move_orders_with_http_info(self, move_orders_to_different_blocks_request: MoveOrdersToDifferentBlocksRequest, **kwargs) -> ApiResponse[ResourceListOfMovedOrderToDifferentBlockResponse]:
-        """[EARLY ACCESS] MoveOrders: Move orders to new or existing block  # noqa: E501
+        """MoveOrders: Move orders to new or existing block  # noqa: E501
 
         Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.  # noqa: E501
         :param move_orders_to_different_blocks_request: The collection of order and destination block ids. (required)
@@ -991,7 +991,7 @@ class OrderManagementApi:
 
     @validate_call
     def place_blocks(self, place_blocks_request: Optional[PlaceBlocksRequest] = None, **kwargs) -> ResourceListOfPlacement:
-        """[EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.  # noqa: E501
+        """PlaceBlocks: Places blocks for a given list of placement requests.  # noqa: E501
 
         The referenced block's existence will be verified.  # noqa: E501
         :param place_blocks_request: The request containing the blocks to the placed.
@@ -1011,7 +1011,7 @@ class OrderManagementApi:
 
     @validate_call
     def place_blocks_with_http_info(self, place_blocks_request: Optional[PlaceBlocksRequest] = None, **kwargs) -> ApiResponse[ResourceListOfPlacement]:
-        """[EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.  # noqa: E501
+        """PlaceBlocks: Places blocks for a given list of placement requests.  # noqa: E501
 
         The referenced block's existence will be verified.  # noqa: E501
         :param place_blocks_request: The request containing the blocks to the placed.
@@ -1674,7 +1674,7 @@ class OrderManagementApi:
 
     @validate_call
     def update_orders(self, request_body: Dict[str, OrderUpdateRequest], **kwargs) -> UpdateOrdersResponse:
-        """[EARLY ACCESS] UpdateOrders: Update existing orders  # noqa: E501
+        """UpdateOrders: Update existing orders  # noqa: E501
 
         The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         :param request_body: The request containing the orders to be updated. (required)
@@ -1694,7 +1694,7 @@ class OrderManagementApi:
 
     @validate_call
     def update_orders_with_http_info(self, request_body: Dict[str, OrderUpdateRequest], **kwargs) -> ApiResponse[UpdateOrdersResponse]:
-        """[EARLY ACCESS] UpdateOrders: Update existing orders  # noqa: E501
+        """UpdateOrders: Update existing orders  # noqa: E501
 
         The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         :param request_body: The request containing the orders to be updated. (required)
@@ -1801,7 +1801,7 @@ class OrderManagementApi:
 
     @validate_call
     def update_placements(self, request_body: Dict[str, PlacementUpdateRequest], **kwargs) -> UpdatePlacementsResponse:
-        """[EARLY ACCESS] UpdatePlacements: Update existing placements  # noqa: E501
+        """UpdatePlacements: Update existing placements  # noqa: E501
 
         The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         :param request_body: The request containing the placements to be updated. (required)
@@ -1821,7 +1821,7 @@ class OrderManagementApi:
 
     @validate_call
     def update_placements_with_http_info(self, request_body: Dict[str, PlacementUpdateRequest], **kwargs) -> ApiResponse[UpdatePlacementsResponse]:
-        """[EARLY ACCESS] UpdatePlacements: Update existing placements  # noqa: E501
+        """UpdatePlacements: Update existing placements  # noqa: E501
 
         The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
         :param request_body: The request containing the placements to be updated. (required)
@@ -2076,7 +2076,7 @@ class OrderManagementApi:
 
     @validate_call
     async def cancel_orders_async(self, request_body: Dict[str, ResourceId], **kwargs) -> CancelOrdersResponse:
-            """[EARLY ACCESS] CancelOrders: Cancel existing orders  # noqa: E501
+            """CancelOrders: Cancel existing orders  # noqa: E501
             The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
             
             :param request_body: The request containing the ids of the orders to be cancelled. (required)
@@ -2096,7 +2096,7 @@ class OrderManagementApi:
 
     @validate_call
     async def cancel_orders_with_http_info_async(self, request_body: Dict[str, ResourceId], **kwargs) -> ApiResponse[CancelOrdersResponse]:
-            """[EARLY ACCESS] CancelOrders: Cancel existing orders  # noqa: E501
+            """CancelOrders: Cancel existing orders  # noqa: E501
 
             The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
 
@@ -2204,7 +2204,7 @@ class OrderManagementApi:
 
     @validate_call
     async def cancel_orders_and_move_remaining_async(self, request_body: Dict[str, CancelOrdersAndMoveRemainingRequest], **kwargs) -> CancelOrdersAndMoveRemainingResponse:
-            """[EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks  # noqa: E501
+            """CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks  # noqa: E501
             Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.  # noqa: E501
             
             :param request_body: The request containing the orders to be cancelled, and the destinations of remaining quantities. (required)
@@ -2224,7 +2224,7 @@ class OrderManagementApi:
 
     @validate_call
     async def cancel_orders_and_move_remaining_with_http_info_async(self, request_body: Dict[str, CancelOrdersAndMoveRemainingRequest], **kwargs) -> ApiResponse[CancelOrdersAndMoveRemainingResponse]:
-            """[EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks  # noqa: E501
+            """CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks  # noqa: E501
 
             Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.  # noqa: E501
 
@@ -2332,7 +2332,7 @@ class OrderManagementApi:
 
     @validate_call
     async def cancel_placements_async(self, request_body: Dict[str, ResourceId], **kwargs) -> CancelPlacementsResponse:
-            """[EARLY ACCESS] CancelPlacements: Cancel existing placements  # noqa: E501
+            """CancelPlacements: Cancel existing placements  # noqa: E501
             The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
             
             :param request_body: The request containing the ids of the placements to be cancelled. (required)
@@ -2352,7 +2352,7 @@ class OrderManagementApi:
 
     @validate_call
     async def cancel_placements_with_http_info_async(self, request_body: Dict[str, ResourceId], **kwargs) -> ApiResponse[CancelPlacementsResponse]:
-            """[EARLY ACCESS] CancelPlacements: Cancel existing placements  # noqa: E501
+            """CancelPlacements: Cancel existing placements  # noqa: E501
 
             The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
 
@@ -2729,7 +2729,7 @@ class OrderManagementApi:
 
     @validate_call
     async def move_orders_async(self, move_orders_to_different_blocks_request: MoveOrdersToDifferentBlocksRequest, **kwargs) -> ResourceListOfMovedOrderToDifferentBlockResponse:
-            """[EARLY ACCESS] MoveOrders: Move orders to new or existing block  # noqa: E501
+            """MoveOrders: Move orders to new or existing block  # noqa: E501
             Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.  # noqa: E501
             
             :param move_orders_to_different_blocks_request: The collection of order and destination block ids. (required)
@@ -2749,7 +2749,7 @@ class OrderManagementApi:
 
     @validate_call
     async def move_orders_with_http_info_async(self, move_orders_to_different_blocks_request: MoveOrdersToDifferentBlocksRequest, **kwargs) -> ApiResponse[ResourceListOfMovedOrderToDifferentBlockResponse]:
-            """[EARLY ACCESS] MoveOrders: Move orders to new or existing block  # noqa: E501
+            """MoveOrders: Move orders to new or existing block  # noqa: E501
 
             Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.  # noqa: E501
 
@@ -2857,7 +2857,7 @@ class OrderManagementApi:
 
     @validate_call
     async def place_blocks_async(self, place_blocks_request: Optional[PlaceBlocksRequest] = None, **kwargs) -> ResourceListOfPlacement:
-            """[EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.  # noqa: E501
+            """PlaceBlocks: Places blocks for a given list of placement requests.  # noqa: E501
             The referenced block's existence will be verified.  # noqa: E501
             
             :param place_blocks_request: The request containing the blocks to the placed.
@@ -2877,7 +2877,7 @@ class OrderManagementApi:
 
     @validate_call
     async def place_blocks_with_http_info_async(self, place_blocks_request: Optional[PlaceBlocksRequest] = None, **kwargs) -> ApiResponse[ResourceListOfPlacement]:
-            """[EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.  # noqa: E501
+            """PlaceBlocks: Places blocks for a given list of placement requests.  # noqa: E501
 
             The referenced block's existence will be verified.  # noqa: E501
 
@@ -3545,7 +3545,7 @@ class OrderManagementApi:
 
     @validate_call
     async def update_orders_async(self, request_body: Dict[str, OrderUpdateRequest], **kwargs) -> UpdateOrdersResponse:
-            """[EARLY ACCESS] UpdateOrders: Update existing orders  # noqa: E501
+            """UpdateOrders: Update existing orders  # noqa: E501
             The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
             
             :param request_body: The request containing the orders to be updated. (required)
@@ -3565,7 +3565,7 @@ class OrderManagementApi:
 
     @validate_call
     async def update_orders_with_http_info_async(self, request_body: Dict[str, OrderUpdateRequest], **kwargs) -> ApiResponse[UpdateOrdersResponse]:
-            """[EARLY ACCESS] UpdateOrders: Update existing orders  # noqa: E501
+            """UpdateOrders: Update existing orders  # noqa: E501
 
             The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
 
@@ -3673,7 +3673,7 @@ class OrderManagementApi:
 
     @validate_call
     async def update_placements_async(self, request_body: Dict[str, PlacementUpdateRequest], **kwargs) -> UpdatePlacementsResponse:
-            """[EARLY ACCESS] UpdatePlacements: Update existing placements  # noqa: E501
+            """UpdatePlacements: Update existing placements  # noqa: E501
             The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
             
             :param request_body: The request containing the placements to be updated. (required)
@@ -3693,7 +3693,7 @@ class OrderManagementApi:
 
     @validate_call
     async def update_placements_with_http_info_async(self, request_body: Dict[str, PlacementUpdateRequest], **kwargs) -> ApiResponse[UpdatePlacementsResponse]:
-            """[EARLY ACCESS] UpdatePlacements: Update existing placements  # noqa: E501
+            """UpdatePlacements: Update existing placements  # noqa: E501
 
             The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.  # noqa: E501
 

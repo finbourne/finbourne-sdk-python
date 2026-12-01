@@ -4,10 +4,10 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**delete_placement**](PlacementsApi.md#delete_placement) | **DELETE** /api/api/placements/{scope}/{code} | [EARLY ACCESS] DeletePlacement: Delete placement
-[**get_placement**](PlacementsApi.md#get_placement) | **GET** /api/api/placements/{scope}/{code} | [EARLY ACCESS] GetPlacement: Get Placement
-[**list_placements**](PlacementsApi.md#list_placements) | **GET** /api/api/placements | [EARLY ACCESS] ListPlacements: List Placements
-[**upsert_placements**](PlacementsApi.md#upsert_placements) | **POST** /api/api/placements | [EARLY ACCESS] UpsertPlacements: Upsert Placement
+[**delete_placement**](PlacementsApi.md#delete_placement) | **DELETE** /api/api/placements/{scope}/{code} | DeletePlacement: Delete placement
+[**get_placement**](PlacementsApi.md#get_placement) | **GET** /api/api/placements/{scope}/{code} | GetPlacement: Get Placement
+[**list_placements**](PlacementsApi.md#list_placements) | **GET** /api/api/placements | ListPlacements: List Placements
+[**upsert_placements**](PlacementsApi.md#upsert_placements) | **POST** /api/api/placements | UpsertPlacements: Upsert Placement
 
 
 ### Example
@@ -38,7 +38,7 @@ api_instance = api_client_factory.build(PlacementsApi)
 # **delete_placement**
 > DeletedEntityResponse deletePlacement = delete_placement(scope, code)
 
-[EARLY ACCESS] DeletePlacement: Delete placement
+DeletePlacement: Delete placement
 
 Delete an placement. Deletion will be valid from the placement's creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -82,7 +82,7 @@ Name | Type | Description  | Notes
 # **get_placement**
 > Placement getPlacement = get_placement(scope, code, as_at=as_at, property_keys=property_keys)
 
-[EARLY ACCESS] GetPlacement: Get Placement
+GetPlacement: Get Placement
 
 Fetch a Placement that matches the specified identifier
 
@@ -130,7 +130,7 @@ Name | Type | Description  | Notes
 # **list_placements**
 > PagedResourceListOfPlacement listPlacements = list_placements(as_at=as_at, page=page, sort_by=sort_by, limit=limit, filter=filter, property_keys=property_keys)
 
-[EARLY ACCESS] ListPlacements: List Placements
+ListPlacements: List Placements
 
 Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
 
@@ -182,7 +182,7 @@ Name | Type | Description  | Notes
 # **upsert_placements**
 > ResourceListOfPlacement upsertPlacements = upsert_placements(placement_set_request=placement_set_request)
 
-[EARLY ACCESS] UpsertPlacements: Upsert Placement
+UpsertPlacements: Upsert Placement
 
 Upsert; update existing placements with given ids, or create new placements otherwise.
 

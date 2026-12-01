@@ -234,7 +234,7 @@ Name | Type | Description  | Notes
 
 [EARLY ACCESS] PatchFundConfiguration: Patch Fund Configuration.
 
-Create or update certain fields for a particular FundConfiguration.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, DealingFilters, PnlFilters, BackOutFilters, ExternalFeeFilters, BucketSets, ApportionmentBucketSet, ApportionmentMethodProperty, PartnershipAccounting, FundTerms, Closings.
+Create or update certain fields for a particular FundConfiguration.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, DealingFilters, PnlFilters, BackOutFilters, ExternalFeeFilters, BucketSets, ApportionmentBucketSet, ApportionmentMethodProperty, PartnershipAccounting, FundTerms, Closings, SplitMappings.
 
 ### Example
 
@@ -242,7 +242,7 @@ Create or update certain fields for a particular FundConfiguration.  The behavio
 api_instance = api_client_factory.build(FundConfigurationApi)
 scope = 'scope_example' # str
 code = 'code_example' # str
-operation = [{"value":[{"filterId":"SUB","filter":"GeneralLedgerAccountCode eq '3001'"},{"filterId":"RED","filter":"GeneralLedgerAccountCode eq '3002'"}],"path":"/dealingFilters","op":"add"},{"value":{"code":"PriorAdjustedNav","scope":"default"},"path":"/apportionmentMethodProperty","op":"add"}] # List[Operation]
+operation = [{"value":[{"filterId":"SUB","filter":"GeneralLedgerAccountCode eq '3001'"},{"filterId":"RED","filter":"GeneralLedgerAccountCode eq '3002'"}],"path":"/dealingFilters","op":"add"},{"value":{"code":"PriorAdjustedNav","scope":"default"},"path":"/apportionmentMethodProperty","op":"add"},{"value":{"transactionClasses":["Distribution"],"bucketSet":"INCOME_CAPITAL","components":{"income":"Income"}},"path":"/splitMappings/-","op":"add"}] # List[Operation]
 api_response = api_instance.patch_fund_configuration(scope, code, operation)
 pprint(api_response)
 ```
