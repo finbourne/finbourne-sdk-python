@@ -35,10 +35,11 @@ class ScalarParameter(BaseModel):
     value_options_columns: Optional[List[StrictStr]] = Field(default=None, description="Names of the columns describing each of ValueOptions, where ParameterValueOptionsQuery gave more than the one column of values (otherwise unset). The value is always the first column, these the up to 5 after it.", alias="valueOptionsColumns")
     value_options_details: Optional[List[List[Any]]] = Field(default=None, description="What describes each of ValueOptions (in the same order), one value per ValueOptionsColumns: e.g. the name of what an id is the id of, for showing as the option rather than (or as well as) the id itself. Unset when ValueOptionsColumns is.", alias="valueOptionsDetails")
     value_must_be_from_options: Optional[StrictBool] = Field(default=None, description="Must Value be one of ValueOptions (if any)?", alias="valueMustBeFromOptions")
+    allows_multiple_values: Optional[StrictBool] = Field(default=None, description="May the parameter be given several values (chosen from ValueOptions, if ValueMustBeFromOptions): set only when it may, as `true`. They are given as a JSON array, e.g. `[2, 3, 7]` or `[\"a\", \"b\"]`; any other value is just the one, and `[]` is none.", alias="allowsMultipleValues")
     parameter_value_options_query:  Optional[StrictStr] = Field(default=None,alias="parameterValueOptionsQuery", description="SQL that might have been used for generating the options list") 
     parameter_value_options_query_error:  Optional[StrictStr] = Field(default=None,alias="parameterValueOptionsQueryError", description="Error generated but executing ParameterValueOptionsQuery, if any") 
     depends_on: Optional[List[StrictStr]] = Field(default=None, description="Names of the other scalar parameters that ParameterValueOptionsQuery refers to (none if it refers to none). Until values for all of them are given, it is not run and ValueOptions remains unset.", alias="dependsOn")
-    __properties: ClassVar[List[str]] = ["name", "type", "value", "valueOptions", "valueOptionsColumns", "valueOptionsDetails", "valueMustBeFromOptions", "parameterValueOptionsQuery", "parameterValueOptionsQueryError", "dependsOn"]
+    __properties: ClassVar[List[str]] = ["name", "type", "value", "valueOptions", "valueOptionsColumns", "valueOptionsDetails", "valueMustBeFromOptions", "allowsMultipleValues", "parameterValueOptionsQuery", "parameterValueOptionsQueryError", "dependsOn"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -94,6 +95,11 @@ class ScalarParameter(BaseModel):
         if self.value_options_details is None and "value_options_details" in self.model_fields_set:
             _dict['valueOptionsDetails'] = None
 
+        # set to None if allows_multiple_values (nullable) is None
+        # and model_fields_set contains the field
+        if self.allows_multiple_values is None and "allows_multiple_values" in self.model_fields_set:
+            _dict['allowsMultipleValues'] = None
+
         # set to None if parameter_value_options_query (nullable) is None
         # and model_fields_set contains the field
         if self.parameter_value_options_query is None and "parameter_value_options_query" in self.model_fields_set:
@@ -128,6 +134,7 @@ class ScalarParameter(BaseModel):
             "value_options_columns": obj.get("valueOptionsColumns"),
             "value_options_details": obj.get("valueOptionsDetails"),
             "value_must_be_from_options": obj.get("valueMustBeFromOptions"),
+            "allows_multiple_values": obj.get("allowsMultipleValues"),
             "parameter_value_options_query": obj.get("parameterValueOptionsQuery"),
             "parameter_value_options_query_error": obj.get("parameterValueOptionsQueryError"),
             "depends_on": obj.get("dependsOn")
