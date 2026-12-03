@@ -51,7 +51,8 @@ class TpfTransactionSearchResponse(BaseModel):
     instrument_id:  Optional[StrictStr] = Field(default=None,alias="instrumentId", description="InstrumentId showing instrument id of transaction") 
     instrument_scope:  Optional[StrictStr] = Field(default=None,alias="instrumentScope", description="The scope the build resolved the instrument in; null for rows built before it was recorded") 
     latest_entry_time: Optional[datetime] = Field(default=None, description="When LUSID recorded the version of the transaction the run read (its cancel time once cancelled), rounded up to the microsecond to use as an As At; a generated leg carries its own, or its placement's cancel time. Not to be compared for equality with LUSID's entryDateTime. Null when the run read no transaction, and for older rows", alias="latestEntryTime")
-    __properties: ClassVar[List[str]] = ["transactionId", "instanceId", "instanceName", "batchId", "runId", "runStartTime", "publicationStatus", "outcome", "eventType", "instrumentName", "instrumentType", "tradeDate", "settlementDate", "skipReason", "fileName", "destinations", "portfolioCode", "portfolioScope", "failureReason", "failureStage", "sentAt", "instrumentId", "instrumentScope", "latestEntryTime"]
+    is_latest_for_replay: StrictBool = Field(description="True for the one row the replay endpoint judges this transaction on: the newest row for the transaction ID in the row's own portfolio scope and code on this instance, passing over a Skipped row written because a replay could not replay the transaction. The row's own portfolio is the one recorded on the row, not the portfolio shown from the batched transaction, so a row with no portfolio of its own is never marked. It is worked out over all of the instance's rows, whatever the date range, status, filter, sort or page, so at most one row per transaction, portfolio and instance is marked, and none when every row is such a Skipped row. Not filterable or sortable. Unrelated to latestEntryTime", alias="isLatestForReplay")
+    __properties: ClassVar[List[str]] = ["transactionId", "instanceId", "instanceName", "batchId", "runId", "runStartTime", "publicationStatus", "outcome", "eventType", "instrumentName", "instrumentType", "tradeDate", "settlementDate", "skipReason", "fileName", "destinations", "portfolioCode", "portfolioScope", "failureReason", "failureStage", "sentAt", "instrumentId", "instrumentScope", "latestEntryTime", "isLatestForReplay"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -192,7 +193,8 @@ class TpfTransactionSearchResponse(BaseModel):
             "sent_at": obj.get("sentAt"),
             "instrument_id": obj.get("instrumentId"),
             "instrument_scope": obj.get("instrumentScope"),
-            "latest_entry_time": obj.get("latestEntryTime")
+            "latest_entry_time": obj.get("latestEntryTime"),
+            "is_latest_for_replay": obj.get("isLatestForReplay")
         })
         return _obj
 

@@ -4,8 +4,8 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_task_comment**](CommentsApi.md#create_task_comment) | **POST** /workflow/api/tasks/{id}/comments | [EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task
-[**list_task_comments**](CommentsApi.md#list_task_comments) | **GET** /workflow/api/tasks/{id}/comments | [EXPERIMENTAL] ListTaskComments: List the Comments of a Task
+[**create_task_comment**](CommentsApi.md#create_task_comment) | **POST** /workflow/api/tasks/{id}/comments | CreateTaskComment: Add a Comment to a Task
+[**list_task_comments**](CommentsApi.md#list_task_comments) | **GET** /workflow/api/tasks/{id}/comments | ListTaskComments: List the Comments of a Task
 
 
 ### Example
@@ -36,7 +36,7 @@ api_instance = api_client_factory.build(CommentsApi)
 # **create_task_comment**
 > TaskComment createTaskComment = create_task_comment(id, create_task_comment_request)
 
-[EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task
+CreateTaskComment: Add a Comment to a Task
 
 Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request
 
@@ -81,7 +81,7 @@ Name | Type | Description  | Notes
 # **list_task_comments**
 > PagedResourceListOfTaskComment listTaskComments = list_task_comments(id, as_at=as_at, filter=filter, limit=limit, page=page)
 
-[EXPERIMENTAL] ListTaskComments: List the Comments of a Task
+ListTaskComments: List the Comments of a Task
 
 ### Example
 

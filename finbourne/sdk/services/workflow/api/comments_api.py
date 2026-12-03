@@ -52,7 +52,7 @@ class CommentsApi:
 
     @validate_call
     def create_task_comment(self, id: StrictStr, create_task_comment_request: CreateTaskCommentRequest, **kwargs) -> TaskComment:
-        """[EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task  # noqa: E501
+        """CreateTaskComment: Add a Comment to a Task  # noqa: E501
 
         Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request  # noqa: E501
         :param id: The Id of the Task to add the Comment to (required)
@@ -74,7 +74,7 @@ class CommentsApi:
 
     @validate_call
     def create_task_comment_with_http_info(self, id: StrictStr, create_task_comment_request: CreateTaskCommentRequest, **kwargs) -> ApiResponse[TaskComment]:
-        """[EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task  # noqa: E501
+        """CreateTaskComment: Add a Comment to a Task  # noqa: E501
 
         Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request  # noqa: E501
         :param id: The Id of the Task to add the Comment to (required)
@@ -188,7 +188,7 @@ class CommentsApi:
 
     @validate_call
     def list_task_comments(self, id: StrictStr, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, **kwargs) -> PagedResourceListOfTaskComment:
-        """[EXPERIMENTAL] ListTaskComments: List the Comments of a Task  # noqa: E501
+        """ListTaskComments: List the Comments of a Task  # noqa: E501
 
         :param id: The Id of the Task that owns the Comments (required)
         :type id: str
@@ -215,7 +215,7 @@ class CommentsApi:
 
     @validate_call
     def list_task_comments_with_http_info(self, id: StrictStr, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, **kwargs) -> ApiResponse[PagedResourceListOfTaskComment]:
-        """[EXPERIMENTAL] ListTaskComments: List the Comments of a Task  # noqa: E501
+        """ListTaskComments: List the Comments of a Task  # noqa: E501
 
         :param id: The Id of the Task that owns the Comments (required)
         :type id: str
@@ -346,7 +346,7 @@ class CommentsApi:
 
     @validate_call
     async def create_task_comment_async(self, id: StrictStr, create_task_comment_request: CreateTaskCommentRequest, **kwargs) -> TaskComment:
-            """[EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task  # noqa: E501
+            """CreateTaskComment: Add a Comment to a Task  # noqa: E501
             Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request  # noqa: E501
             
             :param id: The Id of the Task to add the Comment to (required)
@@ -368,7 +368,7 @@ class CommentsApi:
 
     @validate_call
     async def create_task_comment_with_http_info_async(self, id: StrictStr, create_task_comment_request: CreateTaskCommentRequest, **kwargs) -> ApiResponse[TaskComment]:
-            """[EXPERIMENTAL] CreateTaskComment: Add a Comment to a Task  # noqa: E501
+            """CreateTaskComment: Add a Comment to a Task  # noqa: E501
 
             Adding a Comment does not change the state of the Task, fire any of its triggers or run any of its             actions. The author of the Comment is the user making the request  # noqa: E501
 
@@ -483,7 +483,7 @@ class CommentsApi:
 
     @validate_call
     async def list_task_comments_async(self, id: StrictStr, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, **kwargs) -> PagedResourceListOfTaskComment:
-            """[EXPERIMENTAL] ListTaskComments: List the Comments of a Task  # noqa: E501
+            """ListTaskComments: List the Comments of a Task  # noqa: E501
             
             :param id: The Id of the Task that owns the Comments (required)
             :type id: str
@@ -510,7 +510,7 @@ class CommentsApi:
 
     @validate_call
     async def list_task_comments_with_http_info_async(self, id: StrictStr, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, **kwargs) -> ApiResponse[PagedResourceListOfTaskComment]:
-            """[EXPERIMENTAL] ListTaskComments: List the Comments of a Task  # noqa: E501
+            """ListTaskComments: List the Comments of a Task  # noqa: E501
 
 
             :param id: The Id of the Task that owns the Comments (required)
