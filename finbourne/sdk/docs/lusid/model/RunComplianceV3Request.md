@@ -8,8 +8,8 @@ A request to run one or more V3 compliance rules against one or more individual 
 | **rule_ids** | [List[ResourceId]](ResourceId.md) | Required | *No description available.* |
 | **portfolio_ids** | [List[ResourceId]](ResourceId.md) | Required | *No description available.* |
 | **recipe_id** | [ResourceId](ResourceId.md) | Required | *No description available.* |
-| **effective_at** | **datetime** | Optional | *No description available.* |
-| **as_at** | **datetime** | Optional | *No description available.* |
+| **evaluation_effective_at** | **datetime** | Optional | *No description available.* |
+| **evaluation_as_at** | **datetime** | Optional | *No description available.* |
 
 
 ## Usage
@@ -23,8 +23,8 @@ instance = RunComplianceV3Request(
     rule_ids=[],  # required
     portfolio_ids=[],  # required
     recipe_id=ResourceId(...),  # required
-    effective_at=datetime.now(),  # optional
-    as_at=datetime.now()  # optional
+    evaluation_effective_at=datetime.now(),  # optional
+    evaluation_as_at=datetime.now()  # optional
 )
 ```
 

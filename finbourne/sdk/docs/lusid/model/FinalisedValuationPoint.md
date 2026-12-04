@@ -18,6 +18,7 @@
 | **apply_clear_down** | **bool** | Required | Set to true if that closed period should have the clear down applied. |
 | **holdings_as_at_override** | **datetime** | Optional | The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt. |
 | **valuations_as_at_override** | **datetime** | Optional | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. |
+| **apply_deemed_disposals** | [List[ResourceId]](ResourceId.md) | Optional | The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none. |
 | **properties** | [Dict[str, ModelProperty]](ModelProperty.md) | Optional | The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain. |
 | **version** | [Version](Version.md) | Required | *No description available.* |
 | **href** | **str** | Optional | The specific Uniform Resource Identifier (URI) for this resource at the requested asAt datetime. |
@@ -48,6 +49,7 @@ instance = FinalisedValuationPoint(
     apply_clear_down=True,  # required — Set to true if that closed period should have the clear down applied.
     holdings_as_at_override=datetime.now(),  # optional — The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt.
     valuations_as_at_override=datetime.now(),  # optional — The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt.
+    apply_deemed_disposals=[],  # optional — The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.
     properties=ModelProperty(...),  # optional — The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain.
     version=Version(...),  # required
     href="...",  # optional — The specific Uniform Resource Identifier (URI) for this resource at the requested asAt datetime.
@@ -59,6 +61,7 @@ instance = FinalisedValuationPoint(
 
 - [ResourceId](ResourceId.md)
 - [PreviousFundCalendarEntry](PreviousFundCalendarEntry.md)
+- [ResourceId](ResourceId.md) — used in `apply_deemed_disposals`
 - [ModelProperty](ModelProperty.md) — used in `properties`
 - [Version](Version.md)
 

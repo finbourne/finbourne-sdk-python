@@ -33,7 +33,8 @@ class UpsertExternalDealingEstimateResult(BaseModel):
     late: Optional[StrictBool] = None
     upserted_estimates: Optional[List[ResourceId]] = Field(default=None, alias="upsertedEstimates")
     deleted_estimates: Optional[List[ResourceId]] = Field(default=None, alias="deletedEstimates")
-    __properties: ClassVar[List[str]] = ["fundId", "dealingPoint", "late", "upsertedEstimates", "deletedEstimates"]
+    mode:  Optional[StrictStr] = Field(default=None,alias="mode") 
+    __properties: ClassVar[List[str]] = ["fundId", "dealingPoint", "late", "upsertedEstimates", "deletedEstimates", "mode"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -96,6 +97,11 @@ class UpsertExternalDealingEstimateResult(BaseModel):
         if self.deleted_estimates is None and "deleted_estimates" in self.model_fields_set:
             _dict['deletedEstimates'] = None
 
+        # set to None if mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.mode is None and "mode" in self.model_fields_set:
+            _dict['mode'] = None
+
         return _dict
 
     @classmethod
@@ -112,7 +118,8 @@ class UpsertExternalDealingEstimateResult(BaseModel):
             "dealing_point": obj.get("dealingPoint"),
             "late": obj.get("late"),
             "upserted_estimates": [ResourceId.from_dict(_item) for _item in _v] if (_v := obj.get("upsertedEstimates")) is not None else None,
-            "deleted_estimates": [ResourceId.from_dict(_item) for _item in _v] if (_v := obj.get("deletedEstimates")) is not None else None
+            "deleted_estimates": [ResourceId.from_dict(_item) for _item in _v] if (_v := obj.get("deletedEstimates")) is not None else None,
+            "mode": obj.get("mode")
         })
         return _obj
 

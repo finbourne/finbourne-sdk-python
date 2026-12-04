@@ -23,6 +23,8 @@ The request used to raise or replace an Allocation Event. The event is computed 
 | **notice_date** | **datetime** | Optional | The date the notice went to investors. |
 | **due_date** | **datetime** | Optional | The date the investors&#39; cash is due. |
 | **settlement_date** | **datetime** | Optional | The date the postings settle. Defaults to the event date. |
+| **defaulted_event_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **defaulters** | [List[AllocationEventDefaulterRequest]](AllocationEventDefaulterRequest.md) | Optional | For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none. |
 
 
 ## Usage
@@ -50,7 +52,9 @@ instance = AllocationEventRequest(
     replaces=ResourceId(...),  # optional
     notice_date=datetime.now(),  # optional — The date the notice went to investors.
     due_date=datetime.now(),  # optional — The date the investors&#39; cash is due.
-    settlement_date=datetime.now()  # optional — The date the postings settle. Defaults to the event date.
+    settlement_date=datetime.now(),  # optional — The date the postings settle. Defaults to the event date.
+    defaulted_event_id=ResourceId(...),  # optional
+    defaulters=[]  # optional — For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none.
 )
 ```
 
@@ -62,6 +66,8 @@ instance = AllocationEventRequest(
 - [AllocationEventUseOfProceeds](AllocationEventUseOfProceeds.md) — used in `use_of_proceeds`
 - [AllocationEventDealFunding](AllocationEventDealFunding.md)
 - [ResourceId](ResourceId.md)
+- [ResourceId](ResourceId.md)
+- [AllocationEventDefaulterRequest](AllocationEventDefaulterRequest.md) — used in `defaulters`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

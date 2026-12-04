@@ -23,6 +23,9 @@
 | **age_in_days** | **int** | Required | The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date. |
 | **instruction_ids** | **List[str]** | Required | The ids of the settlement instructions that settled or wrote off the claim, in settlement date order. |
 | **corrected_up_by** | **float** | Optional | The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes. |
+| **held** | **float** | Optional | The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none. |
+| **overreceived_by** | **float** | Optional | The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash. |
+| **windfall** | **float** | Optional | The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed. |
 
 
 ## Usage
@@ -51,7 +54,10 @@ instance = WithholdingTaxClaim(
     outstanding=0.0,  # required — The amount still owed, in the claim currency.
     age_in_days=0,  # required — The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date.
     instruction_ids=,  # required — The ids of the settlement instructions that settled or wrote off the claim, in settlement date order.
-    corrected_up_by=0.0  # optional — The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes.
+    corrected_up_by=0.0,  # optional — The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes.
+    held=0.0,  # optional — The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none.
+    overreceived_by=0.0,  # optional — The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash.
+    windfall=0.0  # optional — The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed.
 )
 ```
 

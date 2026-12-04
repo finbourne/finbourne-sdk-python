@@ -14,6 +14,7 @@ One investor's position on a booked capital call, on one register.
 | **portfolio** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **side** | **str** | Optional | Whether the record owes on its own line (LP) or as a feeder&#39;s roll-up on the master (ROLLUP). |
 | **refund_payable** | **float** | Optional | What the fund still owes the investor record back: receipts beyond what it owed, less the refunds paid out. Zero once the event is reversed, when the reversal&#39;s own refund takes over. |
+| **defaulted** | **float** | Optional | What a booked Default on the call moved to the defaulted state: still owed by the investor record, but no longer counted in outstanding as capital the fund expects. The general ledger does not move. |
 
 
 ## Usage
@@ -32,7 +33,8 @@ instance = AllocationReceivable(
     bucket="...",  # optional — The ageing bucket: Current, 1-30, 31-60, 61-90 or 90+.
     portfolio=ResourceId(...),  # optional
     side="...",  # optional — Whether the record owes on its own line (LP) or as a feeder&#39;s roll-up on the master (ROLLUP).
-    refund_payable=0.0  # optional — What the fund still owes the investor record back: receipts beyond what it owed, less the refunds paid out. Zero once the event is reversed, when the reversal&#39;s own refund takes over.
+    refund_payable=0.0,  # optional — What the fund still owes the investor record back: receipts beyond what it owed, less the refunds paid out. Zero once the event is reversed, when the reversal&#39;s own refund takes over.
+    defaulted=0.0  # optional — What a booked Default on the call moved to the defaulted state: still owed by the investor record, but no longer counted in outstanding as capital the fund expects. The general ledger does not move.
 )
 ```
 

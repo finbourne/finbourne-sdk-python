@@ -31,9 +31,9 @@ class RunComplianceV3Request(BaseModel):
     rule_ids: List[ResourceId] = Field(alias="ruleIds")
     portfolio_ids: List[ResourceId] = Field(alias="portfolioIds")
     recipe_id: ResourceId = Field(alias="recipeId")
-    effective_at: Optional[datetime] = Field(default=None, alias="effectiveAt")
-    as_at: Optional[datetime] = Field(default=None, alias="asAt")
-    __properties: ClassVar[List[str]] = ["ruleIds", "portfolioIds", "recipeId", "effectiveAt", "asAt"]
+    evaluation_effective_at: Optional[datetime] = Field(default=None, alias="evaluationEffectiveAt")
+    evaluation_as_at: Optional[datetime] = Field(default=None, alias="evaluationAsAt")
+    __properties: ClassVar[List[str]] = ["ruleIds", "portfolioIds", "recipeId", "evaluationEffectiveAt", "evaluationAsAt"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -86,15 +86,15 @@ class RunComplianceV3Request(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of recipe_id
         if self.recipe_id:
             _dict['recipeId'] = self.recipe_id.to_dict(by_alias=by_alias)
-        # set to None if effective_at (nullable) is None
+        # set to None if evaluation_effective_at (nullable) is None
         # and model_fields_set contains the field
-        if self.effective_at is None and "effective_at" in self.model_fields_set:
-            _dict['effectiveAt'] = None
+        if self.evaluation_effective_at is None and "evaluation_effective_at" in self.model_fields_set:
+            _dict['evaluationEffectiveAt'] = None
 
-        # set to None if as_at (nullable) is None
+        # set to None if evaluation_as_at (nullable) is None
         # and model_fields_set contains the field
-        if self.as_at is None and "as_at" in self.model_fields_set:
-            _dict['asAt'] = None
+        if self.evaluation_as_at is None and "evaluation_as_at" in self.model_fields_set:
+            _dict['evaluationAsAt'] = None
 
         return _dict
 
@@ -111,8 +111,8 @@ class RunComplianceV3Request(BaseModel):
             "rule_ids": [ResourceId.from_dict(_item) for _item in _v] if (_v := obj.get("ruleIds")) is not None else None,
             "portfolio_ids": [ResourceId.from_dict(_item) for _item in _v] if (_v := obj.get("portfolioIds")) is not None else None,
             "recipe_id": ResourceId.from_dict(_v) if (_v := obj.get("recipeId")) is not None else None,
-            "effective_at": obj.get("effectiveAt"),
-            "as_at": obj.get("asAt")
+            "evaluation_effective_at": obj.get("evaluationEffectiveAt"),
+            "evaluation_as_at": obj.get("evaluationAsAt")
         })
         return _obj
 

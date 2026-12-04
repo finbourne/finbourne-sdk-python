@@ -12,10 +12,12 @@ Method | HTTP request | Description
 [**get_margin_call_explanation**](CollateralApi.md#get_margin_call_explanation) | **GET** /api/api/collateral/margincalls/{runId}/{agreementScope}/{agreementCode}/{item}/{marginType}/{direction}/$explain | [EXPERIMENTAL] GetMarginCallExplanation: Explain a margin call.
 [**get_margin_line_explanation**](CollateralApi.md#get_margin_line_explanation) | **GET** /api/api/collateral/runs/{runId}/lines/{lineKey}/$explain | [EXPERIMENTAL] GetMarginLineExplanation: Explain a margin line.
 [**get_margin_run**](CollateralApi.md#get_margin_run) | **GET** /api/api/collateral/runs/{runId} | [EXPERIMENTAL] GetMarginRun: Get a margin run.
+[**list_collateral_substitutions**](CollateralApi.md#list_collateral_substitutions) | **GET** /api/api/collateral/substitutions | [EXPERIMENTAL] ListCollateralSubstitutions: List the current collateral substitutions.
 [**list_margin_call_lines**](CollateralApi.md#list_margin_call_lines) | **GET** /api/api/collateral/margincalls/{runId}/{agreementScope}/{agreementCode}/{item}/{marginType}/{direction}/lines | [EXPERIMENTAL] ListMarginCallLines: List the margin lines of a call.
 [**list_margin_calls**](CollateralApi.md#list_margin_calls) | **GET** /api/api/collateral/margincalls | [EXPERIMENTAL] ListMarginCalls: List margin calls.
 [**list_margin_lines**](CollateralApi.md#list_margin_lines) | **GET** /api/api/collateral/runs/{runId}/lines | [EXPERIMENTAL] ListMarginLines: List the margin lines of a run.
 [**list_margin_run_recommendations**](CollateralApi.md#list_margin_run_recommendations) | **GET** /api/api/collateral/runs/{runId}/recommendations | [EXPERIMENTAL] ListMarginRunRecommendations: List a margin run&#39;s netting recommendations.
+[**list_margin_run_substitutions**](CollateralApi.md#list_margin_run_substitutions) | **GET** /api/api/collateral/runs/{runId}/substitutions | [EXPERIMENTAL] ListMarginRunSubstitutions: List a margin run&#39;s collateral substitutions.
 [**list_margin_runs**](CollateralApi.md#list_margin_runs) | **GET** /api/api/collateral/runs | [EXPERIMENTAL] ListMarginRuns: List margin runs.
 [**list_netting_recommendations**](CollateralApi.md#list_netting_recommendations) | **GET** /api/api/collateral/recommendations | [EXPERIMENTAL] ListNettingRecommendations: List the current netting recommendations.
 [**rank_margin_call**](CollateralApi.md#rank_margin_call) | **POST** /api/api/collateral/margincalls/{runId}/{agreementScope}/{agreementCode}/{item}/{marginType}/{direction}/$rank | [EXPERIMENTAL] RankMarginCall: [EXPERIMENTAL] RankMarginCall: Rank the collateral for a margin call again, with the caller&#39;s choices.
@@ -443,6 +445,54 @@ Name | Type | Description  | Notes
 
 ---
 
+# **list_collateral_substitutions**
+> PagedResourceListOfCollateralSubstitution listCollateralSubstitutions = list_collateral_substitutions(effective_at=effective_at, page=page, limit=limit, filter=filter)
+
+[EXPERIMENTAL] ListCollateralSubstitutions: List the current collateral substitutions.
+
+List the substitutions in force for a business date: those of the latest run for the date whose allocation  pass completed over each agreement, with an agreement that run could not value served from the most recent  run that did. Restricted to substitutions under agreements the caller may read.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(CollateralApi)
+effective_at = 'effective_at_example' # str (optional)
+page = 'page_example' # str (optional)
+limit = 56 # int (optional)
+filter = 'filter_example' # str (optional)
+api_response = api_instance.list_collateral_substitutions(effective_at=effective_at, page=page, limit=limit, filter=filter)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **effective_at** | **str**| The business date, datetime or cut label to list the current substitutions for. Defaults to today if not specified. | [optional] 
+ **page** | **str**| The pagination token to use to continue listing substitutions; this value is returned from the previous call. | [optional] 
+ **limit** | **int**| When paginating, limit the results to this number. Defaults to 100 if not specified. | [optional] 
+ **filter** | **str**| Expression to filter the results. The filterable fields are RunId, Outcome, AgreementId.Scope, AgreementId.Code, Item, SubstitutedValue, CarryBeforePerDay, CarryAfterPerDay and SavingPerDay. For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. | [optional] 
+
+### Return type
+
+[**PagedResourceListOfCollateralSubstitution**](../model/PagedResourceListOfCollateralSubstitution.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The requested substitutions. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 # **list_margin_call_lines**
 > PagedResourceListOfMarginLine listMarginCallLines = list_margin_call_lines(run_id, agreement_scope, agreement_code, item, margin_type, direction, page=page, limit=limit, filter=filter)
 
@@ -646,6 +696,54 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | The requested recommendations. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+# **list_margin_run_substitutions**
+> PagedResourceListOfCollateralSubstitution listMarginRunSubstitutions = list_margin_run_substitutions(run_id, page=page, limit=limit, filter=filter)
+
+[EXPERIMENTAL] ListMarginRunSubstitutions: List a margin run's collateral substitutions.
+
+List, for each margin item of an agreement that opted in, the swap of posted collateral for cheaper free  collateral the run's allocation pass found, or why it found none. Empty until the pass has completed.  Restricted to substitutions under agreements the caller may read.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(CollateralApi)
+run_id = 'run_id_example' # str
+page = 'page_example' # str (optional)
+limit = 56 # int (optional)
+filter = 'filter_example' # str (optional)
+api_response = api_instance.list_margin_run_substitutions(run_id, page=page, limit=limit, filter=filter)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **run_id** | **str**| The identifier of the margin run. | [required] 
+ **page** | **str**| The pagination token to use to continue listing substitutions; this value is returned from the previous call. | [optional] 
+ **limit** | **int**| When paginating, limit the results to this number. Defaults to 100 if not specified. | [optional] 
+ **filter** | **str**| Expression to filter the results. The filterable fields are RunId, Outcome, AgreementId.Scope, AgreementId.Code, Item, SubstitutedValue, CarryBeforePerDay, CarryAfterPerDay and SavingPerDay. For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. | [optional] 
+
+### Return type
+
+[**PagedResourceListOfCollateralSubstitution**](../model/PagedResourceListOfCollateralSubstitution.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The requested substitutions. |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 

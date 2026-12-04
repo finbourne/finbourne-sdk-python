@@ -6,8 +6,8 @@
 |------|------|----------|-------------|
 | **scope** | **str** | Required | The scope of the relational dataset definition. |
 | **code** | **str** | Required | The code of the relational dataset definition. Together with the scope this uniquely identifies the definition. |
-| **dataset_type** | **str** | Optional | The kind of withholding tax dataset this is: Anomaly or Main for one of the two rate tables, or DeMinimisCutOff for a de minimis cut-off dataset. Set when the dataset is created through a withholding tax dataset definitions endpoint and never changed afterwards. Available values: Anomaly, Main, DeMinimisCutOff. |
-| **dimensions** | [List[SeriesIdentifierField]](SeriesIdentifierField.md) | Required | The customer-defined dimensions created on this dataset as series identifiers, as stored. A de minimis cut-off dataset has none. The fields that LUSID adds are not returned here; read the full field schema from the relational dataset definition at Href. |
+| **dataset_type** | **str** | Optional | The kind of withholding tax dataset this is: Anomaly or Main for one of the two rate tables, DeMinimisCutOff for a de minimis cut-off dataset, or ClaimDeadline for a claim deadline dataset. Set when the dataset is created through a withholding tax dataset definitions endpoint and never changed afterwards. Available values: Anomaly, Main, DeMinimisCutOff, ClaimDeadline. |
+| **dimensions** | [List[SeriesIdentifierField]](SeriesIdentifierField.md) | Required | The customer-defined dimensions created on this dataset as series identifiers, as stored. A de minimis cut-off dataset and a claim deadline dataset have none. The fields that LUSID adds are not returned here; read the full field schema from the relational dataset definition at Href. |
 | **href** | **str** | Optional | The specific Uri of the relational dataset definition. |
 | **version** | [Version](Version.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
@@ -23,8 +23,8 @@ from finbourne.sdk.services.lusid.models.WithholdingTaxDataset import Withholdin
 instance = WithholdingTaxDataset(
     scope="...",  # required — The scope of the relational dataset definition.
     code="...",  # required — The code of the relational dataset definition. Together with the scope this uniquely identifies the definition.
-    dataset_type="...",  # optional — The kind of withholding tax dataset this is: Anomaly or Main for one of the two rate tables, or DeMinimisCutOff for a de minimis cut-off dataset. Set when the dataset is created through a withholding tax dataset definitions endpoint and never changed afterwards. Available values: Anomaly, Main, DeMinimisCutOff.
-    dimensions=[],  # required — The customer-defined dimensions created on this dataset as series identifiers, as stored. A de minimis cut-off dataset has none. The fields that LUSID adds are not returned here; read the full field schema from the relational dataset definition at Href.
+    dataset_type="...",  # optional — The kind of withholding tax dataset this is: Anomaly or Main for one of the two rate tables, DeMinimisCutOff for a de minimis cut-off dataset, or ClaimDeadline for a claim deadline dataset. Set when the dataset is created through a withholding tax dataset definitions endpoint and never changed afterwards. Available values: Anomaly, Main, DeMinimisCutOff, ClaimDeadline.
+    dimensions=[],  # required — The customer-defined dimensions created on this dataset as series identifiers, as stored. A de minimis cut-off dataset and a claim deadline dataset have none. The fields that LUSID adds are not returned here; read the full field schema from the relational dataset definition at Href.
     href="...",  # optional — The specific Uri of the relational dataset definition.
     version=Version(...),  # optional
     links=[]  # optional

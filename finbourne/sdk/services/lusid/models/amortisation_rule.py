@@ -21,6 +21,7 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.amortisation_horizon import AmortisationHorizon
 
 
 class AmortisationRule(BaseModel):
@@ -31,7 +32,8 @@ class AmortisationRule(BaseModel):
     description:  Optional[StrictStr] = Field(default=None,alias="description", description="A description of the rule.") 
     filter:  StrictStr = Field(...,alias="filter", description="The filter for this rule.") 
     amortisation_method:  StrictStr = Field(...,alias="amortisationMethod", description="The filter for this rule. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.") 
-    __properties: ClassVar[List[str]] = ["name", "description", "filter", "amortisationMethod"]
+    horizon: Optional[AmortisationHorizon] = None
+    __properties: ClassVar[List[str]] = ["name", "description", "filter", "amortisationMethod", "horizon"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -67,6 +69,9 @@ class AmortisationRule(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of horizon
+        if self.horizon:
+            _dict['horizon'] = self.horizon.to_dict(by_alias=by_alias)
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
         if self.description is None and "description" in self.model_fields_set:
@@ -87,7 +92,8 @@ class AmortisationRule(BaseModel):
             "name": obj.get("name"),
             "description": obj.get("description"),
             "filter": obj.get("filter"),
-            "amortisation_method": obj.get("amortisationMethod")
+            "amortisation_method": obj.get("amortisationMethod"),
+            "horizon": AmortisationHorizon.from_dict(_v) if (_v := obj.get("horizon")) is not None else None
         })
         return _obj
 

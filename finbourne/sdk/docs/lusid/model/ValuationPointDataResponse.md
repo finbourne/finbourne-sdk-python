@@ -21,6 +21,7 @@ The Valuation Point Data Response for the Fund and specified date.
 | **diagnostics** | [List[ValuationPointDiagnostic]](ValuationPointDiagnostic.md) | Optional | Findings made while striking the valuation point that did not stop it but should be looked at, such as a fund structure holder whose declared sharing percentage in a member has drifted from the share its contributions make of that member&#39;s capital, or fees that failed to strike. Absent when there are none. |
 | **bucket_set_seeds** | [List[BucketSetSeed]](BucketSetSeed.md) | Optional | The bucket set seeds set on the Valuation Point, when the request resolved to the Valuation Point itself. Null when it has none. |
 | **partner_interest_shares** | [List[PartnerInterestShare]](PartnerInterestShare.md) | Optional | How each partner interest (LP, GP or carry) this fund holds in a partnership-enabled fund structure member flowed when the valuation point was struck: from the member&#39;s booked partner allocation to the holder&#39;s line, from a dry run of it while the member has not booked, at a provisional share of committed capital while the member cannot be allocated, or at the sharing percentage the fund structure edge declares. Absent when the fund holds none. |
+| **apply_deemed_disposals** | [List[ResourceId]](ResourceId.md) | Optional | The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself. Empty when it applies none. |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -48,6 +49,7 @@ instance = ValuationPointDataResponse(
     diagnostics=[],  # optional — Findings made while striking the valuation point that did not stop it but should be looked at, such as a fund structure holder whose declared sharing percentage in a member has drifted from the share its contributions make of that member&#39;s capital, or fees that failed to strike. Absent when there are none.
     bucket_set_seeds=[],  # optional — The bucket set seeds set on the Valuation Point, when the request resolved to the Valuation Point itself. Null when it has none.
     partner_interest_shares=[],  # optional — How each partner interest (LP, GP or carry) this fund holds in a partnership-enabled fund structure member flowed when the valuation point was struck: from the member&#39;s booked partner allocation to the holder&#39;s line, from a dry run of it while the member has not booked, at a provisional share of committed capital while the member cannot be allocated, or at the sharing percentage the fund structure edge declares. Absent when the fund holds none.
+    apply_deemed_disposals=[],  # optional — The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself. Empty when it applies none.
     links=[]  # optional
 )
 ```
@@ -61,6 +63,7 @@ instance = ValuationPointDataResponse(
 - [ValuationPointDiagnostic](ValuationPointDiagnostic.md) — used in `diagnostics`
 - [BucketSetSeed](BucketSetSeed.md) — used in `bucket_set_seeds`
 - [PartnerInterestShare](PartnerInterestShare.md) — used in `partner_interest_shares`
+- [ResourceId](ResourceId.md) — used in `apply_deemed_disposals`
 - [Link](Link.md)
 
 

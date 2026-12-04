@@ -19,6 +19,7 @@
 | **version** | [Version](Version.md) | Optional | *No description available.* |
 | **staged_modifications** | [StagedModificationsInfo](StagedModificationsInfo.md) | Optional | *No description available.* |
 | **bucket_set_seeds** | [List[BucketSetSeed]](BucketSetSeed.md) | Optional | The bucket set seeds set on this variant of the Valuation Point. Null when it has none. |
+| **apply_deemed_disposals** | [List[ResourceId]](ResourceId.md) | Optional | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none. |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -45,6 +46,7 @@ instance = ValuationPoint(
     version=Version(...),  # optional
     staged_modifications=StagedModificationsInfo(...),  # optional
     bucket_set_seeds=[],  # optional — The bucket set seeds set on this variant of the Valuation Point. Null when it has none.
+    apply_deemed_disposals=[],  # optional — The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
     links=[]  # optional
 )
 ```
@@ -54,6 +56,7 @@ instance = ValuationPoint(
 - [Version](Version.md)
 - [StagedModificationsInfo](StagedModificationsInfo.md)
 - [BucketSetSeed](BucketSetSeed.md) — used in `bucket_set_seeds`
+- [ResourceId](ResourceId.md) — used in `apply_deemed_disposals`
 - [Link](Link.md)
 
 

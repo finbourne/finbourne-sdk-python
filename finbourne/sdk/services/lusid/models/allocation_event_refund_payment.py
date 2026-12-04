@@ -29,10 +29,13 @@ class AllocationEventRefundPayment(BaseModel):
     """
     investor_record_id:  Optional[StrictStr] = Field(default=None,alias="investorRecordId", description="The investor record the refund is paid to.") 
     amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The amount paid, in the event currency. Must be positive, no finer than the currency's minor unit, and no more than the refund still payable to the investor record on the event.")
-    paid_date: Optional[datetime] = Field(default=None, description="The date the cash was paid out. Not before the receipt that created the refund payable.", alias="paidDate")
+    paid_date: Optional[datetime] = Field(default=None, description="The date the cash was paid out. Not before the receipt that created the refund payable, and not in a closed period (a Final or Candidate valuation point ending on or after it).", alias="paidDate")
     reference:  Optional[StrictStr] = Field(default=None,alias="reference", description="The caller's reference for the payment, for instance a payment instruction id. Posting the same reference again returns the event unchanged and writes nothing.") 
     posting_id:  Optional[StrictStr] = Field(default=None,alias="postingId", description="The identifier of the fund-side posting the payment was written under.") 
-    __properties: ClassVar[List[str]] = ["investorRecordId", "amount", "paidDate", "reference", "postingId"]
+    stands: Optional[StrictBool] = Field(default=None, description="Whether the payment still stands. False once it has been reversed: the refund is then owed again.")
+    commitment_line_id:  Optional[StrictStr] = Field(default=None,alias="commitmentLineId", description="The commitment line whose refund the payment paid.") 
+    reversed_on: Optional[datetime] = Field(default=None, description="The date the payment's reversal was posted at, when it has been reversed.", alias="reversedOn")
+    __properties: ClassVar[List[str]] = ["investorRecordId", "amount", "paidDate", "reference", "postingId", "stands", "commitmentLineId", "reversedOn"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -83,6 +86,16 @@ class AllocationEventRefundPayment(BaseModel):
         if self.posting_id is None and "posting_id" in self.model_fields_set:
             _dict['postingId'] = None
 
+        # set to None if commitment_line_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.commitment_line_id is None and "commitment_line_id" in self.model_fields_set:
+            _dict['commitmentLineId'] = None
+
+        # set to None if reversed_on (nullable) is None
+        # and model_fields_set contains the field
+        if self.reversed_on is None and "reversed_on" in self.model_fields_set:
+            _dict['reversedOn'] = None
+
         return _dict
 
     @classmethod
@@ -99,7 +112,10 @@ class AllocationEventRefundPayment(BaseModel):
             "amount": obj.get("amount"),
             "paid_date": obj.get("paidDate"),
             "reference": obj.get("reference"),
-            "posting_id": obj.get("postingId")
+            "posting_id": obj.get("postingId"),
+            "stands": obj.get("stands"),
+            "commitment_line_id": obj.get("commitmentLineId"),
+            "reversed_on": obj.get("reversedOn")
         })
         return _obj
 

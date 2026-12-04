@@ -431,7 +431,7 @@ Name | Type | Description  | Notes
  **scope** | **str**| The scope of the rec definition. | [required] 
  **code** | **str**| The code of the rec definition. Together with the scope this uniquely identifies the rec definition. | [required] 
  **as_at** | **datetime**| The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. | [optional] 
- **property_keys** | [**List[str]**](../model/str.md)| A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. | [optional] 
+ **property_keys** | [**List[str]**](../model/str.md)| A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. | [optional] 
 
 ### Return type
 

@@ -37,7 +37,8 @@ class AllocationReceivable(BaseModel):
     portfolio: Optional[ResourceId] = None
     side:  Optional[StrictStr] = Field(default=None,alias="side", description="Whether the record owes on its own line (LP) or as a feeder's roll-up on the master (ROLLUP).") 
     refund_payable: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="What the fund still owes the investor record back: receipts beyond what it owed, less the refunds paid out. Zero once the event is reversed, when the reversal's own refund takes over.", alias="refundPayable")
-    __properties: ClassVar[List[str]] = ["investorRecordId", "called", "received", "outstanding", "daysPastDue", "bucket", "portfolio", "side", "refundPayable"]
+    defaulted: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="What a booked Default on the call moved to the defaulted state: still owed by the investor record, but no longer counted in outstanding as capital the fund expects. The general ledger does not move.")
+    __properties: ClassVar[List[str]] = ["investorRecordId", "called", "received", "outstanding", "daysPastDue", "bucket", "portfolio", "side", "refundPayable", "defaulted"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -111,7 +112,8 @@ class AllocationReceivable(BaseModel):
             "bucket": obj.get("bucket"),
             "portfolio": ResourceId.from_dict(_v) if (_v := obj.get("portfolio")) is not None else None,
             "side": obj.get("side"),
-            "refund_payable": obj.get("refundPayable")
+            "refund_payable": obj.get("refundPayable"),
+            "defaulted": obj.get("defaulted")
         })
         return _obj
 

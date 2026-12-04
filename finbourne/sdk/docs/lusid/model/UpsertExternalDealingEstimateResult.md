@@ -9,6 +9,7 @@
 | **late** | **bool** | Optional | *No description available.* |
 | **upserted_estimates** | [List[ResourceId]](ResourceId.md) | Optional | *No description available.* |
 | **deleted_estimates** | [List[ResourceId]](ResourceId.md) | Optional | *No description available.* |
+| **mode** | **str** | Optional | *No description available.* |
 
 
 ## Usage
@@ -23,7 +24,8 @@ instance = UpsertExternalDealingEstimateResult(
     dealing_point=datetime.now(),  # optional
     late=True,  # optional
     upserted_estimates=[],  # optional
-    deleted_estimates=[]  # optional
+    deleted_estimates=[],  # optional
+    mode="..."  # optional
 )
 ```
 

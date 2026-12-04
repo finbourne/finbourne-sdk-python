@@ -22,6 +22,7 @@ from uuid import UUID
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.lusid.models.model_property import ModelProperty
+from finbourne.sdk.services.lusid.models.resource_id import ResourceId
 from finbourne.sdk.services.lusid.models.version import Version
 
 
@@ -36,9 +37,10 @@ class EstimateVariant(BaseModel):
     holdings_as_at_override: Optional[datetime] = Field(default=None, description="The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt.", alias="holdingsAsAtOverride")
     valuations_as_at_override: Optional[datetime] = Field(default=None, description="The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt.", alias="valuationsAsAtOverride")
     date_of_last_pca_scan: Optional[datetime] = Field(default=None, description="The last date a PCA scan was conducted for a Valuation Point", alias="dateOfLastPcaScan")
+    apply_deemed_disposals: Optional[List[ResourceId]] = Field(default=None, description="The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.", alias="applyDeemedDisposals")
     properties: Optional[Dict[str, ModelProperty]] = Field(default=None, description="The properties for the Calendar Entry. These will be from the 'ClosedPeriod' domain.")
     version: Version
-    __properties: ClassVar[List[str]] = ["variant", "displayName", "description", "asAt", "holdingsAsAtOverride", "valuationsAsAtOverride", "dateOfLastPcaScan", "properties", "version"]
+    __properties: ClassVar[List[str]] = ["variant", "displayName", "description", "asAt", "holdingsAsAtOverride", "valuationsAsAtOverride", "dateOfLastPcaScan", "applyDeemedDisposals", "properties", "version"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -74,6 +76,13 @@ class EstimateVariant(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of each item in apply_deemed_disposals (list)
+        _items = []
+        if self.apply_deemed_disposals:
+            for _item in self.apply_deemed_disposals:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['applyDeemedDisposals'] = _items
         # override the default output from pydantic by calling `to_dict()` of each value in properties (dict)
         _field_dict = {}
         if self.properties:
@@ -109,6 +118,11 @@ class EstimateVariant(BaseModel):
         if self.date_of_last_pca_scan is None and "date_of_last_pca_scan" in self.model_fields_set:
             _dict['dateOfLastPcaScan'] = None
 
+        # set to None if apply_deemed_disposals (nullable) is None
+        # and model_fields_set contains the field
+        if self.apply_deemed_disposals is None and "apply_deemed_disposals" in self.model_fields_set:
+            _dict['applyDeemedDisposals'] = None
+
         # set to None if properties (nullable) is None
         # and model_fields_set contains the field
         if self.properties is None and "properties" in self.model_fields_set:
@@ -133,6 +147,7 @@ class EstimateVariant(BaseModel):
             "holdings_as_at_override": obj.get("holdingsAsAtOverride"),
             "valuations_as_at_override": obj.get("valuationsAsAtOverride"),
             "date_of_last_pca_scan": obj.get("dateOfLastPcaScan"),
+            "apply_deemed_disposals": [ResourceId.from_dict(_item) for _item in _v] if (_v := obj.get("applyDeemedDisposals")) is not None else None,
             "properties": dict(
                 (_k, ModelProperty.from_dict(_v))
                 for _k, _v in _val.items()

@@ -39,6 +39,9 @@ One economic event shared across the participants of an Allocation Map: raised a
 | **receipts** | [List[AllocationEventReceipt]](AllocationEventReceipt.md) | Optional | The cash received against the event, in the order it was recorded. |
 | **refund_payments** | [List[AllocationEventRefundPayment]](AllocationEventRefundPayment.md) | Optional | The refunds paid out against the event to investors whose receipts exceeded what they owed, in the order they were recorded. |
 | **transferees** | [List[AllocationEventTransferee]](AllocationEventTransferee.md) | Optional | For a Transfer event, each transferee the booking gives a line: the line, and the investment account it is opened under. On a dry run, the account and line the booking would create; on a booking, what it created. Empty on every other event. |
+| **defaulted_event_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **defaulters** | [List[AllocationEventDefaulter]](AllocationEventDefaulter.md) | Optional | For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none. |
+| **uncovered_shortfall** | **float** | Optional | For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults. |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -84,6 +87,9 @@ instance = AllocationEvent(
     receipts=[],  # optional — The cash received against the event, in the order it was recorded.
     refund_payments=[],  # optional — The refunds paid out against the event to investors whose receipts exceeded what they owed, in the order they were recorded.
     transferees=[],  # optional — For a Transfer event, each transferee the booking gives a line: the line, and the investment account it is opened under. On a dry run, the account and line the booking would create; on a booking, what it created. Empty on every other event.
+    defaulted_event_id=ResourceId(...),  # optional
+    defaulters=[],  # optional — For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none.
+    uncovered_shortfall=0.0,  # optional — For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults.
     links=[]  # optional
 )
 ```
@@ -107,6 +113,8 @@ instance = AllocationEvent(
 - [AllocationEventReceipt](AllocationEventReceipt.md) — used in `receipts`
 - [AllocationEventRefundPayment](AllocationEventRefundPayment.md) — used in `refund_payments`
 - [AllocationEventTransferee](AllocationEventTransferee.md) — used in `transferees`
+- [ResourceId](ResourceId.md)
+- [AllocationEventDefaulter](AllocationEventDefaulter.md) — used in `defaulters`
 - [Link](Link.md)
 
 

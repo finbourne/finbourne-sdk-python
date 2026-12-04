@@ -25,12 +25,13 @@ from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictF
 
 class MarginRunAllocation(BaseModel):
     """
-    How far the allocation pass over a run's base calls got: whether it ran, how many calls it proposed collateral  for, and what it left out.  # noqa: E501
+    How far the allocation pass over a run's base calls got: whether it ran, how many calls it proposed collateral  for, how many swaps of posted collateral it found, and what it left out.  # noqa: E501
     """
     status:  StrictStr = Field(...,alias="status", description="How far the allocation pass got. One of Pending, Completed, Skipped or Failed.") 
     allocated_call_count: StrictInt = Field(description="How many calls the pass proposed collateral for.", alias="allocatedCallCount")
     detail:  Optional[StrictStr] = Field(default=None,alias="detail", description="Which calls the pass could not allocate and why, or why it failed. Null when every call that moves our collateral was allocated.") 
-    __properties: ClassVar[List[str]] = ["status", "allocatedCallCount", "detail"]
+    substitution_count: StrictInt = Field(description="How many swaps of posted collateral for cheaper free collateral the pass found. Zero when no agreement opted in or none had a worthwhile swap.", alias="substitutionCount")
+    __properties: ClassVar[List[str]] = ["status", "allocatedCallCount", "detail", "substitutionCount"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,7 +86,8 @@ class MarginRunAllocation(BaseModel):
         _obj = MarginRunAllocation.model_validate({
             "status": obj.get("status"),
             "allocated_call_count": obj.get("allocatedCallCount"),
-            "detail": obj.get("detail")
+            "detail": obj.get("detail"),
+            "substitution_count": obj.get("substitutionCount")
         })
         return _obj
 

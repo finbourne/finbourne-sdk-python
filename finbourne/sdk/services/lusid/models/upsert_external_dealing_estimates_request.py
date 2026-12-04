@@ -34,7 +34,8 @@ class UpsertExternalDealingEstimatesRequest(BaseModel):
     complete: Optional[StrictBool] = None
     sent_at: Optional[datetime] = Field(default=None, alias="sentAt")
     lines: Dict[str, ExternalDealingEstimateLine]
-    __properties: ClassVar[List[str]] = ["dealingPoint", "source", "complete", "sentAt", "lines"]
+    mode:  Optional[StrictStr] = Field(default=None,alias="mode", description="Available values: Replace, Add.") 
+    __properties: ClassVar[List[str]] = ["dealingPoint", "source", "complete", "sentAt", "lines", "mode"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,6 +86,11 @@ class UpsertExternalDealingEstimatesRequest(BaseModel):
         if self.sent_at is None and "sent_at" in self.model_fields_set:
             _dict['sentAt'] = None
 
+        # set to None if mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.mode is None and "mode" in self.model_fields_set:
+            _dict['mode'] = None
+
         return _dict
 
     @classmethod
@@ -106,7 +112,8 @@ class UpsertExternalDealingEstimatesRequest(BaseModel):
                 for _k, _v in _val.items()
             )
             if (_val := obj.get("lines")) is not None
-            else None
+            else None,
+            "mode": obj.get("mode")
         })
         return _obj
 

@@ -19,6 +19,10 @@ One receipt of cash against a booked capital call, as recorded.
 | **posting_id** | **str** | Optional | The identifier of the receipt posting on the investor&#39;s line. |
 | **settled_line_id** | **str** | Optional | The register line the receipt settled, as the booking posted it. Written by the booking, not by the caller; absent on a receipt recorded before the line was kept. |
 | **reference** | **str** | Optional | The caller&#39;s reference the receipt was recorded under, as sent. Absent on a receipt sent without one. |
+| **stands** | **bool** | Optional | Whether the receipt still stands. False once it has been reversed, which only a cure is: it then settles nothing. |
+| **is_cure** | **bool** | Optional | Whether the receipt cured a defaulted receivable: part of it settled what a Default moved to the defaulted state. |
+| **cured** | **float** | Optional | How much of what the receipt applied cured a defaulted receivable; 0 for any other receipt. |
+| **reversed_on** | **datetime** | Optional | The date the receipt&#39;s reversal was posted at, when it has been reversed. |
 
 
 ## Usage
@@ -42,7 +46,11 @@ instance = AllocationEventReceipt(
     shortfall_written_off=0.0,  # optional — Any small shortfall within the map&#39;s tolerance that was written off rather than left outstanding.
     posting_id="...",  # optional — The identifier of the receipt posting on the investor&#39;s line.
     settled_line_id="...",  # optional — The register line the receipt settled, as the booking posted it. Written by the booking, not by the caller; absent on a receipt recorded before the line was kept.
-    reference="..."  # optional — The caller&#39;s reference the receipt was recorded under, as sent. Absent on a receipt sent without one.
+    reference="...",  # optional — The caller&#39;s reference the receipt was recorded under, as sent. Absent on a receipt sent without one.
+    stands=True,  # optional — Whether the receipt still stands. False once it has been reversed, which only a cure is: it then settles nothing.
+    is_cure=True,  # optional — Whether the receipt cured a defaulted receivable: part of it settled what a Default moved to the defaulted state.
+    cured=0.0,  # optional — How much of what the receipt applied cured a defaulted receivable; 0 for any other receipt.
+    reversed_on=datetime.now()  # optional — The date the receipt&#39;s reversal was posted at, when it has been reversed.
 )
 ```
 

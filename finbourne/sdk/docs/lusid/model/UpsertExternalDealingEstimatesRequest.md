@@ -10,6 +10,7 @@ One dealing point's dealing estimates for the fund named in the route, as a thir
 | **complete** | **bool** | Optional | *No description available.* |
 | **sent_at** | **datetime** | Optional | *No description available.* |
 | **lines** | [Dict[str, ExternalDealingEstimateLine]](ExternalDealingEstimateLine.md) | Required | *No description available.* |
+| **mode** | **str** | Optional | Available values: Replace, Add. |
 
 
 ## Usage
@@ -24,7 +25,8 @@ instance = UpsertExternalDealingEstimatesRequest(
     source=ExternalDealingEstimateSource(...),  # required
     complete=True,  # optional
     sent_at=datetime.now(),  # optional
-    lines=ExternalDealingEstimateLine(...)  # required
+    lines=ExternalDealingEstimateLine(...),  # required
+    mode="..."  # optional — Available values: Replace, Add.
 )
 ```
 

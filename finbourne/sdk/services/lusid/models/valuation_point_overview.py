@@ -24,6 +24,7 @@ from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictF
 from finbourne.sdk.services.lusid.models.bucket_set_seed import BucketSetSeed
 from finbourne.sdk.services.lusid.models.link import Link
 from finbourne.sdk.services.lusid.models.model_property import ModelProperty
+from finbourne.sdk.services.lusid.models.resource_id import ResourceId
 
 
 class ValuationPointOverview(BaseModel):
@@ -44,8 +45,9 @@ class ValuationPointOverview(BaseModel):
     valuations_as_at_override: Optional[datetime] = Field(default=None, description="The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt.", alias="valuationsAsAtOverride")
     properties: Optional[Dict[str, ModelProperty]] = Field(default=None, description="The Fee properties. These will be from the 'Fee' domain.")
     bucket_set_seeds: Optional[List[BucketSetSeed]] = Field(default=None, description="The bucket set seeds set on this variant of the Valuation Point. Null when it has none.", alias="bucketSetSeeds")
+    apply_deemed_disposals: Optional[List[ResourceId]] = Field(default=None, description="The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.", alias="applyDeemedDisposals")
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["href", "diaryEntryCode", "diaryEntryVariant", "effectiveFrom", "effectiveTo", "queryAsAt", "type", "status", "gav", "nav", "holdingsAsAtOverride", "valuationsAsAtOverride", "properties", "bucketSetSeeds", "links"]
+    __properties: ClassVar[List[str]] = ["href", "diaryEntryCode", "diaryEntryVariant", "effectiveFrom", "effectiveTo", "queryAsAt", "type", "status", "gav", "nav", "holdingsAsAtOverride", "valuationsAsAtOverride", "properties", "bucketSetSeeds", "applyDeemedDisposals", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -95,6 +97,13 @@ class ValuationPointOverview(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['bucketSetSeeds'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in apply_deemed_disposals (list)
+        _items = []
+        if self.apply_deemed_disposals:
+            for _item in self.apply_deemed_disposals:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['applyDeemedDisposals'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -132,6 +141,11 @@ class ValuationPointOverview(BaseModel):
         if self.bucket_set_seeds is None and "bucket_set_seeds" in self.model_fields_set:
             _dict['bucketSetSeeds'] = None
 
+        # set to None if apply_deemed_disposals (nullable) is None
+        # and model_fields_set contains the field
+        if self.apply_deemed_disposals is None and "apply_deemed_disposals" in self.model_fields_set:
+            _dict['applyDeemedDisposals'] = None
+
         # set to None if links (nullable) is None
         # and model_fields_set contains the field
         if self.links is None and "links" in self.model_fields_set:
@@ -168,6 +182,7 @@ class ValuationPointOverview(BaseModel):
             if (_val := obj.get("properties")) is not None
             else None,
             "bucket_set_seeds": [BucketSetSeed.from_dict(_item) for _item in _v] if (_v := obj.get("bucketSetSeeds")) is not None else None,
+            "apply_deemed_disposals": [ResourceId.from_dict(_item) for _item in _v] if (_v := obj.get("applyDeemedDisposals")) is not None else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })
         return _obj

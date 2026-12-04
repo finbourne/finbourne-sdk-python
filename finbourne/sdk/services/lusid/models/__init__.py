@@ -88,6 +88,8 @@ from finbourne.sdk.services.lusid.models.allocation_event_booking_error import A
 from finbourne.sdk.services.lusid.models.allocation_event_booking_warning import AllocationEventBookingWarning
 from finbourne.sdk.services.lusid.models.allocation_event_component import AllocationEventComponent
 from finbourne.sdk.services.lusid.models.allocation_event_deal_funding import AllocationEventDealFunding
+from finbourne.sdk.services.lusid.models.allocation_event_defaulter import AllocationEventDefaulter
+from finbourne.sdk.services.lusid.models.allocation_event_defaulter_request import AllocationEventDefaulterRequest
 from finbourne.sdk.services.lusid.models.allocation_event_equalisation import AllocationEventEqualisation
 from finbourne.sdk.services.lusid.models.allocation_event_equalisation_fee_catch_up import AllocationEventEqualisationFeeCatchUp
 from finbourne.sdk.services.lusid.models.allocation_event_equalisation_mark import AllocationEventEqualisationMark
@@ -203,6 +205,7 @@ from finbourne.sdk.services.lusid.models.batch_upsert_portfolio_transactions_res
 from finbourne.sdk.services.lusid.models.batch_upsert_property_definition_properties_response import BatchUpsertPropertyDefinitionPropertiesResponse
 from finbourne.sdk.services.lusid.models.batch_upsert_relational_datasets_response import BatchUpsertRelationalDatasetsResponse
 from finbourne.sdk.services.lusid.models.batch_upsert_transaction_settlement_instruction_response import BatchUpsertTransactionSettlementInstructionResponse
+from finbourne.sdk.services.lusid.models.batch_upsert_withholding_tax_claim_deadlines_response import BatchUpsertWithholdingTaxClaimDeadlinesResponse
 from finbourne.sdk.services.lusid.models.batch_upsert_withholding_tax_de_minimis_cut_offs_response import BatchUpsertWithholdingTaxDeMinimisCutOffsResponse
 from finbourne.sdk.services.lusid.models.batch_upsert_withholding_tax_rates_response import BatchUpsertWithholdingTaxRatesResponse
 from finbourne.sdk.services.lusid.models.block import Block
@@ -258,6 +261,7 @@ from finbourne.sdk.services.lusid.models.bucket_set_share_class_details import B
 from finbourne.sdk.services.lusid.models.bucketed_cash_flow_request import BucketedCashFlowRequest
 from finbourne.sdk.services.lusid.models.bucketed_cash_flow_response import BucketedCashFlowResponse
 from finbourne.sdk.services.lusid.models.bucketing_schedule import BucketingSchedule
+from finbourne.sdk.services.lusid.models.build_transactions_for_portfolios_request import BuildTransactionsForPortfoliosRequest
 from finbourne.sdk.services.lusid.models.calculate_order_dates_request import CalculateOrderDatesRequest
 from finbourne.sdk.services.lusid.models.calculate_order_dates_response import CalculateOrderDatesResponse
 from finbourne.sdk.services.lusid.models.calculation_info import CalculationInfo
@@ -310,6 +314,7 @@ from finbourne.sdk.services.lusid.models.cash_interest import CashInterest
 from finbourne.sdk.services.lusid.models.cash_ladder_record import CashLadderRecord
 from finbourne.sdk.services.lusid.models.cash_offer_constituent import CashOfferConstituent
 from finbourne.sdk.services.lusid.models.cash_offer_election import CashOfferElection
+from finbourne.sdk.services.lusid.models.cash_on_account_event import CashOnAccountEvent
 from finbourne.sdk.services.lusid.models.cash_perpetual import CashPerpetual
 from finbourne.sdk.services.lusid.models.category_settlement_status import CategorySettlementStatus
 from finbourne.sdk.services.lusid.models.cds_credit_event import CdsCreditEvent
@@ -345,6 +350,8 @@ from finbourne.sdk.services.lusid.models.cleardown_module_response import Cleard
 from finbourne.sdk.services.lusid.models.cleardown_module_rule import CleardownModuleRule
 from finbourne.sdk.services.lusid.models.cleardown_module_rules_updated_response import CleardownModuleRulesUpdatedResponse
 from finbourne.sdk.services.lusid.models.client import Client
+from finbourne.sdk.services.lusid.models.close_compliance_breaches_v3_request import CloseComplianceBreachesV3Request
+from finbourne.sdk.services.lusid.models.close_compliance_breaches_v3_response import CloseComplianceBreachesV3Response
 from finbourne.sdk.services.lusid.models.close_event import CloseEvent
 from finbourne.sdk.services.lusid.models.close_period_diary_entry_request import ClosePeriodDiaryEntryRequest
 from finbourne.sdk.services.lusid.models.closed_period import ClosedPeriod
@@ -359,6 +366,7 @@ from finbourne.sdk.services.lusid.models.collateral_allocation_override import C
 from finbourne.sdk.services.lusid.models.collateral_funding_terms import CollateralFundingTerms
 from finbourne.sdk.services.lusid.models.collateral_instrument import CollateralInstrument
 from finbourne.sdk.services.lusid.models.collateral_optimisation_terms import CollateralOptimisationTerms
+from finbourne.sdk.services.lusid.models.collateral_substitution import CollateralSubstitution
 from finbourne.sdk.services.lusid.models.collateral_substitution_constituent import CollateralSubstitutionConstituent
 from finbourne.sdk.services.lusid.models.commodity_calendar_schedule import CommodityCalendarSchedule
 from finbourne.sdk.services.lusid.models.commodity_calendar_swap import CommodityCalendarSwap
@@ -375,6 +383,8 @@ from finbourne.sdk.services.lusid.models.complex_market_data import ComplexMarke
 from finbourne.sdk.services.lusid.models.complex_market_data_activity import ComplexMarketDataActivity
 from finbourne.sdk.services.lusid.models.complex_market_data_activity_adjustment import ComplexMarketDataActivityAdjustment
 from finbourne.sdk.services.lusid.models.complex_market_data_id import ComplexMarketDataId
+from finbourne.sdk.services.lusid.models.compliance_breach_v3_response import ComplianceBreachV3Response
+from finbourne.sdk.services.lusid.models.compliance_breach_v3_run_response import ComplianceBreachV3RunResponse
 from finbourne.sdk.services.lusid.models.compliance_breached_order_info import ComplianceBreachedOrderInfo
 from finbourne.sdk.services.lusid.models.compliance_breakdown_group_counts import ComplianceBreakdownGroupCounts
 from finbourne.sdk.services.lusid.models.compliance_comparison import ComplianceComparison
@@ -414,6 +424,12 @@ from finbourne.sdk.services.lusid.models.compliance_rule_v3_rule_result import C
 from finbourne.sdk.services.lusid.models.compliance_run_configuration import ComplianceRunConfiguration
 from finbourne.sdk.services.lusid.models.compliance_run_info import ComplianceRunInfo
 from finbourne.sdk.services.lusid.models.compliance_run_info_v2 import ComplianceRunInfoV2
+from finbourne.sdk.services.lusid.models.compliance_run_v3_info import ComplianceRunV3Info
+from finbourne.sdk.services.lusid.models.compliance_run_v3_missing_data_item import ComplianceRunV3MissingDataItem
+from finbourne.sdk.services.lusid.models.compliance_run_v3_portfolio_group_result import ComplianceRunV3PortfolioGroupResult
+from finbourne.sdk.services.lusid.models.compliance_run_v3_portfolio_outcome import ComplianceRunV3PortfolioOutcome
+from finbourne.sdk.services.lusid.models.compliance_run_v3_portfolio_result_info import ComplianceRunV3PortfolioResultInfo
+from finbourne.sdk.services.lusid.models.compliance_run_v3_portfolio_rule_result import ComplianceRunV3PortfolioRuleResult
 from finbourne.sdk.services.lusid.models.compliance_run_v3_response import ComplianceRunV3Response
 from finbourne.sdk.services.lusid.models.compliance_step import ComplianceStep
 from finbourne.sdk.services.lusid.models.compliance_step_request import ComplianceStepRequest
@@ -515,6 +531,7 @@ from finbourne.sdk.services.lusid.models.create_transfer_request import CreateTr
 from finbourne.sdk.services.lusid.models.create_transfer_response import CreateTransferResponse
 from finbourne.sdk.services.lusid.models.create_unit_definition import CreateUnitDefinition
 from finbourne.sdk.services.lusid.models.create_valuation_point_request import CreateValuationPointRequest
+from finbourne.sdk.services.lusid.models.create_withholding_tax_claim_deadline_dataset_request import CreateWithholdingTaxClaimDeadlineDatasetRequest
 from finbourne.sdk.services.lusid.models.create_withholding_tax_dataset import CreateWithholdingTaxDataset
 from finbourne.sdk.services.lusid.models.create_withholding_tax_dataset_definitions_request import CreateWithholdingTaxDatasetDefinitionsRequest
 from finbourne.sdk.services.lusid.models.create_withholding_tax_de_minimis_cut_off_dataset_request import CreateWithholdingTaxDeMinimisCutOffDatasetRequest
@@ -601,6 +618,7 @@ from finbourne.sdk.services.lusid.models.delete_relationship_request import Dele
 from finbourne.sdk.services.lusid.models.delete_transfer_agency_order_request import DeleteTransferAgencyOrderRequest
 from finbourne.sdk.services.lusid.models.delete_transfer_agency_order_result import DeleteTransferAgencyOrderResult
 from finbourne.sdk.services.lusid.models.delete_transfer_agency_orders_response import DeleteTransferAgencyOrdersResponse
+from finbourne.sdk.services.lusid.models.delete_withholding_tax_claim_deadline_request import DeleteWithholdingTaxClaimDeadlineRequest
 from finbourne.sdk.services.lusid.models.delete_withholding_tax_de_minimis_cut_off_request import DeleteWithholdingTaxDeMinimisCutOffRequest
 from finbourne.sdk.services.lusid.models.delete_withholding_tax_rate_request import DeleteWithholdingTaxRateRequest
 from finbourne.sdk.services.lusid.models.deleted_entity_response import DeletedEntityResponse
@@ -757,6 +775,7 @@ from finbourne.sdk.services.lusid.models.flow_conventions import FlowConventions
 from finbourne.sdk.services.lusid.models.forward_rate_agreement import ForwardRateAgreement
 from finbourne.sdk.services.lusid.models.fractional_units_true_up_configuration import FractionalUnitsTrueUpConfiguration
 from finbourne.sdk.services.lusid.models.from_recipe import FromRecipe
+from finbourne.sdk.services.lusid.models.full_call_event import FullCallEvent
 from finbourne.sdk.services.lusid.models.fund import Fund
 from finbourne.sdk.services.lusid.models.fund_a2_b_data_record import FundA2BDataRecord
 from finbourne.sdk.services.lusid.models.fund_a2_b_movement_record import FundA2BMovementRecord
@@ -1122,6 +1141,8 @@ from finbourne.sdk.services.lusid.models.nav_settlement_configuration_category i
 from finbourne.sdk.services.lusid.models.nav_type import NavType
 from finbourne.sdk.services.lusid.models.nav_type_catch_up import NavTypeCatchUp
 from finbourne.sdk.services.lusid.models.nav_type_definition import NavTypeDefinition
+from finbourne.sdk.services.lusid.models.nav_type_fallback import NavTypeFallback
+from finbourne.sdk.services.lusid.models.nav_type_holdings_request import NavTypeHoldingsRequest
 from finbourne.sdk.services.lusid.models.nav_type_selection import NavTypeSelection
 from finbourne.sdk.services.lusid.models.netting_recommendation import NettingRecommendation
 from finbourne.sdk.services.lusid.models.new_instrument import NewInstrument
@@ -1207,9 +1228,13 @@ from finbourne.sdk.services.lusid.models.paged_resource_list_of_cleardown_module
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_cleardown_module_rule import PagedResourceListOfCleardownModuleRule
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_closed_period import PagedResourceListOfClosedPeriod
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_collateral_agreement import PagedResourceListOfCollateralAgreement
+from finbourne.sdk.services.lusid.models.paged_resource_list_of_collateral_substitution import PagedResourceListOfCollateralSubstitution
+from finbourne.sdk.services.lusid.models.paged_resource_list_of_compliance_breach_v3_response import PagedResourceListOfComplianceBreachV3Response
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_compliance_rule_response import PagedResourceListOfComplianceRuleResponse
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_compliance_rule_v3_response import PagedResourceListOfComplianceRuleV3Response
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_compliance_run_info_v2 import PagedResourceListOfComplianceRunInfoV2
+from finbourne.sdk.services.lusid.models.paged_resource_list_of_compliance_run_v3_info import PagedResourceListOfComplianceRunV3Info
+from finbourne.sdk.services.lusid.models.paged_resource_list_of_compliance_run_v3_portfolio_result_info import PagedResourceListOfComplianceRunV3PortfolioResultInfo
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_compliance_template import PagedResourceListOfComplianceTemplate
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_corporate_action_source import PagedResourceListOfCorporateActionSource
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_currency_group_response import PagedResourceListOfCurrencyGroupResponse
@@ -1299,6 +1324,7 @@ from finbourne.sdk.services.lusid.models.paged_resource_list_of_withholding_tax_
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_workspace import PagedResourceListOfWorkspace
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_workspace_item import PagedResourceListOfWorkspaceItem
 from finbourne.sdk.services.lusid.models.pari_passu_event import PariPassuEvent
+from finbourne.sdk.services.lusid.models.partial_call_event import PartialCallEvent
 from finbourne.sdk.services.lusid.models.partial_closure_constituent import PartialClosureConstituent
 from finbourne.sdk.services.lusid.models.partial_defeasance_event import PartialDefeasanceEvent
 from finbourne.sdk.services.lusid.models.partial_redemption_without_reduction_of_nominal_value_event import PartialRedemptionWithoutReductionOfNominalValueEvent
@@ -1439,6 +1465,11 @@ from finbourne.sdk.services.lusid.models.primary_schedule import PrimarySchedule
 from finbourne.sdk.services.lusid.models.priority_issue_event import PriorityIssueEvent
 from finbourne.sdk.services.lusid.models.processed_command import ProcessedCommand
 from finbourne.sdk.services.lusid.models.processing_group import ProcessingGroup
+from finbourne.sdk.services.lusid.models.processing_group_extra_nav_point import ProcessingGroupExtraNavPoint
+from finbourne.sdk.services.lusid.models.processing_group_member_override import ProcessingGroupMemberOverride
+from finbourne.sdk.services.lusid.models.processing_group_nav_point import ProcessingGroupNavPoint
+from finbourne.sdk.services.lusid.models.processing_group_nav_point_member import ProcessingGroupNavPointMember
+from finbourne.sdk.services.lusid.models.processing_group_nav_points import ProcessingGroupNavPoints
 from finbourne.sdk.services.lusid.models.processing_group_next_scheduled_details import ProcessingGroupNextScheduledDetails
 from finbourne.sdk.services.lusid.models.processing_group_request import ProcessingGroupRequest
 from finbourne.sdk.services.lusid.models.processing_group_schedule import ProcessingGroupSchedule
@@ -1803,6 +1834,10 @@ from finbourne.sdk.services.lusid.models.series_definition_request import Series
 from finbourne.sdk.services.lusid.models.series_identifier_field import SeriesIdentifierField
 from finbourne.sdk.services.lusid.models.service_api_endpoints import ServiceApiEndpoints
 from finbourne.sdk.services.lusid.models.set_amortisation_rules_request import SetAmortisationRulesRequest
+from finbourne.sdk.services.lusid.models.set_external_dealing_estimates_completeness_request import SetExternalDealingEstimatesCompletenessRequest
+from finbourne.sdk.services.lusid.models.set_external_dealing_estimates_completeness_response import SetExternalDealingEstimatesCompletenessResponse
+from finbourne.sdk.services.lusid.models.set_holdings_for_nav_types_request import SetHoldingsForNavTypesRequest
+from finbourne.sdk.services.lusid.models.set_holdings_for_nav_types_response import SetHoldingsForNavTypesResponse
 from finbourne.sdk.services.lusid.models.set_legal_entity_identifiers_request import SetLegalEntityIdentifiersRequest
 from finbourne.sdk.services.lusid.models.set_legal_entity_properties_request import SetLegalEntityPropertiesRequest
 from finbourne.sdk.services.lusid.models.set_person_identifiers_request import SetPersonIdentifiersRequest
@@ -2163,6 +2198,7 @@ from finbourne.sdk.services.lusid.models.upsert_translation_script_request impor
 from finbourne.sdk.services.lusid.models.upsert_valuation_address_key_template_request import UpsertValuationAddressKeyTemplateRequest
 from finbourne.sdk.services.lusid.models.upsert_valuation_point_request import UpsertValuationPointRequest
 from finbourne.sdk.services.lusid.models.upsert_virtual_transaction_override_response import UpsertVirtualTransactionOverrideResponse
+from finbourne.sdk.services.lusid.models.upsert_withholding_tax_claim_deadline_request import UpsertWithholdingTaxClaimDeadlineRequest
 from finbourne.sdk.services.lusid.models.upsert_withholding_tax_configuration_request import UpsertWithholdingTaxConfigurationRequest
 from finbourne.sdk.services.lusid.models.upsert_withholding_tax_de_minimis_cut_off_request import UpsertWithholdingTaxDeMinimisCutOffRequest
 from finbourne.sdk.services.lusid.models.upsert_withholding_tax_rate_request import UpsertWithholdingTaxRateRequest
@@ -2230,6 +2266,7 @@ from finbourne.sdk.services.lusid.models.whole_loan_facility import WholeLoanFac
 from finbourne.sdk.services.lusid.models.wht_parameters import WhtParameters
 from finbourne.sdk.services.lusid.models.withholding_tax_alternative_match import WithholdingTaxAlternativeMatch
 from finbourne.sdk.services.lusid.models.withholding_tax_claim import WithholdingTaxClaim
+from finbourne.sdk.services.lusid.models.withholding_tax_claim_deadline import WithholdingTaxClaimDeadline
 from finbourne.sdk.services.lusid.models.withholding_tax_configuration import WithholdingTaxConfiguration
 from finbourne.sdk.services.lusid.models.withholding_tax_dataset import WithholdingTaxDataset
 from finbourne.sdk.services.lusid.models.withholding_tax_dataset_definitions import WithholdingTaxDatasetDefinitions
@@ -2336,6 +2373,8 @@ __all__ = [
     "AllocationEventBookingWarning",
     "AllocationEventComponent",
     "AllocationEventDealFunding",
+    "AllocationEventDefaulter",
+    "AllocationEventDefaulterRequest",
     "AllocationEventEqualisation",
     "AllocationEventEqualisationFeeCatchUp",
     "AllocationEventEqualisationMark",
@@ -2451,6 +2490,7 @@ __all__ = [
     "BatchUpsertPropertyDefinitionPropertiesResponse",
     "BatchUpsertRelationalDatasetsResponse",
     "BatchUpsertTransactionSettlementInstructionResponse",
+    "BatchUpsertWithholdingTaxClaimDeadlinesResponse",
     "BatchUpsertWithholdingTaxDeMinimisCutOffsResponse",
     "BatchUpsertWithholdingTaxRatesResponse",
     "Block",
@@ -2506,6 +2546,7 @@ __all__ = [
     "BucketedCashFlowRequest",
     "BucketedCashFlowResponse",
     "BucketingSchedule",
+    "BuildTransactionsForPortfoliosRequest",
     "CalculateOrderDatesRequest",
     "CalculateOrderDatesResponse",
     "CalculationInfo",
@@ -2558,6 +2599,7 @@ __all__ = [
     "CashLadderRecord",
     "CashOfferConstituent",
     "CashOfferElection",
+    "CashOnAccountEvent",
     "CashPerpetual",
     "CategorySettlementStatus",
     "CdsCreditEvent",
@@ -2593,6 +2635,8 @@ __all__ = [
     "CleardownModuleRule",
     "CleardownModuleRulesUpdatedResponse",
     "Client",
+    "CloseComplianceBreachesV3Request",
+    "CloseComplianceBreachesV3Response",
     "CloseEvent",
     "ClosePeriodDiaryEntryRequest",
     "ClosedPeriod",
@@ -2607,6 +2651,7 @@ __all__ = [
     "CollateralFundingTerms",
     "CollateralInstrument",
     "CollateralOptimisationTerms",
+    "CollateralSubstitution",
     "CollateralSubstitutionConstituent",
     "CommodityCalendarSchedule",
     "CommodityCalendarSwap",
@@ -2623,6 +2668,8 @@ __all__ = [
     "ComplexMarketDataActivity",
     "ComplexMarketDataActivityAdjustment",
     "ComplexMarketDataId",
+    "ComplianceBreachV3Response",
+    "ComplianceBreachV3RunResponse",
     "ComplianceBreachedOrderInfo",
     "ComplianceBreakdownGroupCounts",
     "ComplianceComparison",
@@ -2662,6 +2709,12 @@ __all__ = [
     "ComplianceRunConfiguration",
     "ComplianceRunInfo",
     "ComplianceRunInfoV2",
+    "ComplianceRunV3Info",
+    "ComplianceRunV3MissingDataItem",
+    "ComplianceRunV3PortfolioGroupResult",
+    "ComplianceRunV3PortfolioOutcome",
+    "ComplianceRunV3PortfolioResultInfo",
+    "ComplianceRunV3PortfolioRuleResult",
     "ComplianceRunV3Response",
     "ComplianceStep",
     "ComplianceStepRequest",
@@ -2763,6 +2816,7 @@ __all__ = [
     "CreateTransferResponse",
     "CreateUnitDefinition",
     "CreateValuationPointRequest",
+    "CreateWithholdingTaxClaimDeadlineDatasetRequest",
     "CreateWithholdingTaxDataset",
     "CreateWithholdingTaxDatasetDefinitionsRequest",
     "CreateWithholdingTaxDeMinimisCutOffDatasetRequest",
@@ -2849,6 +2903,7 @@ __all__ = [
     "DeleteTransferAgencyOrderRequest",
     "DeleteTransferAgencyOrderResult",
     "DeleteTransferAgencyOrdersResponse",
+    "DeleteWithholdingTaxClaimDeadlineRequest",
     "DeleteWithholdingTaxDeMinimisCutOffRequest",
     "DeleteWithholdingTaxRateRequest",
     "DeletedEntityResponse",
@@ -3005,6 +3060,7 @@ __all__ = [
     "ForwardRateAgreement",
     "FractionalUnitsTrueUpConfiguration",
     "FromRecipe",
+    "FullCallEvent",
     "Fund",
     "FundA2BDataRecord",
     "FundA2BMovementRecord",
@@ -3370,6 +3426,8 @@ __all__ = [
     "NavType",
     "NavTypeCatchUp",
     "NavTypeDefinition",
+    "NavTypeFallback",
+    "NavTypeHoldingsRequest",
     "NavTypeSelection",
     "NettingRecommendation",
     "NewInstrument",
@@ -3455,9 +3513,13 @@ __all__ = [
     "PagedResourceListOfCleardownModuleRule",
     "PagedResourceListOfClosedPeriod",
     "PagedResourceListOfCollateralAgreement",
+    "PagedResourceListOfCollateralSubstitution",
+    "PagedResourceListOfComplianceBreachV3Response",
     "PagedResourceListOfComplianceRuleResponse",
     "PagedResourceListOfComplianceRuleV3Response",
     "PagedResourceListOfComplianceRunInfoV2",
+    "PagedResourceListOfComplianceRunV3Info",
+    "PagedResourceListOfComplianceRunV3PortfolioResultInfo",
     "PagedResourceListOfComplianceTemplate",
     "PagedResourceListOfCorporateActionSource",
     "PagedResourceListOfCurrencyGroupResponse",
@@ -3547,6 +3609,7 @@ __all__ = [
     "PagedResourceListOfWorkspace",
     "PagedResourceListOfWorkspaceItem",
     "PariPassuEvent",
+    "PartialCallEvent",
     "PartialClosureConstituent",
     "PartialDefeasanceEvent",
     "PartialRedemptionWithoutReductionOfNominalValueEvent",
@@ -3687,6 +3750,11 @@ __all__ = [
     "PriorityIssueEvent",
     "ProcessedCommand",
     "ProcessingGroup",
+    "ProcessingGroupExtraNavPoint",
+    "ProcessingGroupMemberOverride",
+    "ProcessingGroupNavPoint",
+    "ProcessingGroupNavPointMember",
+    "ProcessingGroupNavPoints",
     "ProcessingGroupNextScheduledDetails",
     "ProcessingGroupRequest",
     "ProcessingGroupSchedule",
@@ -4051,6 +4119,10 @@ __all__ = [
     "SeriesIdentifierField",
     "ServiceApiEndpoints",
     "SetAmortisationRulesRequest",
+    "SetExternalDealingEstimatesCompletenessRequest",
+    "SetExternalDealingEstimatesCompletenessResponse",
+    "SetHoldingsForNavTypesRequest",
+    "SetHoldingsForNavTypesResponse",
     "SetLegalEntityIdentifiersRequest",
     "SetLegalEntityPropertiesRequest",
     "SetPersonIdentifiersRequest",
@@ -4411,6 +4483,7 @@ __all__ = [
     "UpsertValuationAddressKeyTemplateRequest",
     "UpsertValuationPointRequest",
     "UpsertVirtualTransactionOverrideResponse",
+    "UpsertWithholdingTaxClaimDeadlineRequest",
     "UpsertWithholdingTaxConfigurationRequest",
     "UpsertWithholdingTaxDeMinimisCutOffRequest",
     "UpsertWithholdingTaxRateRequest",
@@ -4478,6 +4551,7 @@ __all__ = [
     "WhtParameters",
     "WithholdingTaxAlternativeMatch",
     "WithholdingTaxClaim",
+    "WithholdingTaxClaimDeadline",
     "WithholdingTaxConfiguration",
     "WithholdingTaxDataset",
     "WithholdingTaxDatasetDefinitions",

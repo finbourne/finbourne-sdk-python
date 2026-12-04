@@ -1138,7 +1138,7 @@ class RecsApi:
         :type code: str
         :param as_at: The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified.
         :type as_at: datetime
-        :param property_keys: A list of property keys from the 'RecDefinition' domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              'RecDefinition/Workflow/WorkflowId'.
+        :param property_keys: A list of property keys from the 'RecDefinition' domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              'RecDefinition/Workflow/WorkflowId'. If not supplied, all of the rec definition's properties are returned.
         :type property_keys: List[str]
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
@@ -1164,7 +1164,7 @@ class RecsApi:
         :type code: str
         :param as_at: The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified.
         :type as_at: datetime
-        :param property_keys: A list of property keys from the 'RecDefinition' domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              'RecDefinition/Workflow/WorkflowId'.
+        :param property_keys: A list of property keys from the 'RecDefinition' domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              'RecDefinition/Workflow/WorkflowId'. If not supplied, all of the rec definition's properties are returned.
         :type property_keys: List[str]
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
@@ -4615,7 +4615,7 @@ class RecsApi:
             :type code: str
             :param as_at: The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified.
             :type as_at: datetime
-            :param property_keys: A list of property keys from the 'RecDefinition' domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              'RecDefinition/Workflow/WorkflowId'.
+            :param property_keys: A list of property keys from the 'RecDefinition' domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              'RecDefinition/Workflow/WorkflowId'. If not supplied, all of the rec definition's properties are returned.
             :type property_keys: List[str]
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
@@ -4642,7 +4642,7 @@ class RecsApi:
             :type code: str
             :param as_at: The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified.
             :type as_at: datetime
-            :param property_keys: A list of property keys from the 'RecDefinition' domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              'RecDefinition/Workflow/WorkflowId'.
+            :param property_keys: A list of property keys from the 'RecDefinition' domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              'RecDefinition/Workflow/WorkflowId'. If not supplied, all of the rec definition's properties are returned.
             :type property_keys: List[str]
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the

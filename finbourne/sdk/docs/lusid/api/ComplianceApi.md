@@ -4,25 +4,32 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**close_compliance_breaches_v3**](ComplianceApi.md#close_compliance_breaches_v3) | **POST** /api/api/compliance/v3/breaches/$close | [EXPERIMENTAL] CloseComplianceBreachesV3: [EXPERIMENTAL] Close V3 compliance breaches.
 [**create_compliance_template**](ComplianceApi.md#create_compliance_template) | **POST** /api/api/compliance/templates/{scope} | [EARLY ACCESS] CreateComplianceTemplate: Create a Compliance Rule Template
 [**delete_compliance_rule**](ComplianceApi.md#delete_compliance_rule) | **DELETE** /api/api/compliance/rules/{scope}/{code} | [EARLY ACCESS] DeleteComplianceRule: Delete compliance rule.
 [**delete_compliance_rule_group_v3**](ComplianceApi.md#delete_compliance_rule_group_v3) | **DELETE** /api/api/compliance/v3/rulegroups/{scope}/{code} | [EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group.
 [**delete_compliance_rule_v3**](ComplianceApi.md#delete_compliance_rule_v3) | **DELETE** /api/api/compliance/v3/rules/{scope}/{code} | [EXPERIMENTAL] DeleteComplianceRuleV3: [EXPERIMENTAL] Delete a V3 compliance rule.
 [**delete_compliance_template**](ComplianceApi.md#delete_compliance_template) | **DELETE** /api/api/compliance/templates/{scope}/{code} | [EARLY ACCESS] DeleteComplianceTemplate: Delete a ComplianceRuleTemplate
 [**describe_compliance_rule_v3**](ComplianceApi.md#describe_compliance_rule_v3) | **GET** /api/api/compliance/v3/rules/{scope}/{code}/$describe | [EXPERIMENTAL] DescribeComplianceRuleV3: [EXPERIMENTAL] Describe a V3 compliance rule in plain English.
+[**get_compliance_breach_v3**](ComplianceApi.md#get_compliance_breach_v3) | **GET** /api/api/compliance/v3/breaches/{scope}/{code} | [EXPERIMENTAL] GetComplianceBreachV3: [EXPERIMENTAL] Get a V3 compliance breach.
 [**get_compliance_rule**](ComplianceApi.md#get_compliance_rule) | **GET** /api/api/compliance/rules/{scope}/{code} | [EARLY ACCESS] GetComplianceRule: Get compliance rule.
 [**get_compliance_rule_breakdown**](ComplianceApi.md#get_compliance_rule_breakdown) | **GET** /api/api/compliance/runs/breakdown/{runScope}/{runCode}/{ruleScope}/{ruleCode} | [EARLY ACCESS] GetComplianceRuleBreakdown: Get the position-level breakdown for a single rule of a compliance run.
 [**get_compliance_rule_group_v3**](ComplianceApi.md#get_compliance_rule_group_v3) | **GET** /api/api/compliance/v3/rulegroups/{scope}/{code} | [EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group.
 [**get_compliance_rule_result**](ComplianceApi.md#get_compliance_rule_result) | **GET** /api/api/compliance/runs/summary/{runScope}/{runCode}/{ruleScope}/{ruleCode} | [EARLY ACCESS] GetComplianceRuleResult: Get detailed results for a specific rule within a compliance run.
 [**get_compliance_rule_v3**](ComplianceApi.md#get_compliance_rule_v3) | **GET** /api/api/compliance/v3/rules/{scope}/{code} | [EXPERIMENTAL] GetComplianceRuleV3: [EXPERIMENTAL] Get a V3 compliance rule.
+[**get_compliance_run_v3**](ComplianceApi.md#get_compliance_run_v3) | **GET** /api/api/compliance/v3/runs/{scope}/{code} | [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run.
 [**get_compliance_template**](ComplianceApi.md#get_compliance_template) | **GET** /api/api/compliance/templates/{scope}/{code} | [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template.
 [**get_decorated_compliance_run_summary**](ComplianceApi.md#get_decorated_compliance_run_summary) | **GET** /api/api/compliance/runs/summary/{scope}/{code}/$decorate | [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.
 [**get_filtered_decorated_compliance_run_summary**](ComplianceApi.md#get_filtered_decorated_compliance_run_summary) | **POST** /api/api/compliance/runs/summary/$decorate | [EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups.
+[**get_latest_compliance_run_v3_portfolio_result**](ComplianceApi.md#get_latest_compliance_run_v3_portfolio_result) | **GET** /api/api/compliance/v3/runs/portfolioresults/{portfolioScope}/{portfolioCode}/$latest | [EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio.
+[**list_compliance_breaches_v3**](ComplianceApi.md#list_compliance_breaches_v3) | **GET** /api/api/compliance/v3/breaches | [EXPERIMENTAL] ListComplianceBreachesV3: [EXPERIMENTAL] List V3 compliance breaches.
 [**list_compliance_rules**](ComplianceApi.md#list_compliance_rules) | **GET** /api/api/compliance/rules | [EARLY ACCESS] ListComplianceRules: List compliance rules.
 [**list_compliance_rules_v3**](ComplianceApi.md#list_compliance_rules_v3) | **GET** /api/api/compliance/v3/rules | [EXPERIMENTAL] ListComplianceRulesV3: [EXPERIMENTAL] List V3 compliance rules.
+[**list_compliance_run_v3_portfolio_results**](ComplianceApi.md#list_compliance_run_v3_portfolio_results) | **GET** /api/api/compliance/v3/runs/portfolioresults | [EXPERIMENTAL] ListComplianceRunV3PortfolioResults: [EXPERIMENTAL] List saved V3 compliance run portfolio results.
 [**list_compliance_runs**](ComplianceApi.md#list_compliance_runs) | **GET** /api/api/compliance/runs | [EARLY ACCESS] ListComplianceRuns: List historical compliance run identifiers.
+[**list_compliance_runs_v3**](ComplianceApi.md#list_compliance_runs_v3) | **GET** /api/api/compliance/v3/runs | [EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs.
 [**list_compliance_templates**](ComplianceApi.md#list_compliance_templates) | **GET** /api/api/compliance/templates | [EARLY ACCESS] ListComplianceTemplates: List compliance templates.
-[**list_order_breach_history**](ComplianceApi.md#list_order_breach_history) | **GET** /api/api/compliance/runs/breaches | [EXPERIMENTAL] ListOrderBreachHistory: List Historical Order Breaches.
+[**list_order_breach_history**](ComplianceApi.md#list_order_breach_history) | **GET** /api/api/compliance/runs/breaches | [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches.
 [**run_compliance**](ComplianceApi.md#run_compliance) | **POST** /api/api/compliance/runs | [EARLY ACCESS] RunCompliance: Run a compliance check.
 [**run_compliance_preview**](ComplianceApi.md#run_compliance_preview) | **POST** /api/api/compliance/preview/runs | [EARLY ACCESS] RunCompliancePreview: Run a compliance check.
 [**run_compliance_v3**](ComplianceApi.md#run_compliance_v3) | **POST** /api/api/compliance/v3/runs | [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.
@@ -57,6 +64,48 @@ from finbourne.sdk.services.lusid.api.compliance_api import ComplianceApi
 api_client_factory = SyncApiClientFactory()
 api_instance = api_client_factory.build(ComplianceApi)
 ```
+
+---
+
+# **close_compliance_breaches_v3**
+> CloseComplianceBreachesV3Response closeComplianceBreachesV3 = close_compliance_breaches_v3(close_compliance_breaches_v3_request)
+
+[EXPERIMENTAL] CloseComplianceBreachesV3: [EXPERIMENTAL] Close V3 compliance breaches.
+
+Use this endpoint to close up to 500 post-trade compliance breaches, whatever their status, with an optional  reason recorded on each. A breach that is already closed is returned as it is, with its original reason. A  breach that cannot be closed is reported in the response and does not stop the others.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(ComplianceApi)
+close_compliance_breaches_v3_request = CloseComplianceBreachesV3Request()
+api_response = api_instance.close_compliance_breaches_v3(close_compliance_breaches_v3_request)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **close_compliance_breaches_v3_request** | [**CloseComplianceBreachesV3Request**](../model/CloseComplianceBreachesV3Request.md)| The breaches to close. | [required] 
+
+### Return type
+
+[**CloseComplianceBreachesV3Response**](../model/CloseComplianceBreachesV3Response.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The breaches closed, and those that could not be. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
 
 ---
 
@@ -326,6 +375,54 @@ Name | Type | Description  | Notes
 
 ---
 
+# **get_compliance_breach_v3**
+> ComplianceBreachV3Response getComplianceBreachV3 = get_compliance_breach_v3(scope, code, as_at=as_at, property_keys=property_keys)
+
+[EXPERIMENTAL] GetComplianceBreachV3: [EXPERIMENTAL] Get a V3 compliance breach.
+
+Use this endpoint to retrieve a single post-trade compliance breach, with every run that has seen it.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(ComplianceApi)
+scope = 'scope_example' # str
+code = 'code_example' # str
+as_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
+property_keys = ['property_keys_example'] # List[str] (optional)
+api_response = api_instance.get_compliance_breach_v3(scope, code, as_at=as_at, property_keys=property_keys)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| The breach&#39;s scope. | [required] 
+ **code** | **str**| The breach&#39;s code. | [required] 
+ **as_at** | **datetime**| Optional. The asAt datetime at which to retrieve the breach. Default: latest. | [optional] 
+ **property_keys** | [**List[str]**](../model/str.md)| Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto the breach, in the format {domain}/{scope}/{code}. | [optional] 
+
+### Return type
+
+[**ComplianceBreachV3Response**](../model/ComplianceBreachV3Response.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The requested V3 compliance breach. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 # **get_compliance_rule**
 > ComplianceRuleResponse getComplianceRule = get_compliance_rule(scope, code, as_at=as_at, property_keys=property_keys)
 
@@ -562,6 +659,52 @@ Name | Type | Description  | Notes
 
 ---
 
+# **get_compliance_run_v3**
+> ComplianceRunV3Info getComplianceRunV3 = get_compliance_run_v3(scope, code, as_at=as_at)
+
+[EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run.
+
+Use this endpoint to retrieve a saved V3 compliance run. A Running run returns the portfolio outcomes saved so  far. Only the portfolios, and their outcomes, that the caller is entitled to read are returned. List the run's  portfolio results with ListComplianceRunV3PortfolioResults, filtering on its RunId.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(ComplianceApi)
+scope = 'scope_example' # str
+code = 'code_example' # str
+as_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
+api_response = api_instance.get_compliance_run_v3(scope, code, as_at=as_at)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| The run&#39;s scope. | [required] 
+ **code** | **str**| The run&#39;s code. | [required] 
+ **as_at** | **datetime**| Optional. The asAt datetime at which to retrieve the run. Default: latest. | [optional] 
+
+### Return type
+
+[**ComplianceRunV3Info**](../model/ComplianceRunV3Info.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The saved V3 compliance run. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 # **get_compliance_template**
 > ComplianceTemplate getComplianceTemplate = get_compliance_template(scope, code, as_at=as_at)
 
@@ -696,6 +839,114 @@ Name | Type | Description  | Notes
 
 ---
 
+# **get_latest_compliance_run_v3_portfolio_result**
+> ComplianceRunV3PortfolioResultInfo getLatestComplianceRunV3PortfolioResult = get_latest_compliance_run_v3_portfolio_result(portfolio_scope, portfolio_code, as_at=as_at, instigated_from=instigated_from, instigated_to=instigated_to)
+
+[EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio.
+
+Use this endpoint to retrieve a portfolio's most recently instigated saved result of a Standard pre-trade run.  Test and post-trade runs are ignored. Supply instigatedFrom and instigatedTo to bound when the run was started.  The caller must be entitled to read both the portfolio and its results.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(ComplianceApi)
+portfolio_scope = 'portfolio_scope_example' # str
+portfolio_code = 'portfolio_code_example' # str
+as_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
+instigated_from = '2013-10-20T19:20:30+01:00' # datetime (optional)
+instigated_to = '2013-10-20T19:20:30+01:00' # datetime (optional)
+api_response = api_instance.get_latest_compliance_run_v3_portfolio_result(portfolio_scope, portfolio_code, as_at=as_at, instigated_from=instigated_from, instigated_to=instigated_to)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **portfolio_scope** | **str**| The portfolio&#39;s scope. | [required] 
+ **portfolio_code** | **str**| The portfolio&#39;s code. | [required] 
+ **as_at** | **datetime**| Optional. The asAt datetime at which to retrieve the result. Default: latest. | [optional] 
+ **instigated_from** | **datetime**| Optional. Only consider runs started at or after this datetime. | [optional] 
+ **instigated_to** | **datetime**| Optional. Only consider runs started at or before this datetime. | [optional] 
+
+### Return type
+
+[**ComplianceRunV3PortfolioResultInfo**](../model/ComplianceRunV3PortfolioResultInfo.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The portfolio&#39;s latest Standard pre-trade V3 compliance result. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+# **list_compliance_breaches_v3**
+> PagedResourceListOfComplianceBreachV3Response listComplianceBreachesV3 = list_compliance_breaches_v3(as_at=as_at, include_closed=include_closed, from_effective_at=from_effective_at, to_effective_at=to_effective_at, page=page, sort_by=sort_by, limit=limit, filter=filter, property_keys=property_keys)
+
+[EXPERIMENTAL] ListComplianceBreachesV3: [EXPERIMENTAL] List V3 compliance breaches.
+
+Use this endpoint to list the post-trade compliance breaches in the client's scopes, with every run that has  seen each one. Closed breaches are left out unless includeClosed is true. Supports pagination.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(ComplianceApi)
+as_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
+include_closed = False # bool (optional)
+from_effective_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
+to_effective_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
+page = 'page_example' # str (optional)
+sort_by = ['sort_by_example'] # List[str] (optional)
+limit = 56 # int (optional)
+filter = 'filter_example' # str (optional)
+property_keys = ['property_keys_example'] # List[str] (optional)
+api_response = api_instance.list_compliance_breaches_v3(as_at=as_at, include_closed=include_closed, from_effective_at=from_effective_at, to_effective_at=to_effective_at, page=page, sort_by=sort_by, limit=limit, filter=filter, property_keys=property_keys)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **as_at** | **datetime**| Optional. The asAt datetime at which to list the breaches. Default: latest. | [optional] 
+ **include_closed** | **bool**| Optional. Whether to include closed breaches. Default: false. | [optional] [default to False]
+ **from_effective_at** | **datetime**| Optional. Only breaches first raised at or after this datetime. | [optional] 
+ **to_effective_at** | **datetime**| Optional. Only breaches first raised at or before this datetime. | [optional] 
+ **page** | **str**| Optional. The pagination token from a previous call. If supplied, asAt, includeClosed,              fromEffectiveAt, toEffectiveAt, filter and sortBy must be the same as on the original request. | [optional] 
+ **sort_by** | [**List[str]**](../model/str.md)| Optional. A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. | [optional] 
+ **limit** | **int**| Optional. When paginating, limit the number of returned results to this many. | [optional] 
+ **filter** | **str**| Optional. Expression to filter the result set, for example on portfolioId, ruleId,              status or type. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. | [optional] 
+ **property_keys** | [**List[str]**](../model/str.md)| Optional. A list of property keys from the &#39;ComplianceBreachV3&#39; domain to decorate              onto each breach, in the format {domain}/{scope}/{code}. They are not carried in the pagination token, so must              be supplied again with each page. | [optional] 
+
+### Return type
+
+[**PagedResourceListOfComplianceBreachV3Response**](../model/PagedResourceListOfComplianceBreachV3Response.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The list of V3 compliance breaches. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 # **list_compliance_rules**
 > PagedResourceListOfComplianceRuleResponse listComplianceRules = list_compliance_rules(as_at=as_at, page=page, limit=limit, filter=filter, property_keys=property_keys)
 
@@ -796,6 +1047,56 @@ Name | Type | Description  | Notes
 
 ---
 
+# **list_compliance_run_v3_portfolio_results**
+> PagedResourceListOfComplianceRunV3PortfolioResultInfo listComplianceRunV3PortfolioResults = list_compliance_run_v3_portfolio_results(as_at=as_at, page=page, limit=limit, filter=filter, sort_by=sort_by)
+
+[EXPERIMENTAL] ListComplianceRunV3PortfolioResults: [EXPERIMENTAL] List saved V3 compliance run portfolio results.
+
+Use this endpoint to list saved V3 compliance run portfolio results across runs, newest first by default. Only  the results the caller is entitled to read, of portfolios the caller is entitled to read, are returned.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(ComplianceApi)
+as_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
+page = 'page_example' # str (optional)
+limit = 56 # int (optional)
+filter = 'filter_example' # str (optional)
+sort_by = ['sort_by_example'] # List[str] (optional)
+api_response = api_instance.list_compliance_run_v3_portfolio_results(as_at=as_at, page=page, limit=limit, filter=filter, sort_by=sort_by)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **as_at** | **datetime**| Optional. The asAt datetime at which to list the results. Default: latest. | [optional] 
+ **page** | **str**| Optional. The pagination token from a previous call. | [optional] 
+ **limit** | **int**| Optional. When paginating, limit the number of returned results to this many. | [optional] 
+ **filter** | **str**| Optional. Expression to filter the results on RunId, PortfolioId, RunType, Schedule, Outcome,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt or Id. | [optional] 
+ **sort_by** | [**List[str]**](../model/str.md)| Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. | [optional] 
+
+### Return type
+
+[**PagedResourceListOfComplianceRunV3PortfolioResultInfo**](../model/PagedResourceListOfComplianceRunV3PortfolioResultInfo.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The list of saved V3 compliance run portfolio results. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 # **list_compliance_runs**
 > PagedResourceListOfComplianceRunInfoV2 listComplianceRuns = list_compliance_runs(as_at=as_at, page=page, limit=limit, filter=filter, sort_by=sort_by)
 
@@ -839,6 +1140,60 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | List of previous compliance RunIds |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+# **list_compliance_runs_v3**
+> PagedResourceListOfComplianceRunV3Info listComplianceRunsV3 = list_compliance_runs_v3(as_at=as_at, page=page, limit=limit, filter=filter, sort_by=sort_by, portfolio_scope=portfolio_scope, portfolio_code=portfolio_code)
+
+[EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs.
+
+Use this endpoint to list saved V3 compliance runs, newest first by default. Each run shows only the portfolios,  and their outcomes, that the caller is entitled to read. Supply both portfolioScope and portfolioCode to list  only the runs that cover that portfolio, which returns none if the caller is not entitled to read the portfolio;  filter on Status as well to find its in-progress runs.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(ComplianceApi)
+as_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
+page = 'page_example' # str (optional)
+limit = 56 # int (optional)
+filter = 'filter_example' # str (optional)
+sort_by = ['sort_by_example'] # List[str] (optional)
+portfolio_scope = 'portfolio_scope_example' # str (optional)
+portfolio_code = 'portfolio_code_example' # str (optional)
+api_response = api_instance.list_compliance_runs_v3(as_at=as_at, page=page, limit=limit, filter=filter, sort_by=sort_by, portfolio_scope=portfolio_scope, portfolio_code=portfolio_code)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **as_at** | **datetime**| Optional. The asAt datetime at which to list the runs. Default: latest. | [optional] 
+ **page** | **str**| Optional. The pagination token from a previous call. | [optional] 
+ **limit** | **int**| Optional. When paginating, limit the number of returned results to this many. | [optional] 
+ **filter** | **str**| Optional. Expression to filter the runs on RunType, Schedule, Status, InstigatedBy,              EvaluationEffectiveAt, EvaluationAsAt, InstigatedAt, CompletedAt or Id. | [optional] 
+ **sort_by** | [**List[str]**](../model/str.md)| Optional. A list of field names to sort by, each suffixed by \&quot;ASC\&quot; or \&quot;DESC\&quot;. Default: InstigatedAt DESC. | [optional] 
+ **portfolio_scope** | **str**| Optional. With portfolioCode, list only the runs that cover this portfolio. | [optional] 
+ **portfolio_code** | **str**| Optional. With portfolioScope, list only the runs that cover this portfolio. | [optional] 
+
+### Return type
+
+[**PagedResourceListOfComplianceRunV3Info**](../model/PagedResourceListOfComplianceRunV3Info.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The list of saved V3 compliance runs. |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 
@@ -897,7 +1252,7 @@ Name | Type | Description  | Notes
 # **list_order_breach_history**
 > PagedResourceListOfOrderBreachHistory listOrderBreachHistory = list_order_breach_history(as_at=as_at, page=page, limit=limit, filter=filter, sort_by=sort_by)
 
-[EXPERIMENTAL] ListOrderBreachHistory: List Historical Order Breaches.
+[EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches.
 
 Lists Order Ids and Run Ids of prior compliance runs, with the breached Rules Ids specified, or a subset with a filter.
 

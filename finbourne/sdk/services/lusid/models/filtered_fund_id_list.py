@@ -34,10 +34,11 @@ class FilteredFundIdList(ReferenceList):
     values: Optional[List[ResourceId]] = None
     nav_type_codes_hint: Optional[List[StrictStr]] = Field(default=None, alias="navTypeCodesHint")
     nav_type_selection:  Optional[StrictStr] = Field(default=None,alias="navTypeSelection", description="Available values: First, All.") 
+    nav_type_fallback:  Optional[StrictStr] = Field(default=None,alias="navTypeFallback", description="Available values: Primary, Exclude.") 
     resolved_fund_nav_type_codes: Optional[List[FundNavTypeCodes]] = Field(default=None, alias="resolvedFundNavTypeCodes")
     reference_list_type:  StrictStr = Field(...,alias="referenceListType", description="The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList, StringMapList.") 
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["referenceListType", "filter", "values", "navTypeCodesHint", "navTypeSelection", "resolvedFundNavTypeCodes"]
+    __properties: ClassVar[List[str]] = ["referenceListType", "filter", "values", "navTypeCodesHint", "navTypeSelection", "navTypeFallback", "resolvedFundNavTypeCodes"]
 
     @field_validator('nav_type_selection')
     def nav_type_selection_validate_enum(cls, value):
@@ -53,6 +54,26 @@ class FilteredFundIdList(ReferenceList):
             return value
 
         _allowed = ['First', 'All']
+        if len(_allowed) != 1:
+            return value
+        if value not in _allowed:
+            raise ValueError(f"must be one of enum values {_allowed}")
+        return value
+
+    @field_validator('nav_type_fallback')
+    def nav_type_fallback_validate_enum(cls, value):
+        """Validates the enum"""
+
+        # Finbourne removed enum validation on all models except the
+        # oneOf-discriminator case: each oneOf variant declares a
+        # discriminator field whose enum has exactly one allowable value,
+        # which pydantic uses to route the union. We detect that shape by
+        # allowable-value count alone (single value → treat as discriminator).
+
+        if value is None:
+            return value
+
+        _allowed = ['Primary', 'Exclude']
         if len(_allowed) != 1:
             return value
         if value not in _allowed:
@@ -164,6 +185,7 @@ class FilteredFundIdList(ReferenceList):
             "values": [ResourceId.from_dict(_item) for _item in _v] if (_v := obj.get("values")) is not None else None,
             "nav_type_codes_hint": obj.get("navTypeCodesHint"),
             "nav_type_selection": obj.get("navTypeSelection"),
+            "nav_type_fallback": obj.get("navTypeFallback"),
             "resolved_fund_nav_type_codes": [FundNavTypeCodes.from_dict(_item) for _item in _v] if (_v := obj.get("resolvedFundNavTypeCodes")) is not None else None
         })
         # store additional fields in additional_properties

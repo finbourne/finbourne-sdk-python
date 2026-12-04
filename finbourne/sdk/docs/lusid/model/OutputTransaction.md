@@ -28,8 +28,9 @@ A list of output transactions.
 | **cancel_date_time** | **datetime** | Optional | If the transaction has been cancelled, the asAt datetime that the transaction was cancelled. |
 | **realised_gain_loss** | [List[RealisedGainLoss]](RealisedGainLoss.md) | Optional | The collection of realised gains or losses resulting from relevant transactions e.g. a sale transaction. The cost used in calculating the realised gain or loss is determined by the accounting method defined when the transaction portfolio is created. |
 | **holding_ids** | **List[int]** | Optional | The collection of single identifiers for the holding within the portfolio. The holdingId is constructed from the LusidInstrumentId, sub-holding keys and currrency and is unique within the portfolio. |
-| **source_type** | **str** | Optional | The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal. |
+| **source_type** | **str** | Optional | The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal, HoldingEntitlement. |
 | **source_instrument_event_id** | **str** | Optional | The unique ID of the instrument event that the transaction is related to. |
+| **source_holding_entitlement_id** | **str** | Optional | The unique ID of the holding entitlement that the transaction is from. |
 | **custodian_account** | [CustodianAccount](CustodianAccount.md) | Optional | *No description available.* |
 | **transaction_group_id** | **str** | Optional | The identifier for grouping economic events across multiple transactions |
 | **resolved_transaction_type_details** | [TransactionTypeDetails](TransactionTypeDetails.md) | Optional | *No description available.* |
@@ -84,8 +85,9 @@ instance = OutputTransaction(
     cancel_date_time=datetime.now(),  # optional — If the transaction has been cancelled, the asAt datetime that the transaction was cancelled.
     realised_gain_loss=[],  # optional — The collection of realised gains or losses resulting from relevant transactions e.g. a sale transaction. The cost used in calculating the realised gain or loss is determined by the accounting method defined when the transaction portfolio is created.
     holding_ids=,  # optional — The collection of single identifiers for the holding within the portfolio. The holdingId is constructed from the LusidInstrumentId, sub-holding keys and currrency and is unique within the portfolio.
-    source_type="...",  # optional — The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal.
+    source_type="...",  # optional — The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal, HoldingEntitlement.
     source_instrument_event_id="...",  # optional — The unique ID of the instrument event that the transaction is related to.
+    source_holding_entitlement_id="...",  # optional — The unique ID of the holding entitlement that the transaction is from.
     custodian_account=CustodianAccount(...),  # optional
     transaction_group_id="...",  # optional — The identifier for grouping economic events across multiple transactions
     resolved_transaction_type_details=TransactionTypeDetails(...),  # optional

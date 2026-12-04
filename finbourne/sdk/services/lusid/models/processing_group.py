@@ -22,6 +22,8 @@ from uuid import UUID
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.lusid.models.link import Link
+from finbourne.sdk.services.lusid.models.processing_group_extra_nav_point import ProcessingGroupExtraNavPoint
+from finbourne.sdk.services.lusid.models.processing_group_member_override import ProcessingGroupMemberOverride
 from finbourne.sdk.services.lusid.models.processing_group_schedule import ProcessingGroupSchedule
 from finbourne.sdk.services.lusid.models.reference_list import ReferenceList
 from finbourne.sdk.services.lusid.models.resource_id import ResourceId
@@ -37,13 +39,19 @@ class ProcessingGroup(BaseModel):
     display_name:  Optional[StrictStr] = Field(default=None,alias="displayName", description="The name of the Processing Group.") 
     description:  Optional[StrictStr] = Field(default=None,alias="description", description="A description for the Processing Group.") 
     schedule: Optional[ProcessingGroupSchedule] = None
+    schedule_lines: Optional[List[ProcessingGroupSchedule]] = Field(default=None, description="The schedule lines of the Processing Group, each with its own effectiveFrom / effectiveAt, dates rule, times of day and NAV production stage. Their NAV points are unioned, and the same instant from two lines counts once, at the more advanced NAV production stage. Give either this or schedule, not both.", alias="scheduleLines")
+    time_zone:  Optional[StrictStr] = Field(default=None,alias="timeZone", description="The IANA time zone (tzdb id, e.g. Europe/London) the times of day of every schedule line are local to. Required when the schedule lines have times of day; without them each date runs at UTC midnight. Defaults to the time zone of schedule when that is given.") 
+    date_exceptions: Optional[List[StrictStr]] = Field(default=None, description="Local dates (yyyy-MM-dd) in the time zone on which the Processing Group does not run, and, on a group with times of day, local date-times (yyyy-MM-ddTHH:mm) of single NAV points it skips. A date-time must match a scheduled NAV point. Defaults to the date exceptions of schedule when that is given.", alias="dateExceptions")
+    extra_nav_points: Optional[List[ProcessingGroupExtraNavPoint]] = Field(default=None, description="One-off NAV points the Processing Group runs at in addition to its schedule lines, e.g. 24 December also at 16:00. Each must not already be scheduled.", alias="extraNavPoints")
+    member_overrides: Optional[List[ProcessingGroupMemberOverride]] = Field(default=None, description="Member-level changes to the NAV points, each for one fund and NAV type at a local date and optional time in the time zone. An Add gives the member an extra NAV point, at which only the members added there are due, and still adds it where a date exception removes the point for everyone. A Remove leaves the member out at that point, or at every point on the local date when no time is given. The fund and NAV type must be a member of the group on the date, a Remove must remove a scheduled NAV point, and one member and point can have only one override.", alias="memberOverrides")
     reference_list_id: Optional[ResourceId] = Field(default=None, alias="referenceListId")
     workflow_id: Optional[ResourceId] = Field(default=None, alias="workflowId")
     resolved_reference_list: Optional[ReferenceList] = Field(default=None, alias="resolvedReferenceList")
+    run_as_user_id:  Optional[StrictStr] = Field(default=None,alias="runAsUserId", description="The id of the user every run the Processing Group starts executes as, typically a service user. Required while a workflow is linked, and cannot be removed while one is.") 
     list_exception_filter:  Optional[StrictStr] = Field(default=None,alias="listExceptionFilter", description="A filter selecting reference list items to exclude whenever this Processing Group resolves its reference list. Optional.") 
     version: Optional[Version] = None
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["href", "id", "displayName", "description", "schedule", "referenceListId", "workflowId", "resolvedReferenceList", "listExceptionFilter", "version", "links"]
+    __properties: ClassVar[List[str]] = ["href", "id", "displayName", "description", "schedule", "scheduleLines", "timeZone", "dateExceptions", "extraNavPoints", "memberOverrides", "referenceListId", "workflowId", "resolvedReferenceList", "runAsUserId", "listExceptionFilter", "version", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,6 +93,27 @@ class ProcessingGroup(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of schedule
         if self.schedule:
             _dict['schedule'] = self.schedule.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of each item in schedule_lines (list)
+        _items = []
+        if self.schedule_lines:
+            for _item in self.schedule_lines:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['scheduleLines'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in extra_nav_points (list)
+        _items = []
+        if self.extra_nav_points:
+            for _item in self.extra_nav_points:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['extraNavPoints'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in member_overrides (list)
+        _items = []
+        if self.member_overrides:
+            for _item in self.member_overrides:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['memberOverrides'] = _items
         # override the default output from pydantic by calling `to_dict()` of reference_list_id
         if self.reference_list_id:
             _dict['referenceListId'] = self.reference_list_id.to_dict(by_alias=by_alias)
@@ -119,6 +148,36 @@ class ProcessingGroup(BaseModel):
         if self.description is None and "description" in self.model_fields_set:
             _dict['description'] = None
 
+        # set to None if schedule_lines (nullable) is None
+        # and model_fields_set contains the field
+        if self.schedule_lines is None and "schedule_lines" in self.model_fields_set:
+            _dict['scheduleLines'] = None
+
+        # set to None if time_zone (nullable) is None
+        # and model_fields_set contains the field
+        if self.time_zone is None and "time_zone" in self.model_fields_set:
+            _dict['timeZone'] = None
+
+        # set to None if date_exceptions (nullable) is None
+        # and model_fields_set contains the field
+        if self.date_exceptions is None and "date_exceptions" in self.model_fields_set:
+            _dict['dateExceptions'] = None
+
+        # set to None if extra_nav_points (nullable) is None
+        # and model_fields_set contains the field
+        if self.extra_nav_points is None and "extra_nav_points" in self.model_fields_set:
+            _dict['extraNavPoints'] = None
+
+        # set to None if member_overrides (nullable) is None
+        # and model_fields_set contains the field
+        if self.member_overrides is None and "member_overrides" in self.model_fields_set:
+            _dict['memberOverrides'] = None
+
+        # set to None if run_as_user_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.run_as_user_id is None and "run_as_user_id" in self.model_fields_set:
+            _dict['runAsUserId'] = None
+
         # set to None if list_exception_filter (nullable) is None
         # and model_fields_set contains the field
         if self.list_exception_filter is None and "list_exception_filter" in self.model_fields_set:
@@ -146,9 +205,15 @@ class ProcessingGroup(BaseModel):
             "display_name": obj.get("displayName"),
             "description": obj.get("description"),
             "schedule": ProcessingGroupSchedule.from_dict(_v) if (_v := obj.get("schedule")) is not None else None,
+            "schedule_lines": [ProcessingGroupSchedule.from_dict(_item) for _item in _v] if (_v := obj.get("scheduleLines")) is not None else None,
+            "time_zone": obj.get("timeZone"),
+            "date_exceptions": obj.get("dateExceptions"),
+            "extra_nav_points": [ProcessingGroupExtraNavPoint.from_dict(_item) for _item in _v] if (_v := obj.get("extraNavPoints")) is not None else None,
+            "member_overrides": [ProcessingGroupMemberOverride.from_dict(_item) for _item in _v] if (_v := obj.get("memberOverrides")) is not None else None,
             "reference_list_id": ResourceId.from_dict(_v) if (_v := obj.get("referenceListId")) is not None else None,
             "workflow_id": ResourceId.from_dict(_v) if (_v := obj.get("workflowId")) is not None else None,
             "resolved_reference_list": ReferenceList.from_dict(_v) if (_v := obj.get("resolvedReferenceList")) is not None else None,
+            "run_as_user_id": obj.get("runAsUserId"),
             "list_exception_filter": obj.get("listExceptionFilter"),
             "version": Version.from_dict(_v) if (_v := obj.get("version")) is not None else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
