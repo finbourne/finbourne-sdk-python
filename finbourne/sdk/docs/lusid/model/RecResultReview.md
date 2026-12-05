@@ -8,9 +8,9 @@ The per-result review axis: the workflow state and the recorded review decision.
 | **status** | **str** | Required | The review workflow state: NotRequired, Required or Reviewed. The review configuration sets it. A run sets it to Required when a Force Match no longer holds. Available values: NotRequired, Required, Reviewed. |
 | **decision** | **str** | Optional | The recorded review decision. Null until a decision is made. Available values: Acknowledge, FixAtSource, FixAsGroup, Accept, ForceMatch, Tolerate. |
 | **decision_group** | [RecResultDecisionGroup](RecResultDecisionGroup.md) | Optional | *No description available.* |
-| **as_at_decided** | **datetime** | Optional | When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. |
-| **propagate_until** | **datetime** | Optional | The propagation date given with the decision, or null if none was given. |
-| **propagated** | **bool** | Required | Whether the decision was propagated from the previous instance rather than recorded by a person. |
+| **as_at_decided** | **datetime** | Optional | When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction. |
+| **propagate_until** | **datetime** | Optional | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. |
+| **propagated** | **bool** | Required | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. |
 
 
 ## Usage
@@ -24,9 +24,9 @@ instance = RecResultReview(
     status="...",  # required — The review workflow state: NotRequired, Required or Reviewed. The review configuration sets it. A run sets it to Required when a Force Match no longer holds. Available values: NotRequired, Required, Reviewed.
     decision="...",  # optional — The recorded review decision. Null until a decision is made. Available values: Acknowledge, FixAtSource, FixAsGroup, Accept, ForceMatch, Tolerate.
     decision_group=RecResultDecisionGroup(...),  # optional
-    as_at_decided=datetime.now(),  # optional — When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed.
-    propagate_until=datetime.now(),  # optional — The propagation date given with the decision, or null if none was given.
-    propagated=True  # required — Whether the decision was propagated from the previous instance rather than recorded by a person.
+    as_at_decided=datetime.now(),  # optional — When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction.
+    propagate_until=datetime.now(),  # optional — The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction.
+    propagated=True  # required — Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable.
 )
 ```
 

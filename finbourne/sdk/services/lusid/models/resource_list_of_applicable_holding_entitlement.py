@@ -21,17 +21,20 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
-from finbourne.sdk.services.lusid.models.compliance_rule_v3_rule_result import ComplianceRuleV3RuleResult
+from finbourne.sdk.services.lusid.models.applicable_holding_entitlement import ApplicableHoldingEntitlement
 from finbourne.sdk.services.lusid.models.link import Link
 
 
-class ComplianceRunV3Response(BaseModel):
+class ResourceListOfApplicableHoldingEntitlement(BaseModel):
     """
-    The outcome of a V3 compliance run: the result of each rule that was run.  # noqa: E501
+    ResourceListOfApplicableHoldingEntitlement
     """
-    rule_results: Optional[List[ComplianceRuleV3RuleResult]] = Field(default=None, alias="ruleResults")
+    values: List[ApplicableHoldingEntitlement]
+    href:  Optional[StrictStr] = Field(default=None,alias="href") 
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["ruleResults", "links"]
+    next_page:  Optional[StrictStr] = Field(default=None,alias="nextPage") 
+    previous_page:  Optional[StrictStr] = Field(default=None,alias="previousPage") 
+    __properties: ClassVar[List[str]] = ["values", "href", "links", "nextPage", "previousPage"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -56,8 +59,8 @@ class ComplianceRunV3Response(BaseModel):
         return json.dumps(self.to_dict())
 
     @classmethod
-    def from_json(cls, json_str: str) -> ComplianceRunV3Response:
-        """Create an instance of ComplianceRunV3Response from a JSON string"""
+    def from_json(cls, json_str: str) -> ResourceListOfApplicableHoldingEntitlement:
+        """Create an instance of ResourceListOfApplicableHoldingEntitlement from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self, by_alias=True):
@@ -67,13 +70,13 @@ class ComplianceRunV3Response(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
-        # override the default output from pydantic by calling `to_dict()` of each item in rule_results (list)
+        # override the default output from pydantic by calling `to_dict()` of each item in values (list)
         _items = []
-        if self.rule_results:
-            for _item in self.rule_results:
+        if self.values:
+            for _item in self.values:
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
-            _dict['ruleResults'] = _items
+            _dict['values'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -81,32 +84,45 @@ class ComplianceRunV3Response(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['links'] = _items
-        # set to None if rule_results (nullable) is None
+        # set to None if href (nullable) is None
         # and model_fields_set contains the field
-        if self.rule_results is None and "rule_results" in self.model_fields_set:
-            _dict['ruleResults'] = None
+        if self.href is None and "href" in self.model_fields_set:
+            _dict['href'] = None
 
         # set to None if links (nullable) is None
         # and model_fields_set contains the field
         if self.links is None and "links" in self.model_fields_set:
             _dict['links'] = None
 
+        # set to None if next_page (nullable) is None
+        # and model_fields_set contains the field
+        if self.next_page is None and "next_page" in self.model_fields_set:
+            _dict['nextPage'] = None
+
+        # set to None if previous_page (nullable) is None
+        # and model_fields_set contains the field
+        if self.previous_page is None and "previous_page" in self.model_fields_set:
+            _dict['previousPage'] = None
+
         return _dict
 
     @classmethod
-    def from_dict(cls, obj: dict) -> ComplianceRunV3Response:
-        """Create an instance of ComplianceRunV3Response from a dict"""
+    def from_dict(cls, obj: dict) -> ResourceListOfApplicableHoldingEntitlement:
+        """Create an instance of ResourceListOfApplicableHoldingEntitlement from a dict"""
         if obj is None:
             return None
 
         if not isinstance(obj, dict):
-            return ComplianceRunV3Response.model_validate(obj)
+            return ResourceListOfApplicableHoldingEntitlement.model_validate(obj)
 
-        _obj = ComplianceRunV3Response.model_validate({
-            "rule_results": [ComplianceRuleV3RuleResult.from_dict(_item) for _item in _v] if (_v := obj.get("ruleResults")) is not None else None,
-            "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
+        _obj = ResourceListOfApplicableHoldingEntitlement.model_validate({
+            "values": [ApplicableHoldingEntitlement.from_dict(_item) for _item in _v] if (_v := obj.get("values")) is not None else None,
+            "href": obj.get("href"),
+            "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None,
+            "next_page": obj.get("nextPage"),
+            "previous_page": obj.get("previousPage")
         })
         return _obj
 
-ComplianceRunV3Response.model_rebuild()
+ResourceListOfApplicableHoldingEntitlement.model_rebuild()
 

@@ -52,6 +52,7 @@ A list of output transactions.
 | **is_excluded** | **bool** | Optional | Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter. |
 | **entity_links** | [List[TransactionEntityLink]](TransactionEntityLink.md) | Optional | Links to the entities that manage this transaction. |
 | **source_portfolio_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **settled_to_portfolio_rate** | **float** | Optional | The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only. |
 
 
 ## Usage
@@ -108,7 +109,8 @@ instance = OutputTransaction(
     unresolved_custodian_accounts=[],  # optional — Set of Custodian Entries on the Transaction that no movement was booked against, i.e. those which did not match a movement&#39;s account type and selector.
     is_excluded=True,  # optional — Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter.
     entity_links=[],  # optional — Links to the entities that manage this transaction.
-    source_portfolio_id=ResourceId(...)  # optional
+    source_portfolio_id=ResourceId(...),  # optional
+    settled_to_portfolio_rate=0.0  # optional — The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only.
 )
 ```
 

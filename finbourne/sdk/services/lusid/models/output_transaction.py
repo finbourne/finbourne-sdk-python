@@ -90,7 +90,8 @@ class OutputTransaction(BaseModel):
     is_excluded: Optional[StrictBool] = Field(default=None, description="Whether the transaction was excluded from the portfolio's holdings by the portfolio's transaction exclusion filter.", alias="isExcluded")
     entity_links: Optional[List[TransactionEntityLink]] = Field(default=None, description="Links to the entities that manage this transaction.", alias="entityLinks")
     source_portfolio_id: Optional[ResourceId] = Field(default=None, alias="sourcePortfolioId")
-    __properties: ClassVar[List[str]] = ["transactionId", "type", "description", "instrumentIdentifiers", "instrumentScope", "instrumentUid", "transactionDate", "settlementDate", "units", "transactionAmount", "transactionPrice", "totalConsideration", "exchangeRate", "transactionToPortfolioRate", "transactionCurrency", "properties", "counterpartyId", "source", "transactionStatus", "entryDateTime", "cancelDateTime", "realisedGainLoss", "holdingIds", "sourceType", "sourceInstrumentEventId", "sourceHoldingEntitlementId", "custodianAccount", "transactionGroupId", "resolvedTransactionTypeDetails", "grossTransactionAmount", "otcConfirmation", "orderId", "allocationId", "accountingDate", "economics", "dataModelMembership", "sequence", "sequencePriority", "settlementSummary", "version", "stagedModifications", "custodianEntries", "resolvedCustodianAccounts", "unresolvedCustodianAccounts", "isExcluded", "entityLinks", "sourcePortfolioId"]
+    settled_to_portfolio_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only.", alias="settledToPortfolioRate")
+    __properties: ClassVar[List[str]] = ["transactionId", "type", "description", "instrumentIdentifiers", "instrumentScope", "instrumentUid", "transactionDate", "settlementDate", "units", "transactionAmount", "transactionPrice", "totalConsideration", "exchangeRate", "transactionToPortfolioRate", "transactionCurrency", "properties", "counterpartyId", "source", "transactionStatus", "entryDateTime", "cancelDateTime", "realisedGainLoss", "holdingIds", "sourceType", "sourceInstrumentEventId", "sourceHoldingEntitlementId", "custodianAccount", "transactionGroupId", "resolvedTransactionTypeDetails", "grossTransactionAmount", "otcConfirmation", "orderId", "allocationId", "accountingDate", "economics", "dataModelMembership", "sequence", "sequencePriority", "settlementSummary", "version", "stagedModifications", "custodianEntries", "resolvedCustodianAccounts", "unresolvedCustodianAccounts", "isExcluded", "entityLinks", "sourcePortfolioId", "settledToPortfolioRate"]
 
     @field_validator('transaction_status')
     def transaction_status_validate_enum(cls, value):
@@ -346,6 +347,11 @@ class OutputTransaction(BaseModel):
         if self.entity_links is None and "entity_links" in self.model_fields_set:
             _dict['entityLinks'] = None
 
+        # set to None if settled_to_portfolio_rate (nullable) is None
+        # and model_fields_set contains the field
+        if self.settled_to_portfolio_rate is None and "settled_to_portfolio_rate" in self.model_fields_set:
+            _dict['settledToPortfolioRate'] = None
+
         return _dict
 
     @classmethod
@@ -409,7 +415,8 @@ class OutputTransaction(BaseModel):
             "unresolved_custodian_accounts": [CustodianEntry.from_dict(_item) for _item in _v] if (_v := obj.get("unresolvedCustodianAccounts")) is not None else None,
             "is_excluded": obj.get("isExcluded"),
             "entity_links": [TransactionEntityLink.from_dict(_item) for _item in _v] if (_v := obj.get("entityLinks")) is not None else None,
-            "source_portfolio_id": ResourceId.from_dict(_v) if (_v := obj.get("sourcePortfolioId")) is not None else None
+            "source_portfolio_id": ResourceId.from_dict(_v) if (_v := obj.get("sourcePortfolioId")) is not None else None,
+            "settled_to_portfolio_rate": obj.get("settledToPortfolioRate")
         })
         return _obj
 

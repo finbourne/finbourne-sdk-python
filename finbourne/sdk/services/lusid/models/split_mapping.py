@@ -32,7 +32,8 @@ class SplitMapping(BaseModel):
     bucket_set:  StrictStr = Field(...,alias="bucketSet") 
     components: Dict[str, Optional[StrictStr]]
     total_rate_rounding: Optional[SplitRateRounding] = Field(default=None, alias="totalRateRounding")
-    __properties: ClassVar[List[str]] = ["transactionClasses", "bucketSet", "components", "totalRateRounding"]
+    post_dilution_to_fund: Optional[StrictBool] = Field(default=None, alias="postDilutionToFund")
+    __properties: ClassVar[List[str]] = ["transactionClasses", "bucketSet", "components", "totalRateRounding", "postDilutionToFund"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -71,6 +72,11 @@ class SplitMapping(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of total_rate_rounding
         if self.total_rate_rounding:
             _dict['totalRateRounding'] = self.total_rate_rounding.to_dict(by_alias=by_alias)
+        # set to None if post_dilution_to_fund (nullable) is None
+        # and model_fields_set contains the field
+        if self.post_dilution_to_fund is None and "post_dilution_to_fund" in self.model_fields_set:
+            _dict['postDilutionToFund'] = None
+
         return _dict
 
     @classmethod
@@ -86,7 +92,8 @@ class SplitMapping(BaseModel):
             "transaction_classes": obj.get("transactionClasses"),
             "bucket_set": obj.get("bucketSet"),
             "components": obj.get("components"),
-            "total_rate_rounding": SplitRateRounding.from_dict(_v) if (_v := obj.get("totalRateRounding")) is not None else None
+            "total_rate_rounding": SplitRateRounding.from_dict(_v) if (_v := obj.get("totalRateRounding")) is not None else None,
+            "post_dilution_to_fund": obj.get("postDilutionToFund")
         })
         return _obj
 

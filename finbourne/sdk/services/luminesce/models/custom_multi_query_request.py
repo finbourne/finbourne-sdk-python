@@ -31,16 +31,17 @@ class CustomMultiQueryRequest(BaseModel):
     A caller-supplied set of queries to run in the background, as one multi-query.  # noqa: E501
     """
     execution_id:  Optional[StrictStr] = Field(default=None,alias="executionId", description="An explicit ExecutionId to use.  This must be blank OR assigned to a valid GUID-as-a-string.") 
-    scalar_parameters: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description="Scalar parameter values, handed to every query that runs (e.g. filling in `:someParameter:defaultValue` style references). At most 100, each named as an identifier of at most 256 characters, with a value of at most 4096.", alias="scalarParameters")
+    scalar_parameters: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description="Scalar parameter values, handed to every query that runs (e.g. filling in `:someParameter:defaultValue` style references). At most 100, each named as it is in the SQL (without any `[ ]` around it, so `Portfolio scope` for `:[Portfolio scope]:`) in at most 256 characters, with a value of at most 4096.", alias="scalarParameters")
     queries: List[CustomMultiQueryItem] = Field(description="The queries to run.  Those ready are started in the order given here (one still waiting on those it refers to does not hold up a later one), and each may only refer to queries earlier in the list.")
-    queries_from_workspace:  Optional[StrictStr] = Field(default=None,alias="queriesFromWorkspace", description="A custom multi-query saved in the Workspaces API to take the queries from, rather than giving them in `Queries` (exactly one of which must be given), e.g. `shared/SomeWorkspace/items/sets/SomeSet`. What this request leaves unspecified of `maxInParallel`, `timeoutSeconds`, `keepForSeconds` and `queryName` is taken from it too, and its saved scalar parameter values are used for any this request does not give. It may instead be a Saved Query, e.g. `shared/SomeWorkspace/items/queries/SomeQuery`, run as the one query, named `Result`.") 
+    queries_from_workspace:  Optional[StrictStr] = Field(default=None,alias="queriesFromWorkspace", description="A custom multi-query saved in the Workspaces API to take the queries from, rather than giving them in `Queries` (exactly one of which must be given), e.g. `shared/SomeWorkspace/items/sets/SomeSet`. What this request leaves unspecified of `maxInParallel`, `timeoutSeconds`, `keepForSeconds` and `queryName` is taken from it too, and its saved scalar parameter values are used for any this request does not give (unless `ignoreLastSavedValues`). It may instead be a Saved Query, e.g. `shared/SomeWorkspace/items/queries/SomeQuery`, run as the one query, named `Result`.") 
+    ignore_last_saved_values: Optional[StrictBool] = Field(default=None, description="With `queriesFromWorkspace`, whether the values saved with it (those it was last run with) are ignored: its scalar parameter values, so only this request's own `scalarParameters` are used, any it does not give taking the default in the SQL; and its export settings, so an `export` is only as this request gives it, whatever it leaves unspecified taking its default. Defaults to false.  Without `queriesFromWorkspace` there are no saved values, so this changes nothing.", alias="ignoreLastSavedValues")
     max_in_parallel: Optional[StrictInt] = Field(default=None, description="Maximum number of the queries that may run concurrently.  Defaults to 1, meaning they run one after another. Explicitly null means as many as their dependencies allow.", alias="maxInParallel")
     timeout_seconds: Optional[StrictInt] = Field(default=None, description="Maximum time each query may run for, in seconds, timed from when it starts: <0 → ∞, 0 or null → 1200s (20m). There is no limit on the set as a whole.  Null (or absent) with `queriesFromWorkspace` is that saved with it.", alias="timeoutSeconds")
     keep_for_seconds: Optional[StrictInt] = Field(default=None, description="Maximum time the results may be kept for, in seconds: <0 → 1200 (20m), 0 or null → 28800 (8h), max = 2,678,400 (31d). Null (or absent) with `queriesFromWorkspace` is that saved with it.", alias="keepForSeconds")
     execution_flags: Optional[SqlExecutionFlags] = Field(default=None, alias="executionFlags")
     query_name:  Optional[StrictStr] = Field(default=None,alias="queryName", description="A name for this set of queries.  This goes into logs and is returned when listing the sets of queries.") 
     export: Optional[CustomMultiQueryExport] = None
-    __properties: ClassVar[List[str]] = ["executionId", "scalarParameters", "queries", "queriesFromWorkspace", "maxInParallel", "timeoutSeconds", "keepForSeconds", "executionFlags", "queryName", "export"]
+    __properties: ClassVar[List[str]] = ["executionId", "scalarParameters", "queries", "queriesFromWorkspace", "ignoreLastSavedValues", "maxInParallel", "timeoutSeconds", "keepForSeconds", "executionFlags", "queryName", "export"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -101,6 +102,11 @@ class CustomMultiQueryRequest(BaseModel):
         if self.queries_from_workspace is None and "queries_from_workspace" in self.model_fields_set:
             _dict['queriesFromWorkspace'] = None
 
+        # set to None if ignore_last_saved_values (nullable) is None
+        # and model_fields_set contains the field
+        if self.ignore_last_saved_values is None and "ignore_last_saved_values" in self.model_fields_set:
+            _dict['ignoreLastSavedValues'] = None
+
         # set to None if max_in_parallel (nullable) is None
         # and model_fields_set contains the field
         if self.max_in_parallel is None and "max_in_parallel" in self.model_fields_set:
@@ -137,6 +143,7 @@ class CustomMultiQueryRequest(BaseModel):
             "scalar_parameters": obj.get("scalarParameters"),
             "queries": [CustomMultiQueryItem.from_dict(_item) for _item in _v] if (_v := obj.get("queries")) is not None else None,
             "queries_from_workspace": obj.get("queriesFromWorkspace"),
+            "ignore_last_saved_values": obj.get("ignoreLastSavedValues"),
             "max_in_parallel": obj.get("maxInParallel"),
             "timeout_seconds": obj.get("timeoutSeconds"),
             "keep_for_seconds": obj.get("keepForSeconds"),

@@ -26,14 +26,16 @@ from finbourne.sdk.services.lusid.models.resource_id import ResourceId
 
 class RunComplianceV3Request(BaseModel):
     """
-    A request to run one or more V3 compliance rules against one or more individual portfolios, valuing  holdings with the supplied recipe. Each portfolio is evaluated on its own. The pre-trade variant  additionally includes each portfolio's live order flow.  # noqa: E501
+    A request for a Test run: the given V3 compliance rules evaluated against each of the given portfolios on its own,  valuing holdings with the supplied recipe, and each portfolio's result saved. A PreTrade run also includes each  portfolio's live order flow.  # noqa: E501
     """
     rule_ids: List[ResourceId] = Field(alias="ruleIds")
     portfolio_ids: List[ResourceId] = Field(alias="portfolioIds")
     recipe_id: ResourceId = Field(alias="recipeId")
     evaluation_effective_at: Optional[datetime] = Field(default=None, alias="evaluationEffectiveAt")
     evaluation_as_at: Optional[datetime] = Field(default=None, alias="evaluationAsAt")
-    __properties: ClassVar[List[str]] = ["ruleIds", "portfolioIds", "recipeId", "evaluationEffectiveAt", "evaluationAsAt"]
+    schedule:  StrictStr = Field(...,alias="schedule", description="Available values: PreTrade, PostTrade.") 
+    run_scope:  Optional[StrictStr] = Field(default=None,alias="runScope") 
+    __properties: ClassVar[List[str]] = ["ruleIds", "portfolioIds", "recipeId", "evaluationEffectiveAt", "evaluationAsAt", "schedule", "runScope"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -96,6 +98,11 @@ class RunComplianceV3Request(BaseModel):
         if self.evaluation_as_at is None and "evaluation_as_at" in self.model_fields_set:
             _dict['evaluationAsAt'] = None
 
+        # set to None if run_scope (nullable) is None
+        # and model_fields_set contains the field
+        if self.run_scope is None and "run_scope" in self.model_fields_set:
+            _dict['runScope'] = None
+
         return _dict
 
     @classmethod
@@ -112,7 +119,9 @@ class RunComplianceV3Request(BaseModel):
             "portfolio_ids": [ResourceId.from_dict(_item) for _item in _v] if (_v := obj.get("portfolioIds")) is not None else None,
             "recipe_id": ResourceId.from_dict(_v) if (_v := obj.get("recipeId")) is not None else None,
             "evaluation_effective_at": obj.get("evaluationEffectiveAt"),
-            "evaluation_as_at": obj.get("evaluationAsAt")
+            "evaluation_as_at": obj.get("evaluationAsAt"),
+            "schedule": obj.get("schedule"),
+            "run_scope": obj.get("runScope")
         })
         return _obj
 

@@ -34,6 +34,7 @@ An individual reconciliation result — the aggregate result for a set of core r
 | **properties** | [Dict[str, PerpetualProperty]](PerpetualProperty.md) | Optional | Properties in the RecResult domain. Filterable and sortable. Always includes the properties the matching ruleset populates, with a null value where the result holds none yet. |
 | **assigned_user** | **str** | Optional | The LUSID user id assigned to the result. |
 | **assigned_role** | **str** | Optional | The LUSID IAM role id assigned to the result. |
+| **current_user_capabilities** | [Dict[str, RecCapability]](RecCapability.md) | Required | The review operations that the calling user can try on the result, keyed by name: provideReviewDecision, assign and annotate. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A batch response uses the latest asAt. The endpoint for each operation checks its gates again. |
 | **href** | **str** | Optional | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. |
 | **version** | [Version](Version.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
@@ -76,6 +77,7 @@ instance = RecResult(
     properties=PerpetualProperty(...),  # optional — Properties in the RecResult domain. Filterable and sortable. Always includes the properties the matching ruleset populates, with a null value where the result holds none yet.
     assigned_user="...",  # optional — The LUSID user id assigned to the result.
     assigned_role="...",  # optional — The LUSID IAM role id assigned to the result.
+    current_user_capabilities=RecCapability(...),  # required — The review operations that the calling user can try on the result, keyed by name: provideReviewDecision, assign and annotate. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A batch response uses the latest asAt. The endpoint for each operation checks its gates again.
     href="...",  # optional — The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.
     version=Version(...),  # optional
     links=[]  # optional
@@ -95,6 +97,7 @@ instance = RecResult(
 - [RecUserComment](RecUserComment.md) — used in `comments`
 - [RecResultStreak](RecResultStreak.md)
 - [PerpetualProperty](PerpetualProperty.md) — used in `properties`
+- [RecCapability](RecCapability.md) — used in `current_user_capabilities`
 - [Version](Version.md)
 - [Link](Link.md)
 

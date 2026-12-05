@@ -28,12 +28,13 @@ class UpsertWithholdingTaxDeMinimisCutOffRequest(BaseModel):
     """
     UpsertWithholdingTaxDeMinimisCutOffRequest
     """
-    fund: Optional[ResourceId] = None
+    portfolio: Optional[ResourceId] = None
     tax_market:  Optional[StrictStr] = Field(default=None,alias="taxMarket", description="The tax market the cut-off applies to: the country of the instrument that paid the income, not the tax country of the holder. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every tax market.") 
-    instrument_type:  Optional[StrictStr] = Field(default=None,alias="instrumentType", description="The instrument type the cut-off applies to: the LUSID instrument type of the instrument that paid the income. It is compared exactly and case-sensitively. Omitted for a cut-off that applies to every instrument type. Available values: Bond, CashPerpetual, CapFloor, CashSettled, CreditDefaultSwap, ForwardRateAgreement, Future, FxForward, FxOption, Index, InterestRateSwap, QuotedSecurity, Repo, ExoticInstrument, Equity, InterestRateSwaption, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, StructuredInstrument, TermDeposit, ContractForDifference, EquitySwap, CdsIndex, Basket, FundingLeg, FxSwap, SimpleInstrument, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, Cash, UnsettledCash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, CapitalInterest, BondForward, PreferredShare, WholeLoanFacility, StripBond, Unknown.") 
-    effective_at:  StrictStr = Field(...,alias="effectiveAt", description="The effective datetime or cut label from which the cut-off applies. With the fund, the tax market and the instrument type it identifies the cut-off: a later effectiveAt for the same fund, tax market and instrument type supersedes it from then on.") 
-    cut_off_amount: Union[StrictFloat, StrictInt] = Field(description="The cut-off amount, in the base currency of the claim's fund. A withholding tax reclaim claim is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis.", alias="cutOffAmount")
-    __properties: ClassVar[List[str]] = ["fund", "taxMarket", "instrumentType", "effectiveAt", "cutOffAmount"]
+    instrument_type:  Optional[StrictStr] = Field(default=None,alias="instrumentType", description="The instrument type the cut-off applies to: your own class of the instrument that paid the income, the same value as in your withholding tax rate datasets. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every instrument type.") 
+    effective_at:  StrictStr = Field(...,alias="effectiveAt", description="The effective datetime or cut label from which the cut-off applies. With the portfolio, the tax market, the instrument type and the base currency it identifies the cut-off: a later effectiveAt for the same portfolio, tax market, instrument type and base currency supersedes it from then on.") 
+    cut_off_amount: Union[StrictFloat, StrictInt] = Field(description="The cut-off amount, in the cut-off's base currency. A withholding tax reclaim claim is de minimis when its outstanding amount, in the base currency of its portfolio at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis.", alias="cutOffAmount")
+    base_currency:  StrictStr = Field(...,alias="baseCurrency", description="The base currency of the portfolios the cut-off applies to, which is the currency of the cut-off amount. The cut-off applies only to a portfolio with this base currency, and its amount is never converted. It is compared exactly and case-sensitively.") 
+    __properties: ClassVar[List[str]] = ["portfolio", "taxMarket", "instrumentType", "effectiveAt", "cutOffAmount", "baseCurrency"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -69,9 +70,9 @@ class UpsertWithholdingTaxDeMinimisCutOffRequest(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
-        # override the default output from pydantic by calling `to_dict()` of fund
-        if self.fund:
-            _dict['fund'] = self.fund.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of portfolio
+        if self.portfolio:
+            _dict['portfolio'] = self.portfolio.to_dict(by_alias=by_alias)
         # set to None if tax_market (nullable) is None
         # and model_fields_set contains the field
         if self.tax_market is None and "tax_market" in self.model_fields_set:
@@ -94,11 +95,12 @@ class UpsertWithholdingTaxDeMinimisCutOffRequest(BaseModel):
             return UpsertWithholdingTaxDeMinimisCutOffRequest.model_validate(obj)
 
         _obj = UpsertWithholdingTaxDeMinimisCutOffRequest.model_validate({
-            "fund": ResourceId.from_dict(_v) if (_v := obj.get("fund")) is not None else None,
+            "portfolio": ResourceId.from_dict(_v) if (_v := obj.get("portfolio")) is not None else None,
             "tax_market": obj.get("taxMarket"),
             "instrument_type": obj.get("instrumentType"),
             "effective_at": obj.get("effectiveAt"),
-            "cut_off_amount": obj.get("cutOffAmount")
+            "cut_off_amount": obj.get("cutOffAmount"),
+            "base_currency": obj.get("baseCurrency")
         })
         return _obj
 

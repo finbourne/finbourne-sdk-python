@@ -30,10 +30,10 @@ Method | HTTP request | Description
 [**list_compliance_runs_v3**](ComplianceApi.md#list_compliance_runs_v3) | **GET** /api/api/compliance/v3/runs | [EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs.
 [**list_compliance_templates**](ComplianceApi.md#list_compliance_templates) | **GET** /api/api/compliance/templates | [EARLY ACCESS] ListComplianceTemplates: List compliance templates.
 [**list_order_breach_history**](ComplianceApi.md#list_order_breach_history) | **GET** /api/api/compliance/runs/breaches | [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches.
+[**mark_compliance_run_v3_incomplete**](ComplianceApi.md#mark_compliance_run_v3_incomplete) | **POST** /api/api/compliance/v3/runs/{scope}/{code}/$markincomplete | [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.
 [**run_compliance**](ComplianceApi.md#run_compliance) | **POST** /api/api/compliance/runs | [EARLY ACCESS] RunCompliance: Run a compliance check.
 [**run_compliance_preview**](ComplianceApi.md#run_compliance_preview) | **POST** /api/api/compliance/preview/runs | [EARLY ACCESS] RunCompliancePreview: Run a compliance check.
-[**run_compliance_v3**](ComplianceApi.md#run_compliance_v3) | **POST** /api/api/compliance/v3/runs | [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.
-[**run_compliance_v3_pre_trade**](ComplianceApi.md#run_compliance_v3_pre_trade) | **POST** /api/api/compliance/v3/runs/$pretrade | [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.
+[**run_compliance_v3_test**](ComplianceApi.md#run_compliance_v3_test) | **POST** /api/api/compliance/v3/runs/$test | [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.
 [**update_compliance_template**](ComplianceApi.md#update_compliance_template) | **PUT** /api/api/compliance/templates/{scope}/{code} | [EARLY ACCESS] UpdateComplianceTemplate: Update a ComplianceRuleTemplate
 [**upsert_compliance_rule**](ComplianceApi.md#upsert_compliance_rule) | **POST** /api/api/compliance/rules | [EARLY ACCESS] UpsertComplianceRule: Upsert a compliance rule.
 [**upsert_compliance_rule_group_v3**](ComplianceApi.md#upsert_compliance_rule_group_v3) | **POST** /api/api/compliance/v3/rulegroups | [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group.
@@ -1299,6 +1299,52 @@ Name | Type | Description  | Notes
 
 ---
 
+# **mark_compliance_run_v3_incomplete**
+> ComplianceRunV3Info markComplianceRunV3Incomplete = mark_compliance_run_v3_incomplete(scope, code, mark_compliance_run_v3_incomplete_request)
+
+[EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.
+
+Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(ComplianceApi)
+scope = 'scope_example' # str
+code = 'code_example' # str
+mark_compliance_run_v3_incomplete_request = MarkComplianceRunV3IncompleteRequest()
+api_response = api_instance.mark_compliance_run_v3_incomplete(scope, code, mark_compliance_run_v3_incomplete_request)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| The run&#39;s scope. | [required] 
+ **code** | **str**| The run&#39;s code. | [required] 
+ **mark_compliance_run_v3_incomplete_request** | [**MarkComplianceRunV3IncompleteRequest**](../model/MarkComplianceRunV3IncompleteRequest.md)| Why the run is marked Incomplete. | [required] 
+
+### Return type
+
+[**ComplianceRunV3Info**](../model/ComplianceRunV3Info.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The run, marked Incomplete. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 # **run_compliance**
 > ComplianceRunInfoV2 runCompliance = run_compliance(run_scope, rule_scope, is_pre_trade, recipe_id_scope, recipe_id_code)
 
@@ -1399,19 +1445,19 @@ Name | Type | Description  | Notes
 
 ---
 
-# **run_compliance_v3**
-> ComplianceRunV3Response runComplianceV3 = run_compliance_v3(run_compliance_v3_request=run_compliance_v3_request)
+# **run_compliance_v3_test**
+> ComplianceRunV3Info runComplianceV3Test = run_compliance_v3_test(run_compliance_v3_request)
 
-[EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.
+[EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.
 
-Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule's result.
+Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio's live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio's result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios' attached rules, raises no breach and affects no order.
 
 ### Example
 
 ```python
 api_instance = api_client_factory.build(ComplianceApi)
 run_compliance_v3_request = RunComplianceV3Request()
-api_response = api_instance.run_compliance_v3(run_compliance_v3_request=run_compliance_v3_request)
+api_response = api_instance.run_compliance_v3_test(run_compliance_v3_request)
 pprint(api_response)
 ```
 
@@ -1419,11 +1465,11 @@ pprint(api_response)
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **run_compliance_v3_request** | [**RunComplianceV3Request**](../model/RunComplianceV3Request.md)|  | [optional] 
+ **run_compliance_v3_request** | [**RunComplianceV3Request**](../model/RunComplianceV3Request.md)| The rules and portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope              and the datetimes to evaluate at. | [required] 
 
 ### Return type
 
-[**ComplianceRunV3Response**](../model/ComplianceRunV3Response.md)
+[**ComplianceRunV3Info**](../model/ComplianceRunV3Info.md)
 
 ### HTTP request headers
 
@@ -1433,49 +1479,7 @@ Name | Type | Description  | Notes
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | The result of each V3 compliance rule that was run. |  -  |
-**400** | The details of the input related failure |  -  |
-**0** | Error response |  -  |
-
-[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
-
----
-
-# **run_compliance_v3_pre_trade**
-> ComplianceRunV3Response runComplianceV3PreTrade = run_compliance_v3_pre_trade(run_compliance_v3_request=run_compliance_v3_request)
-
-[EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.
-
-Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio's live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule's result.
-
-### Example
-
-```python
-api_instance = api_client_factory.build(ComplianceApi)
-run_compliance_v3_request = RunComplianceV3Request()
-api_response = api_instance.run_compliance_v3_pre_trade(run_compliance_v3_request=run_compliance_v3_request)
-pprint(api_response)
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **run_compliance_v3_request** | [**RunComplianceV3Request**](../model/RunComplianceV3Request.md)|  | [optional] 
-
-### Return type
-
-[**ComplianceRunV3Response**](../model/ComplianceRunV3Response.md)
-
-### HTTP request headers
-
- - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
- - **Accept**: text/plain, application/json, text/json
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | The result of each V3 compliance rule that was run pre-trade. |  -  |
+**202** | The run as created, Pending. |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 

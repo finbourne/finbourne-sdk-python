@@ -12,9 +12,11 @@ Method | HTTP request | Description
 [**create_timeline**](TimelinesApi.md#create_timeline) | **POST** /api/api/timelines | [EXPERIMENTAL] CreateTimeline: Create a Timeline
 [**delete_timeline**](TimelinesApi.md#delete_timeline) | **DELETE** /api/api/timelines/{scope}/{code} | [EXPERIMENTAL] DeleteTimeline: Deletes a particular Timeline
 [**get_closed_period**](TimelinesApi.md#get_closed_period) | **GET** /api/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId} | [EXPERIMENTAL] GetClosedPeriod: Gets a Closed Period entity.
+[**get_closed_period_history**](TimelinesApi.md#get_closed_period_history) | **GET** /api/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/$history | [EXPERIMENTAL] GetClosedPeriodHistory: [EXPERIMENTAL] List the versions of a Closed Period
 [**get_timeline**](TimelinesApi.md#get_timeline) | **GET** /api/api/timelines/{scope}/{code} | [EXPERIMENTAL] GetTimeline: Get a single Timeline by scope and code.
 [**list_closed_periods**](TimelinesApi.md#list_closed_periods) | **GET** /api/api/timelines/{scope}/{code}/closedperiods | [EXPERIMENTAL] ListClosedPeriods: List ClosedPeriods for a specified Timeline.
 [**list_timelines**](TimelinesApi.md#list_timelines) | **GET** /api/api/timelines | [EXPERIMENTAL] ListTimelines: List Timelines
+[**reclose_closed_period**](TimelinesApi.md#reclose_closed_period) | **POST** /api/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/$reclose | [EXPERIMENTAL] RecloseClosedPeriod: [EXPERIMENTAL] Re-close a Closed Period at later cut-offs
 [**set_post_close_activity**](TimelinesApi.md#set_post_close_activity) | **POST** /api/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/postcloseactivity | [EXPERIMENTAL] SetPostCloseActivity: Sets post-close activities to a Closed Period.
 [**unconfirm_closed_period**](TimelinesApi.md#unconfirm_closed_period) | **POST** /api/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/$unconfirm | [EXPERIMENTAL] UnconfirmClosedPeriod: Unconfirm a confirmed Closed Period against a Timeline Entity
 [**update_timeline**](TimelinesApi.md#update_timeline) | **PUT** /api/api/timelines/{scope}/{code} | [EXPERIMENTAL] UpdateTimeline: Update Timeline defined by scope and code
@@ -413,6 +415,54 @@ Name | Type | Description  | Notes
 
 ---
 
+# **get_closed_period_history**
+> ResourceListOfClosedPeriodVersion getClosedPeriodHistory = get_closed_period_history(scope, code, closed_period_id, as_at=as_at)
+
+[EXPERIMENTAL] GetClosedPeriodHistory: [EXPERIMENTAL] List the versions of a Closed Period
+
+Lists every version of a Closed Period, oldest first, with why it was written and the cut-offs it was left with.  To read a Closed Period, or holdings or transactions on its Timeline, as an earlier version left them, query with  asAt set to that version's versionAsAt. The closes are the versions whose causes include Created, Reclosed,  CloseAsAtsRaised, PredecessorReclosed or PostCloseActivitiesChanged. The Closed Period's version.asAtVersionNumber  counts every change, including renames, so it is not a count of closes. A deleted Closed Period has no history.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(TimelinesApi)
+scope = 'scope_example' # str
+code = 'code_example' # str
+closed_period_id = 'closed_period_id_example' # str
+as_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
+api_response = api_instance.get_closed_period_history(scope, code, closed_period_id, as_at=as_at)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| The scope of the specified Timeline. | [required] 
+ **code** | **str**| The code of the specified Timeline. Together with the scope this uniquely identifies the Timeline. | [required] 
+ **closed_period_id** | **str**| The id of the Closed Period. | [required] 
+ **as_at** | **datetime**| The asAt datetime up to which to list versions. Defaults to the latest. | [optional] 
+
+### Return type
+
+[**ResourceListOfClosedPeriodVersion**](../model/ResourceListOfClosedPeriodVersion.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The versions of the Closed Period |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
 # **get_timeline**
 > Timeline getTimeline = get_timeline(scope, code, as_at=as_at, effective_at=effective_at, property_keys=property_keys)
 
@@ -566,6 +616,54 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | The requested Timelines. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+# **reclose_closed_period**
+> RecloseClosedPeriodResponse recloseClosedPeriod = reclose_closed_period(scope, code, closed_period_id, reclose_closed_period_request)
+
+[EXPERIMENTAL] RecloseClosedPeriod: [EXPERIMENTAL] Re-close a Closed Period at later cut-offs
+
+Moves a Closed Period's cut-offs later so that activity booked since it was closed is included in it. Every later  Closed Period whose cut-offs would otherwise be earlier is raised to the same cut-off, and the first Closed Period  after those is given a new version too, because the activity it carried as true-ups moves back. All of this is  written in one step, so every version shares one asAt; the earlier versions stay readable with that asAt.  Cut-offs only move later and never past the latest asAt in LUSID. Re-closing does not check that the restated  periods' data still values; a recipe or market data that resolved at the old cut-off may not at the new one.  Closed Periods of Funds cannot be re-closed through this endpoint.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(TimelinesApi)
+scope = 'scope_example' # str
+code = 'code_example' # str
+closed_period_id = 'closed_period_id_example' # str
+reclose_closed_period_request = RecloseClosedPeriodRequest()
+api_response = api_instance.reclose_closed_period(scope, code, closed_period_id, reclose_closed_period_request)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| The scope of the specified Timeline. | [required] 
+ **code** | **str**| The code of the specified Timeline. Together with the scope this uniquely identifies the Timeline. | [required] 
+ **closed_period_id** | **str**| The id of the Closed Period to re-close. | [required] 
+ **reclose_closed_period_request** | [**RecloseClosedPeriodRequest**](../model/RecloseClosedPeriodRequest.md)| The new cut-offs, an optional reason, and whether to only preview the changes. | [required] 
+
+### Return type
+
+[**RecloseClosedPeriodResponse**](../model/RecloseClosedPeriodResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The Closed Periods the re-close versioned |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 

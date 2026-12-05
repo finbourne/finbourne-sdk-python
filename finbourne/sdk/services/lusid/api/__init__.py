@@ -38,6 +38,7 @@ from finbourne.sdk.services.lusid.api.eligible_collateral_schedules_api import E
 from finbourne.sdk.services.lusid.api.entities_api import EntitiesApi
 from finbourne.sdk.services.lusid.api.entity_resolvers_api import EntityResolversApi
 from finbourne.sdk.services.lusid.api.executions_api import ExecutionsApi
+from finbourne.sdk.services.lusid.api.expressions_api import ExpressionsApi
 from finbourne.sdk.services.lusid.api.fee_types_api import FeeTypesApi
 from finbourne.sdk.services.lusid.api.fund_configuration_api import FundConfigurationApi
 from finbourne.sdk.services.lusid.api.fund_structures_api import FundStructuresApi
@@ -144,6 +145,7 @@ __all__ = [
     "EntitiesApi",
     "EntityResolversApi",
     "ExecutionsApi",
+    "ExpressionsApi",
     "FeeTypesApi",
     "FundConfigurationApi",
     "FundStructuresApi",

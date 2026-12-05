@@ -28,6 +28,7 @@ Method | HTTP request | Description
 [**get_a2_b_movements_trading_vs_holding**](TransactionPortfoliosApi.md#get_a2_b_movements_trading_vs_holding) | **GET** /api/api/transactionportfolios/{scope}/{code}/a2bmovements/tradingvsholding | [EXPERIMENTAL] GetA2BMovementsTradingVsHolding: Get an A2B report at the movement level for the given portfolio, with P&amp;L split between holding and trading returns.
 [**get_bucketed_cash_flows**](TransactionPortfoliosApi.md#get_bucketed_cash_flows) | **POST** /api/api/transactionportfolios/{scope}/{code}/bucketedCashFlows | GetBucketedCashFlows: Get bucketed cash flows from a list of portfolios
 [**get_custodian_account**](TransactionPortfoliosApi.md#get_custodian_account) | **GET** /api/api/transactionportfolios/{scope}/{code}/custodianaccounts/{custodianAccountScope}/{custodianAccountCode} | GetCustodianAccount: Get Custodian Account
+[**get_custodian_accounts_by_portfolio_ids**](TransactionPortfoliosApi.md#get_custodian_accounts_by_portfolio_ids) | **POST** /api/api/transactionportfolios/$getCustodianAccountsByPortfolioIds | [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids
 [**get_details**](TransactionPortfoliosApi.md#get_details) | **GET** /api/api/transactionportfolios/{scope}/{code}/details | GetDetails: Get details
 [**get_holding_contributors**](TransactionPortfoliosApi.md#get_holding_contributors) | **GET** /api/api/transactionportfolios/{scope}/{code}/holdings/{holdingId}/contributors | GetHoldingContributors: Get Holdings Contributors
 [**get_holdings**](TransactionPortfoliosApi.md#get_holdings) | **GET** /api/api/transactionportfolios/{scope}/{code}/holdings | GetHoldings: Get holdings
@@ -1302,6 +1303,54 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | The requested Custodian Account definition |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+# **get_custodian_accounts_by_portfolio_ids**
+> GetCustodianAccountsByPortfolioIdsResponse getCustodianAccountsByPortfolioIds = get_custodian_accounts_by_portfolio_ids(resource_id, property_keys=property_keys, effective_at=effective_at, as_at=as_at)
+
+[EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids
+
+Get the custodian accounts of up to 1,000 Transaction Portfolios. The response contains the custodian  accounts of each portfolio that has at least one, keyed by the portfolio's {scope}/{code}, along with the  nature of the failure for every other requested portfolio. Each requested portfolio appears in exactly  one of Values or Failed. Custodian accounts with a status of 'Inactive' are returned with that status;  deleted custodian accounts are not returned.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(TransactionPortfoliosApi)
+resource_id = [{"scope":"MyScope","code":"PortfolioA"},{"scope":"MyScope","code":"PortfolioB"}] # List[ResourceId]
+property_keys = ['property_keys_example'] # List[str] (optional)
+effective_at = 'effective_at_example' # str (optional)
+as_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
+api_response = api_instance.get_custodian_accounts_by_portfolio_ids(resource_id, property_keys=property_keys, effective_at=effective_at, as_at=as_at)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **resource_id** | [**List[ResourceId]**](../model/ResourceId.md)| The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored. | [required] 
+ **property_keys** | [**List[str]**](../model/str.md)| A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. | [optional] 
+ **effective_at** | **str**| The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. | [optional] 
+ **as_at** | **datetime**| The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. | [optional] 
+
+### Return type
+
+[**GetCustodianAccountsByPortfolioIdsResponse**](../model/GetCustodianAccountsByPortfolioIdsResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The custodian accounts of the requested Transaction Portfolios, along with any failures. |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 

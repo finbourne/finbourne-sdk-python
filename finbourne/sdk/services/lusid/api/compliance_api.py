@@ -37,12 +37,12 @@ from finbourne.sdk.services.lusid.models.compliance_run_configuration import Com
 from finbourne.sdk.services.lusid.models.compliance_run_info_v2 import ComplianceRunInfoV2
 from finbourne.sdk.services.lusid.models.compliance_run_v3_info import ComplianceRunV3Info
 from finbourne.sdk.services.lusid.models.compliance_run_v3_portfolio_result_info import ComplianceRunV3PortfolioResultInfo
-from finbourne.sdk.services.lusid.models.compliance_run_v3_response import ComplianceRunV3Response
 from finbourne.sdk.services.lusid.models.compliance_template import ComplianceTemplate
 from finbourne.sdk.services.lusid.models.create_compliance_template_request import CreateComplianceTemplateRequest
 from finbourne.sdk.services.lusid.models.decorated_compliance_run_summary import DecoratedComplianceRunSummary
 from finbourne.sdk.services.lusid.models.decorated_compliance_run_summary_request import DecoratedComplianceRunSummaryRequest
 from finbourne.sdk.services.lusid.models.deleted_entity_response import DeletedEntityResponse
+from finbourne.sdk.services.lusid.models.mark_compliance_run_v3_incomplete_request import MarkComplianceRunV3IncompleteRequest
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_compliance_breach_v3_response import PagedResourceListOfComplianceBreachV3Response
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_compliance_rule_response import PagedResourceListOfComplianceRuleResponse
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_compliance_rule_v3_response import PagedResourceListOfComplianceRuleV3Response
@@ -3855,6 +3855,149 @@ class ComplianceApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
+    def mark_compliance_run_v3_incomplete(self, scope: StrictStr, code: StrictStr, mark_compliance_run_v3_incomplete_request: MarkComplianceRunV3IncompleteRequest, **kwargs) -> ComplianceRunV3Info:
+        """[EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.  # noqa: E501
+
+        Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.  # noqa: E501
+        :param scope: The run's scope. (required)
+        :type scope: str
+        :param code: The run's code. (required)
+        :type code: str
+        :param mark_compliance_run_v3_incomplete_request: Why the run is marked Incomplete. (required)
+        :type mark_compliance_run_v3_incomplete_request: MarkComplianceRunV3IncompleteRequest
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+        :rtype: ComplianceRunV3Info
+        """
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the mark_compliance_run_v3_incomplete_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+
+        response = self.mark_compliance_run_v3_incomplete_with_http_info(scope, code, mark_compliance_run_v3_incomplete_request, **kwargs)
+        return response.data
+
+    @validate_call
+    def mark_compliance_run_v3_incomplete_with_http_info(self, scope: StrictStr, code: StrictStr, mark_compliance_run_v3_incomplete_request: MarkComplianceRunV3IncompleteRequest, **kwargs) -> ApiResponse[ComplianceRunV3Info]:
+        """[EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.  # noqa: E501
+
+        Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.  # noqa: E501
+        :param scope: The run's scope. (required)
+        :type scope: str
+        :param code: The run's code. (required)
+        :type code: str
+        :param mark_compliance_run_v3_incomplete_request: Why the run is marked Incomplete. (required)
+        :type mark_compliance_run_v3_incomplete_request: MarkComplianceRunV3IncompleteRequest
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+        :rtype: tuple(ComplianceRunV3Info, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'scope',
+            'code',
+            'mark_compliance_run_v3_incomplete_request'
+        ]
+        _all_params.extend(
+            [
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method mark_compliance_run_v3_incomplete" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['scope'] is not None:
+            _path_params['scope'] = _params['scope']
+
+        if _params['code'] is not None:
+            _path_params['code'] = _params['code']
+
+
+        # process the query parameters
+        _query_params = []
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        if _params['mark_compliance_run_v3_incomplete_request'] is not None:
+            _body_params = _params['mark_compliance_run_v3_incomplete_request']
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.sync_api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # set the HTTP header `Content-Type`
+        _content_types_list = _params.get('_content_type',
+            self.sync_api_client.select_header_content_type(
+                ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+        if _content_types_list:
+                _header_params['Content-Type'] = _content_types_list
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "ComplianceRunV3Info",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.sync_api_client.call_api(
+            '/api/api/compliance/v3/runs/{scope}/{code}/$markincomplete', 'POST',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
     def run_compliance(self, run_scope: StrictStr, rule_scope: StrictStr, is_pre_trade: bool, recipe_id_scope: StrictStr, recipe_id_code: StrictStr, **kwargs) -> ComplianceRunInfoV2:
         """[EARLY ACCESS] RunCompliance: Run a compliance check.  # noqa: E501
 
@@ -4166,31 +4309,31 @@ class ComplianceApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    def run_compliance_v3(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ComplianceRunV3Response:
-        """[EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.  # noqa: E501
+    def run_compliance_v3_test(self, run_compliance_v3_request: RunComplianceV3Request, **kwargs) -> ComplianceRunV3Info:
+        """[EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.  # noqa: E501
 
-        Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule's result.  # noqa: E501
-        :param run_compliance_v3_request:
+        Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio's live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio's result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios' attached rules, raises no breach and affects no order.  # noqa: E501
+        :param run_compliance_v3_request: The rules and portfolios to run, the recipe, the schedule, and optionally the run's scope              and the datetimes to evaluate at. (required)
         :type run_compliance_v3_request: RunComplianceV3Request
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
         :type opts: ConfigurationOptions, optional
         :return: Returns the result object.
-        :rtype: ComplianceRunV3Response
+        :rtype: ComplianceRunV3Info
         """
         if '_preload_content' in kwargs:
-            message = "Error! Please call the run_compliance_v3_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            message = "Error! Please call the run_compliance_v3_test_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
             raise ValueError(message)
 
-        response = self.run_compliance_v3_with_http_info(run_compliance_v3_request, **kwargs)
+        response = self.run_compliance_v3_test_with_http_info(run_compliance_v3_request, **kwargs)
         return response.data
 
     @validate_call
-    def run_compliance_v3_with_http_info(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ApiResponse[ComplianceRunV3Response]:
-        """[EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.  # noqa: E501
+    def run_compliance_v3_test_with_http_info(self, run_compliance_v3_request: RunComplianceV3Request, **kwargs) -> ApiResponse[ComplianceRunV3Info]:
+        """[EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.  # noqa: E501
 
-        Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule's result.  # noqa: E501
-        :param run_compliance_v3_request:
+        Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio's live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio's result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios' attached rules, raises no breach and affects no order.  # noqa: E501
+        :param run_compliance_v3_request: The rules and portfolios to run, the recipe, the schedule, and optionally the run's scope              and the datetimes to evaluate at. (required)
         :type run_compliance_v3_request: RunComplianceV3Request
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
@@ -4209,7 +4352,7 @@ class ComplianceApi:
         :type _request_auth: dict, optional
         :type _content_type: string, optional: force content-type for the request
         :return: Returns the result object.
-        :rtype: tuple(ComplianceRunV3Response, status_code(int), headers(HTTPHeaderDict))
+        :rtype: tuple(ComplianceRunV3Info, status_code(int), headers(HTTPHeaderDict))
         """
 
         _params = locals()
@@ -4234,7 +4377,7 @@ class ComplianceApi:
             if _key not in _all_params:
                 raise ApiTypeError(
                     "Got an unexpected keyword argument '%s'"
-                    " to method run_compliance_v3" % _key
+                    " to method run_compliance_v3_test" % _key
                 )
             _params[_key] = _val
         del _params['kwargs']
@@ -4271,139 +4414,12 @@ class ComplianceApi:
         _auth_settings = ['oauth2']  # noqa: E501
 
         _response_types_map = {
-            '200': "ComplianceRunV3Response",
+            '202': "ComplianceRunV3Info",
             '400': "LusidValidationProblemDetails",
         }
 
         return self.sync_api_client.call_api(
-            '/api/api/compliance/v3/runs', 'POST',
-            _path_params,
-            _query_params,
-            _header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            response_types_map=_response_types_map,
-            auth_settings=_auth_settings,
-            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
-            _preload_content=_params.get('_preload_content', True),
-            _request_timeout=_params.get('_request_timeout'),
-            opts=_params.get('opts'),
-            collection_formats=_collection_formats,
-            _request_auth=_params.get('_request_auth'), model_klass=packageModels)
-
-    @validate_call
-    def run_compliance_v3_pre_trade(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ComplianceRunV3Response:
-        """[EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.  # noqa: E501
-
-        Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio's live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule's result.  # noqa: E501
-        :param run_compliance_v3_request:
-        :type run_compliance_v3_request: RunComplianceV3Request
-        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
-        :param opts: Configuration options for this request
-        :type opts: ConfigurationOptions, optional
-        :return: Returns the result object.
-        :rtype: ComplianceRunV3Response
-        """
-        if '_preload_content' in kwargs:
-            message = "Error! Please call the run_compliance_v3_pre_trade_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
-            raise ValueError(message)
-
-        response = self.run_compliance_v3_pre_trade_with_http_info(run_compliance_v3_request, **kwargs)
-        return response.data
-
-    @validate_call
-    def run_compliance_v3_pre_trade_with_http_info(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ApiResponse[ComplianceRunV3Response]:
-        """[EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.  # noqa: E501
-
-        Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio's live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule's result.  # noqa: E501
-        :param run_compliance_v3_request:
-        :type run_compliance_v3_request: RunComplianceV3Request
-        :param _preload_content: if False, the ApiResponse.data will
-                                 be set to none and raw_data will store the
-                                 HTTP response body without reading/decoding.
-                                 Default is True.
-        :type _preload_content: bool, optional
-        :param _return_http_data_only: response data instead of ApiResponse
-                                       object with status code, headers, etc
-        :type _return_http_data_only: bool, optional
-        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
-        :param opts: Configuration options for this request
-        :type opts: ConfigurationOptions, optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the authentication
-                              in the spec for a single request.
-        :type _request_auth: dict, optional
-        :type _content_type: string, optional: force content-type for the request
-        :return: Returns the result object.
-        :rtype: tuple(ComplianceRunV3Response, status_code(int), headers(HTTPHeaderDict))
-        """
-
-        _params = locals()
-
-        _all_params = [
-            'run_compliance_v3_request'
-        ]
-        _all_params.extend(
-            [
-                '_return_http_data_only',
-                '_preload_content',
-                '_request_timeout',
-                '_request_auth',
-                '_content_type',
-                '_headers',
-                'opts'
-            ]
-        )
-
-        # validate the arguments
-        for _key, _val in _params['kwargs'].items():
-            if _key not in _all_params:
-                raise ApiTypeError(
-                    "Got an unexpected keyword argument '%s'"
-                    " to method run_compliance_v3_pre_trade" % _key
-                )
-            _params[_key] = _val
-        del _params['kwargs']
-
-        _collection_formats = {}
-
-        # process the path parameters
-        _path_params = {}
-
-        # process the query parameters
-        _query_params = []
-        # process the header parameters
-        _header_params = dict(_params.get('_headers', {}))
-        # process the form parameters
-        _form_params = []
-        _files = {}
-        # process the body parameter
-        _body_params = None
-        if _params['run_compliance_v3_request'] is not None:
-            _body_params = _params['run_compliance_v3_request']
-
-        # set the HTTP header `Accept`
-        _header_params['Accept'] = self.sync_api_client.select_header_accept(
-            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
-
-        # set the HTTP header `Content-Type`
-        _content_types_list = _params.get('_content_type',
-            self.sync_api_client.select_header_content_type(
-                ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
-        if _content_types_list:
-                _header_params['Content-Type'] = _content_types_list
-
-        # authentication setting
-        _auth_settings = ['oauth2']  # noqa: E501
-
-        _response_types_map = {
-            '200': "ComplianceRunV3Response",
-            '400': "LusidValidationProblemDetails",
-        }
-
-        return self.sync_api_client.call_api(
-            '/api/api/compliance/v3/runs/$pretrade', 'POST',
+            '/api/api/compliance/v3/runs/$test', 'POST',
             _path_params,
             _query_params,
             _header_params,
@@ -9000,6 +9016,150 @@ class ComplianceApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
+    async def mark_compliance_run_v3_incomplete_async(self, scope: StrictStr, code: StrictStr, mark_compliance_run_v3_incomplete_request: MarkComplianceRunV3IncompleteRequest, **kwargs) -> ComplianceRunV3Info:
+            """[EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.  # noqa: E501
+            Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.  # noqa: E501
+            
+            :param scope: The run's scope. (required)
+            :type scope: str
+            :param code: The run's code. (required)
+            :type code: str
+            :param mark_compliance_run_v3_incomplete_request: Why the run is marked Incomplete. (required)
+            :type mark_compliance_run_v3_incomplete_request: MarkComplianceRunV3IncompleteRequest
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: ComplianceRunV3Info
+            """
+            if '_preload_content' in kwargs:
+                message = "Error! Please call the mark_compliance_run_v3_incomplete_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+                raise ValueError(message)
+
+            response = await self.mark_compliance_run_v3_incomplete_with_http_info_async(scope, code, mark_compliance_run_v3_incomplete_request, **kwargs)
+            return response.data
+
+    @validate_call
+    async def mark_compliance_run_v3_incomplete_with_http_info_async(self, scope: StrictStr, code: StrictStr, mark_compliance_run_v3_incomplete_request: MarkComplianceRunV3IncompleteRequest, **kwargs) -> ApiResponse[ComplianceRunV3Info]:
+            """[EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.  # noqa: E501
+
+            Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.  # noqa: E501
+
+            :param scope: The run's scope. (required)
+            :type scope: str
+            :param code: The run's code. (required)
+            :type code: str
+            :param mark_compliance_run_v3_incomplete_request: Why the run is marked Incomplete. (required)
+            :type mark_compliance_run_v3_incomplete_request: MarkComplianceRunV3IncompleteRequest
+            :param _preload_content: if False, the ApiResponse.data will
+                                    be set to none and raw_data will store the
+                                    HTTP response body without reading/decoding.
+                                    Default is True.
+            :type _preload_content: bool, optional
+            :param _return_http_data_only: response data instead of ApiResponse
+                                          object with status code, headers, etc
+            :type _return_http_data_only: bool, optional
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :param _request_auth: set to override the auth_settings for an a single
+                                  request; this effectively ignores the authentication
+                                  in the spec for a single request.
+            :type _request_auth: dict, optional
+            :type _content_type: string, optional: force content-type for the request
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: tuple(ComplianceRunV3Info, status_code(int), headers(HTTPHeaderDict))
+            """
+
+            _params = locals()
+
+            _all_params = [
+                'scope',
+                'code',
+                'mark_compliance_run_v3_incomplete_request'
+            ]
+            _all_params.extend(
+                [
+                    '_return_http_data_only',
+                    '_preload_content',
+                    '_request_timeout',
+                    '_request_auth',
+                    '_content_type',
+                    '_headers',
+                    'opts'
+                ]
+            )
+
+            # validate the arguments
+            for _key, _val in _params['kwargs'].items():
+                if _key not in _all_params:
+                    raise ApiTypeError(
+                        "Got an unexpected keyword argument '%s'"
+                        " to method mark_compliance_run_v3_incomplete" % _key
+                    )
+                _params[_key] = _val
+            del _params['kwargs']
+
+            _collection_formats = {}
+
+            # process the path parameters
+            _path_params = {}
+            if _params['scope'] is not None:
+                _path_params['scope'] = _params['scope']
+
+            if _params['code'] is not None:
+                _path_params['code'] = _params['code']
+
+
+            # process the query parameters
+            _query_params = []
+            # process the header parameters
+            _header_params = dict(_params.get('_headers', {}))
+            # process the form parameters
+            _form_params = []
+            _files = {}
+            # process the body parameter
+            _body_params = None
+            if _params['mark_compliance_run_v3_incomplete_request'] is not None:
+                _body_params = _params['mark_compliance_run_v3_incomplete_request']
+
+            # set the HTTP header `Accept`
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+            # set the HTTP header `Content-Type`
+            _content_types_list = _params.get('_content_type',
+                self.api_client.select_header_content_type(
+                    ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+            if _content_types_list:
+                    _header_params['Content-Type'] = _content_types_list
+
+            # authentication setting
+            _auth_settings = ['oauth2']  # noqa: E501
+
+            _response_types_map = {
+                '200': "ComplianceRunV3Info",
+                '400': "LusidValidationProblemDetails",
+            }
+
+            return await self.api_client.call_api_async(
+                '/api/api/compliance/v3/runs/{scope}/{code}/$markincomplete', 'POST',
+                _path_params,
+                _query_params,
+                _header_params,
+                body=_body_params,
+                post_params=_form_params,
+                files=_files,
+                response_types_map=_response_types_map,
+                auth_settings=_auth_settings,
+                _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+                _preload_content=_params.get('_preload_content', True),
+                _request_timeout=_params.get('_request_timeout'),
+                opts=_params.get('opts'),
+                collection_formats=_collection_formats,
+                _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
     async def run_compliance_async(self, run_scope: StrictStr, rule_scope: StrictStr, is_pre_trade: bool, recipe_id_scope: StrictStr, recipe_id_code: StrictStr, **kwargs) -> ComplianceRunInfoV2:
             """[EARLY ACCESS] RunCompliance: Run a compliance check.  # noqa: E501
             Use this endpoint to run a compliance check using rules from a specific scope.  # noqa: E501
@@ -9313,32 +9473,32 @@ class ComplianceApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    async def run_compliance_v3_async(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ComplianceRunV3Response:
-            """[EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.  # noqa: E501
-            Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule's result.  # noqa: E501
+    async def run_compliance_v3_test_async(self, run_compliance_v3_request: RunComplianceV3Request, **kwargs) -> ComplianceRunV3Info:
+            """[EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.  # noqa: E501
+            Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio's live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio's result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios' attached rules, raises no breach and affects no order.  # noqa: E501
             
-            :param run_compliance_v3_request:
+            :param run_compliance_v3_request: The rules and portfolios to run, the recipe, the schedule, and optionally the run's scope              and the datetimes to evaluate at. (required)
             :type run_compliance_v3_request: RunComplianceV3Request
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
             :type opts: ConfigurationOptions, optional
             :return: Returns an coroutine ApiResponse object.
-            :rtype: ComplianceRunV3Response
+            :rtype: ComplianceRunV3Info
             """
             if '_preload_content' in kwargs:
-                message = "Error! Please call the run_compliance_v3_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+                message = "Error! Please call the run_compliance_v3_test_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
                 raise ValueError(message)
 
-            response = await self.run_compliance_v3_with_http_info_async(run_compliance_v3_request, **kwargs)
+            response = await self.run_compliance_v3_test_with_http_info_async(run_compliance_v3_request, **kwargs)
             return response.data
 
     @validate_call
-    async def run_compliance_v3_with_http_info_async(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ApiResponse[ComplianceRunV3Response]:
-            """[EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.  # noqa: E501
+    async def run_compliance_v3_test_with_http_info_async(self, run_compliance_v3_request: RunComplianceV3Request, **kwargs) -> ApiResponse[ComplianceRunV3Info]:
+            """[EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.  # noqa: E501
 
-            Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule's result.  # noqa: E501
+            Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio's live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio's result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios' attached rules, raises no breach and affects no order.  # noqa: E501
 
-            :param run_compliance_v3_request:
+            :param run_compliance_v3_request: The rules and portfolios to run, the recipe, the schedule, and optionally the run's scope              and the datetimes to evaluate at. (required)
             :type run_compliance_v3_request: RunComplianceV3Request
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the
@@ -9357,7 +9517,7 @@ class ComplianceApi:
             :type _request_auth: dict, optional
             :type _content_type: string, optional: force content-type for the request
             :return: Returns an coroutine ApiResponse object.
-            :rtype: tuple(ComplianceRunV3Response, status_code(int), headers(HTTPHeaderDict))
+            :rtype: tuple(ComplianceRunV3Info, status_code(int), headers(HTTPHeaderDict))
             """
 
             _params = locals()
@@ -9382,7 +9542,7 @@ class ComplianceApi:
                 if _key not in _all_params:
                     raise ApiTypeError(
                         "Got an unexpected keyword argument '%s'"
-                        " to method run_compliance_v3" % _key
+                        " to method run_compliance_v3_test" % _key
                     )
                 _params[_key] = _val
             del _params['kwargs']
@@ -9419,140 +9579,12 @@ class ComplianceApi:
             _auth_settings = ['oauth2']  # noqa: E501
 
             _response_types_map = {
-                '200': "ComplianceRunV3Response",
+                '202': "ComplianceRunV3Info",
                 '400': "LusidValidationProblemDetails",
             }
 
             return await self.api_client.call_api_async(
-                '/api/api/compliance/v3/runs', 'POST',
-                _path_params,
-                _query_params,
-                _header_params,
-                body=_body_params,
-                post_params=_form_params,
-                files=_files,
-                response_types_map=_response_types_map,
-                auth_settings=_auth_settings,
-                _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
-                _preload_content=_params.get('_preload_content', True),
-                _request_timeout=_params.get('_request_timeout'),
-                opts=_params.get('opts'),
-                collection_formats=_collection_formats,
-                _request_auth=_params.get('_request_auth'), model_klass=packageModels)
-
-    @validate_call
-    async def run_compliance_v3_pre_trade_async(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ComplianceRunV3Response:
-            """[EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.  # noqa: E501
-            Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio's live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule's result.  # noqa: E501
-            
-            :param run_compliance_v3_request:
-            :type run_compliance_v3_request: RunComplianceV3Request
-            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
-            :param opts: Configuration options for this request
-            :type opts: ConfigurationOptions, optional
-            :return: Returns an coroutine ApiResponse object.
-            :rtype: ComplianceRunV3Response
-            """
-            if '_preload_content' in kwargs:
-                message = "Error! Please call the run_compliance_v3_pre_trade_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
-                raise ValueError(message)
-
-            response = await self.run_compliance_v3_pre_trade_with_http_info_async(run_compliance_v3_request, **kwargs)
-            return response.data
-
-    @validate_call
-    async def run_compliance_v3_pre_trade_with_http_info_async(self, run_compliance_v3_request: Optional[RunComplianceV3Request] = None, **kwargs) -> ApiResponse[ComplianceRunV3Response]:
-            """[EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.  # noqa: E501
-
-            Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio's live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule's result.  # noqa: E501
-
-            :param run_compliance_v3_request:
-            :type run_compliance_v3_request: RunComplianceV3Request
-            :param _preload_content: if False, the ApiResponse.data will
-                                    be set to none and raw_data will store the
-                                    HTTP response body without reading/decoding.
-                                    Default is True.
-            :type _preload_content: bool, optional
-            :param _return_http_data_only: response data instead of ApiResponse
-                                          object with status code, headers, etc
-            :type _return_http_data_only: bool, optional
-            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
-            :param opts: Configuration options for this request
-            :type opts: ConfigurationOptions, optional
-            :param _request_auth: set to override the auth_settings for an a single
-                                  request; this effectively ignores the authentication
-                                  in the spec for a single request.
-            :type _request_auth: dict, optional
-            :type _content_type: string, optional: force content-type for the request
-            :return: Returns an coroutine ApiResponse object.
-            :rtype: tuple(ComplianceRunV3Response, status_code(int), headers(HTTPHeaderDict))
-            """
-
-            _params = locals()
-
-            _all_params = [
-                'run_compliance_v3_request'
-            ]
-            _all_params.extend(
-                [
-                    '_return_http_data_only',
-                    '_preload_content',
-                    '_request_timeout',
-                    '_request_auth',
-                    '_content_type',
-                    '_headers',
-                    'opts'
-                ]
-            )
-
-            # validate the arguments
-            for _key, _val in _params['kwargs'].items():
-                if _key not in _all_params:
-                    raise ApiTypeError(
-                        "Got an unexpected keyword argument '%s'"
-                        " to method run_compliance_v3_pre_trade" % _key
-                    )
-                _params[_key] = _val
-            del _params['kwargs']
-
-            _collection_formats = {}
-
-            # process the path parameters
-            _path_params = {}
-
-            # process the query parameters
-            _query_params = []
-            # process the header parameters
-            _header_params = dict(_params.get('_headers', {}))
-            # process the form parameters
-            _form_params = []
-            _files = {}
-            # process the body parameter
-            _body_params = None
-            if _params['run_compliance_v3_request'] is not None:
-                _body_params = _params['run_compliance_v3_request']
-
-            # set the HTTP header `Accept`
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                ['text/plain', 'application/json', 'text/json'])  # noqa: E501
-
-            # set the HTTP header `Content-Type`
-            _content_types_list = _params.get('_content_type',
-                self.api_client.select_header_content_type(
-                    ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
-            if _content_types_list:
-                    _header_params['Content-Type'] = _content_types_list
-
-            # authentication setting
-            _auth_settings = ['oauth2']  # noqa: E501
-
-            _response_types_map = {
-                '200': "ComplianceRunV3Response",
-                '400': "LusidValidationProblemDetails",
-            }
-
-            return await self.api_client.call_api_async(
-                '/api/api/compliance/v3/runs/$pretrade', 'POST',
+                '/api/api/compliance/v3/runs/$test', 'POST',
                 _path_params,
                 _query_params,
                 _header_params,

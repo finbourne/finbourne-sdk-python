@@ -1,6 +1,6 @@
 # RunComplianceV3Request
 
-A request to run one or more V3 compliance rules against one or more individual portfolios, valuing  holdings with the supplied recipe. Each portfolio is evaluated on its own. The pre-trade variant  additionally includes each portfolio's live order flow.
+A request for a Test run: the given V3 compliance rules evaluated against each of the given portfolios on its own,  valuing holdings with the supplied recipe, and each portfolio's result saved. A PreTrade run also includes each  portfolio's live order flow.
 ## Properties
 
 | Name | Type | Required | Description |
@@ -10,6 +10,8 @@ A request to run one or more V3 compliance rules against one or more individual 
 | **recipe_id** | [ResourceId](ResourceId.md) | Required | *No description available.* |
 | **evaluation_effective_at** | **datetime** | Optional | *No description available.* |
 | **evaluation_as_at** | **datetime** | Optional | *No description available.* |
+| **schedule** | **str** | Required | Available values: PreTrade, PostTrade. |
+| **run_scope** | **str** | Optional | *No description available.* |
 
 
 ## Usage
@@ -24,7 +26,9 @@ instance = RunComplianceV3Request(
     portfolio_ids=[],  # required
     recipe_id=ResourceId(...),  # required
     evaluation_effective_at=datetime.now(),  # optional
-    evaluation_as_at=datetime.now()  # optional
+    evaluation_as_at=datetime.now(),  # optional
+    schedule="...",  # required — Available values: PreTrade, PostTrade.
+    run_scope="..."  # optional
 )
 ```
 
