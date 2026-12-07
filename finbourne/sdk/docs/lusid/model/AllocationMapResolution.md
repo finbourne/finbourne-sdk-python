@@ -5,7 +5,7 @@ The result of resolving an Allocation Map for one event: how much each investor 
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| **event_type** | **str** | Optional | The kind of allocation event that was resolved. Available values: CapitalCall, Distribution, FeeExpense, ValuationMove, Commitment, Equalisation, RecallExpiry, Transfer, Default, DealFunding. |
+| **event_type** | **str** | Optional | The kind of allocation event that was resolved. Available values: CapitalCall, Distribution, FeeExpense, ValuationMove, Commitment, Equalisation, RecallExpiry, Transfer, Default, DealFunding, PartnerReallocation. |
 | **amount** | **float** | Optional | The amount that was shared. |
 | **currency** | **str** | Optional | The currency of the amount. |
 | **basis_rule** | **str** | Optional | The basis the map applies to this event type. Available values: ValueWeighted, PropertyWeighted, FixedPercentage, Committed, CommittedExGP, UncalledCommitment, PaidIn, PaidInForDeal, Recallable, FeeWeightedCommitment, FixedAmount. |
@@ -25,7 +25,7 @@ The result of resolving an Allocation Map for one event: how much each investor 
 from finbourne.sdk.services.lusid.models.AllocationMapResolution import AllocationMapResolution
 
 instance = AllocationMapResolution(
-    event_type="...",  # optional — The kind of allocation event that was resolved. Available values: CapitalCall, Distribution, FeeExpense, ValuationMove, Commitment, Equalisation, RecallExpiry, Transfer, Default, DealFunding.
+    event_type="...",  # optional — The kind of allocation event that was resolved. Available values: CapitalCall, Distribution, FeeExpense, ValuationMove, Commitment, Equalisation, RecallExpiry, Transfer, Default, DealFunding, PartnerReallocation.
     amount=0.0,  # optional — The amount that was shared.
     currency="...",  # optional — The currency of the amount.
     basis_rule="...",  # optional — The basis the map applies to this event type. Available values: ValueWeighted, PropertyWeighted, FixedPercentage, Committed, CommittedExGP, UncalledCommitment, PaidIn, PaidInForDeal, Recallable, FeeWeightedCommitment, FixedAmount.

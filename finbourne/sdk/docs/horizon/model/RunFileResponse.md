@@ -14,7 +14,7 @@ One delivery of a file to one destination within a run, keyed by FileUuid. A fil
 | **transaction_ids** | **List[str]** | Required | *No description available.* |
 | **file_uuid** | **UUID** | Required | *No description available.* |
 | **failed_transaction_ids** | **List[str]** | Required | *No description available.* |
-| **can_resend** | **bool** | Required | Whether the data the file is rebuilt from is still retained, so a resend can be requested. |
+| **can_resend** | **bool** | Required | Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled. |
 
 
 ## Usage
@@ -34,7 +34,7 @@ instance = RunFileResponse(
     transaction_ids=,  # required
     file_uuid="...",  # required
     failed_transaction_ids=,  # required
-    can_resend=True  # required — Whether the data the file is rebuilt from is still retained, so a resend can be requested.
+    can_resend=True  # required — Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled.
 )
 ```
 

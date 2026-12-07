@@ -17,7 +17,7 @@ Response model for TPF file delivery search results
 | **destination_error** | **str** | Optional | *No description available.* |
 | **destination_name** | **str** | Optional | *No description available.* |
 | **file_uuid** | **UUID** | Required | *No description available.* |
-| **can_resend** | **bool** | Required | Whether the data the file is rebuilt from is still retained, so a resend can be requested. |
+| **can_resend** | **bool** | Required | Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled. |
 | **delivered_at** | **datetime** | Optional | When the file reached the destination; null for a Failed or Pending row. |
 | **attempt** | **int** | Optional | The highest attempt number (1-based) made for this delivery&#39;s run, including automatic retries and resends. |
 | **reference_id** | **str** | Optional | The root run id of this row&#39;s run chain, the same value run history reports as referenceId. |
@@ -43,7 +43,7 @@ instance = TpfFileDeliveryResponse(
     destination_error="...",  # optional
     destination_name="...",  # optional
     file_uuid="...",  # required
-    can_resend=True,  # required — Whether the data the file is rebuilt from is still retained, so a resend can be requested.
+    can_resend=True,  # required — Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled.
     delivered_at=datetime.now(),  # optional — When the file reached the destination; null for a Failed or Pending row.
     attempt=0,  # optional — The highest attempt number (1-based) made for this delivery&#39;s run, including automatic retries and resends.
     reference_id="..."  # optional — The root run id of this row&#39;s run chain, the same value run history reports as referenceId.

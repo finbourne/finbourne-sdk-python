@@ -39,7 +39,7 @@ class TpfFileDeliveryResponse(BaseModel):
     destination_error:  Optional[StrictStr] = Field(default=None,alias="destinationError") 
     destination_name:  Optional[StrictStr] = Field(default=None,alias="destinationName") 
     file_uuid:  StrictStr = Field(...,alias="fileUuid") 
-    can_resend: StrictBool = Field(description="Whether the data the file is rebuilt from is still retained, so a resend can be requested.", alias="canResend")
+    can_resend: StrictBool = Field(description="Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled.", alias="canResend")
     delivered_at: Optional[datetime] = Field(default=None, description="When the file reached the destination; null for a Failed or Pending row.", alias="deliveredAt")
     attempt: Optional[StrictInt] = Field(default=None, description="The highest attempt number (1-based) made for this delivery's run, including automatic retries and resends.")
     reference_id:  Optional[StrictStr] = Field(default=None,alias="referenceId", description="The root run id of this row's run chain, the same value run history reports as referenceId.") 

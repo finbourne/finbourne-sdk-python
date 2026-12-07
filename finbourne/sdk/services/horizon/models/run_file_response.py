@@ -37,7 +37,7 @@ class RunFileResponse(BaseModel):
     transaction_ids: List[StrictStr] = Field(alias="transactionIds")
     file_uuid:  StrictStr = Field(...,alias="fileUuid") 
     failed_transaction_ids: List[StrictStr] = Field(alias="failedTransactionIds")
-    can_resend: StrictBool = Field(description="Whether the data the file is rebuilt from is still retained, so a resend can be requested.", alias="canResend")
+    can_resend: StrictBool = Field(description="Whether a resend can be requested: the data the file is rebuilt from is still retained and the instance is enabled.", alias="canResend")
     __properties: ClassVar[List[str]] = ["fileName", "generatedAt", "rowCount", "fileHash", "encrypted", "destinations", "transactionIds", "fileUuid", "failedTransactionIds", "canResend"]
 
     model_config = ConfigDict(

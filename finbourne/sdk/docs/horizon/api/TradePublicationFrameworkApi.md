@@ -604,7 +604,7 @@ Name | Type | Description  | Notes
 **200** | Resend queued |  -  |
 **400** | The details of the input related failure |  -  |
 **404** | File delivery record not found |  -  |
-**409** | Duplicate file detected - same hash already delivered to destination |  -  |
+**409** | The resend was refused: the errorDetails entry names the reason, such as a duplicate delivery or a disabled instance |  -  |
 **0** | Error response |  -  |
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
