@@ -27,16 +27,28 @@ class AlertRule(BaseModel):
     """
     An alert rule on an integration instance. Finbourne.Horizon.Integrations.Web.Dto.AlertRule.Type selects the rule and decides which of the optional fields apply. A field that does not belong to the selected type is rejected.  # noqa: E501
     """
-    type:  StrictStr = Field(...,alias="type", description="The rule type (Allowed: MustStartBy, MaxDuration, FailedAfterRetries)") 
-    severity:  Optional[StrictStr] = Field(default=None,alias="severity", description="The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted: MustStartBy and FailedAfterRetries Medium, MaxDuration Low.") 
-    time_of_day:  Optional[StrictStr] = Field(default=None,alias="timeOfDay", description="MustStartBy only. The local time of day, as HH:mm, by which a run must have started.") 
-    time_zone:  Optional[StrictStr] = Field(default=None,alias="timeZone", description="MustStartBy only. The IANA or Windows time zone id that TimeOfDay is expressed in.") 
-    days_of_week: Optional[List[StrictStr]] = Field(default=None, description="MustStartBy only. The days the rule applies on, by name (e.g. Monday). Every day when omitted.", alias="daysOfWeek")
-    grace_minutes: Optional[StrictInt] = Field(default=None, description="MustStartBy only. Minutes after TimeOfDay before a missing run counts as a breach. 0 when omitted.", alias="graceMinutes")
-    max_minutes: Optional[StrictInt] = Field(default=None, description="MaxDuration only. Alert once a run has been running for longer than this many minutes. Minimum 10.", alias="maxMinutes")
-    include_paused: Optional[StrictBool] = Field(default=None, description="MaxDuration only. Also measure paused runs. False when omitted.", alias="includePaused")
+    type:  StrictStr = Field(...,alias="type", description="The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled)") 
+    severity:  Optional[StrictStr] = Field(default=None,alias="severity", description="The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled, and Low for MaxDuration, MinimumRecords and FailedOrSkipped.") 
+    time_of_day:  Optional[StrictStr] = Field(default=None,alias="timeOfDay", description="MustStartBy and CompleteBy. The local time of day, as HH:mm, that is the deadline. Either this or AfterScheduleMinutes.") 
+    time_zone:  Optional[StrictStr] = Field(default=None,alias="timeZone", description="MustStartBy and CompleteBy. The IANA or Windows time zone id that TimeOfDay is expressed in. The schedule's zone when omitted.") 
+    days_of_week: Optional[List[StrictStr]] = Field(default=None, description="MustStartBy and CompleteBy. The days the rule applies on, by name (e.g. Monday). Every day when omitted.", alias="daysOfWeek")
+    grace_minutes: Optional[StrictInt] = Field(default=None, description="MustStartBy, CompleteBy and DisabledOrUnscheduled. Minutes past the deadline, or since the instance was disabled, before the condition counts as a breach. 0 when omitted.", alias="graceMinutes")
+    after_schedule_minutes: Optional[StrictInt] = Field(default=None, description="MustStartBy and CompleteBy. The deadline is this many minutes after each cron occurrence of the instance's time trigger. Either this or TimeOfDay.", alias="afterScheduleMinutes")
+    approaching_at: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="MustStartBy and CompleteBy. Raise an Informational early warning when this fraction (0 to 1 exclusive) of the time from the schedule occurrence to the deadline has passed with no run. No early warning when omitted.", alias="approachingAt")
+    max_minutes: Optional[StrictInt] = Field(default=None, description="MaxDuration. Alert once a run has been running for longer than this many minutes. Minimum 10. Either this or BaselineMultiplier.", alias="maxMinutes")
+    include_paused: Optional[StrictBool] = Field(default=None, description="MaxDuration. Also measure paused runs. False when omitted.", alias="includePaused")
+    baseline_multiplier: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="MaxDuration. Alert once a run exceeds this multiple of the median duration of recent successful runs, never less than 5 minutes. Either this or MaxMinutes.", alias="baselineMultiplier")
+    baseline_runs: Optional[StrictInt] = Field(default=None, description="MaxDuration and MinimumRecords. How many recent completed runs the baseline median is taken over. 14 when omitted.", alias="baselineRuns")
     alert_on_first_failure: Optional[StrictBool] = Field(default=None, description="FailedAfterRetries only. Also alert on the first failure of a retry chain, not only when the retries are exhausted. False when omitted.", alias="alertOnFirstFailure")
-    __properties: ClassVar[List[str]] = ["type", "severity", "timeOfDay", "timeZone", "daysOfWeek", "graceMinutes", "maxMinutes", "includePaused", "alertOnFirstFailure"]
+    count: Optional[StrictInt] = Field(default=None, description="ConsecutiveFailures only. How many consecutive failed runs, with no success between, raise the alert. 3 when omitted.")
+    baseline_floor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="MinimumRecords. Alert when a completed run processed fewer records than this fraction (0 to 1) of the baseline median.", alias="baselineFloor")
+    max_failed_count: Optional[StrictInt] = Field(default=None, description="FailedOrSkipped. Alert when more than this many records of an ended run failed.", alias="maxFailedCount")
+    max_failed_percent: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="FailedOrSkipped. Alert when more than this percentage (0 to 100) of an ended run's records failed.", alias="maxFailedPercent")
+    max_skipped_count: Optional[StrictInt] = Field(default=None, description="FailedOrSkipped. Alert when more than this many records of an ended run were skipped.", alias="maxSkippedCount")
+    max_skipped_percent: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="FailedOrSkipped. Alert when more than this percentage (0 to 100) of an ended run's records were skipped.", alias="maxSkippedPercent")
+    count_unfinished_as_failed: Optional[StrictBool] = Field(default=None, description="FailedOrSkipped. Count records that reached neither Loaded nor Failed as failed. False when omitted.", alias="countUnfinishedAsFailed")
+    stale_after_minutes: Optional[StrictInt] = Field(default=None, description="Stale only. Alert when no run has started for this many minutes. Measured from the instance's creation until its first run.", alias="staleAfterMinutes")
+    __properties: ClassVar[List[str]] = ["type", "severity", "timeOfDay", "timeZone", "daysOfWeek", "graceMinutes", "afterScheduleMinutes", "approachingAt", "maxMinutes", "includePaused", "baselineMultiplier", "baselineRuns", "alertOnFirstFailure", "count", "baselineFloor", "maxFailedCount", "maxFailedPercent", "maxSkippedCount", "maxSkippedPercent", "countUnfinishedAsFailed", "staleAfterMinutes"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -97,6 +109,16 @@ class AlertRule(BaseModel):
         if self.grace_minutes is None and "grace_minutes" in self.model_fields_set:
             _dict['graceMinutes'] = None
 
+        # set to None if after_schedule_minutes (nullable) is None
+        # and model_fields_set contains the field
+        if self.after_schedule_minutes is None and "after_schedule_minutes" in self.model_fields_set:
+            _dict['afterScheduleMinutes'] = None
+
+        # set to None if approaching_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.approaching_at is None and "approaching_at" in self.model_fields_set:
+            _dict['approachingAt'] = None
+
         # set to None if max_minutes (nullable) is None
         # and model_fields_set contains the field
         if self.max_minutes is None and "max_minutes" in self.model_fields_set:
@@ -107,10 +129,60 @@ class AlertRule(BaseModel):
         if self.include_paused is None and "include_paused" in self.model_fields_set:
             _dict['includePaused'] = None
 
+        # set to None if baseline_multiplier (nullable) is None
+        # and model_fields_set contains the field
+        if self.baseline_multiplier is None and "baseline_multiplier" in self.model_fields_set:
+            _dict['baselineMultiplier'] = None
+
+        # set to None if baseline_runs (nullable) is None
+        # and model_fields_set contains the field
+        if self.baseline_runs is None and "baseline_runs" in self.model_fields_set:
+            _dict['baselineRuns'] = None
+
         # set to None if alert_on_first_failure (nullable) is None
         # and model_fields_set contains the field
         if self.alert_on_first_failure is None and "alert_on_first_failure" in self.model_fields_set:
             _dict['alertOnFirstFailure'] = None
+
+        # set to None if count (nullable) is None
+        # and model_fields_set contains the field
+        if self.count is None and "count" in self.model_fields_set:
+            _dict['count'] = None
+
+        # set to None if baseline_floor (nullable) is None
+        # and model_fields_set contains the field
+        if self.baseline_floor is None and "baseline_floor" in self.model_fields_set:
+            _dict['baselineFloor'] = None
+
+        # set to None if max_failed_count (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_failed_count is None and "max_failed_count" in self.model_fields_set:
+            _dict['maxFailedCount'] = None
+
+        # set to None if max_failed_percent (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_failed_percent is None and "max_failed_percent" in self.model_fields_set:
+            _dict['maxFailedPercent'] = None
+
+        # set to None if max_skipped_count (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_skipped_count is None and "max_skipped_count" in self.model_fields_set:
+            _dict['maxSkippedCount'] = None
+
+        # set to None if max_skipped_percent (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_skipped_percent is None and "max_skipped_percent" in self.model_fields_set:
+            _dict['maxSkippedPercent'] = None
+
+        # set to None if count_unfinished_as_failed (nullable) is None
+        # and model_fields_set contains the field
+        if self.count_unfinished_as_failed is None and "count_unfinished_as_failed" in self.model_fields_set:
+            _dict['countUnfinishedAsFailed'] = None
+
+        # set to None if stale_after_minutes (nullable) is None
+        # and model_fields_set contains the field
+        if self.stale_after_minutes is None and "stale_after_minutes" in self.model_fields_set:
+            _dict['staleAfterMinutes'] = None
 
         return _dict
 
@@ -130,9 +202,21 @@ class AlertRule(BaseModel):
             "time_zone": obj.get("timeZone"),
             "days_of_week": obj.get("daysOfWeek"),
             "grace_minutes": obj.get("graceMinutes"),
+            "after_schedule_minutes": obj.get("afterScheduleMinutes"),
+            "approaching_at": obj.get("approachingAt"),
             "max_minutes": obj.get("maxMinutes"),
             "include_paused": obj.get("includePaused"),
-            "alert_on_first_failure": obj.get("alertOnFirstFailure")
+            "baseline_multiplier": obj.get("baselineMultiplier"),
+            "baseline_runs": obj.get("baselineRuns"),
+            "alert_on_first_failure": obj.get("alertOnFirstFailure"),
+            "count": obj.get("count"),
+            "baseline_floor": obj.get("baselineFloor"),
+            "max_failed_count": obj.get("maxFailedCount"),
+            "max_failed_percent": obj.get("maxFailedPercent"),
+            "max_skipped_count": obj.get("maxSkippedCount"),
+            "max_skipped_percent": obj.get("maxSkippedPercent"),
+            "count_unfinished_as_failed": obj.get("countUnfinishedAsFailed"),
+            "stale_after_minutes": obj.get("staleAfterMinutes")
         })
         return _obj
 

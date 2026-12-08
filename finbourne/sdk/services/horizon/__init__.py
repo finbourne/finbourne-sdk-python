@@ -35,6 +35,7 @@ from finbourne.sdk.services.horizon.models.audit_update_response import AuditUpd
 from finbourne.sdk.services.horizon.models.cancel_run_request import CancelRunRequest
 from finbourne.sdk.services.horizon.models.create_instance_request import CreateInstanceRequest
 from finbourne.sdk.services.horizon.models.create_versioned_configuration_draft_request import CreateVersionedConfigurationDraftRequest
+from finbourne.sdk.services.horizon.models.dataflow_calendar_id import DataflowCalendarId
 from finbourne.sdk.services.horizon.models.destination_response import DestinationResponse
 from finbourne.sdk.services.horizon.models.enrichment_response import EnrichmentResponse
 from finbourne.sdk.services.horizon.models.execute_instance_response import ExecuteInstanceResponse
@@ -169,6 +170,7 @@ __all__ = [
     "CancelRunRequest",
     "CreateInstanceRequest",
     "CreateVersionedConfigurationDraftRequest",
+    "DataflowCalendarId",
     "DestinationResponse",
     "EnrichmentResponse",
     "ExecuteInstanceResponse",

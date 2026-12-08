@@ -135,6 +135,7 @@
 * [CancelRunRequest](horizon/model/CancelRunRequest.md)
 * [CreateInstanceRequest](horizon/model/CreateInstanceRequest.md)
 * [CreateVersionedConfigurationDraftRequest](horizon/model/CreateVersionedConfigurationDraftRequest.md)
+* [DataflowCalendarId](horizon/model/DataflowCalendarId.md)
 * [DestinationResponse](horizon/model/DestinationResponse.md)
 * [EnrichmentResponse](horizon/model/EnrichmentResponse.md)
 * [ExecuteInstanceResponse](horizon/model/ExecuteInstanceResponse.md)

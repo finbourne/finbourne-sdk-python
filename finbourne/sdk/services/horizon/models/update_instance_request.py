@@ -22,6 +22,7 @@ from uuid import UUID
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.horizon.models.alert_rule import AlertRule
+from finbourne.sdk.services.horizon.models.dataflow_calendar_id import DataflowCalendarId
 from finbourne.sdk.services.horizon.models.post_process_task import PostProcessTask
 from finbourne.sdk.services.horizon.models.trigger import Trigger
 
@@ -39,7 +40,8 @@ class UpdateInstanceRequest(BaseModel):
     details: Dict[str, Any] = Field(description="Base DTO type of an integration configuration specific to the integration type.              N.B. ASP.NET Core model validation is normally applied automatically when [ApiController] is added to a controller, however it doesn't work here with the polymorphic integration subtypes of this class (see https://github.com/dotnet/aspnetcore/issues/27882). The workaround here is to implement the IValidatableObject interface and each subtype must call Validate() or ValidateContents() on its properties (the validation is not recursive).  Located in Horizon.Integrations.Web so both specific integration projects and Horizon.WebApi can reference it.")
     post_process_tasks: Optional[List[PostProcessTask]] = Field(default=None, description="Post-process tasks for the instance. On update the stored tasks are replaced by this set when it is present, an empty set clears them, and omitting the field leaves them unchanged.", alias="postProcessTasks")
     alert_rules: Optional[List[AlertRule]] = Field(default=None, description="Alert rules for the instance. On update the stored rules are replaced by this set when it is present, an empty set clears them, and omitting the field leaves them unchanged.", alias="alertRules")
-    __properties: ClassVar[List[str]] = ["id", "integrationType", "name", "description", "enabled", "triggers", "details", "postProcessTasks", "alertRules"]
+    calendars: Optional[List[DataflowCalendarId]] = Field(default=None, description="LUSID business calendars for the instance, consulted by business-day aware alert rules (union semantics). On update the stored set is replaced by this set when it is present, an empty set clears it, and omitting the field leaves it unchanged.")
+    __properties: ClassVar[List[str]] = ["id", "integrationType", "name", "description", "enabled", "triggers", "details", "postProcessTasks", "alertRules", "calendars"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -96,6 +98,13 @@ class UpdateInstanceRequest(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['alertRules'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in calendars (list)
+        _items = []
+        if self.calendars:
+            for _item in self.calendars:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['calendars'] = _items
         # set to None if post_process_tasks (nullable) is None
         # and model_fields_set contains the field
         if self.post_process_tasks is None and "post_process_tasks" in self.model_fields_set:
@@ -105,6 +114,11 @@ class UpdateInstanceRequest(BaseModel):
         # and model_fields_set contains the field
         if self.alert_rules is None and "alert_rules" in self.model_fields_set:
             _dict['alertRules'] = None
+
+        # set to None if calendars (nullable) is None
+        # and model_fields_set contains the field
+        if self.calendars is None and "calendars" in self.model_fields_set:
+            _dict['calendars'] = None
 
         return _dict
 
@@ -126,7 +140,8 @@ class UpdateInstanceRequest(BaseModel):
             "triggers": [Trigger.from_dict(_item) for _item in _v] if (_v := obj.get("triggers")) is not None else None,
             "details": obj.get("details"),
             "post_process_tasks": [PostProcessTask.from_dict(_item) for _item in _v] if (_v := obj.get("postProcessTasks")) is not None else None,
-            "alert_rules": [AlertRule.from_dict(_item) for _item in _v] if (_v := obj.get("alertRules")) is not None else None
+            "alert_rules": [AlertRule.from_dict(_item) for _item in _v] if (_v := obj.get("alertRules")) is not None else None,
+            "calendars": [DataflowCalendarId.from_dict(_item) for _item in _v] if (_v := obj.get("calendars")) is not None else None
         })
         return _obj
 
