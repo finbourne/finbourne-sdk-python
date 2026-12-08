@@ -33,7 +33,8 @@ class SinglePriceDealing(BaseModel):
     swing_from:  Optional[StrictStr] = Field(default=None,alias="swingFrom", description="The baseline the price swung away from. Absent when it did not swing.") 
     per_valuation_source:  Optional[StrictStr] = Field(default=None,alias="perValuationSource", description="Bid or Offer when the dealing price is that side's share class price read as published, from a Bid or Offer baseline or a Market swing. Absent when the price is the mid or a stored spread was applied to it.") 
     spread_bps: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The stored spread applied, in basis points. Absent when the price did not swing or swung to a market price.", alias="spreadBps")
-    __properties: ClassVar[List[str]] = ["dealingPrice", "swung", "swingDirection", "swingFrom", "perValuationSource", "spreadBps"]
+    per_valuation_includes_ndc: Optional[StrictBool] = Field(default=None, description="Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is.", alias="perValuationIncludesNdc")
+    __properties: ClassVar[List[str]] = ["dealingPrice", "swung", "swingDirection", "swingFrom", "perValuationSource", "spreadBps", "perValuationIncludesNdc"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -94,6 +95,11 @@ class SinglePriceDealing(BaseModel):
         if self.spread_bps is None and "spread_bps" in self.model_fields_set:
             _dict['spreadBps'] = None
 
+        # set to None if per_valuation_includes_ndc (nullable) is None
+        # and model_fields_set contains the field
+        if self.per_valuation_includes_ndc is None and "per_valuation_includes_ndc" in self.model_fields_set:
+            _dict['perValuationIncludesNdc'] = None
+
         return _dict
 
     @classmethod
@@ -111,7 +117,8 @@ class SinglePriceDealing(BaseModel):
             "swing_direction": obj.get("swingDirection"),
             "swing_from": obj.get("swingFrom"),
             "per_valuation_source": obj.get("perValuationSource"),
-            "spread_bps": obj.get("spreadBps")
+            "spread_bps": obj.get("spreadBps"),
+            "per_valuation_includes_ndc": obj.get("perValuationIncludesNdc")
         })
         return _obj
 

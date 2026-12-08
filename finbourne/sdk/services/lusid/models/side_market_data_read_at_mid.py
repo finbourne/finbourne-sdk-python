@@ -23,13 +23,15 @@ from uuid import UUID
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 
 
-class RecReviewSubmission(BaseModel):
+class SideMarketDataReadAtMid(BaseModel):
     """
-    When the reviewer is allowed to submit their work for approval. Omit it to let them submit at any time.  # noqa: E501
+    A curve, volatility surface or yield or rate quote that the bid or offer side of a valuation point read at its mid  value, listed once for the side.  # noqa: E501
     """
-    completion_ratio_threshold: Union[StrictFloat, StrictInt] = Field(description="The review completion ratio a result set has to reach before it can be submitted, between 0.0 and 1.0 inclusive.", alias="completionRatioThreshold")
-    auto_submit: Optional[StrictBool] = Field(default=None, description="Whether the system submits on the reviewer's behalf as soon as the completion ratio threshold is met, rather than waiting to be asked.", alias="autoSubmit")
-    __properties: ClassVar[List[str]] = ["completionRatioThreshold", "autoSubmit"]
+    side:  StrictStr = Field(...,alias="side", description="The side that read the mid value: Bid or Offer.") 
+    market_data:  StrictStr = Field(...,alias="marketData", description="The curve, volatility surface or yield or rate quote the side read at its mid value.") 
+    reason:  StrictStr = Field(...,alias="reason", description="Why the side read it at mid. CurveOrSurfaceNotInStack: a curve or volatility surface that no rule in the side's market rules matches. YieldOrRateQuoteNotInStack: a yield or rate quote that no rule in the side's market rules matches.") 
+    holdings: StrictInt = Field(description="How many of the fund's holdings depend on it on that side.")
+    __properties: ClassVar[List[str]] = ["side", "marketData", "reason", "holdings"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -54,8 +56,8 @@ class RecReviewSubmission(BaseModel):
         return json.dumps(self.to_dict())
 
     @classmethod
-    def from_json(cls, json_str: str) -> RecReviewSubmission:
-        """Create an instance of RecReviewSubmission from a JSON string"""
+    def from_json(cls, json_str: str) -> SideMarketDataReadAtMid:
+        """Create an instance of SideMarketDataReadAtMid from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self, by_alias=True):
@@ -68,19 +70,21 @@ class RecReviewSubmission(BaseModel):
         return _dict
 
     @classmethod
-    def from_dict(cls, obj: dict) -> RecReviewSubmission:
-        """Create an instance of RecReviewSubmission from a dict"""
+    def from_dict(cls, obj: dict) -> SideMarketDataReadAtMid:
+        """Create an instance of SideMarketDataReadAtMid from a dict"""
         if obj is None:
             return None
 
         if not isinstance(obj, dict):
-            return RecReviewSubmission.model_validate(obj)
+            return SideMarketDataReadAtMid.model_validate(obj)
 
-        _obj = RecReviewSubmission.model_validate({
-            "completion_ratio_threshold": obj.get("completionRatioThreshold"),
-            "auto_submit": obj.get("autoSubmit")
+        _obj = SideMarketDataReadAtMid.model_validate({
+            "side": obj.get("side"),
+            "market_data": obj.get("marketData"),
+            "reason": obj.get("reason"),
+            "holdings": obj.get("holdings")
         })
         return _obj
 
-RecReviewSubmission.model_rebuild()
+SideMarketDataReadAtMid.model_rebuild()
 

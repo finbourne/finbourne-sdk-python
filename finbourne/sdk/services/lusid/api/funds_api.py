@@ -8850,10 +8850,10 @@ class FundsApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    def get_valuation_point_journal_entry_lines(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, general_ledger_profile_code: Optional[StrictStr] = None, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, bucket_set_code: Optional[StrictStr] = None, **kwargs) -> ValuationPointResourceListOfFundJournalEntryLine:
+    def get_valuation_point_journal_entry_lines(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, general_ledger_profile_code: Optional[StrictStr] = None, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, bucket_set_code: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, **kwargs) -> ValuationPointResourceListOfFundJournalEntryLine:
         """[EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund.  # noqa: E501
 
-        Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's lines in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
+        Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Unless sortBy is given, lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's lines in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
         :param scope: The scope of the Fund. (required)
         :type scope: str
         :param code: The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -8864,11 +8864,11 @@ class FundsApi:
         :type general_ledger_profile_code: str
         :param as_at: The asAt datetime at which to retrieve Journal Entry Lines. Defaults to returning the latest version if not specified.
         :type as_at: datetime
-        :param filter: Expression to filter the result set.
+        :param filter: Expression to filter the result set. The fields returned can be filtered on, named as they are returned,               for example \"local.amount gt 100\" or \"economicBucket eq 'NA_Cost'\". A level is filtered by its zero-based position, for example               \"levels[0] eq 'Assets'\" or \"sourceLevels[1] eq 'Account.Code'\", and a property by its key, for example               \"properties[Transaction/MyScope/MyProperty] eq 'Value'\". For more information about filtering               results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.
         :type filter: str
         :param limit: When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.
         :type limit: int
-        :param page: The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.
+        :param page: The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.               The filter, sortBy and asAt must not have changed since the original request.
         :type page: str
         :param property_keys: A list of property keys from the 'Instrument', 'Transaction', 'Portfolio', 'Account', 'LegalEntity' or 'CustodianAccount'               domain to decorate onto the Journal Entry Lines.
         :type property_keys: List[str]
@@ -8876,6 +8876,8 @@ class FundsApi:
         :type nav_type_code: str
         :param bucket_set_code: When provided, each line's bucketMemberships report only this bucket set's classification of it.               Otherwise, every bucket set covering the NAV Type is reported.
         :type bucket_set_code: str
+        :param sort_by: A list of at most 2 fields to sort by, each optionally suffixed by \" ASC\" or \" DESC\" (ascending if neither is given)               and named as in the filter, for example \"local.amount DESC\". Any single-valued field of a Journal Entry Line can be sorted on,               including local.amount, local.currency, base.amount, units, accountingDate, activityDate, asAtDate, sourceId, sourceType,               generalLedgerAccountCode, economicBucket, movementName, txnType, holdingType, journalEntryLineType, ledgerColumn, postingRule,               portfolioId.scope, portfolioId.code, custodianAccountId.scope, custodianAccountId.code, a level by its zero-based position               (levels[0], sourceLevels[1]), a property (properties[Transaction/MyScope/MyProperty]) and a sub-holding key.               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, lines with no value               for a field are always last, and lines which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the lines, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on.
+        :type sort_by: List[str]
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
         :type opts: ConfigurationOptions, optional
@@ -8886,14 +8888,14 @@ class FundsApi:
             message = "Error! Please call the get_valuation_point_journal_entry_lines_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
             raise ValueError(message)
 
-        response = self.get_valuation_point_journal_entry_lines_with_http_info(scope, code, valuation_point_data_query_parameters, general_ledger_profile_code, as_at, filter, limit, page, property_keys, nav_type_code, bucket_set_code, **kwargs)
+        response = self.get_valuation_point_journal_entry_lines_with_http_info(scope, code, valuation_point_data_query_parameters, general_ledger_profile_code, as_at, filter, limit, page, property_keys, nav_type_code, bucket_set_code, sort_by, **kwargs)
         return response.data
 
     @validate_call
-    def get_valuation_point_journal_entry_lines_with_http_info(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, general_ledger_profile_code: Optional[StrictStr] = None, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, bucket_set_code: Optional[StrictStr] = None, **kwargs) -> ApiResponse[ValuationPointResourceListOfFundJournalEntryLine]:
+    def get_valuation_point_journal_entry_lines_with_http_info(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, general_ledger_profile_code: Optional[StrictStr] = None, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, bucket_set_code: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, **kwargs) -> ApiResponse[ValuationPointResourceListOfFundJournalEntryLine]:
         """[EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund.  # noqa: E501
 
-        Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's lines in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
+        Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Unless sortBy is given, lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's lines in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
         :param scope: The scope of the Fund. (required)
         :type scope: str
         :param code: The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -8904,11 +8906,11 @@ class FundsApi:
         :type general_ledger_profile_code: str
         :param as_at: The asAt datetime at which to retrieve Journal Entry Lines. Defaults to returning the latest version if not specified.
         :type as_at: datetime
-        :param filter: Expression to filter the result set.
+        :param filter: Expression to filter the result set. The fields returned can be filtered on, named as they are returned,               for example \"local.amount gt 100\" or \"economicBucket eq 'NA_Cost'\". A level is filtered by its zero-based position, for example               \"levels[0] eq 'Assets'\" or \"sourceLevels[1] eq 'Account.Code'\", and a property by its key, for example               \"properties[Transaction/MyScope/MyProperty] eq 'Value'\". For more information about filtering               results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.
         :type filter: str
         :param limit: When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.
         :type limit: int
-        :param page: The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.
+        :param page: The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.               The filter, sortBy and asAt must not have changed since the original request.
         :type page: str
         :param property_keys: A list of property keys from the 'Instrument', 'Transaction', 'Portfolio', 'Account', 'LegalEntity' or 'CustodianAccount'               domain to decorate onto the Journal Entry Lines.
         :type property_keys: List[str]
@@ -8916,6 +8918,8 @@ class FundsApi:
         :type nav_type_code: str
         :param bucket_set_code: When provided, each line's bucketMemberships report only this bucket set's classification of it.               Otherwise, every bucket set covering the NAV Type is reported.
         :type bucket_set_code: str
+        :param sort_by: A list of at most 2 fields to sort by, each optionally suffixed by \" ASC\" or \" DESC\" (ascending if neither is given)               and named as in the filter, for example \"local.amount DESC\". Any single-valued field of a Journal Entry Line can be sorted on,               including local.amount, local.currency, base.amount, units, accountingDate, activityDate, asAtDate, sourceId, sourceType,               generalLedgerAccountCode, economicBucket, movementName, txnType, holdingType, journalEntryLineType, ledgerColumn, postingRule,               portfolioId.scope, portfolioId.code, custodianAccountId.scope, custodianAccountId.code, a level by its zero-based position               (levels[0], sourceLevels[1]), a property (properties[Transaction/MyScope/MyProperty]) and a sub-holding key.               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, lines with no value               for a field are always last, and lines which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the lines, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on.
+        :type sort_by: List[str]
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
                                  HTTP response body without reading/decoding.
@@ -8949,7 +8953,8 @@ class FundsApi:
             'page',
             'property_keys',
             'nav_type_code',
-            'bucket_set_code'
+            'bucket_set_code',
+            'sort_by'
         ]
         _all_params.extend(
             [
@@ -9013,6 +9018,10 @@ class FundsApi:
 
         if _params.get('bucket_set_code') is not None:  # noqa: E501
             _query_params.append(('bucketSetCode', _params['bucket_set_code']))
+
+        if _params.get('sort_by') is not None:  # noqa: E501
+            _query_params.append(('sortBy', _params['sort_by']))
+            _collection_formats['sortBy'] = 'multi'
 
         # process the header parameters
         _header_params = dict(_params.get('_headers', {}))
@@ -9441,10 +9450,10 @@ class FundsApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    def get_valuation_point_transactions(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, data_model_scope: Optional[StrictStr] = None, data_model_code: Optional[StrictStr] = None, show_cancelled_transactions: Optional[bool] = None, membership_type: Optional[StrictStr] = None, return_excluded_transactions: Optional[bool] = None, **kwargs) -> ValuationPointResourceListOfAccountedTransaction:
+    def get_valuation_point_transactions(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, data_model_scope: Optional[StrictStr] = None, data_model_code: Optional[StrictStr] = None, show_cancelled_transactions: Optional[bool] = None, membership_type: Optional[StrictStr] = None, return_excluded_transactions: Optional[bool] = None, sort_by: Optional[List[str]] = None, **kwargs) -> ValuationPointResourceListOfAccountedTransaction:
         """[EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund.  # noqa: E501
 
-        Gets the Transactions for the given Valuation Point for a Fund.                Transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's transactions in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
+        Gets the Transactions for the given Valuation Point for a Fund.                Unless sortBy is given, transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's transactions in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
         :param scope: The scope of the Fund. (required)
         :type scope: str
         :param code: The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -9453,11 +9462,11 @@ class FundsApi:
         :type valuation_point_data_query_parameters: ValuationPointDataQueryParameters
         :param as_at: The asAt datetime at which to retrieve transactions. Defaults to returning the latest version               of each transaction if not specified.
         :type as_at: datetime
-        :param filter: Expression to filter the result set.
+        :param filter: Expression to filter the result set. The fields returned can be filtered on, named as they are returned, for example               \"transaction.type eq 'Buy'\" or \"journalEntryAction eq 'Reversal'\". The portfolio is filtered with portfolioId.scope and portfolioId.code,               the custodian account with transaction.custodianAccount.custodianAccountId.scope and transaction.custodianAccount.custodianAccountId.code,               an instrument identifier with transaction.instrumentIdentifiers[Instrument/default/Figi] and a property with               properties[Transaction/MyScope/MyProperty]. Of the version, only transaction.version.effectiveFrom can be filtered on.               For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.
         :type filter: str
         :param limit: When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.
         :type limit: int
-        :param page: The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.
+        :param page: The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.               The filter, sortBy and asAt must not have changed since the original request.
         :type page: str
         :param property_keys: A list of property keys from the 'Instrument', 'Transaction', 'Portfolio', 'Account', 'LegalEntity' or 'CustodianAccount'               domain to decorate onto the transactions.
         :type property_keys: List[str]
@@ -9473,6 +9482,8 @@ class FundsApi:
         :type membership_type: str
         :param return_excluded_transactions: Option to specify whether or not to include transactions excluded by the               NavType's TransactionExclusionFilter, flagged with isExcluded. The reversal of a previously included version of               a transaction that has since been amended to be excluded is returned regardless of this option.               Defaults to False if not specified.
         :type return_excluded_transactions: bool
+        :param sort_by: A list of at most 2 fields to sort by, each optionally suffixed by \" ASC\" or \" DESC\" (ascending if neither is given)               and named as in the filter, for example \"transaction.transactionDate DESC\". Any single-valued field can be sorted on, including               accountingDate, journalEntryAction, portfolioId.scope, portfolioId.code, and on the transaction: transactionId, type, description,               transactionDate, settlementDate, entryDateTime, units, transactionPrice.price, transactionAmount, totalConsideration.amount,               totalConsideration.currency, transactionCurrency, exchangeRate, instrumentUid, instrumentScope, source, transactionStatus,               version.effectiveFrom, custodianAccount.custodianAccountId.code, an instrument identifier               (transaction.instrumentIdentifiers[Instrument/default/Figi]) and a property (properties[Transaction/MyScope/MyProperty]).               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, transactions with no               value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the transactions, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on.
+        :type sort_by: List[str]
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
         :type opts: ConfigurationOptions, optional
@@ -9483,14 +9494,14 @@ class FundsApi:
             message = "Error! Please call the get_valuation_point_transactions_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
             raise ValueError(message)
 
-        response = self.get_valuation_point_transactions_with_http_info(scope, code, valuation_point_data_query_parameters, as_at, filter, limit, page, property_keys, nav_type_code, data_model_scope, data_model_code, show_cancelled_transactions, membership_type, return_excluded_transactions, **kwargs)
+        response = self.get_valuation_point_transactions_with_http_info(scope, code, valuation_point_data_query_parameters, as_at, filter, limit, page, property_keys, nav_type_code, data_model_scope, data_model_code, show_cancelled_transactions, membership_type, return_excluded_transactions, sort_by, **kwargs)
         return response.data
 
     @validate_call
-    def get_valuation_point_transactions_with_http_info(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, data_model_scope: Optional[StrictStr] = None, data_model_code: Optional[StrictStr] = None, show_cancelled_transactions: Optional[bool] = None, membership_type: Optional[StrictStr] = None, return_excluded_transactions: Optional[bool] = None, **kwargs) -> ApiResponse[ValuationPointResourceListOfAccountedTransaction]:
+    def get_valuation_point_transactions_with_http_info(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, data_model_scope: Optional[StrictStr] = None, data_model_code: Optional[StrictStr] = None, show_cancelled_transactions: Optional[bool] = None, membership_type: Optional[StrictStr] = None, return_excluded_transactions: Optional[bool] = None, sort_by: Optional[List[str]] = None, **kwargs) -> ApiResponse[ValuationPointResourceListOfAccountedTransaction]:
         """[EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund.  # noqa: E501
 
-        Gets the Transactions for the given Valuation Point for a Fund.                Transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's transactions in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
+        Gets the Transactions for the given Valuation Point for a Fund.                Unless sortBy is given, transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's transactions in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
         :param scope: The scope of the Fund. (required)
         :type scope: str
         :param code: The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -9499,11 +9510,11 @@ class FundsApi:
         :type valuation_point_data_query_parameters: ValuationPointDataQueryParameters
         :param as_at: The asAt datetime at which to retrieve transactions. Defaults to returning the latest version               of each transaction if not specified.
         :type as_at: datetime
-        :param filter: Expression to filter the result set.
+        :param filter: Expression to filter the result set. The fields returned can be filtered on, named as they are returned, for example               \"transaction.type eq 'Buy'\" or \"journalEntryAction eq 'Reversal'\". The portfolio is filtered with portfolioId.scope and portfolioId.code,               the custodian account with transaction.custodianAccount.custodianAccountId.scope and transaction.custodianAccount.custodianAccountId.code,               an instrument identifier with transaction.instrumentIdentifiers[Instrument/default/Figi] and a property with               properties[Transaction/MyScope/MyProperty]. Of the version, only transaction.version.effectiveFrom can be filtered on.               For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.
         :type filter: str
         :param limit: When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.
         :type limit: int
-        :param page: The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.
+        :param page: The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.               The filter, sortBy and asAt must not have changed since the original request.
         :type page: str
         :param property_keys: A list of property keys from the 'Instrument', 'Transaction', 'Portfolio', 'Account', 'LegalEntity' or 'CustodianAccount'               domain to decorate onto the transactions.
         :type property_keys: List[str]
@@ -9519,6 +9530,8 @@ class FundsApi:
         :type membership_type: str
         :param return_excluded_transactions: Option to specify whether or not to include transactions excluded by the               NavType's TransactionExclusionFilter, flagged with isExcluded. The reversal of a previously included version of               a transaction that has since been amended to be excluded is returned regardless of this option.               Defaults to False if not specified.
         :type return_excluded_transactions: bool
+        :param sort_by: A list of at most 2 fields to sort by, each optionally suffixed by \" ASC\" or \" DESC\" (ascending if neither is given)               and named as in the filter, for example \"transaction.transactionDate DESC\". Any single-valued field can be sorted on, including               accountingDate, journalEntryAction, portfolioId.scope, portfolioId.code, and on the transaction: transactionId, type, description,               transactionDate, settlementDate, entryDateTime, units, transactionPrice.price, transactionAmount, totalConsideration.amount,               totalConsideration.currency, transactionCurrency, exchangeRate, instrumentUid, instrumentScope, source, transactionStatus,               version.effectiveFrom, custodianAccount.custodianAccountId.code, an instrument identifier               (transaction.instrumentIdentifiers[Instrument/default/Figi]) and a property (properties[Transaction/MyScope/MyProperty]).               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, transactions with no               value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the transactions, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on.
+        :type sort_by: List[str]
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
                                  HTTP response body without reading/decoding.
@@ -9555,7 +9568,8 @@ class FundsApi:
             'data_model_code',
             'show_cancelled_transactions',
             'membership_type',
-            'return_excluded_transactions'
+            'return_excluded_transactions',
+            'sort_by'
         ]
         _all_params.extend(
             [
@@ -9628,6 +9642,10 @@ class FundsApi:
 
         if _params.get('return_excluded_transactions') is not None:  # noqa: E501
             _query_params.append(('returnExcludedTransactions', _params['return_excluded_transactions']))
+
+        if _params.get('sort_by') is not None:  # noqa: E501
+            _query_params.append(('sortBy', _params['sort_by']))
+            _collection_formats['sortBy'] = 'multi'
 
         # process the header parameters
         _header_params = dict(_params.get('_headers', {}))
@@ -25497,9 +25515,9 @@ class FundsApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    async def get_valuation_point_journal_entry_lines_async(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, general_ledger_profile_code: Optional[StrictStr] = None, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, bucket_set_code: Optional[StrictStr] = None, **kwargs) -> ValuationPointResourceListOfFundJournalEntryLine:
+    async def get_valuation_point_journal_entry_lines_async(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, general_ledger_profile_code: Optional[StrictStr] = None, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, bucket_set_code: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, **kwargs) -> ValuationPointResourceListOfFundJournalEntryLine:
             """[EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund.  # noqa: E501
-            Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's lines in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
+            Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Unless sortBy is given, lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's lines in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
             
             :param scope: The scope of the Fund. (required)
             :type scope: str
@@ -25511,11 +25529,11 @@ class FundsApi:
             :type general_ledger_profile_code: str
             :param as_at: The asAt datetime at which to retrieve Journal Entry Lines. Defaults to returning the latest version if not specified.
             :type as_at: datetime
-            :param filter: Expression to filter the result set.
+            :param filter: Expression to filter the result set. The fields returned can be filtered on, named as they are returned,               for example \"local.amount gt 100\" or \"economicBucket eq 'NA_Cost'\". A level is filtered by its zero-based position, for example               \"levels[0] eq 'Assets'\" or \"sourceLevels[1] eq 'Account.Code'\", and a property by its key, for example               \"properties[Transaction/MyScope/MyProperty] eq 'Value'\". For more information about filtering               results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.
             :type filter: str
             :param limit: When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.
             :type limit: int
-            :param page: The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.
+            :param page: The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.               The filter, sortBy and asAt must not have changed since the original request.
             :type page: str
             :param property_keys: A list of property keys from the 'Instrument', 'Transaction', 'Portfolio', 'Account', 'LegalEntity' or 'CustodianAccount'               domain to decorate onto the Journal Entry Lines.
             :type property_keys: List[str]
@@ -25523,6 +25541,8 @@ class FundsApi:
             :type nav_type_code: str
             :param bucket_set_code: When provided, each line's bucketMemberships report only this bucket set's classification of it.               Otherwise, every bucket set covering the NAV Type is reported.
             :type bucket_set_code: str
+            :param sort_by: A list of at most 2 fields to sort by, each optionally suffixed by \" ASC\" or \" DESC\" (ascending if neither is given)               and named as in the filter, for example \"local.amount DESC\". Any single-valued field of a Journal Entry Line can be sorted on,               including local.amount, local.currency, base.amount, units, accountingDate, activityDate, asAtDate, sourceId, sourceType,               generalLedgerAccountCode, economicBucket, movementName, txnType, holdingType, journalEntryLineType, ledgerColumn, postingRule,               portfolioId.scope, portfolioId.code, custodianAccountId.scope, custodianAccountId.code, a level by its zero-based position               (levels[0], sourceLevels[1]), a property (properties[Transaction/MyScope/MyProperty]) and a sub-holding key.               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, lines with no value               for a field are always last, and lines which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the lines, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on.
+            :type sort_by: List[str]
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
             :type opts: ConfigurationOptions, optional
@@ -25533,14 +25553,14 @@ class FundsApi:
                 message = "Error! Please call the get_valuation_point_journal_entry_lines_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
                 raise ValueError(message)
 
-            response = await self.get_valuation_point_journal_entry_lines_with_http_info_async(scope, code, valuation_point_data_query_parameters, general_ledger_profile_code, as_at, filter, limit, page, property_keys, nav_type_code, bucket_set_code, **kwargs)
+            response = await self.get_valuation_point_journal_entry_lines_with_http_info_async(scope, code, valuation_point_data_query_parameters, general_ledger_profile_code, as_at, filter, limit, page, property_keys, nav_type_code, bucket_set_code, sort_by, **kwargs)
             return response.data
 
     @validate_call
-    async def get_valuation_point_journal_entry_lines_with_http_info_async(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, general_ledger_profile_code: Optional[StrictStr] = None, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, bucket_set_code: Optional[StrictStr] = None, **kwargs) -> ApiResponse[ValuationPointResourceListOfFundJournalEntryLine]:
+    async def get_valuation_point_journal_entry_lines_with_http_info_async(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, general_ledger_profile_code: Optional[StrictStr] = None, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, bucket_set_code: Optional[StrictStr] = None, sort_by: Optional[List[str]] = None, **kwargs) -> ApiResponse[ValuationPointResourceListOfFundJournalEntryLine]:
             """[EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund.  # noqa: E501
 
-            Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's lines in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
+            Gets the Journal Entry Lines for the given Valuation Point for a Fund.                The Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.                Unless sortBy is given, lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's lines in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
 
             :param scope: The scope of the Fund. (required)
             :type scope: str
@@ -25552,11 +25572,11 @@ class FundsApi:
             :type general_ledger_profile_code: str
             :param as_at: The asAt datetime at which to retrieve Journal Entry Lines. Defaults to returning the latest version if not specified.
             :type as_at: datetime
-            :param filter: Expression to filter the result set.
+            :param filter: Expression to filter the result set. The fields returned can be filtered on, named as they are returned,               for example \"local.amount gt 100\" or \"economicBucket eq 'NA_Cost'\". A level is filtered by its zero-based position, for example               \"levels[0] eq 'Assets'\" or \"sourceLevels[1] eq 'Account.Code'\", and a property by its key, for example               \"properties[Transaction/MyScope/MyProperty] eq 'Value'\". For more information about filtering               results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.
             :type filter: str
             :param limit: When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.
             :type limit: int
-            :param page: The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.
+            :param page: The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.               The filter, sortBy and asAt must not have changed since the original request.
             :type page: str
             :param property_keys: A list of property keys from the 'Instrument', 'Transaction', 'Portfolio', 'Account', 'LegalEntity' or 'CustodianAccount'               domain to decorate onto the Journal Entry Lines.
             :type property_keys: List[str]
@@ -25564,6 +25584,8 @@ class FundsApi:
             :type nav_type_code: str
             :param bucket_set_code: When provided, each line's bucketMemberships report only this bucket set's classification of it.               Otherwise, every bucket set covering the NAV Type is reported.
             :type bucket_set_code: str
+            :param sort_by: A list of at most 2 fields to sort by, each optionally suffixed by \" ASC\" or \" DESC\" (ascending if neither is given)               and named as in the filter, for example \"local.amount DESC\". Any single-valued field of a Journal Entry Line can be sorted on,               including local.amount, local.currency, base.amount, units, accountingDate, activityDate, asAtDate, sourceId, sourceType,               generalLedgerAccountCode, economicBucket, movementName, txnType, holdingType, journalEntryLineType, ledgerColumn, postingRule,               portfolioId.scope, portfolioId.code, custodianAccountId.scope, custodianAccountId.code, a level by its zero-based position               (levels[0], sourceLevels[1]), a property (properties[Transaction/MyScope/MyProperty]) and a sub-holding key.               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, lines with no value               for a field are always last, and lines which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the lines, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on.
+            :type sort_by: List[str]
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the
                                     HTTP response body without reading/decoding.
@@ -25597,7 +25619,8 @@ class FundsApi:
                 'page',
                 'property_keys',
                 'nav_type_code',
-                'bucket_set_code'
+                'bucket_set_code',
+                'sort_by'
             ]
             _all_params.extend(
                 [
@@ -25661,6 +25684,10 @@ class FundsApi:
 
             if _params.get('bucket_set_code') is not None:  # noqa: E501
                 _query_params.append(('bucketSetCode', _params['bucket_set_code']))
+
+            if _params.get('sort_by') is not None:  # noqa: E501
+                _query_params.append(('sortBy', _params['sort_by']))
+                _collection_formats['sortBy'] = 'multi'
 
             # process the header parameters
             _header_params = dict(_params.get('_headers', {}))
@@ -26091,9 +26118,9 @@ class FundsApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    async def get_valuation_point_transactions_async(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, data_model_scope: Optional[StrictStr] = None, data_model_code: Optional[StrictStr] = None, show_cancelled_transactions: Optional[bool] = None, membership_type: Optional[StrictStr] = None, return_excluded_transactions: Optional[bool] = None, **kwargs) -> ValuationPointResourceListOfAccountedTransaction:
+    async def get_valuation_point_transactions_async(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, data_model_scope: Optional[StrictStr] = None, data_model_code: Optional[StrictStr] = None, show_cancelled_transactions: Optional[bool] = None, membership_type: Optional[StrictStr] = None, return_excluded_transactions: Optional[bool] = None, sort_by: Optional[List[str]] = None, **kwargs) -> ValuationPointResourceListOfAccountedTransaction:
             """[EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund.  # noqa: E501
-            Gets the Transactions for the given Valuation Point for a Fund.                Transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's transactions in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
+            Gets the Transactions for the given Valuation Point for a Fund.                Unless sortBy is given, transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's transactions in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
             
             :param scope: The scope of the Fund. (required)
             :type scope: str
@@ -26103,11 +26130,11 @@ class FundsApi:
             :type valuation_point_data_query_parameters: ValuationPointDataQueryParameters
             :param as_at: The asAt datetime at which to retrieve transactions. Defaults to returning the latest version               of each transaction if not specified.
             :type as_at: datetime
-            :param filter: Expression to filter the result set.
+            :param filter: Expression to filter the result set. The fields returned can be filtered on, named as they are returned, for example               \"transaction.type eq 'Buy'\" or \"journalEntryAction eq 'Reversal'\". The portfolio is filtered with portfolioId.scope and portfolioId.code,               the custodian account with transaction.custodianAccount.custodianAccountId.scope and transaction.custodianAccount.custodianAccountId.code,               an instrument identifier with transaction.instrumentIdentifiers[Instrument/default/Figi] and a property with               properties[Transaction/MyScope/MyProperty]. Of the version, only transaction.version.effectiveFrom can be filtered on.               For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.
             :type filter: str
             :param limit: When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.
             :type limit: int
-            :param page: The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.
+            :param page: The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.               The filter, sortBy and asAt must not have changed since the original request.
             :type page: str
             :param property_keys: A list of property keys from the 'Instrument', 'Transaction', 'Portfolio', 'Account', 'LegalEntity' or 'CustodianAccount'               domain to decorate onto the transactions.
             :type property_keys: List[str]
@@ -26123,6 +26150,8 @@ class FundsApi:
             :type membership_type: str
             :param return_excluded_transactions: Option to specify whether or not to include transactions excluded by the               NavType's TransactionExclusionFilter, flagged with isExcluded. The reversal of a previously included version of               a transaction that has since been amended to be excluded is returned regardless of this option.               Defaults to False if not specified.
             :type return_excluded_transactions: bool
+            :param sort_by: A list of at most 2 fields to sort by, each optionally suffixed by \" ASC\" or \" DESC\" (ascending if neither is given)               and named as in the filter, for example \"transaction.transactionDate DESC\". Any single-valued field can be sorted on, including               accountingDate, journalEntryAction, portfolioId.scope, portfolioId.code, and on the transaction: transactionId, type, description,               transactionDate, settlementDate, entryDateTime, units, transactionPrice.price, transactionAmount, totalConsideration.amount,               totalConsideration.currency, transactionCurrency, exchangeRate, instrumentUid, instrumentScope, source, transactionStatus,               version.effectiveFrom, custodianAccount.custodianAccountId.code, an instrument identifier               (transaction.instrumentIdentifiers[Instrument/default/Figi]) and a property (properties[Transaction/MyScope/MyProperty]).               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, transactions with no               value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the transactions, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on.
+            :type sort_by: List[str]
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
             :type opts: ConfigurationOptions, optional
@@ -26133,14 +26162,14 @@ class FundsApi:
                 message = "Error! Please call the get_valuation_point_transactions_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
                 raise ValueError(message)
 
-            response = await self.get_valuation_point_transactions_with_http_info_async(scope, code, valuation_point_data_query_parameters, as_at, filter, limit, page, property_keys, nav_type_code, data_model_scope, data_model_code, show_cancelled_transactions, membership_type, return_excluded_transactions, **kwargs)
+            response = await self.get_valuation_point_transactions_with_http_info_async(scope, code, valuation_point_data_query_parameters, as_at, filter, limit, page, property_keys, nav_type_code, data_model_scope, data_model_code, show_cancelled_transactions, membership_type, return_excluded_transactions, sort_by, **kwargs)
             return response.data
 
     @validate_call
-    async def get_valuation_point_transactions_with_http_info_async(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, data_model_scope: Optional[StrictStr] = None, data_model_code: Optional[StrictStr] = None, show_cancelled_transactions: Optional[bool] = None, membership_type: Optional[StrictStr] = None, return_excluded_transactions: Optional[bool] = None, **kwargs) -> ApiResponse[ValuationPointResourceListOfAccountedTransaction]:
+    async def get_valuation_point_transactions_with_http_info_async(self, scope: StrictStr, code: StrictStr, valuation_point_data_query_parameters: ValuationPointDataQueryParameters, as_at: Optional[datetime] = None, filter: Optional[StrictStr] = None, limit: Optional[int] = None, page: Optional[StrictStr] = None, property_keys: Optional[List[str]] = None, nav_type_code: Optional[StrictStr] = None, data_model_scope: Optional[StrictStr] = None, data_model_code: Optional[StrictStr] = None, show_cancelled_transactions: Optional[bool] = None, membership_type: Optional[StrictStr] = None, return_excluded_transactions: Optional[bool] = None, sort_by: Optional[List[str]] = None, **kwargs) -> ApiResponse[ValuationPointResourceListOfAccountedTransaction]:
             """[EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund.  # noqa: E501
 
-            Gets the Transactions for the given Valuation Point for a Fund.                Transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's transactions in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
+            Gets the Transactions for the given Valuation Point for a Fund.                Unless sortBy is given, transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's transactions in the order the accounting engine produced them, so the order is stable across pages.  # noqa: E501
 
             :param scope: The scope of the Fund. (required)
             :type scope: str
@@ -26150,11 +26179,11 @@ class FundsApi:
             :type valuation_point_data_query_parameters: ValuationPointDataQueryParameters
             :param as_at: The asAt datetime at which to retrieve transactions. Defaults to returning the latest version               of each transaction if not specified.
             :type as_at: datetime
-            :param filter: Expression to filter the result set.
+            :param filter: Expression to filter the result set. The fields returned can be filtered on, named as they are returned, for example               \"transaction.type eq 'Buy'\" or \"journalEntryAction eq 'Reversal'\". The portfolio is filtered with portfolioId.scope and portfolioId.code,               the custodian account with transaction.custodianAccount.custodianAccountId.scope and transaction.custodianAccount.custodianAccountId.code,               an instrument identifier with transaction.instrumentIdentifiers[Instrument/default/Figi] and a property with               properties[Transaction/MyScope/MyProperty]. Of the version, only transaction.version.effectiveFrom can be filtered on.               For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.
             :type filter: str
             :param limit: When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.
             :type limit: int
-            :param page: The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.
+            :param page: The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.               The filter, sortBy and asAt must not have changed since the original request.
             :type page: str
             :param property_keys: A list of property keys from the 'Instrument', 'Transaction', 'Portfolio', 'Account', 'LegalEntity' or 'CustodianAccount'               domain to decorate onto the transactions.
             :type property_keys: List[str]
@@ -26170,6 +26199,8 @@ class FundsApi:
             :type membership_type: str
             :param return_excluded_transactions: Option to specify whether or not to include transactions excluded by the               NavType's TransactionExclusionFilter, flagged with isExcluded. The reversal of a previously included version of               a transaction that has since been amended to be excluded is returned regardless of this option.               Defaults to False if not specified.
             :type return_excluded_transactions: bool
+            :param sort_by: A list of at most 2 fields to sort by, each optionally suffixed by \" ASC\" or \" DESC\" (ascending if neither is given)               and named as in the filter, for example \"transaction.transactionDate DESC\". Any single-valued field can be sorted on, including               accountingDate, journalEntryAction, portfolioId.scope, portfolioId.code, and on the transaction: transactionId, type, description,               transactionDate, settlementDate, entryDateTime, units, transactionPrice.price, transactionAmount, totalConsideration.amount,               totalConsideration.currency, transactionCurrency, exchangeRate, instrumentUid, instrumentScope, source, transactionStatus,               version.effectiveFrom, custodianAccount.custodianAccountId.code, an instrument identifier               (transaction.instrumentIdentifiers[Instrument/default/Figi]) and a property (properties[Transaction/MyScope/MyProperty]).               The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, transactions with no               value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort.               A property that is sorted on is returned on the transactions, whether or not it is in propertyKeys.               The request fails if a field is unknown or cannot be sorted on.
+            :type sort_by: List[str]
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the
                                     HTTP response body without reading/decoding.
@@ -26206,7 +26237,8 @@ class FundsApi:
                 'data_model_code',
                 'show_cancelled_transactions',
                 'membership_type',
-                'return_excluded_transactions'
+                'return_excluded_transactions',
+                'sort_by'
             ]
             _all_params.extend(
                 [
@@ -26279,6 +26311,10 @@ class FundsApi:
 
             if _params.get('return_excluded_transactions') is not None:  # noqa: E501
                 _query_params.append(('returnExcludedTransactions', _params['return_excluded_transactions']))
+
+            if _params.get('sort_by') is not None:  # noqa: E501
+                _query_params.append(('sortBy', _params['sort_by']))
+                _collection_formats['sortBy'] = 'multi'
 
             # process the header parameters
             _header_params = dict(_params.get('_headers', {}))

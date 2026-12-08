@@ -21,6 +21,7 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.additional_recipe_reference import AdditionalRecipeReference
 from finbourne.sdk.services.lusid.models.aggregate_spec import AggregateSpec
 from finbourne.sdk.services.lusid.models.market_data_overrides import MarketDataOverrides
 from finbourne.sdk.services.lusid.models.order_by_spec import OrderBySpec
@@ -52,7 +53,8 @@ class ValuationRequest(BaseModel):
     corporate_action_source_id: Optional[ResourceId] = Field(default=None, alias="corporateActionSourceId")
     scenario: Optional[ScenarioReference] = None
     notional_dealing_cost_table_id: Optional[ResourceId] = Field(default=None, alias="notionalDealingCostTableId")
-    __properties: ClassVar[List[str]] = ["recipeId", "asAt", "metrics", "groupBy", "filters", "sort", "reportCurrency", "equipWithSubtotals", "returnResultAsExpandedTypes", "includeOrderFlow", "portfolioEntityIds", "valuationSchedule", "marketDataOverrides", "corporateActionSourceId", "scenario", "notionalDealingCostTableId"]
+    additional_recipes: Optional[List[AdditionalRecipeReference]] = Field(default=None, description="Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client.", alias="additionalRecipes")
+    __properties: ClassVar[List[str]] = ["recipeId", "asAt", "metrics", "groupBy", "filters", "sort", "reportCurrency", "equipWithSubtotals", "returnResultAsExpandedTypes", "includeOrderFlow", "portfolioEntityIds", "valuationSchedule", "marketDataOverrides", "corporateActionSourceId", "scenario", "notionalDealingCostTableId", "additionalRecipes"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -137,6 +139,13 @@ class ValuationRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of notional_dealing_cost_table_id
         if self.notional_dealing_cost_table_id:
             _dict['notionalDealingCostTableId'] = self.notional_dealing_cost_table_id.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of each item in additional_recipes (list)
+        _items = []
+        if self.additional_recipes:
+            for _item in self.additional_recipes:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['additionalRecipes'] = _items
         # set to None if as_at (nullable) is None
         # and model_fields_set contains the field
         if self.as_at is None and "as_at" in self.model_fields_set:
@@ -161,6 +170,11 @@ class ValuationRequest(BaseModel):
         # and model_fields_set contains the field
         if self.report_currency is None and "report_currency" in self.model_fields_set:
             _dict['reportCurrency'] = None
+
+        # set to None if additional_recipes (nullable) is None
+        # and model_fields_set contains the field
+        if self.additional_recipes is None and "additional_recipes" in self.model_fields_set:
+            _dict['additionalRecipes'] = None
 
         return _dict
 
@@ -189,7 +203,8 @@ class ValuationRequest(BaseModel):
             "market_data_overrides": MarketDataOverrides.from_dict(_v) if (_v := obj.get("marketDataOverrides")) is not None else None,
             "corporate_action_source_id": ResourceId.from_dict(_v) if (_v := obj.get("corporateActionSourceId")) is not None else None,
             "scenario": ScenarioReference.from_dict(_v) if (_v := obj.get("scenario")) is not None else None,
-            "notional_dealing_cost_table_id": ResourceId.from_dict(_v) if (_v := obj.get("notionalDealingCostTableId")) is not None else None
+            "notional_dealing_cost_table_id": ResourceId.from_dict(_v) if (_v := obj.get("notionalDealingCostTableId")) is not None else None,
+            "additional_recipes": [AdditionalRecipeReference.from_dict(_item) for _item in _v] if (_v := obj.get("additionalRecipes")) is not None else None
         })
         return _obj
 

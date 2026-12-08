@@ -13,7 +13,7 @@ A list of Aggregated Returns.
 | **frequency** | **str** | Optional | Show the aggregated output returns on a Daily or Monthly period. |
 | **composite_members** | **int** | Optional | The number of members in the Composite on the given day. |
 | **composite_members_without_return** | [List[ResourceId]](ResourceId.md) | Optional | List containing Composite members which post no return on the given day. |
-| **warnings** | **List[str]** | Optional | List of the warnings about the calculation of the aggregated return. |
+| **warnings** | **List[str]** | Optional | List of the warnings about the calculation of the aggregated return. A day calculated on a zero or negative base is listed as ZeroOpeningValue or NegativeOpeningValue, followed by the day&#39;s date, opening and closing market values, base and return. A row that stands for several days lists the warnings of all of them. |
 
 
 ## Usage
@@ -32,7 +32,7 @@ instance = AggregatedReturn(
     frequency="...",  # optional — Show the aggregated output returns on a Daily or Monthly period.
     composite_members=0,  # optional — The number of members in the Composite on the given day.
     composite_members_without_return=[],  # optional — List containing Composite members which post no return on the given day.
-    warnings=  # optional — List of the warnings about the calculation of the aggregated return.
+    warnings=  # optional — List of the warnings about the calculation of the aggregated return. A day calculated on a zero or negative base is listed as ZeroOpeningValue or NegativeOpeningValue, followed by the day&#39;s date, opening and closing market values, base and return. A row that stands for several days lists the warnings of all of them.
 )
 ```
 

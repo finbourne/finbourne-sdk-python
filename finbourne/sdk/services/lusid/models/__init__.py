@@ -45,6 +45,9 @@ from finbourne.sdk.services.lusid.models.action_id import ActionId
 from finbourne.sdk.services.lusid.models.add_business_days_to_date_request import AddBusinessDaysToDateRequest
 from finbourne.sdk.services.lusid.models.add_business_days_to_date_response import AddBusinessDaysToDateResponse
 from finbourne.sdk.services.lusid.models.additional_payment import AdditionalPayment
+from finbourne.sdk.services.lusid.models.additional_recipe_failure import AdditionalRecipeFailure
+from finbourne.sdk.services.lusid.models.additional_recipe_reference import AdditionalRecipeReference
+from finbourne.sdk.services.lusid.models.additional_recipe_result_of_list_aggregation_block import AdditionalRecipeResultOfListAggregationBlock
 from finbourne.sdk.services.lusid.models.address_definition import AddressDefinition
 from finbourne.sdk.services.lusid.models.address_key_alias import AddressKeyAlias
 from finbourne.sdk.services.lusid.models.address_key_compliance_parameter import AddressKeyComplianceParameter
@@ -1034,6 +1037,7 @@ from finbourne.sdk.services.lusid.models.life_cycle_event_value import LifeCycle
 from finbourne.sdk.services.lusid.models.lineage_member import LineageMember
 from finbourne.sdk.services.lusid.models.link import Link
 from finbourne.sdk.services.lusid.models.liquidation_payment_event import LiquidationPaymentEvent
+from finbourne.sdk.services.lusid.models.list_aggregation_block import ListAggregationBlock
 from finbourne.sdk.services.lusid.models.list_aggregation_reconciliation import ListAggregationReconciliation
 from finbourne.sdk.services.lusid.models.list_aggregation_response import ListAggregationResponse
 from finbourne.sdk.services.lusid.models.list_complex_market_data_with_meta_data_response import ListComplexMarketDataWithMetaDataResponse
@@ -1606,7 +1610,6 @@ from finbourne.sdk.services.lusid.models.rec_review import RecReview
 from finbourne.sdk.services.lusid.models.rec_review_configuration import RecReviewConfiguration
 from finbourne.sdk.services.lusid.models.rec_review_required_approval import RecReviewRequiredApproval
 from finbourne.sdk.services.lusid.models.rec_review_requirement_rule import RecReviewRequirementRule
-from finbourne.sdk.services.lusid.models.rec_review_submission import RecReviewSubmission
 from finbourne.sdk.services.lusid.models.rec_run_log import RecRunLog
 from finbourne.sdk.services.lusid.models.rec_run_log_entry import RecRunLogEntry
 from finbourne.sdk.services.lusid.models.rec_submission import RecSubmission
@@ -1893,6 +1896,9 @@ from finbourne.sdk.services.lusid.models.side_configuration_data import SideConf
 from finbourne.sdk.services.lusid.models.side_configuration_data_request import SideConfigurationDataRequest
 from finbourne.sdk.services.lusid.models.side_definition import SideDefinition
 from finbourne.sdk.services.lusid.models.side_definition_request import SideDefinitionRequest
+from finbourne.sdk.services.lusid.models.side_holding_not_priced import SideHoldingNotPriced
+from finbourne.sdk.services.lusid.models.side_holding_read_at_mid import SideHoldingReadAtMid
+from finbourne.sdk.services.lusid.models.side_market_data_read_at_mid import SideMarketDataReadAtMid
 from finbourne.sdk.services.lusid.models.sides_definition_request import SidesDefinitionRequest
 from finbourne.sdk.services.lusid.models.simple_cash_flow_loan import SimpleCashFlowLoan
 from finbourne.sdk.services.lusid.models.simple_instrument import SimpleInstrument
@@ -2348,6 +2354,9 @@ __all__ = [
     "AddBusinessDaysToDateRequest",
     "AddBusinessDaysToDateResponse",
     "AdditionalPayment",
+    "AdditionalRecipeFailure",
+    "AdditionalRecipeReference",
+    "AdditionalRecipeResultOfListAggregationBlock",
     "AddressDefinition",
     "AddressKeyAlias",
     "AddressKeyComplianceParameter",
@@ -3337,6 +3346,7 @@ __all__ = [
     "LineageMember",
     "Link",
     "LiquidationPaymentEvent",
+    "ListAggregationBlock",
     "ListAggregationReconciliation",
     "ListAggregationResponse",
     "ListComplexMarketDataWithMetaDataResponse",
@@ -3909,7 +3919,6 @@ __all__ = [
     "RecReviewConfiguration",
     "RecReviewRequiredApproval",
     "RecReviewRequirementRule",
-    "RecReviewSubmission",
     "RecRunLog",
     "RecRunLogEntry",
     "RecSubmission",
@@ -4196,6 +4205,9 @@ __all__ = [
     "SideConfigurationDataRequest",
     "SideDefinition",
     "SideDefinitionRequest",
+    "SideHoldingNotPriced",
+    "SideHoldingReadAtMid",
+    "SideMarketDataReadAtMid",
     "SidesDefinitionRequest",
     "SimpleCashFlowLoan",
     "SimpleInstrument",

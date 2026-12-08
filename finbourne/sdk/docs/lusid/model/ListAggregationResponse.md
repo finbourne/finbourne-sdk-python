@@ -16,6 +16,7 @@
 | **recipe_provenance** | [RecipeProvenance](RecipeProvenance.md) | Optional | *No description available.* |
 | **warnings** | [List[Warning]](Warning.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
+| **additional_results** | [List[AdditionalRecipeResultOfListAggregationBlock]](AdditionalRecipeResultOfListAggregationBlock.md) | Optional | One entry per element of the request&#39;s additionalRecipes, in request order. Absent when none was requested.  Blocks are alternatives: join them by the groupBy key values and never by row position. |
 
 
 ## Usage
@@ -37,7 +38,8 @@ instance = ListAggregationResponse(
     scenario_diagnostics=ScenarioDiagnostics(...),  # optional
     recipe_provenance=RecipeProvenance(...),  # optional
     warnings=[],  # optional
-    links=[]  # optional
+    links=[],  # optional
+    additional_results=[]  # optional — One entry per element of the request&#39;s additionalRecipes, in request order. Absent when none was requested.  Blocks are alternatives: join them by the groupBy key values and never by row position.
 )
 ```
 
@@ -48,6 +50,7 @@ instance = ListAggregationResponse(
 - [RecipeProvenance](RecipeProvenance.md)
 - [Warning](Warning.md)
 - [Link](Link.md)
+- [AdditionalRecipeResultOfListAggregationBlock](AdditionalRecipeResultOfListAggregationBlock.md) — used in `additional_results`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

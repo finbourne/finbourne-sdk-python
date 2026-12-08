@@ -21,6 +21,7 @@ Specification object for the parameters of a valuation
 | **corporate_action_source_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **scenario** | [ScenarioReference](ScenarioReference.md) | Optional | *No description available.* |
 | **notional_dealing_cost_table_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **additional_recipes** | [List[AdditionalRecipeReference]](AdditionalRecipeReference.md) | Optional | Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client. |
 
 
 ## Usage
@@ -46,7 +47,8 @@ instance = ValuationRequest(
     market_data_overrides=MarketDataOverrides(...),  # optional
     corporate_action_source_id=ResourceId(...),  # optional
     scenario=ScenarioReference(...),  # optional
-    notional_dealing_cost_table_id=ResourceId(...)  # optional
+    notional_dealing_cost_table_id=ResourceId(...),  # optional
+    additional_recipes=[]  # optional — Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client.
 )
 ```
 
@@ -64,6 +66,7 @@ instance = ValuationRequest(
 - [ResourceId](ResourceId.md)
 - [ScenarioReference](ScenarioReference.md)
 - [ResourceId](ResourceId.md)
+- [AdditionalRecipeReference](AdditionalRecipeReference.md) — used in `additional_recipes`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

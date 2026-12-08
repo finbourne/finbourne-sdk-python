@@ -19,6 +19,7 @@ Specification object for the parameters of an inline valuation
 | **market_data_overrides** | [MarketDataOverrides](MarketDataOverrides.md) | Optional | *No description available.* |
 | **corporate_action_source_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **scenario** | [ScenarioReference](ScenarioReference.md) | Optional | *No description available.* |
+| **additional_recipes** | [List[AdditionalRecipeReference]](AdditionalRecipeReference.md) | Optional | Not supported on inline valuations: a request that holds any additional recipe is rejected. |
 
 
 ## Usage
@@ -42,7 +43,8 @@ instance = InlineValuationRequest(
     instruments=[],  # required — The set of instruments, weighted by the quantities held that are required.  It is identified by an identifier tag that can be used to identify it externally.  For a single, unique trade or transaction this can be thought of as equivalent to the transaction identifier, or  a composite of the sub-holding keys for a regular sub-holding. When there are multiple transactions sharing the same underlying instrument  such as purchase of shares on multiple dates where tax implications are different this would not be the case.
     market_data_overrides=MarketDataOverrides(...),  # optional
     corporate_action_source_id=ResourceId(...),  # optional
-    scenario=ScenarioReference(...)  # optional
+    scenario=ScenarioReference(...),  # optional
+    additional_recipes=[]  # optional — Not supported on inline valuations: a request that holds any additional recipe is rejected.
 )
 ```
 
@@ -58,6 +60,7 @@ instance = InlineValuationRequest(
 - [MarketDataOverrides](MarketDataOverrides.md)
 - [ResourceId](ResourceId.md)
 - [ScenarioReference](ScenarioReference.md)
+- [AdditionalRecipeReference](AdditionalRecipeReference.md) — used in `additional_recipes`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)
