@@ -36,6 +36,7 @@ A Fund entity.
 | **wht_parameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
 | **valuation_template_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **partnership_accounting_portfolio_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **time_zone_conventions** | [TimeZoneConventions](TimeZoneConventions.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -78,6 +79,7 @@ instance = Fund(
     wht_parameters=WhtParameters(...),  # optional
     valuation_template_id=ResourceId(...),  # optional
     partnership_accounting_portfolio_id=ResourceId(...),  # optional
+    time_zone_conventions=TimeZoneConventions(...),  # optional
     links=[]  # optional
 )
 ```
@@ -101,6 +103,7 @@ instance = Fund(
 - [WhtParameters](WhtParameters.md)
 - [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
+- [TimeZoneConventions](TimeZoneConventions.md)
 - [Link](Link.md)
 
 

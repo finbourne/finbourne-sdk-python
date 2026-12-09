@@ -49,7 +49,7 @@ class SettlementActivityApi:
 
     @validate_call
     def query_settlement_activity(self, settlement_activity_query: SettlementActivityQuery, **kwargs) -> ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery:
-        """[EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity  # noqa: E501
+        """QuerySettlementActivity: Query Settlement Activity  # noqa: E501
 
         Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.  # noqa: E501
         :param settlement_activity_query: The query parameters controlling which settlement activity is returned. (required)
@@ -69,7 +69,7 @@ class SettlementActivityApi:
 
     @validate_call
     def query_settlement_activity_with_http_info(self, settlement_activity_query: SettlementActivityQuery, **kwargs) -> ApiResponse[ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery]:
-        """[EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity  # noqa: E501
+        """QuerySettlementActivity: Query Settlement Activity  # noqa: E501
 
         Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.  # noqa: E501
         :param settlement_activity_query: The query parameters controlling which settlement activity is returned. (required)
@@ -180,7 +180,7 @@ class SettlementActivityApi:
 
     @validate_call
     async def query_settlement_activity_async(self, settlement_activity_query: SettlementActivityQuery, **kwargs) -> ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery:
-            """[EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity  # noqa: E501
+            """QuerySettlementActivity: Query Settlement Activity  # noqa: E501
             Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.  # noqa: E501
             
             :param settlement_activity_query: The query parameters controlling which settlement activity is returned. (required)
@@ -200,7 +200,7 @@ class SettlementActivityApi:
 
     @validate_call
     async def query_settlement_activity_with_http_info_async(self, settlement_activity_query: SettlementActivityQuery, **kwargs) -> ApiResponse[ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery]:
-            """[EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity  # noqa: E501
+            """QuerySettlementActivity: Query Settlement Activity  # noqa: E501
 
             Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.  # noqa: E501
 

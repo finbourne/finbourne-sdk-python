@@ -22,6 +22,7 @@
 | **properties** | [Dict[str, PerpetualProperty]](PerpetualProperty.md) | Optional | The properties which have been requested to be decorated onto the settlement instruction. These will be from the &#39;SettlementInstruction&#39;, &#39;Portfolio&#39;, or &#39;Instrument&#39; domains. |
 | **version** | [Version](Version.md) | Optional | *No description available.* |
 | **problem_code** | **str** | Optional | Why the settlement instruction was not applied. Set only when the status is Invalid, Orphan or Rejected. |
+| **apply_tolerance** | **bool** | Optional | Whether the portfolio&#39;s settlement tolerance may be applied to this instruction. Defaults to true. |
 
 
 ## Usage
@@ -49,7 +50,8 @@ instance = TransactionSettlementInstruction(
     is_active=True,  # optional — Indicates whether the settlement instruction is active. When false, the instruction has no impact on settlement positions, but remains visible. Defaults to true.
     properties=PerpetualProperty(...),  # optional — The properties which have been requested to be decorated onto the settlement instruction. These will be from the &#39;SettlementInstruction&#39;, &#39;Portfolio&#39;, or &#39;Instrument&#39; domains.
     version=Version(...),  # optional
-    problem_code="..."  # optional — Why the settlement instruction was not applied. Set only when the status is Invalid, Orphan or Rejected.
+    problem_code="...",  # optional — Why the settlement instruction was not applied. Set only when the status is Invalid, Orphan or Rejected.
+    apply_tolerance=True  # optional — Whether the portfolio&#39;s settlement tolerance may be applied to this instruction. Defaults to true.
 )
 ```
 

@@ -31,7 +31,8 @@ class SettlementInstructionAmendRequest(BaseModel):
     settlement_instruction_id:  StrictStr = Field(...,alias="settlementInstructionId") 
     operation:  Optional[StrictStr] = Field(default=None,alias="operation", description="Available values: Activate, Deactivate.") 
     properties: Optional[List[PerpetualProperty]] = None
-    __properties: ClassVar[List[str]] = ["settlementInstructionId", "operation", "properties"]
+    apply_tolerance: Optional[StrictBool] = Field(default=None, alias="applyTolerance")
+    __properties: ClassVar[List[str]] = ["settlementInstructionId", "operation", "properties", "applyTolerance"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -84,6 +85,11 @@ class SettlementInstructionAmendRequest(BaseModel):
         if self.properties is None and "properties" in self.model_fields_set:
             _dict['properties'] = None
 
+        # set to None if apply_tolerance (nullable) is None
+        # and model_fields_set contains the field
+        if self.apply_tolerance is None and "apply_tolerance" in self.model_fields_set:
+            _dict['applyTolerance'] = None
+
         return _dict
 
     @classmethod
@@ -98,7 +104,8 @@ class SettlementInstructionAmendRequest(BaseModel):
         _obj = SettlementInstructionAmendRequest.model_validate({
             "settlement_instruction_id": obj.get("settlementInstructionId"),
             "operation": obj.get("operation"),
-            "properties": [PerpetualProperty.from_dict(_item) for _item in _v] if (_v := obj.get("properties")) is not None else None
+            "properties": [PerpetualProperty.from_dict(_item) for _item in _v] if (_v := obj.get("properties")) is not None else None,
+            "apply_tolerance": obj.get("applyTolerance")
         })
         return _obj
 

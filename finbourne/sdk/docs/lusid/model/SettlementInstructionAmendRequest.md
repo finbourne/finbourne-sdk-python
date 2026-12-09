@@ -7,6 +7,7 @@
 | **settlement_instruction_id** | **str** | Required | *No description available.* |
 | **operation** | **str** | Optional | Available values: Activate, Deactivate. |
 | **properties** | [List[PerpetualProperty]](PerpetualProperty.md) | Optional | *No description available.* |
+| **apply_tolerance** | **bool** | Optional | *No description available.* |
 
 
 ## Usage
@@ -19,7 +20,8 @@ from finbourne.sdk.services.lusid.models.SettlementInstructionAmendRequest impor
 instance = SettlementInstructionAmendRequest(
     settlement_instruction_id="...",  # required
     operation="...",  # optional — Available values: Activate, Deactivate.
-    properties=[]  # optional
+    properties=[],  # optional
+    apply_tolerance=True  # optional
 )
 ```
 

@@ -26,12 +26,12 @@ from finbourne.sdk.services.lusid.models.resource_id import ResourceId
 
 class ComplianceBreachV3RunResponse(BaseModel):
     """
-    One compliance run that saw a breach: the run, when it completed, and the result it had for the breach's rule and  portfolio.  # noqa: E501
+    One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach's  rule and portfolio.  # noqa: E501
     """
     run_id: Optional[ResourceId] = Field(default=None, alias="runId")
-    completed_at: Optional[datetime] = Field(default=None, alias="completedAt")
+    evaluated_at: Optional[datetime] = Field(default=None, alias="evaluatedAt")
     result:  Optional[StrictStr] = Field(default=None,alias="result", description="Available values: Success, Warning, Failure.") 
-    __properties: ClassVar[List[str]] = ["runId", "completedAt", "result"]
+    __properties: ClassVar[List[str]] = ["runId", "evaluatedAt", "result"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -88,7 +88,7 @@ class ComplianceBreachV3RunResponse(BaseModel):
 
         _obj = ComplianceBreachV3RunResponse.model_validate({
             "run_id": ResourceId.from_dict(_v) if (_v := obj.get("runId")) is not None else None,
-            "completed_at": obj.get("completedAt"),
+            "evaluated_at": obj.get("evaluatedAt"),
             "result": obj.get("result")
         })
         return _obj

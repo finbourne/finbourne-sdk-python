@@ -17,6 +17,7 @@
 | **instruction_to_portfolio_rate** | **float** | Optional | *No description available.* |
 | **settlement_in_lieu** | [SettlementInLieu](SettlementInLieu.md) | Optional | *No description available.* |
 | **properties** | [List[PerpetualProperty]](PerpetualProperty.md) | Optional | *No description available.* |
+| **apply_tolerance** | **bool** | Optional | *No description available.* |
 
 
 ## Usage
@@ -39,7 +40,8 @@ instance = SettlementInstructionRequest(
     custodian_account_override=ResourceId(...),  # optional
     instruction_to_portfolio_rate=0.0,  # optional
     settlement_in_lieu=SettlementInLieu(...),  # optional
-    properties=[]  # optional
+    properties=[],  # optional
+    apply_tolerance=True  # optional
 )
 ```
 

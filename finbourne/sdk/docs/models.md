@@ -2123,6 +2123,7 @@
 * [RecResultSetApprovalDecisionRequest](lusid/model/RecResultSetApprovalDecisionRequest.md)
 * [RecResultSettlementActivityItem](lusid/model/RecResultSettlementActivityItem.md)
 * [RecResultStreak](lusid/model/RecResultStreak.md)
+* [RecResultStreakComment](lusid/model/RecResultStreakComment.md)
 * [RecResultStreakMember](lusid/model/RecResultStreakMember.md)
 * [RecResultStreakPredecessor](lusid/model/RecResultStreakPredecessor.md)
 * [RecResultSubStreak](lusid/model/RecResultSubStreak.md)

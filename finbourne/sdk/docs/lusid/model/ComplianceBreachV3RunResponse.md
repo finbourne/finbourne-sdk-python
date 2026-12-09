@@ -1,12 +1,12 @@
 # ComplianceBreachV3RunResponse
 
-One compliance run that saw a breach: the run, when it completed, and the result it had for the breach's rule and  portfolio.
+One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach's  rule and portfolio.
 ## Properties
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **run_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
-| **completed_at** | **datetime** | Optional | *No description available.* |
+| **evaluated_at** | **datetime** | Optional | *No description available.* |
 | **result** | **str** | Optional | Available values: Success, Warning, Failure. |
 
 
@@ -19,7 +19,7 @@ from finbourne.sdk.services.lusid.models.ComplianceBreachV3RunResponse import Co
 
 instance = ComplianceBreachV3RunResponse(
     run_id=ResourceId(...),  # optional
-    completed_at=datetime.now(),  # optional
+    evaluated_at=datetime.now(),  # optional
     result="..."  # optional — Available values: Success, Warning, Failure.
 )
 ```

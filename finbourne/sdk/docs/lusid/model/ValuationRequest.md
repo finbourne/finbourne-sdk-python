@@ -21,7 +21,7 @@ Specification object for the parameters of a valuation
 | **corporate_action_source_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **scenario** | [ScenarioReference](ScenarioReference.md) | Optional | *No description available.* |
 | **notional_dealing_cost_table_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
-| **additional_recipes** | [List[AdditionalRecipeReference]](AdditionalRecipeReference.md) | Optional | Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client. |
+| **additional_recipes** | [List[AdditionalRecipeReference]](AdditionalRecipeReference.md) | Optional | Further recipes to value the same request under, one after another, each returned as one block of additionalResults as if it were the recipe of a separate request. Early access: off unless enabled for the client.  Each must match the recipe on every setting that changes which rows exist, and groupBy, sort and filters may only use keys whose value is the same under every recipe. |
 
 
 ## Usage
@@ -48,7 +48,7 @@ instance = ValuationRequest(
     corporate_action_source_id=ResourceId(...),  # optional
     scenario=ScenarioReference(...),  # optional
     notional_dealing_cost_table_id=ResourceId(...),  # optional
-    additional_recipes=[]  # optional — Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client.
+    additional_recipes=[]  # optional — Further recipes to value the same request under, one after another, each returned as one block of additionalResults as if it were the recipe of a separate request. Early access: off unless enabled for the client.  Each must match the recipe on every setting that changes which rows exist, and groupBy, sort and filters may only use keys whose value is the same under every recipe.
 )
 ```
 

@@ -31,6 +31,7 @@ The request used to create a Fund.
 | **wht_parameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
 | **valuation_template_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **partnership_accounting_portfolio_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **time_zone_conventions** | [TimeZoneConventions](TimeZoneConventions.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -66,7 +67,8 @@ instance = FundDefinitionRequest(
     dealing_estimates=DealingEstimates(...),  # optional
     wht_parameters=WhtParameters(...),  # optional
     valuation_template_id=ResourceId(...),  # optional
-    partnership_accounting_portfolio_id=ResourceId(...)  # optional
+    partnership_accounting_portfolio_id=ResourceId(...),  # optional
+    time_zone_conventions=TimeZoneConventions(...)  # optional
 )
 ```
 
@@ -83,6 +85,7 @@ instance = FundDefinitionRequest(
 - [WhtParameters](WhtParameters.md)
 - [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
+- [TimeZoneConventions](TimeZoneConventions.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

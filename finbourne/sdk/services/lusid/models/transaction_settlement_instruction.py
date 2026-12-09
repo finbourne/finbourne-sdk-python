@@ -49,7 +49,8 @@ class TransactionSettlementInstruction(BaseModel):
     properties: Optional[Dict[str, PerpetualProperty]] = Field(default=None, description="The properties which have been requested to be decorated onto the settlement instruction. These will be from the 'SettlementInstruction', 'Portfolio', or 'Instrument' domains.")
     version: Optional[Version] = None
     problem_code:  Optional[StrictStr] = Field(default=None,alias="problemCode", description="Why the settlement instruction was not applied. Set only when the status is Invalid, Orphan or Rejected.") 
-    __properties: ClassVar[List[str]] = ["settlementInstructionId", "instructionType", "actualSettlementDate", "units", "transactionId", "settlementCategory", "lusidInstrumentId", "contractualSettlementDate", "subHoldingKeyOverrides", "custodianAccountOverride", "instrumentIdentifiers", "status", "instructionToPortfolioRate", "settlementInLieu", "isActive", "properties", "version", "problemCode"]
+    apply_tolerance: Optional[StrictBool] = Field(default=None, description="Whether the portfolio's settlement tolerance may be applied to this instruction. Defaults to true.", alias="applyTolerance")
+    __properties: ClassVar[List[str]] = ["settlementInstructionId", "instructionType", "actualSettlementDate", "units", "transactionId", "settlementCategory", "lusidInstrumentId", "contractualSettlementDate", "subHoldingKeyOverrides", "custodianAccountOverride", "instrumentIdentifiers", "status", "instructionToPortfolioRate", "settlementInLieu", "isActive", "properties", "version", "problemCode", "applyTolerance"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -177,7 +178,8 @@ class TransactionSettlementInstruction(BaseModel):
             if (_val := obj.get("properties")) is not None
             else None,
             "version": Version.from_dict(_v) if (_v := obj.get("version")) is not None else None,
-            "problem_code": obj.get("problemCode")
+            "problem_code": obj.get("problemCode"),
+            "apply_tolerance": obj.get("applyTolerance")
         })
         return _obj
 

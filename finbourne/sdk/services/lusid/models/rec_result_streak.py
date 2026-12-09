@@ -22,6 +22,7 @@ from uuid import UUID
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.lusid.models.rec_aged_result import RecAgedResult
+from finbourne.sdk.services.lusid.models.rec_result_streak_comment import RecResultStreakComment
 from finbourne.sdk.services.lusid.models.rec_result_streak_predecessor import RecResultStreakPredecessor
 from finbourne.sdk.services.lusid.models.rec_result_sub_streak import RecResultSubStreak
 
@@ -36,7 +37,9 @@ class RecResultStreak(BaseModel):
     start_result: RecAgedResult = Field(alias="startResult")
     difference_streak: RecResultSubStreak = Field(alias="differenceStreak")
     open_streak: RecResultSubStreak = Field(alias="openStreak")
-    __properties: ClassVar[List[str]] = ["predecessor", "age", "countInstances", "startResult", "differenceStreak", "openStreak"]
+    count_comments: StrictInt = Field(description="The number of comments on all earlier members of the streak, open or closed, as they stood at this result's latest run. Comments on a member whose result has since been cleared are not counted. Read from the members' current comments at the run, so a comment added, edited or deleted later shows when this instance is re-run.", alias="countComments")
+    latest_comment: Optional[RecResultStreakComment] = Field(default=None, alias="latestComment")
+    __properties: ClassVar[List[str]] = ["predecessor", "age", "countInstances", "startResult", "differenceStreak", "openStreak", "countComments", "latestComment"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -84,6 +87,9 @@ class RecResultStreak(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of open_streak
         if self.open_streak:
             _dict['openStreak'] = self.open_streak.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of latest_comment
+        if self.latest_comment:
+            _dict['latestComment'] = self.latest_comment.to_dict(by_alias=by_alias)
         return _dict
 
     @classmethod
@@ -101,7 +107,9 @@ class RecResultStreak(BaseModel):
             "count_instances": obj.get("countInstances"),
             "start_result": RecAgedResult.from_dict(_v) if (_v := obj.get("startResult")) is not None else None,
             "difference_streak": RecResultSubStreak.from_dict(_v) if (_v := obj.get("differenceStreak")) is not None else None,
-            "open_streak": RecResultSubStreak.from_dict(_v) if (_v := obj.get("openStreak")) is not None else None
+            "open_streak": RecResultSubStreak.from_dict(_v) if (_v := obj.get("openStreak")) is not None else None,
+            "count_comments": obj.get("countComments"),
+            "latest_comment": RecResultStreakComment.from_dict(_v) if (_v := obj.get("latestComment")) is not None else None
         })
         return _obj
 

@@ -34,6 +34,7 @@ from finbourne.sdk.services.lusid.models.pricing_methodology import PricingMetho
 from finbourne.sdk.services.lusid.models.reporting_price import ReportingPrice
 from finbourne.sdk.services.lusid.models.resource_id import ResourceId
 from finbourne.sdk.services.lusid.models.share_class import ShareClass
+from finbourne.sdk.services.lusid.models.time_zone_conventions import TimeZoneConventions
 from finbourne.sdk.services.lusid.models.version import Version
 from finbourne.sdk.services.lusid.models.wht_parameters import WhtParameters
 
@@ -73,8 +74,9 @@ class Fund(BaseModel):
     wht_parameters: Optional[WhtParameters] = Field(default=None, alias="whtParameters")
     valuation_template_id: Optional[ResourceId] = Field(default=None, alias="valuationTemplateId")
     partnership_accounting_portfolio_id: Optional[ResourceId] = Field(default=None, alias="partnershipAccountingPortfolioId")
+    time_zone_conventions: Optional[TimeZoneConventions] = Field(default=None, alias="timeZoneConventions")
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["href", "id", "displayName", "description", "baseCurrency", "investorStructure", "portfolioIds", "fundConfigurationId", "shortCode", "aborId", "shareClassInstruments", "type", "taxTransparency", "inceptionDate", "decimalPlaces", "yearEndDate", "primaryNavType", "additionalNavTypes", "properties", "createInstrument", "instrumentScope", "allocationGroups", "shareClasses", "fundInstrument", "pricingMethodology", "reportingPrices", "dealingEstimates", "version", "whtParameters", "valuationTemplateId", "partnershipAccountingPortfolioId", "links"]
+    __properties: ClassVar[List[str]] = ["href", "id", "displayName", "description", "baseCurrency", "investorStructure", "portfolioIds", "fundConfigurationId", "shortCode", "aborId", "shareClassInstruments", "type", "taxTransparency", "inceptionDate", "decimalPlaces", "yearEndDate", "primaryNavType", "additionalNavTypes", "properties", "createInstrument", "instrumentScope", "allocationGroups", "shareClasses", "fundInstrument", "pricingMethodology", "reportingPrices", "dealingEstimates", "version", "whtParameters", "valuationTemplateId", "partnershipAccountingPortfolioId", "timeZoneConventions", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -195,6 +197,9 @@ class Fund(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of partnership_accounting_portfolio_id
         if self.partnership_accounting_portfolio_id:
             _dict['partnershipAccountingPortfolioId'] = self.partnership_accounting_portfolio_id.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of time_zone_conventions
+        if self.time_zone_conventions:
+            _dict['timeZoneConventions'] = self.time_zone_conventions.to_dict(by_alias=by_alias)
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -335,6 +340,7 @@ class Fund(BaseModel):
             "wht_parameters": WhtParameters.from_dict(_v) if (_v := obj.get("whtParameters")) is not None else None,
             "valuation_template_id": ResourceId.from_dict(_v) if (_v := obj.get("valuationTemplateId")) is not None else None,
             "partnership_accounting_portfolio_id": ResourceId.from_dict(_v) if (_v := obj.get("partnershipAccountingPortfolioId")) is not None else None,
+            "time_zone_conventions": TimeZoneConventions.from_dict(_v) if (_v := obj.get("timeZoneConventions")) is not None else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })
         return _obj

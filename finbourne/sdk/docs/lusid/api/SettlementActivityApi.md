@@ -4,7 +4,7 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**query_settlement_activity**](SettlementActivityApi.md#query_settlement_activity) | **POST** /api/api/settlementactivities/$query | [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+[**query_settlement_activity**](SettlementActivityApi.md#query_settlement_activity) | **POST** /api/api/settlementactivities/$query | QuerySettlementActivity: Query Settlement Activity
 
 
 ### Example
@@ -35,7 +35,7 @@ api_instance = api_client_factory.build(SettlementActivityApi)
 # **query_settlement_activity**
 > ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery querySettlementActivity = query_settlement_activity(settlement_activity_query)
 
-[EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+QuerySettlementActivity: Query Settlement Activity
 
 Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
 
