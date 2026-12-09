@@ -287,14 +287,16 @@ class CandelaTracesApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    def list_trace_event_logs(self, trace_id: StrictStr, page: Optional[StrictStr] = None, **kwargs) -> ResourceListOfTraceEventLog:
+    def list_trace_event_logs(self, trace_id: StrictStr, page: Optional[StrictStr] = None, lookback: Optional[StrictStr] = None, **kwargs) -> ResourceListOfTraceEventLog:
         """[EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.  # noqa: E501
 
-        A page can hold fewer than 10,000 events while more follow; keep following `nextPage` until it is absent. When a page cannot be returned, the response's `name` and HTTP status say what the caller should do: - 400 `InvalidParameterValue`: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 `InvalidRequestFailure`, with an entry for `page` in `errors`: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 `SearchFailed`: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 `LogNotFound`: the trace does not exist, or the caller may not view trace logs.  # noqa: E501
+        A page can hold fewer than 10,000 events while more follow; keep following `nextPage` until it is absent. When a page cannot be returned, the response's `name` and HTTP status say what the caller should do: - 400 `InvalidParameterValue`: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 `InvalidRequestFailure`, with an entry for `page` in `errors`: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 with an entry for `lookback`: the lookback is not a duration from `PT0S` up to 3 years, or was supplied with `page`. - 400 `SearchFailed`: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 `LogNotFound`: the trace does not exist, or the caller may not view trace logs.  # noqa: E501
         :param trace_id: The identifier of the request to obtain the log for. (required)
         :type trace_id: str
         :param page: The page token returned as `nextPage` or `previousPage` by an earlier call for the same trace.
         :type page: str
+        :param lookback: Optional. Widens the search for the trace when its id does not start with the hour it was created in (`yyyyMMddHH`), as an ISO 8601 duration of whole units from `PT0S` up to 3 years (for example `PT24H`, `P30D` or `P3Y`; a year counts as 365 days and a month as 30 days). Defaults to 24 hours. Such a trace is looked for over the last 180 days and the lookback before them, and a trace created earlier than that is not found, so widen the lookback to see the recent events of a chat resumed long after it started. A trace whose id starts with its hour is looked for from that hour, whatever the lookback. Events are returned from an hour before the trace was created, over at most the last 180 days. Do not supply it with `page`: the page token keeps where the first page found the trace. Only applies when trace events are read directly from Trino; otherwise it is accepted and ignored.
+        :type lookback: str
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
         :type opts: ConfigurationOptions, optional
@@ -305,18 +307,20 @@ class CandelaTracesApi:
             message = "Error! Please call the list_trace_event_logs_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
             raise ValueError(message)
 
-        response = self.list_trace_event_logs_with_http_info(trace_id, page, **kwargs)
+        response = self.list_trace_event_logs_with_http_info(trace_id, page, lookback, **kwargs)
         return response.data
 
     @validate_call
-    def list_trace_event_logs_with_http_info(self, trace_id: StrictStr, page: Optional[StrictStr] = None, **kwargs) -> ApiResponse[ResourceListOfTraceEventLog]:
+    def list_trace_event_logs_with_http_info(self, trace_id: StrictStr, page: Optional[StrictStr] = None, lookback: Optional[StrictStr] = None, **kwargs) -> ApiResponse[ResourceListOfTraceEventLog]:
         """[EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.  # noqa: E501
 
-        A page can hold fewer than 10,000 events while more follow; keep following `nextPage` until it is absent. When a page cannot be returned, the response's `name` and HTTP status say what the caller should do: - 400 `InvalidParameterValue`: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 `InvalidRequestFailure`, with an entry for `page` in `errors`: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 `SearchFailed`: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 `LogNotFound`: the trace does not exist, or the caller may not view trace logs.  # noqa: E501
+        A page can hold fewer than 10,000 events while more follow; keep following `nextPage` until it is absent. When a page cannot be returned, the response's `name` and HTTP status say what the caller should do: - 400 `InvalidParameterValue`: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 `InvalidRequestFailure`, with an entry for `page` in `errors`: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 with an entry for `lookback`: the lookback is not a duration from `PT0S` up to 3 years, or was supplied with `page`. - 400 `SearchFailed`: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 `LogNotFound`: the trace does not exist, or the caller may not view trace logs.  # noqa: E501
         :param trace_id: The identifier of the request to obtain the log for. (required)
         :type trace_id: str
         :param page: The page token returned as `nextPage` or `previousPage` by an earlier call for the same trace.
         :type page: str
+        :param lookback: Optional. Widens the search for the trace when its id does not start with the hour it was created in (`yyyyMMddHH`), as an ISO 8601 duration of whole units from `PT0S` up to 3 years (for example `PT24H`, `P30D` or `P3Y`; a year counts as 365 days and a month as 30 days). Defaults to 24 hours. Such a trace is looked for over the last 180 days and the lookback before them, and a trace created earlier than that is not found, so widen the lookback to see the recent events of a chat resumed long after it started. A trace whose id starts with its hour is looked for from that hour, whatever the lookback. Events are returned from an hour before the trace was created, over at most the last 180 days. Do not supply it with `page`: the page token keeps where the first page found the trace. Only applies when trace events are read directly from Trino; otherwise it is accepted and ignored.
+        :type lookback: str
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
                                  HTTP response body without reading/decoding.
@@ -341,7 +345,8 @@ class CandelaTracesApi:
 
         _all_params = [
             'trace_id',
-            'page'
+            'page',
+            'lookback'
         ]
         _all_params.extend(
             [
@@ -377,6 +382,9 @@ class CandelaTracesApi:
         _query_params = []
         if _params.get('page') is not None:  # noqa: E501
             _query_params.append(('page', _params['page']))
+
+        if _params.get('lookback') is not None:  # noqa: E501
+            _query_params.append(('lookback', _params['lookback']))
 
         # process the header parameters
         _header_params = dict(_params.get('_headers', {}))
@@ -799,14 +807,16 @@ class CandelaTracesApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    async def list_trace_event_logs_async(self, trace_id: StrictStr, page: Optional[StrictStr] = None, **kwargs) -> ResourceListOfTraceEventLog:
+    async def list_trace_event_logs_async(self, trace_id: StrictStr, page: Optional[StrictStr] = None, lookback: Optional[StrictStr] = None, **kwargs) -> ResourceListOfTraceEventLog:
             """[EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.  # noqa: E501
-            A page can hold fewer than 10,000 events while more follow; keep following `nextPage` until it is absent. When a page cannot be returned, the response's `name` and HTTP status say what the caller should do: - 400 `InvalidParameterValue`: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 `InvalidRequestFailure`, with an entry for `page` in `errors`: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 `SearchFailed`: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 `LogNotFound`: the trace does not exist, or the caller may not view trace logs.  # noqa: E501
+            A page can hold fewer than 10,000 events while more follow; keep following `nextPage` until it is absent. When a page cannot be returned, the response's `name` and HTTP status say what the caller should do: - 400 `InvalidParameterValue`: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 `InvalidRequestFailure`, with an entry for `page` in `errors`: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 with an entry for `lookback`: the lookback is not a duration from `PT0S` up to 3 years, or was supplied with `page`. - 400 `SearchFailed`: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 `LogNotFound`: the trace does not exist, or the caller may not view trace logs.  # noqa: E501
             
             :param trace_id: The identifier of the request to obtain the log for. (required)
             :type trace_id: str
             :param page: The page token returned as `nextPage` or `previousPage` by an earlier call for the same trace.
             :type page: str
+            :param lookback: Optional. Widens the search for the trace when its id does not start with the hour it was created in (`yyyyMMddHH`), as an ISO 8601 duration of whole units from `PT0S` up to 3 years (for example `PT24H`, `P30D` or `P3Y`; a year counts as 365 days and a month as 30 days). Defaults to 24 hours. Such a trace is looked for over the last 180 days and the lookback before them, and a trace created earlier than that is not found, so widen the lookback to see the recent events of a chat resumed long after it started. A trace whose id starts with its hour is looked for from that hour, whatever the lookback. Events are returned from an hour before the trace was created, over at most the last 180 days. Do not supply it with `page`: the page token keeps where the first page found the trace. Only applies when trace events are read directly from Trino; otherwise it is accepted and ignored.
+            :type lookback: str
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
             :type opts: ConfigurationOptions, optional
@@ -817,19 +827,21 @@ class CandelaTracesApi:
                 message = "Error! Please call the list_trace_event_logs_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
                 raise ValueError(message)
 
-            response = await self.list_trace_event_logs_with_http_info_async(trace_id, page, **kwargs)
+            response = await self.list_trace_event_logs_with_http_info_async(trace_id, page, lookback, **kwargs)
             return response.data
 
     @validate_call
-    async def list_trace_event_logs_with_http_info_async(self, trace_id: StrictStr, page: Optional[StrictStr] = None, **kwargs) -> ApiResponse[ResourceListOfTraceEventLog]:
+    async def list_trace_event_logs_with_http_info_async(self, trace_id: StrictStr, page: Optional[StrictStr] = None, lookback: Optional[StrictStr] = None, **kwargs) -> ApiResponse[ResourceListOfTraceEventLog]:
             """[EARLY ACCESS] ListTraceEventLogs: Get the trace event logs for a specific trace.  # noqa: E501
 
-            A page can hold fewer than 10,000 events while more follow; keep following `nextPage` until it is absent. When a page cannot be returned, the response's `name` and HTTP status say what the caller should do: - 400 `InvalidParameterValue`: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 `InvalidRequestFailure`, with an entry for `page` in `errors`: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 `SearchFailed`: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 `LogNotFound`: the trace does not exist, or the caller may not view trace logs.  # noqa: E501
+            A page can hold fewer than 10,000 events while more follow; keep following `nextPage` until it is absent. When a page cannot be returned, the response's `name` and HTTP status say what the caller should do: - 400 `InvalidParameterValue`: the page token decodes but is not a valid token for this trace. Reload the trace from its first page. - 400 `InvalidRequestFailure`, with an entry for `page` in `errors`: the page token is not base64, or is longer than 4500 characters. Reload the trace from its first page. - 400 with an entry for `lookback`: the lookback is not a duration from `PT0S` up to 3 years, or was supplied with `page`. - 400 `SearchFailed`: the query timed out. Try again. - 5xx: the query could not be run. Try again. - 404 `LogNotFound`: the trace does not exist, or the caller may not view trace logs.  # noqa: E501
 
             :param trace_id: The identifier of the request to obtain the log for. (required)
             :type trace_id: str
             :param page: The page token returned as `nextPage` or `previousPage` by an earlier call for the same trace.
             :type page: str
+            :param lookback: Optional. Widens the search for the trace when its id does not start with the hour it was created in (`yyyyMMddHH`), as an ISO 8601 duration of whole units from `PT0S` up to 3 years (for example `PT24H`, `P30D` or `P3Y`; a year counts as 365 days and a month as 30 days). Defaults to 24 hours. Such a trace is looked for over the last 180 days and the lookback before them, and a trace created earlier than that is not found, so widen the lookback to see the recent events of a chat resumed long after it started. A trace whose id starts with its hour is looked for from that hour, whatever the lookback. Events are returned from an hour before the trace was created, over at most the last 180 days. Do not supply it with `page`: the page token keeps where the first page found the trace. Only applies when trace events are read directly from Trino; otherwise it is accepted and ignored.
+            :type lookback: str
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the
                                     HTTP response body without reading/decoding.
@@ -854,7 +866,8 @@ class CandelaTracesApi:
 
             _all_params = [
                 'trace_id',
-                'page'
+                'page',
+                'lookback'
             ]
             _all_params.extend(
                 [
@@ -890,6 +903,9 @@ class CandelaTracesApi:
             _query_params = []
             if _params.get('page') is not None:  # noqa: E501
                 _query_params.append(('page', _params['page']))
+
+            if _params.get('lookback') is not None:  # noqa: E501
+                _query_params.append(('lookback', _params['lookback']))
 
             # process the header parameters
             _header_params = dict(_params.get('_headers', {}))
