@@ -51,6 +51,7 @@ class MovementType(str, Enum):  # type: ignore[misc]
     BALANCEADJUSTMENT = 'BalanceAdjustment'
     DEFERRED = 'Deferred'
     CASHDEFERRED = 'CashDeferred'
+    VARIATIONMARGINACCRUED = 'VariationMarginAccrued'
 
     @classmethod
     def from_json(cls, json_str: str) -> MovementType:

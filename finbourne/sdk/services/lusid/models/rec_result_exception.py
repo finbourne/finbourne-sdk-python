@@ -21,6 +21,7 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.rec_instance_next_absent import RecInstanceNextAbsent
 
 
 class RecResultException(BaseModel):
@@ -31,7 +32,8 @@ class RecResultException(BaseModel):
     closure_type:  Optional[StrictStr] = Field(default=None,alias="closureType", description="How the exception was closed. Non-null only when status is Closed. Available values: Cleared, Accepted, ForceMatched.") 
     as_at_closed: Optional[datetime] = Field(default=None, description="The asAt of the transaction that closed the exception. Non-null only when status is Closed.", alias="asAtClosed")
     as_at_closure_invalidated: Optional[datetime] = Field(default=None, description="First-failure bookmark: the asAt at which a judgement closure's validity condition first failed against the latest run's data. The closure stays until a reviewer clears the decision, which dissolves the group. The run sets the review status to Required. You cannot affirm the decision while the condition fails.", alias="asAtClosureInvalidated")
-    __properties: ClassVar[List[str]] = ["status", "closureType", "asAtClosed", "asAtClosureInvalidated"]
+    instance_next_absent: Optional[RecInstanceNextAbsent] = Field(default=None, alias="instanceNextAbsent")
+    __properties: ClassVar[List[str]] = ["status", "closureType", "asAtClosed", "asAtClosureInvalidated", "instanceNextAbsent"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -67,6 +69,9 @@ class RecResultException(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of instance_next_absent
+        if self.instance_next_absent:
+            _dict['instanceNextAbsent'] = self.instance_next_absent.to_dict(by_alias=by_alias)
         # set to None if closure_type (nullable) is None
         # and model_fields_set contains the field
         if self.closure_type is None and "closure_type" in self.model_fields_set:
@@ -97,7 +102,8 @@ class RecResultException(BaseModel):
             "status": obj.get("status"),
             "closure_type": obj.get("closureType"),
             "as_at_closed": obj.get("asAtClosed"),
-            "as_at_closure_invalidated": obj.get("asAtClosureInvalidated")
+            "as_at_closure_invalidated": obj.get("asAtClosureInvalidated"),
+            "instance_next_absent": RecInstanceNextAbsent.from_dict(_v) if (_v := obj.get("instanceNextAbsent")) is not None else None
         })
         return _obj
 

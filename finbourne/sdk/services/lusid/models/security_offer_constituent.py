@@ -34,7 +34,8 @@ class SecurityOfferConstituent(BaseModel):
     settlement_date: datetime = Field(alias="settlementDate")
     min_piece_size: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="minPieceSize")
     min_increment: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="minIncrement")
-    __properties: ClassVar[List[str]] = ["newInstrument", "unitsRatio", "settlementDate", "minPieceSize", "minIncrement"]
+    cost_allocation_factor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Optional. The share of the cost of the old holding that is carried to this constituent, from 0 to 1. Only supported on a BankruptcyEvent. Supply it on every security constituent of the election or on none. Without a cash constituent the factors must add up to 1 (within 0.000001). With a cash constituent the cash share of the cost is 1 minus the sum of the factors. Without it the cost is split by the units each constituent delivers.", alias="costAllocationFactor")
+    __properties: ClassVar[List[str]] = ["newInstrument", "unitsRatio", "settlementDate", "minPieceSize", "minIncrement", "costAllocationFactor"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -86,6 +87,11 @@ class SecurityOfferConstituent(BaseModel):
         if self.min_increment is None and "min_increment" in self.model_fields_set:
             _dict['minIncrement'] = None
 
+        # set to None if cost_allocation_factor (nullable) is None
+        # and model_fields_set contains the field
+        if self.cost_allocation_factor is None and "cost_allocation_factor" in self.model_fields_set:
+            _dict['costAllocationFactor'] = None
+
         return _dict
 
     @classmethod
@@ -102,7 +108,8 @@ class SecurityOfferConstituent(BaseModel):
             "units_ratio": UnitsRatio.from_dict(_v) if (_v := obj.get("unitsRatio")) is not None else None,
             "settlement_date": obj.get("settlementDate"),
             "min_piece_size": obj.get("minPieceSize"),
-            "min_increment": obj.get("minIncrement")
+            "min_increment": obj.get("minIncrement"),
+            "cost_allocation_factor": obj.get("costAllocationFactor")
         })
         return _obj
 

@@ -5,6 +5,7 @@ A liquidation payment event (LIQU).
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
+| **accrued_interest_per_unit** | **float** | Optional | Optional per-unit interest paid within the distribution, on the same basis as the cash offer price, which  then carries the principal part only. Taken from the distribution notice and never calculated. If supplied  and above zero, one additional cash transaction per holding of eligible units multiplied by this value is  booked as income, for both partial and final distributions. Bond and complex bond instrument types only.  Must be 0 or more. If left empty or 0, no interest is booked. |
 | **announcement_date** | **datetime** | Optional | The announcement date. Optional; informational only. |
 | **cash_offer_elections** | [List[CashOfferElection]](CashOfferElection.md) | Required | The cash offer elections for this event. |
 | **ex_date** | **datetime** | Optional | The ex-date. Optional; informational only — entitlement uses RecordDate. |
@@ -22,6 +23,7 @@ A liquidation payment event (LIQU).
 from finbourne.sdk.services.lusid.models.LiquidationPaymentEvent import LiquidationPaymentEvent
 
 instance = LiquidationPaymentEvent(
+    accrued_interest_per_unit=0.0,  # optional — Optional per-unit interest paid within the distribution, on the same basis as the cash offer price, which  then carries the principal part only. Taken from the distribution notice and never calculated. If supplied  and above zero, one additional cash transaction per holding of eligible units multiplied by this value is  booked as income, for both partial and final distributions. Bond and complex bond instrument types only.  Must be 0 or more. If left empty or 0, no interest is booked.
     announcement_date=datetime.now(),  # optional — The announcement date. Optional; informational only.
     cash_offer_elections=[],  # required — The cash offer elections for this event.
     ex_date=datetime.now(),  # optional — The ex-date. Optional; informational only — entitlement uses RecordDate.

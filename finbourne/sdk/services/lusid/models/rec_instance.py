@@ -22,6 +22,7 @@ from uuid import UUID
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.lusid.models.link import Link
+from finbourne.sdk.services.lusid.models.rec_capability import RecCapability
 from finbourne.sdk.services.lusid.models.rec_closed_periods import RecClosedPeriods
 from finbourne.sdk.services.lusid.models.rec_dates_reconciled import RecDatesReconciled
 from finbourne.sdk.services.lusid.models.rec_instance_id import RecInstanceId
@@ -43,10 +44,11 @@ class RecInstance(BaseModel):
     dates_locked: Optional[RecDatesReconciled] = Field(default=None, alias="datesLocked")
     closed_periods: Optional[RecClosedPeriods] = Field(default=None, alias="closedPeriods")
     run_logs: Dict[str, RecRunLog] = Field(description="The instance's run history, keyed by rec type. Contains an entry for each rec type that has produced a result set, so a run appears only once it has completed or failed. Empty while the instance's first run is still in flight.", alias="runLogs")
+    current_user_capabilities: Dict[str, RecCapability] = Field(description="The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again.", alias="currentUserCapabilities")
     href:  Optional[StrictStr] = Field(default=None,alias="href", description="The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.") 
     version: Optional[Version] = None
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["id", "recDefinitionId", "recDefinitionDisplayName", "asAtInstantiated", "status", "asAtLocked", "datesLocked", "closedPeriods", "runLogs", "href", "version", "links"]
+    __properties: ClassVar[List[str]] = ["id", "recDefinitionId", "recDefinitionDisplayName", "asAtInstantiated", "status", "asAtLocked", "datesLocked", "closedPeriods", "runLogs", "currentUserCapabilities", "href", "version", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -101,6 +103,13 @@ class RecInstance(BaseModel):
                 if self.run_logs[_key]:
                     _field_dict[_key] = self.run_logs[_key].to_dict(by_alias=by_alias)
             _dict['runLogs'] = _field_dict
+        # override the default output from pydantic by calling `to_dict()` of each value in current_user_capabilities (dict)
+        _field_dict = {}
+        if self.current_user_capabilities:
+            for _key in self.current_user_capabilities:
+                if self.current_user_capabilities[_key]:
+                    _field_dict[_key] = self.current_user_capabilities[_key].to_dict(by_alias=by_alias)
+            _dict['currentUserCapabilities'] = _field_dict
         # override the default output from pydantic by calling `to_dict()` of version
         if self.version:
             _dict['version'] = self.version.to_dict(by_alias=by_alias)
@@ -151,6 +160,12 @@ class RecInstance(BaseModel):
                 for _k, _v in _val.items()
             )
             if (_val := obj.get("runLogs")) is not None
+            else None,
+            "current_user_capabilities": dict(
+                (_k, RecCapability.from_dict(_v))
+                for _k, _v in _val.items()
+            )
+            if (_val := obj.get("currentUserCapabilities")) is not None
             else None,
             "href": obj.get("href"),
             "version": Version.from_dict(_v) if (_v := obj.get("version")) is not None else None,

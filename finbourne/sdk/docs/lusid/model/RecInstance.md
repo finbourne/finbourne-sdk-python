@@ -14,6 +14,7 @@ The expanded view of a rec instance: its identity, lifecycle status, lock state,
 | **dates_locked** | [RecDatesReconciled](RecDatesReconciled.md) | Optional | *No description available.* |
 | **closed_periods** | [RecClosedPeriods](RecClosedPeriods.md) | Optional | *No description available.* |
 | **run_logs** | [Dict[str, RecRunLog]](RecRunLog.md) | Required | The instance&#39;s run history, keyed by rec type. Contains an entry for each rec type that has produced a result set, so a run appears only once it has completed or failed. Empty while the instance&#39;s first run is still in flight. |
+| **current_user_capabilities** | [Dict[str, RecCapability]](RecCapability.md) | Required | The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again. |
 | **href** | **str** | Optional | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. |
 | **version** | [Version](Version.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
@@ -36,6 +37,7 @@ instance = RecInstance(
     dates_locked=RecDatesReconciled(...),  # optional
     closed_periods=RecClosedPeriods(...),  # optional
     run_logs=RecRunLog(...),  # required — The instance&#39;s run history, keyed by rec type. Contains an entry for each rec type that has produced a result set, so a run appears only once it has completed or failed. Empty while the instance&#39;s first run is still in flight.
+    current_user_capabilities=RecCapability(...),  # required — The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again.
     href="...",  # optional — The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.
     version=Version(...),  # optional
     links=[]  # optional
@@ -50,6 +52,7 @@ instance = RecInstance(
 - [RecDatesReconciled](RecDatesReconciled.md)
 - [RecClosedPeriods](RecClosedPeriods.md)
 - [RecRunLog](RecRunLog.md) — used in `run_logs`
+- [RecCapability](RecCapability.md) — used in `current_user_capabilities`
 - [Version](Version.md)
 - [Link](Link.md)
 

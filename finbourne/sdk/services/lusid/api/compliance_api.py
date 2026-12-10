@@ -38,6 +38,8 @@ from finbourne.sdk.services.lusid.models.compliance_run_info_v2 import Complianc
 from finbourne.sdk.services.lusid.models.compliance_run_v3_info import ComplianceRunV3Info
 from finbourne.sdk.services.lusid.models.compliance_run_v3_portfolio_result_info import ComplianceRunV3PortfolioResultInfo
 from finbourne.sdk.services.lusid.models.compliance_template import ComplianceTemplate
+from finbourne.sdk.services.lusid.models.compliance_v3_portfolio_assignment_response import ComplianceV3PortfolioAssignmentResponse
+from finbourne.sdk.services.lusid.models.compliance_v3_resolved_portfolio_rules_response import ComplianceV3ResolvedPortfolioRulesResponse
 from finbourne.sdk.services.lusid.models.create_compliance_template_request import CreateComplianceTemplateRequest
 from finbourne.sdk.services.lusid.models.decorated_compliance_run_summary import DecoratedComplianceRunSummary
 from finbourne.sdk.services.lusid.models.decorated_compliance_run_summary_request import DecoratedComplianceRunSummaryRequest
@@ -52,6 +54,7 @@ from finbourne.sdk.services.lusid.models.paged_resource_list_of_compliance_run_v
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_compliance_template import PagedResourceListOfComplianceTemplate
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_order_breach_history import PagedResourceListOfOrderBreachHistory
 from finbourne.sdk.services.lusid.models.run_compliance_v3_request import RunComplianceV3Request
+from finbourne.sdk.services.lusid.models.set_compliance_v3_portfolio_assignment_request import SetComplianceV3PortfolioAssignmentRequest
 from finbourne.sdk.services.lusid.models.update_compliance_template_request import UpdateComplianceTemplateRequest
 from finbourne.sdk.services.lusid.models.upsert_compliance_rule_group_v3_request import UpsertComplianceRuleGroupV3Request
 from finbourne.sdk.services.lusid.models.upsert_compliance_rule_request import UpsertComplianceRuleRequest
@@ -2136,6 +2139,145 @@ class ComplianceApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
+    def get_compliance_v3_portfolio_assignment(self, portfolio_scope: StrictStr, portfolio_code: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> ComplianceV3PortfolioAssignmentResponse:
+        """[EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.  # noqa: E501
+
+        Use this endpoint to retrieve the ids of the V3 compliance rules attached to a portfolio. The caller must be  entitled to read the portfolio.  # noqa: E501
+        :param portfolio_scope: The portfolio's scope. (required)
+        :type portfolio_scope: str
+        :param portfolio_code: The portfolio's code. (required)
+        :type portfolio_code: str
+        :param as_at: Optional. The asAt datetime at which to retrieve the attached rules. Default: latest.
+        :type as_at: datetime
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+        :rtype: ComplianceV3PortfolioAssignmentResponse
+        """
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the get_compliance_v3_portfolio_assignment_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+
+        response = self.get_compliance_v3_portfolio_assignment_with_http_info(portfolio_scope, portfolio_code, as_at, **kwargs)
+        return response.data
+
+    @validate_call
+    def get_compliance_v3_portfolio_assignment_with_http_info(self, portfolio_scope: StrictStr, portfolio_code: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> ApiResponse[ComplianceV3PortfolioAssignmentResponse]:
+        """[EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.  # noqa: E501
+
+        Use this endpoint to retrieve the ids of the V3 compliance rules attached to a portfolio. The caller must be  entitled to read the portfolio.  # noqa: E501
+        :param portfolio_scope: The portfolio's scope. (required)
+        :type portfolio_scope: str
+        :param portfolio_code: The portfolio's code. (required)
+        :type portfolio_code: str
+        :param as_at: Optional. The asAt datetime at which to retrieve the attached rules. Default: latest.
+        :type as_at: datetime
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+        :rtype: tuple(ComplianceV3PortfolioAssignmentResponse, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'portfolio_scope',
+            'portfolio_code',
+            'as_at'
+        ]
+        _all_params.extend(
+            [
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method get_compliance_v3_portfolio_assignment" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['portfolio_scope'] is not None:
+            _path_params['portfolioScope'] = _params['portfolio_scope']
+
+        if _params['portfolio_code'] is not None:
+            _path_params['portfolioCode'] = _params['portfolio_code']
+
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('as_at') is not None:  # noqa: E501
+            if isinstance(_params['as_at'], datetime):
+                _query_params.append(('asAt', _params['as_at'].strftime(self.sync_api_client.configuration.datetime_format)))
+            else:
+                _query_params.append(('asAt', _params['as_at']))
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.sync_api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "ComplianceV3PortfolioAssignmentResponse",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.sync_api_client.call_api(
+            '/api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}', 'GET',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
     def get_decorated_compliance_run_summary(self, scope: StrictStr, code: StrictStr, property_keys: Optional[List[str]] = None, **kwargs) -> DecoratedComplianceRunSummary:
         """[EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.  # noqa: E501
 
@@ -3998,6 +4140,145 @@ class ComplianceApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
+    def resolve_compliance_v3_portfolio_rules(self, portfolio_scope: StrictStr, portfolio_code: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> ComplianceV3ResolvedPortfolioRulesResponse:
+        """[EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio.  # noqa: E501
+
+        Use this endpoint to retrieve each V3 compliance rule that applies to a portfolio, once, with its definition and  how it came to apply. A rule attached to the portfolio that no longer exists is left out. The caller must be  entitled to read the portfolio.  # noqa: E501
+        :param portfolio_scope: The portfolio's scope. (required)
+        :type portfolio_scope: str
+        :param portfolio_code: The portfolio's code. (required)
+        :type portfolio_code: str
+        :param as_at: Optional. The asAt datetime at which to resolve the rules. Default: latest.
+        :type as_at: datetime
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+        :rtype: ComplianceV3ResolvedPortfolioRulesResponse
+        """
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the resolve_compliance_v3_portfolio_rules_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+
+        response = self.resolve_compliance_v3_portfolio_rules_with_http_info(portfolio_scope, portfolio_code, as_at, **kwargs)
+        return response.data
+
+    @validate_call
+    def resolve_compliance_v3_portfolio_rules_with_http_info(self, portfolio_scope: StrictStr, portfolio_code: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> ApiResponse[ComplianceV3ResolvedPortfolioRulesResponse]:
+        """[EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio.  # noqa: E501
+
+        Use this endpoint to retrieve each V3 compliance rule that applies to a portfolio, once, with its definition and  how it came to apply. A rule attached to the portfolio that no longer exists is left out. The caller must be  entitled to read the portfolio.  # noqa: E501
+        :param portfolio_scope: The portfolio's scope. (required)
+        :type portfolio_scope: str
+        :param portfolio_code: The portfolio's code. (required)
+        :type portfolio_code: str
+        :param as_at: Optional. The asAt datetime at which to resolve the rules. Default: latest.
+        :type as_at: datetime
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+        :rtype: tuple(ComplianceV3ResolvedPortfolioRulesResponse, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'portfolio_scope',
+            'portfolio_code',
+            'as_at'
+        ]
+        _all_params.extend(
+            [
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method resolve_compliance_v3_portfolio_rules" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['portfolio_scope'] is not None:
+            _path_params['portfolioScope'] = _params['portfolio_scope']
+
+        if _params['portfolio_code'] is not None:
+            _path_params['portfolioCode'] = _params['portfolio_code']
+
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('as_at') is not None:  # noqa: E501
+            if isinstance(_params['as_at'], datetime):
+                _query_params.append(('asAt', _params['as_at'].strftime(self.sync_api_client.configuration.datetime_format)))
+            else:
+                _query_params.append(('asAt', _params['as_at']))
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.sync_api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "ComplianceV3ResolvedPortfolioRulesResponse",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.sync_api_client.call_api(
+            '/api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}/$resolve', 'GET',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
     def run_compliance(self, run_scope: StrictStr, rule_scope: StrictStr, is_pre_trade: bool, recipe_id_scope: StrictStr, recipe_id_code: StrictStr, **kwargs) -> ComplianceRunInfoV2:
         """[EARLY ACCESS] RunCompliance: Run a compliance check.  # noqa: E501
 
@@ -4420,6 +4701,149 @@ class ComplianceApi:
 
         return self.sync_api_client.call_api(
             '/api/api/compliance/v3/runs/$test', 'POST',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
+    def set_compliance_v3_portfolio_assignment(self, portfolio_scope: StrictStr, portfolio_code: StrictStr, set_compliance_v3_portfolio_assignment_request: SetComplianceV3PortfolioAssignmentRequest, **kwargs) -> ComplianceV3PortfolioAssignmentResponse:
+        """[EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio.  # noqa: E501
+
+        Use this endpoint to replace the V3 compliance rules attached to a portfolio with the rules given. An empty list  detaches them all. Every rule must exist. The caller must be entitled to update the portfolio.  # noqa: E501
+        :param portfolio_scope: The portfolio's scope. (required)
+        :type portfolio_scope: str
+        :param portfolio_code: The portfolio's code. (required)
+        :type portfolio_code: str
+        :param set_compliance_v3_portfolio_assignment_request: The rules to attach to the portfolio. (required)
+        :type set_compliance_v3_portfolio_assignment_request: SetComplianceV3PortfolioAssignmentRequest
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+        :rtype: ComplianceV3PortfolioAssignmentResponse
+        """
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the set_compliance_v3_portfolio_assignment_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+
+        response = self.set_compliance_v3_portfolio_assignment_with_http_info(portfolio_scope, portfolio_code, set_compliance_v3_portfolio_assignment_request, **kwargs)
+        return response.data
+
+    @validate_call
+    def set_compliance_v3_portfolio_assignment_with_http_info(self, portfolio_scope: StrictStr, portfolio_code: StrictStr, set_compliance_v3_portfolio_assignment_request: SetComplianceV3PortfolioAssignmentRequest, **kwargs) -> ApiResponse[ComplianceV3PortfolioAssignmentResponse]:
+        """[EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio.  # noqa: E501
+
+        Use this endpoint to replace the V3 compliance rules attached to a portfolio with the rules given. An empty list  detaches them all. Every rule must exist. The caller must be entitled to update the portfolio.  # noqa: E501
+        :param portfolio_scope: The portfolio's scope. (required)
+        :type portfolio_scope: str
+        :param portfolio_code: The portfolio's code. (required)
+        :type portfolio_code: str
+        :param set_compliance_v3_portfolio_assignment_request: The rules to attach to the portfolio. (required)
+        :type set_compliance_v3_portfolio_assignment_request: SetComplianceV3PortfolioAssignmentRequest
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+        :rtype: tuple(ComplianceV3PortfolioAssignmentResponse, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'portfolio_scope',
+            'portfolio_code',
+            'set_compliance_v3_portfolio_assignment_request'
+        ]
+        _all_params.extend(
+            [
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method set_compliance_v3_portfolio_assignment" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['portfolio_scope'] is not None:
+            _path_params['portfolioScope'] = _params['portfolio_scope']
+
+        if _params['portfolio_code'] is not None:
+            _path_params['portfolioCode'] = _params['portfolio_code']
+
+
+        # process the query parameters
+        _query_params = []
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        if _params['set_compliance_v3_portfolio_assignment_request'] is not None:
+            _body_params = _params['set_compliance_v3_portfolio_assignment_request']
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.sync_api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # set the HTTP header `Content-Type`
+        _content_types_list = _params.get('_content_type',
+            self.sync_api_client.select_header_content_type(
+                ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+        if _content_types_list:
+                _header_params['Content-Type'] = _content_types_list
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "ComplianceV3PortfolioAssignmentResponse",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.sync_api_client.call_api(
+            '/api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}', 'PUT',
             _path_params,
             _query_params,
             _header_params,
@@ -7286,6 +7710,146 @@ class ComplianceApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
+    async def get_compliance_v3_portfolio_assignment_async(self, portfolio_scope: StrictStr, portfolio_code: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> ComplianceV3PortfolioAssignmentResponse:
+            """[EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.  # noqa: E501
+            Use this endpoint to retrieve the ids of the V3 compliance rules attached to a portfolio. The caller must be  entitled to read the portfolio.  # noqa: E501
+            
+            :param portfolio_scope: The portfolio's scope. (required)
+            :type portfolio_scope: str
+            :param portfolio_code: The portfolio's code. (required)
+            :type portfolio_code: str
+            :param as_at: Optional. The asAt datetime at which to retrieve the attached rules. Default: latest.
+            :type as_at: datetime
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: ComplianceV3PortfolioAssignmentResponse
+            """
+            if '_preload_content' in kwargs:
+                message = "Error! Please call the get_compliance_v3_portfolio_assignment_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+                raise ValueError(message)
+
+            response = await self.get_compliance_v3_portfolio_assignment_with_http_info_async(portfolio_scope, portfolio_code, as_at, **kwargs)
+            return response.data
+
+    @validate_call
+    async def get_compliance_v3_portfolio_assignment_with_http_info_async(self, portfolio_scope: StrictStr, portfolio_code: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> ApiResponse[ComplianceV3PortfolioAssignmentResponse]:
+            """[EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.  # noqa: E501
+
+            Use this endpoint to retrieve the ids of the V3 compliance rules attached to a portfolio. The caller must be  entitled to read the portfolio.  # noqa: E501
+
+            :param portfolio_scope: The portfolio's scope. (required)
+            :type portfolio_scope: str
+            :param portfolio_code: The portfolio's code. (required)
+            :type portfolio_code: str
+            :param as_at: Optional. The asAt datetime at which to retrieve the attached rules. Default: latest.
+            :type as_at: datetime
+            :param _preload_content: if False, the ApiResponse.data will
+                                    be set to none and raw_data will store the
+                                    HTTP response body without reading/decoding.
+                                    Default is True.
+            :type _preload_content: bool, optional
+            :param _return_http_data_only: response data instead of ApiResponse
+                                          object with status code, headers, etc
+            :type _return_http_data_only: bool, optional
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :param _request_auth: set to override the auth_settings for an a single
+                                  request; this effectively ignores the authentication
+                                  in the spec for a single request.
+            :type _request_auth: dict, optional
+            :type _content_type: string, optional: force content-type for the request
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: tuple(ComplianceV3PortfolioAssignmentResponse, status_code(int), headers(HTTPHeaderDict))
+            """
+
+            _params = locals()
+
+            _all_params = [
+                'portfolio_scope',
+                'portfolio_code',
+                'as_at'
+            ]
+            _all_params.extend(
+                [
+                    '_return_http_data_only',
+                    '_preload_content',
+                    '_request_timeout',
+                    '_request_auth',
+                    '_content_type',
+                    '_headers',
+                    'opts'
+                ]
+            )
+
+            # validate the arguments
+            for _key, _val in _params['kwargs'].items():
+                if _key not in _all_params:
+                    raise ApiTypeError(
+                        "Got an unexpected keyword argument '%s'"
+                        " to method get_compliance_v3_portfolio_assignment" % _key
+                    )
+                _params[_key] = _val
+            del _params['kwargs']
+
+            _collection_formats = {}
+
+            # process the path parameters
+            _path_params = {}
+            if _params['portfolio_scope'] is not None:
+                _path_params['portfolioScope'] = _params['portfolio_scope']
+
+            if _params['portfolio_code'] is not None:
+                _path_params['portfolioCode'] = _params['portfolio_code']
+
+
+            # process the query parameters
+            _query_params = []
+            if _params.get('as_at') is not None:  # noqa: E501
+                if isinstance(_params['as_at'], datetime):
+                    _query_params.append(('asAt', _params['as_at'].strftime(self.api_client.configuration.datetime_format)))
+                else:
+                    _query_params.append(('asAt', _params['as_at']))
+
+            # process the header parameters
+            _header_params = dict(_params.get('_headers', {}))
+            # process the form parameters
+            _form_params = []
+            _files = {}
+            # process the body parameter
+            _body_params = None
+            # set the HTTP header `Accept`
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+            # authentication setting
+            _auth_settings = ['oauth2']  # noqa: E501
+
+            _response_types_map = {
+                '200': "ComplianceV3PortfolioAssignmentResponse",
+                '400': "LusidValidationProblemDetails",
+            }
+
+            return await self.api_client.call_api_async(
+                '/api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}', 'GET',
+                _path_params,
+                _query_params,
+                _header_params,
+                body=_body_params,
+                post_params=_form_params,
+                files=_files,
+                response_types_map=_response_types_map,
+                auth_settings=_auth_settings,
+                _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+                _preload_content=_params.get('_preload_content', True),
+                _request_timeout=_params.get('_request_timeout'),
+                opts=_params.get('opts'),
+                collection_formats=_collection_formats,
+                _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
     async def get_decorated_compliance_run_summary_async(self, scope: StrictStr, code: StrictStr, property_keys: Optional[List[str]] = None, **kwargs) -> DecoratedComplianceRunSummary:
             """[EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.  # noqa: E501
             Specify a run scope and code from a previously run compliance check to get an overview of result details.  portfolioResultsAvailable says whether the run recorded per-portfolio results; to get them, use  GetFilteredDecoratedComplianceRunSummary with includePortfolioResults.  # noqa: E501
@@ -9160,6 +9724,146 @@ class ComplianceApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
+    async def resolve_compliance_v3_portfolio_rules_async(self, portfolio_scope: StrictStr, portfolio_code: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> ComplianceV3ResolvedPortfolioRulesResponse:
+            """[EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio.  # noqa: E501
+            Use this endpoint to retrieve each V3 compliance rule that applies to a portfolio, once, with its definition and  how it came to apply. A rule attached to the portfolio that no longer exists is left out. The caller must be  entitled to read the portfolio.  # noqa: E501
+            
+            :param portfolio_scope: The portfolio's scope. (required)
+            :type portfolio_scope: str
+            :param portfolio_code: The portfolio's code. (required)
+            :type portfolio_code: str
+            :param as_at: Optional. The asAt datetime at which to resolve the rules. Default: latest.
+            :type as_at: datetime
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: ComplianceV3ResolvedPortfolioRulesResponse
+            """
+            if '_preload_content' in kwargs:
+                message = "Error! Please call the resolve_compliance_v3_portfolio_rules_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+                raise ValueError(message)
+
+            response = await self.resolve_compliance_v3_portfolio_rules_with_http_info_async(portfolio_scope, portfolio_code, as_at, **kwargs)
+            return response.data
+
+    @validate_call
+    async def resolve_compliance_v3_portfolio_rules_with_http_info_async(self, portfolio_scope: StrictStr, portfolio_code: StrictStr, as_at: Optional[datetime] = None, **kwargs) -> ApiResponse[ComplianceV3ResolvedPortfolioRulesResponse]:
+            """[EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio.  # noqa: E501
+
+            Use this endpoint to retrieve each V3 compliance rule that applies to a portfolio, once, with its definition and  how it came to apply. A rule attached to the portfolio that no longer exists is left out. The caller must be  entitled to read the portfolio.  # noqa: E501
+
+            :param portfolio_scope: The portfolio's scope. (required)
+            :type portfolio_scope: str
+            :param portfolio_code: The portfolio's code. (required)
+            :type portfolio_code: str
+            :param as_at: Optional. The asAt datetime at which to resolve the rules. Default: latest.
+            :type as_at: datetime
+            :param _preload_content: if False, the ApiResponse.data will
+                                    be set to none and raw_data will store the
+                                    HTTP response body without reading/decoding.
+                                    Default is True.
+            :type _preload_content: bool, optional
+            :param _return_http_data_only: response data instead of ApiResponse
+                                          object with status code, headers, etc
+            :type _return_http_data_only: bool, optional
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :param _request_auth: set to override the auth_settings for an a single
+                                  request; this effectively ignores the authentication
+                                  in the spec for a single request.
+            :type _request_auth: dict, optional
+            :type _content_type: string, optional: force content-type for the request
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: tuple(ComplianceV3ResolvedPortfolioRulesResponse, status_code(int), headers(HTTPHeaderDict))
+            """
+
+            _params = locals()
+
+            _all_params = [
+                'portfolio_scope',
+                'portfolio_code',
+                'as_at'
+            ]
+            _all_params.extend(
+                [
+                    '_return_http_data_only',
+                    '_preload_content',
+                    '_request_timeout',
+                    '_request_auth',
+                    '_content_type',
+                    '_headers',
+                    'opts'
+                ]
+            )
+
+            # validate the arguments
+            for _key, _val in _params['kwargs'].items():
+                if _key not in _all_params:
+                    raise ApiTypeError(
+                        "Got an unexpected keyword argument '%s'"
+                        " to method resolve_compliance_v3_portfolio_rules" % _key
+                    )
+                _params[_key] = _val
+            del _params['kwargs']
+
+            _collection_formats = {}
+
+            # process the path parameters
+            _path_params = {}
+            if _params['portfolio_scope'] is not None:
+                _path_params['portfolioScope'] = _params['portfolio_scope']
+
+            if _params['portfolio_code'] is not None:
+                _path_params['portfolioCode'] = _params['portfolio_code']
+
+
+            # process the query parameters
+            _query_params = []
+            if _params.get('as_at') is not None:  # noqa: E501
+                if isinstance(_params['as_at'], datetime):
+                    _query_params.append(('asAt', _params['as_at'].strftime(self.api_client.configuration.datetime_format)))
+                else:
+                    _query_params.append(('asAt', _params['as_at']))
+
+            # process the header parameters
+            _header_params = dict(_params.get('_headers', {}))
+            # process the form parameters
+            _form_params = []
+            _files = {}
+            # process the body parameter
+            _body_params = None
+            # set the HTTP header `Accept`
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+            # authentication setting
+            _auth_settings = ['oauth2']  # noqa: E501
+
+            _response_types_map = {
+                '200': "ComplianceV3ResolvedPortfolioRulesResponse",
+                '400': "LusidValidationProblemDetails",
+            }
+
+            return await self.api_client.call_api_async(
+                '/api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}/$resolve', 'GET',
+                _path_params,
+                _query_params,
+                _header_params,
+                body=_body_params,
+                post_params=_form_params,
+                files=_files,
+                response_types_map=_response_types_map,
+                auth_settings=_auth_settings,
+                _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+                _preload_content=_params.get('_preload_content', True),
+                _request_timeout=_params.get('_request_timeout'),
+                opts=_params.get('opts'),
+                collection_formats=_collection_formats,
+                _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
     async def run_compliance_async(self, run_scope: StrictStr, rule_scope: StrictStr, is_pre_trade: bool, recipe_id_scope: StrictStr, recipe_id_code: StrictStr, **kwargs) -> ComplianceRunInfoV2:
             """[EARLY ACCESS] RunCompliance: Run a compliance check.  # noqa: E501
             Use this endpoint to run a compliance check using rules from a specific scope.  # noqa: E501
@@ -9585,6 +10289,150 @@ class ComplianceApi:
 
             return await self.api_client.call_api_async(
                 '/api/api/compliance/v3/runs/$test', 'POST',
+                _path_params,
+                _query_params,
+                _header_params,
+                body=_body_params,
+                post_params=_form_params,
+                files=_files,
+                response_types_map=_response_types_map,
+                auth_settings=_auth_settings,
+                _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+                _preload_content=_params.get('_preload_content', True),
+                _request_timeout=_params.get('_request_timeout'),
+                opts=_params.get('opts'),
+                collection_formats=_collection_formats,
+                _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
+    async def set_compliance_v3_portfolio_assignment_async(self, portfolio_scope: StrictStr, portfolio_code: StrictStr, set_compliance_v3_portfolio_assignment_request: SetComplianceV3PortfolioAssignmentRequest, **kwargs) -> ComplianceV3PortfolioAssignmentResponse:
+            """[EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio.  # noqa: E501
+            Use this endpoint to replace the V3 compliance rules attached to a portfolio with the rules given. An empty list  detaches them all. Every rule must exist. The caller must be entitled to update the portfolio.  # noqa: E501
+            
+            :param portfolio_scope: The portfolio's scope. (required)
+            :type portfolio_scope: str
+            :param portfolio_code: The portfolio's code. (required)
+            :type portfolio_code: str
+            :param set_compliance_v3_portfolio_assignment_request: The rules to attach to the portfolio. (required)
+            :type set_compliance_v3_portfolio_assignment_request: SetComplianceV3PortfolioAssignmentRequest
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: ComplianceV3PortfolioAssignmentResponse
+            """
+            if '_preload_content' in kwargs:
+                message = "Error! Please call the set_compliance_v3_portfolio_assignment_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+                raise ValueError(message)
+
+            response = await self.set_compliance_v3_portfolio_assignment_with_http_info_async(portfolio_scope, portfolio_code, set_compliance_v3_portfolio_assignment_request, **kwargs)
+            return response.data
+
+    @validate_call
+    async def set_compliance_v3_portfolio_assignment_with_http_info_async(self, portfolio_scope: StrictStr, portfolio_code: StrictStr, set_compliance_v3_portfolio_assignment_request: SetComplianceV3PortfolioAssignmentRequest, **kwargs) -> ApiResponse[ComplianceV3PortfolioAssignmentResponse]:
+            """[EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio.  # noqa: E501
+
+            Use this endpoint to replace the V3 compliance rules attached to a portfolio with the rules given. An empty list  detaches them all. Every rule must exist. The caller must be entitled to update the portfolio.  # noqa: E501
+
+            :param portfolio_scope: The portfolio's scope. (required)
+            :type portfolio_scope: str
+            :param portfolio_code: The portfolio's code. (required)
+            :type portfolio_code: str
+            :param set_compliance_v3_portfolio_assignment_request: The rules to attach to the portfolio. (required)
+            :type set_compliance_v3_portfolio_assignment_request: SetComplianceV3PortfolioAssignmentRequest
+            :param _preload_content: if False, the ApiResponse.data will
+                                    be set to none and raw_data will store the
+                                    HTTP response body without reading/decoding.
+                                    Default is True.
+            :type _preload_content: bool, optional
+            :param _return_http_data_only: response data instead of ApiResponse
+                                          object with status code, headers, etc
+            :type _return_http_data_only: bool, optional
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :param _request_auth: set to override the auth_settings for an a single
+                                  request; this effectively ignores the authentication
+                                  in the spec for a single request.
+            :type _request_auth: dict, optional
+            :type _content_type: string, optional: force content-type for the request
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: tuple(ComplianceV3PortfolioAssignmentResponse, status_code(int), headers(HTTPHeaderDict))
+            """
+
+            _params = locals()
+
+            _all_params = [
+                'portfolio_scope',
+                'portfolio_code',
+                'set_compliance_v3_portfolio_assignment_request'
+            ]
+            _all_params.extend(
+                [
+                    '_return_http_data_only',
+                    '_preload_content',
+                    '_request_timeout',
+                    '_request_auth',
+                    '_content_type',
+                    '_headers',
+                    'opts'
+                ]
+            )
+
+            # validate the arguments
+            for _key, _val in _params['kwargs'].items():
+                if _key not in _all_params:
+                    raise ApiTypeError(
+                        "Got an unexpected keyword argument '%s'"
+                        " to method set_compliance_v3_portfolio_assignment" % _key
+                    )
+                _params[_key] = _val
+            del _params['kwargs']
+
+            _collection_formats = {}
+
+            # process the path parameters
+            _path_params = {}
+            if _params['portfolio_scope'] is not None:
+                _path_params['portfolioScope'] = _params['portfolio_scope']
+
+            if _params['portfolio_code'] is not None:
+                _path_params['portfolioCode'] = _params['portfolio_code']
+
+
+            # process the query parameters
+            _query_params = []
+            # process the header parameters
+            _header_params = dict(_params.get('_headers', {}))
+            # process the form parameters
+            _form_params = []
+            _files = {}
+            # process the body parameter
+            _body_params = None
+            if _params['set_compliance_v3_portfolio_assignment_request'] is not None:
+                _body_params = _params['set_compliance_v3_portfolio_assignment_request']
+
+            # set the HTTP header `Accept`
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+            # set the HTTP header `Content-Type`
+            _content_types_list = _params.get('_content_type',
+                self.api_client.select_header_content_type(
+                    ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+            if _content_types_list:
+                    _header_params['Content-Type'] = _content_types_list
+
+            # authentication setting
+            _auth_settings = ['oauth2']  # noqa: E501
+
+            _response_types_map = {
+                '200': "ComplianceV3PortfolioAssignmentResponse",
+                '400': "LusidValidationProblemDetails",
+            }
+
+            return await self.api_client.call_api_async(
+                '/api/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}', 'PUT',
                 _path_params,
                 _query_params,
                 _header_params,

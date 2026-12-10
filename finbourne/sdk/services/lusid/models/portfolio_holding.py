@@ -58,7 +58,9 @@ class PortfolioHolding(BaseModel):
     unsettled_units: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The number of unsettled units for the holding.", alias="unsettledUnits")
     overdue_units: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The number of unsettled units for the holding that are beyond their contractual settlement date.", alias="overdueUnits")
     custodian_account: Optional[CustodianAccount] = Field(default=None, alias="custodianAccount")
-    __properties: ClassVar[List[str]] = ["instrumentScope", "instrumentUid", "subHoldingKeys", "properties", "holdingType", "units", "settledUnits", "cost", "costPortfolioCcy", "transaction", "currency", "holdingTypeName", "holdingId", "notionalCost", "amortisedCost", "amortisedCostPortfolioCcy", "variationMargin", "variationMarginPortfolioCcy", "settlementSchedule", "currentFace", "custodianAccountId", "unsettledUnits", "overdueUnits", "custodianAccount"]
+    variation_margin_accrued: Optional[CurrencyAndAmount] = Field(default=None, alias="variationMarginAccrued")
+    variation_margin_accrued_portfolio_ccy: Optional[CurrencyAndAmount] = Field(default=None, alias="variationMarginAccruedPortfolioCcy")
+    __properties: ClassVar[List[str]] = ["instrumentScope", "instrumentUid", "subHoldingKeys", "properties", "holdingType", "units", "settledUnits", "cost", "costPortfolioCcy", "transaction", "currency", "holdingTypeName", "holdingId", "notionalCost", "amortisedCost", "amortisedCostPortfolioCcy", "variationMargin", "variationMarginPortfolioCcy", "settlementSchedule", "currentFace", "custodianAccountId", "unsettledUnits", "overdueUnits", "custodianAccount", "variationMarginAccrued", "variationMarginAccruedPortfolioCcy"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -145,6 +147,12 @@ class PortfolioHolding(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of custodian_account
         if self.custodian_account:
             _dict['custodianAccount'] = self.custodian_account.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of variation_margin_accrued
+        if self.variation_margin_accrued:
+            _dict['variationMarginAccrued'] = self.variation_margin_accrued.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of variation_margin_accrued_portfolio_ccy
+        if self.variation_margin_accrued_portfolio_ccy:
+            _dict['variationMarginAccruedPortfolioCcy'] = self.variation_margin_accrued_portfolio_ccy.to_dict(by_alias=by_alias)
         # set to None if instrument_scope (nullable) is None
         # and model_fields_set contains the field
         if self.instrument_scope is None and "instrument_scope" in self.model_fields_set:
@@ -230,7 +238,9 @@ class PortfolioHolding(BaseModel):
             "custodian_account_id": ResourceId.from_dict(_v) if (_v := obj.get("custodianAccountId")) is not None else None,
             "unsettled_units": obj.get("unsettledUnits"),
             "overdue_units": obj.get("overdueUnits"),
-            "custodian_account": CustodianAccount.from_dict(_v) if (_v := obj.get("custodianAccount")) is not None else None
+            "custodian_account": CustodianAccount.from_dict(_v) if (_v := obj.get("custodianAccount")) is not None else None,
+            "variation_margin_accrued": CurrencyAndAmount.from_dict(_v) if (_v := obj.get("variationMarginAccrued")) is not None else None,
+            "variation_margin_accrued_portfolio_ccy": CurrencyAndAmount.from_dict(_v) if (_v := obj.get("variationMarginAccruedPortfolioCcy")) is not None else None
         })
         return _obj
 

@@ -44,7 +44,8 @@ class ExchangeTradedOptionContractDetails(BaseModel):
     delivery_days: Optional[StrictInt] = Field(default=None, description="Number of business days between exercise date and settlement of the option payoff or underlying.  Defaults to 0 if not set.", alias="deliveryDays")
     business_day_convention:  Optional[StrictStr] = Field(default=None,alias="businessDayConvention", description="The adjustment type to apply to dates that fall upon a non-business day, e.g. modified following or following.  Default value: F. Available values: NoAdjustment, None, Previous, P, Following, F, ModifiedPrevious, MP, ModifiedFollowing, MF, HalfMonthModifiedFollowing, Nearest, Invalid.") 
     settlement_calendars: Optional[List[StrictStr]] = Field(default=None, description="An array of strings denoting calendars used in calculating the option settlement date.", alias="settlementCalendars")
-    __properties: ClassVar[List[str]] = ["domCcy", "strike", "contractSize", "country", "deliveryType", "description", "exchangeCode", "exerciseDate", "exerciseType", "optionCode", "optionType", "underlying", "underlyingCode", "deliveryDays", "businessDayConvention", "settlementCalendars"]
+    underlying_future_point_value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The value of one point of the underlying future's quoted price, per contract of the future, in the option's currency. Optional.  The option's contract size counts futures, so a point of the option's price is only an amount of money once it is multiplied by this.  If set, PV, gross trade amount and exposure are scaled by it as well as by the contract size.  If omitted, the option's own contract size alone scales its price. Set it only on an option whose underlying is a future.", alias="underlyingFuturePointValue")
+    __properties: ClassVar[List[str]] = ["domCcy", "strike", "contractSize", "country", "deliveryType", "description", "exchangeCode", "exerciseDate", "exerciseType", "optionCode", "optionType", "underlying", "underlyingCode", "deliveryDays", "businessDayConvention", "settlementCalendars", "underlyingFuturePointValue"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,6 +94,11 @@ class ExchangeTradedOptionContractDetails(BaseModel):
         if self.settlement_calendars is None and "settlement_calendars" in self.model_fields_set:
             _dict['settlementCalendars'] = None
 
+        # set to None if underlying_future_point_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.underlying_future_point_value is None and "underlying_future_point_value" in self.model_fields_set:
+            _dict['underlyingFuturePointValue'] = None
+
         return _dict
 
     @classmethod
@@ -120,7 +126,8 @@ class ExchangeTradedOptionContractDetails(BaseModel):
             "underlying_code": obj.get("underlyingCode"),
             "delivery_days": obj.get("deliveryDays"),
             "business_day_convention": obj.get("businessDayConvention"),
-            "settlement_calendars": obj.get("settlementCalendars")
+            "settlement_calendars": obj.get("settlementCalendars"),
+            "underlying_future_point_value": obj.get("underlyingFuturePointValue")
         })
         return _obj
 

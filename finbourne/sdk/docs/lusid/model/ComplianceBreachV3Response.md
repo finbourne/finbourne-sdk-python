@@ -1,6 +1,6 @@
 # ComplianceBreachV3Response
 
-A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio, from the instant it was first raised, with every run that has seen it, oldest first.
+A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio and one group of the rule's grouping, from the instant it was first raised, with every run that has seen it, oldest first.
 ## Properties
 
 | Name | Type | Required | Description |
@@ -8,6 +8,7 @@ A post-trade compliance breach as returned by the API: one episode of a V3 compl
 | **id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **rule_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **portfolio_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **group** | **str** | Optional | *No description available.* |
 | **type** | **str** | Optional | Available values: Warning, Failure. |
 | **status** | **str** | Optional | Available values: Open, Resolved, Closed. |
 | **effective_at** | **datetime** | Optional | *No description available.* |
@@ -34,6 +35,7 @@ instance = ComplianceBreachV3Response(
     id=ResourceId(...),  # optional
     rule_id=ResourceId(...),  # optional
     portfolio_id=ResourceId(...),  # optional
+    group="...",  # optional
     type="...",  # optional — Available values: Warning, Failure.
     status="...",  # optional — Available values: Open, Resolved, Closed.
     effective_at=datetime.now(),  # optional

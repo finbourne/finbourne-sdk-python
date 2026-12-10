@@ -555,6 +555,9 @@ from finbourne.sdk.services.lusid.models.compliance_template_parameter import Co
 from finbourne.sdk.services.lusid.models.compliance_template_variation import ComplianceTemplateVariation
 from finbourne.sdk.services.lusid.models.compliance_template_variation_dto import ComplianceTemplateVariationDto
 from finbourne.sdk.services.lusid.models.compliance_template_variation_request import ComplianceTemplateVariationRequest
+from finbourne.sdk.services.lusid.models.compliance_v3_portfolio_assignment_response import ComplianceV3PortfolioAssignmentResponse
+from finbourne.sdk.services.lusid.models.compliance_v3_resolved_portfolio_rule import ComplianceV3ResolvedPortfolioRule
+from finbourne.sdk.services.lusid.models.compliance_v3_resolved_portfolio_rules_response import ComplianceV3ResolvedPortfolioRulesResponse
 from finbourne.sdk.services.lusid.models.component_filter import ComponentFilter
 from finbourne.sdk.services.lusid.models.component_transaction import ComponentTransaction
 from finbourne.sdk.services.lusid.models.composite_breakdown import CompositeBreakdown
@@ -1682,6 +1685,7 @@ from finbourne.sdk.services.lusid.models.rec_exception_count_by_result_type impo
 from finbourne.sdk.services.lusid.models.rec_execution import RecExecution
 from finbourne.sdk.services.lusid.models.rec_instance import RecInstance
 from finbourne.sdk.services.lusid.models.rec_instance_id import RecInstanceId
+from finbourne.sdk.services.lusid.models.rec_instance_next_absent import RecInstanceNextAbsent
 from finbourne.sdk.services.lusid.models.rec_instance_summary import RecInstanceSummary
 from finbourne.sdk.services.lusid.models.rec_linked_by import RecLinkedBy
 from finbourne.sdk.services.lusid.models.rec_linked_result import RecLinkedResult
@@ -1962,6 +1966,7 @@ from finbourne.sdk.services.lusid.models.series_definition_request import Series
 from finbourne.sdk.services.lusid.models.series_identifier_field import SeriesIdentifierField
 from finbourne.sdk.services.lusid.models.service_api_endpoints import ServiceApiEndpoints
 from finbourne.sdk.services.lusid.models.set_amortisation_rules_request import SetAmortisationRulesRequest
+from finbourne.sdk.services.lusid.models.set_compliance_v3_portfolio_assignment_request import SetComplianceV3PortfolioAssignmentRequest
 from finbourne.sdk.services.lusid.models.set_external_dealing_estimates_completeness_request import SetExternalDealingEstimatesCompletenessRequest
 from finbourne.sdk.services.lusid.models.set_external_dealing_estimates_completeness_response import SetExternalDealingEstimatesCompletenessResponse
 from finbourne.sdk.services.lusid.models.set_holdings_for_nav_types_request import SetHoldingsForNavTypesRequest
@@ -2970,6 +2975,9 @@ __all__ = [
     "ComplianceTemplateVariation",
     "ComplianceTemplateVariationDto",
     "ComplianceTemplateVariationRequest",
+    "ComplianceV3PortfolioAssignmentResponse",
+    "ComplianceV3ResolvedPortfolioRule",
+    "ComplianceV3ResolvedPortfolioRulesResponse",
     "ComponentFilter",
     "ComponentTransaction",
     "CompositeBreakdown",
@@ -4097,6 +4105,7 @@ __all__ = [
     "RecExecution",
     "RecInstance",
     "RecInstanceId",
+    "RecInstanceNextAbsent",
     "RecInstanceSummary",
     "RecLinkedBy",
     "RecLinkedResult",
@@ -4377,6 +4386,7 @@ __all__ = [
     "SeriesIdentifierField",
     "ServiceApiEndpoints",
     "SetAmortisationRulesRequest",
+    "SetComplianceV3PortfolioAssignmentRequest",
     "SetExternalDealingEstimatesCompletenessRequest",
     "SetExternalDealingEstimatesCompletenessResponse",
     "SetHoldingsForNavTypesRequest",

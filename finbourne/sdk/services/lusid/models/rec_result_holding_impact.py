@@ -25,14 +25,15 @@ from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictF
 
 class RecResultHoldingImpact(BaseModel):
     """
-    One holding, and where known the tax lot within it, that a transaction or settlement activity item impacted.  Also holds the display names of the holding's instrument.  # noqa: E501
+    One holding, and where known the tax lot within it, that a transaction or settlement activity item impacted.  Also holds the holding type of the impacted holding and the display names of the holding's instrument.  # noqa: E501
     """
     holding_id:  StrictStr = Field(...,alias="holdingId", description="The impacted holding, at holding level: the id a holding item over it carries.") 
     tax_lot_id:  Optional[StrictStr] = Field(default=None,alias="taxLotId", description="The impacted tax lot within the holding, where the source states one; null when the impact is known at holding level only. Opaque: compare it whole, do not parse it.") 
+    holding_type:  Optional[StrictStr] = Field(default=None,alias="holdingType", description="The holding type code of the impacted holding, for example B for a cash balance and C for a cash commitment. Null on a settlement activity item, and where the impact is known at holding level only.") 
     holding_instrument_scope:  Optional[StrictStr] = Field(default=None,alias="holdingInstrumentScope", description="The scope of the impacted holding's instrument. Null where the source does not state one.") 
     holding_lusid_instrument_id:  Optional[StrictStr] = Field(default=None,alias="holdingLusidInstrumentId", description="The LUID of the impacted holding's instrument. Null where the source does not state it.") 
     holding_instrument_name:  Optional[StrictStr] = Field(default=None,alias="holdingInstrumentName", description="The name of the impacted holding's instrument, as it stood at the asAt the run read its data. Null where the run did not resolve it.") 
-    __properties: ClassVar[List[str]] = ["holdingId", "taxLotId", "holdingInstrumentScope", "holdingLusidInstrumentId", "holdingInstrumentName"]
+    __properties: ClassVar[List[str]] = ["holdingId", "taxLotId", "holdingType", "holdingInstrumentScope", "holdingLusidInstrumentId", "holdingInstrumentName"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -73,6 +74,11 @@ class RecResultHoldingImpact(BaseModel):
         if self.tax_lot_id is None and "tax_lot_id" in self.model_fields_set:
             _dict['taxLotId'] = None
 
+        # set to None if holding_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.holding_type is None and "holding_type" in self.model_fields_set:
+            _dict['holdingType'] = None
+
         # set to None if holding_instrument_scope (nullable) is None
         # and model_fields_set contains the field
         if self.holding_instrument_scope is None and "holding_instrument_scope" in self.model_fields_set:
@@ -102,6 +108,7 @@ class RecResultHoldingImpact(BaseModel):
         _obj = RecResultHoldingImpact.model_validate({
             "holding_id": obj.get("holdingId"),
             "tax_lot_id": obj.get("taxLotId"),
+            "holding_type": obj.get("holdingType"),
             "holding_instrument_scope": obj.get("holdingInstrumentScope"),
             "holding_lusid_instrument_id": obj.get("holdingLusidInstrumentId"),
             "holding_instrument_name": obj.get("holdingInstrumentName")
