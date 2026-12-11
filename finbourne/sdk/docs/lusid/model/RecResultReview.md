@@ -11,6 +11,7 @@ The per-result review axis: the workflow state and the recorded review decision.
 | **as_at_decided** | **datetime** | Optional | When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction. |
 | **propagate_until** | **datetime** | Optional | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. |
 | **propagated** | **bool** | Required | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. |
+| **adopted_by** | [RecResultAdoptedBy](RecResultAdoptedBy.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -26,11 +27,13 @@ instance = RecResultReview(
     decision_group=RecResultDecisionGroup(...),  # optional
     as_at_decided=datetime.now(),  # optional — When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction.
     propagate_until=datetime.now(),  # optional — The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction.
-    propagated=True  # required — Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable.
+    propagated=True,  # required — Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable.
+    adopted_by=RecResultAdoptedBy(...)  # optional
 )
 ```
 
 - [RecResultDecisionGroup](RecResultDecisionGroup.md)
+- [RecResultAdoptedBy](RecResultAdoptedBy.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

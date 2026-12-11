@@ -102,6 +102,7 @@ from finbourne.sdk.services.horizon.models.paged_resource_list_of_tpf_transactio
 from finbourne.sdk.services.horizon.models.paged_resource_list_of_transaction_payload import PagedResourceListOfTransactionPayload
 from finbourne.sdk.services.horizon.models.paged_resource_list_of_transaction_response import PagedResourceListOfTransactionResponse
 from finbourne.sdk.services.horizon.models.paged_resource_list_of_vendor_product import PagedResourceListOfVendorProduct
+from finbourne.sdk.services.horizon.models.partial_instrument_counts_response import PartialInstrumentCountsResponse
 from finbourne.sdk.services.horizon.models.perm_id_data import PermIdData
 from finbourne.sdk.services.horizon.models.post_process_task import PostProcessTask
 from finbourne.sdk.services.horizon.models.process_information import ProcessInformation
@@ -237,6 +238,7 @@ __all__ = [
     "PagedResourceListOfTransactionPayload",
     "PagedResourceListOfTransactionResponse",
     "PagedResourceListOfVendorProduct",
+    "PartialInstrumentCountsResponse",
     "PermIdData",
     "PostProcessTask",
     "ProcessInformation",

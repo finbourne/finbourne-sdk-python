@@ -36,7 +36,12 @@ class LuminesceMultiQuery(BaseModel):
     date_time_format:  Optional[StrictStr] = Field(default=None,alias="dateTimeFormat", description="The format to write DateTime values in, Luminesce's default (`yyyy-MM-dd HH:mm:ss.fff`) when not given.") 
     when_some_fail: Optional[StrictBool] = Field(default=None, description="Whether the results of the queries that succeeded are still saved when others did not, the worker then completing with the status PartiallyCompleted. False by default, the worker then failing with nothing saved.", alias="whenSomeFail")
     keep_for_seconds: Optional[StrictInt] = Field(default=None, description="How long Luminesce keeps the results once done, e.g. to look into a run or save them again: 2 hours by default, at most 31 days.", alias="keepForSeconds")
-    __properties: ClassVar[List[str]] = ["type", "workspaceKey", "driveLocationAndFileName", "format", "mayOverwrite", "driveTemplateLocation", "dateTimeFormat", "whenSomeFail", "keepForSeconds"]
+    ignore_last_saved_values: Optional[StrictBool] = Field(default=None, description="Whether the values saved with the multi-query when it was last used are ignored: its scalar parameter values, so that one a task does not give takes its default in the SQL, and its export settings, so that one not set here takes Luminesce's default. False by default, when what a task or this configuration does not give is taken from those saved values.", alias="ignoreLastSavedValues")
+    include_formatting: Optional[StrictBool] = Field(default=None, description="Whether each result is saved formatted as the grid shows it: as its query's `gridState` says, else as that of its Saved Query. False by default. An excel export may not both be formatted and start from a `driveTemplateLocation`.", alias="includeFormatting")
+    features:  Optional[StrictStr] = Field(default=None,alias="features", description="Which ways each formatted result is shaped, separated by commas: none, sort, filter, links, textAndNumeric, fullColumnAggregations, grouping, columnProperties or colors. Luminesce applies only those the format supports, and shapes it as it always has when not given. Only used with `includeFormatting`.") 
+    timezone:  Optional[StrictStr] = Field(default=None,alias="timezone", description="The IANA time zone the date and time columns of each formatted result are shown in, e.g. `Europe/London`: UTC when not given. Only used with `includeFormatting`.") 
+    locale:  Optional[StrictStr] = Field(default=None,alias="locale", description="The BCP-47 locale the numbers of each formatted result are shown in, e.g. `en-GB`: invariant when not given. Only used with `includeFormatting`.") 
+    __properties: ClassVar[List[str]] = ["type", "workspaceKey", "driveLocationAndFileName", "format", "mayOverwrite", "driveTemplateLocation", "dateTimeFormat", "whenSomeFail", "keepForSeconds", "ignoreLastSavedValues", "includeFormatting", "features", "timezone", "locale"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -119,6 +124,31 @@ class LuminesceMultiQuery(BaseModel):
         if self.keep_for_seconds is None and "keep_for_seconds" in self.model_fields_set:
             _dict['keepForSeconds'] = None
 
+        # set to None if ignore_last_saved_values (nullable) is None
+        # and model_fields_set contains the field
+        if self.ignore_last_saved_values is None and "ignore_last_saved_values" in self.model_fields_set:
+            _dict['ignoreLastSavedValues'] = None
+
+        # set to None if include_formatting (nullable) is None
+        # and model_fields_set contains the field
+        if self.include_formatting is None and "include_formatting" in self.model_fields_set:
+            _dict['includeFormatting'] = None
+
+        # set to None if features (nullable) is None
+        # and model_fields_set contains the field
+        if self.features is None and "features" in self.model_fields_set:
+            _dict['features'] = None
+
+        # set to None if timezone (nullable) is None
+        # and model_fields_set contains the field
+        if self.timezone is None and "timezone" in self.model_fields_set:
+            _dict['timezone'] = None
+
+        # set to None if locale (nullable) is None
+        # and model_fields_set contains the field
+        if self.locale is None and "locale" in self.model_fields_set:
+            _dict['locale'] = None
+
         return _dict
 
     @classmethod
@@ -139,7 +169,12 @@ class LuminesceMultiQuery(BaseModel):
             "drive_template_location": obj.get("driveTemplateLocation"),
             "date_time_format": obj.get("dateTimeFormat"),
             "when_some_fail": obj.get("whenSomeFail"),
-            "keep_for_seconds": obj.get("keepForSeconds")
+            "keep_for_seconds": obj.get("keepForSeconds"),
+            "ignore_last_saved_values": obj.get("ignoreLastSavedValues"),
+            "include_formatting": obj.get("includeFormatting"),
+            "features": obj.get("features"),
+            "timezone": obj.get("timezone"),
+            "locale": obj.get("locale")
         })
         return _obj
 

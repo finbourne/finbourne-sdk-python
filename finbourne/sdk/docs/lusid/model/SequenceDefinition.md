@@ -12,6 +12,7 @@
 | **value** | **int** | Optional | The last used value of the sequence |
 | **cycle** | **bool** | Required | Indicates if the sequence would start from minimun value once it reaches maximum value. If set to false, a failure would return if the sequence reaches maximum value. |
 | **pattern** | **str** | Optional | The pattern to be used to generate next values in the sequence. |
+| **purpose** | **str** | Optional | What the values of the sequence are intended to be used for. Null if the sequence has no purpose. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId. |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -31,6 +32,7 @@ instance = SequenceDefinition(
     value=0,  # optional — The last used value of the sequence
     cycle=True,  # required — Indicates if the sequence would start from minimun value once it reaches maximum value. If set to false, a failure would return if the sequence reaches maximum value.
     pattern="...",  # optional — The pattern to be used to generate next values in the sequence.
+    purpose="...",  # optional — What the values of the sequence are intended to be used for. Null if the sequence has no purpose. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId.
     links=[]  # optional
 )
 ```

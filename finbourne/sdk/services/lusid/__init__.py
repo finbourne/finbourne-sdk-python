@@ -1660,6 +1660,7 @@ from finbourne.sdk.services.lusid.models.realised_gain_loss_chargeable_gains imp
 from finbourne.sdk.services.lusid.models.realised_gain_loss_matched_lot import RealisedGainLossMatchedLot
 from finbourne.sdk.services.lusid.models.rec_activity_since_effective_at import RecActivitySinceEffectiveAt
 from finbourne.sdk.services.lusid.models.rec_activity_window import RecActivityWindow
+from finbourne.sdk.services.lusid.models.rec_adopted_result_counts import RecAdoptedResultCounts
 from finbourne.sdk.services.lusid.models.rec_aged_result import RecAgedResult
 from finbourne.sdk.services.lusid.models.rec_approval_decision import RecApprovalDecision
 from finbourne.sdk.services.lusid.models.rec_as_at_policy import RecAsAtPolicy
@@ -1695,6 +1696,7 @@ from finbourne.sdk.services.lusid.models.rec_open_exception_counts import RecOpe
 from finbourne.sdk.services.lusid.models.rec_requested_result_revision import RecRequestedResultRevision
 from finbourne.sdk.services.lusid.models.rec_required_approval import RecRequiredApproval
 from finbourne.sdk.services.lusid.models.rec_result import RecResult
+from finbourne.sdk.services.lusid.models.rec_result_adopted_by import RecResultAdoptedBy
 from finbourne.sdk.services.lusid.models.rec_result_assignment_update import RecResultAssignmentUpdate
 from finbourne.sdk.services.lusid.models.rec_result_count_by_review_status import RecResultCountByReviewStatus
 from finbourne.sdk.services.lusid.models.rec_result_counts import RecResultCounts
@@ -1722,6 +1724,7 @@ from finbourne.sdk.services.lusid.models.rec_result_sub_streak import RecResultS
 from finbourne.sdk.services.lusid.models.rec_result_transaction_item import RecResultTransactionItem
 from finbourne.sdk.services.lusid.models.rec_review import RecReview
 from finbourne.sdk.services.lusid.models.rec_review_configuration import RecReviewConfiguration
+from finbourne.sdk.services.lusid.models.rec_review_previous_instances import RecReviewPreviousInstances
 from finbourne.sdk.services.lusid.models.rec_review_required_approval import RecReviewRequiredApproval
 from finbourne.sdk.services.lusid.models.rec_review_requirement_rule import RecReviewRequirementRule
 from finbourne.sdk.services.lusid.models.rec_run_log import RecRunLog
@@ -1935,6 +1938,7 @@ from finbourne.sdk.services.lusid.models.rules_interval import RulesInterval
 from finbourne.sdk.services.lusid.models.run_check_request import RunCheckRequest
 from finbourne.sdk.services.lusid.models.run_check_response import RunCheckResponse
 from finbourne.sdk.services.lusid.models.run_compliance_v3_request import RunComplianceV3Request
+from finbourne.sdk.services.lusid.models.run_standard_compliance_v3_request import RunStandardComplianceV3Request
 from finbourne.sdk.services.lusid.models.save_allocations_request import SaveAllocationsRequest
 from finbourne.sdk.services.lusid.models.scaling_methodology import ScalingMethodology
 from finbourne.sdk.services.lusid.models.scenario_definition import ScenarioDefinition
@@ -1975,6 +1979,7 @@ from finbourne.sdk.services.lusid.models.set_legal_entity_identifiers_request im
 from finbourne.sdk.services.lusid.models.set_legal_entity_properties_request import SetLegalEntityPropertiesRequest
 from finbourne.sdk.services.lusid.models.set_person_identifiers_request import SetPersonIdentifiersRequest
 from finbourne.sdk.services.lusid.models.set_person_properties_request import SetPersonPropertiesRequest
+from finbourne.sdk.services.lusid.models.set_sequence_purpose_request import SetSequencePurposeRequest
 from finbourne.sdk.services.lusid.models.set_share_class_instruments_request import SetShareClassInstrumentsRequest
 from finbourne.sdk.services.lusid.models.set_transaction_configuration_alias import SetTransactionConfigurationAlias
 from finbourne.sdk.services.lusid.models.set_transaction_configuration_source_request import SetTransactionConfigurationSourceRequest
@@ -4080,6 +4085,7 @@ __all__ = [
     "RealisedGainLossMatchedLot",
     "RecActivitySinceEffectiveAt",
     "RecActivityWindow",
+    "RecAdoptedResultCounts",
     "RecAgedResult",
     "RecApprovalDecision",
     "RecAsAtPolicy",
@@ -4115,6 +4121,7 @@ __all__ = [
     "RecRequestedResultRevision",
     "RecRequiredApproval",
     "RecResult",
+    "RecResultAdoptedBy",
     "RecResultAssignmentUpdate",
     "RecResultCountByReviewStatus",
     "RecResultCounts",
@@ -4142,6 +4149,7 @@ __all__ = [
     "RecResultTransactionItem",
     "RecReview",
     "RecReviewConfiguration",
+    "RecReviewPreviousInstances",
     "RecReviewRequiredApproval",
     "RecReviewRequirementRule",
     "RecRunLog",
@@ -4355,6 +4363,7 @@ __all__ = [
     "RunCheckRequest",
     "RunCheckResponse",
     "RunComplianceV3Request",
+    "RunStandardComplianceV3Request",
     "SaveAllocationsRequest",
     "ScalingMethodology",
     "ScenarioDefinition",
@@ -4395,6 +4404,7 @@ __all__ = [
     "SetLegalEntityPropertiesRequest",
     "SetPersonIdentifiersRequest",
     "SetPersonPropertiesRequest",
+    "SetSequencePurposeRequest",
     "SetShareClassInstrumentsRequest",
     "SetTransactionConfigurationAlias",
     "SetTransactionConfigurationSourceRequest",

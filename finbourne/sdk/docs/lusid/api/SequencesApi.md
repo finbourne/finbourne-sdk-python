@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**get_sequence**](SequencesApi.md#get_sequence) | **GET** /api/api/sequences/{scope}/{code} | [EARLY ACCESS] GetSequence: Get a specified sequence
 [**list_sequences**](SequencesApi.md#list_sequences) | **GET** /api/api/sequences | [EARLY ACCESS] ListSequences: List Sequences
 [**next**](SequencesApi.md#next) | **GET** /api/api/sequences/{scope}/{code}/next | [EARLY ACCESS] Next: Get next values from sequence
+[**set_sequence_purpose**](SequencesApi.md#set_sequence_purpose) | **PUT** /api/api/sequences/{scope}/{code}/purpose | [EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence
 
 
 ### Example
@@ -253,6 +254,52 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | The response containing next available values in specified sequence. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+# **set_sequence_purpose**
+> SequenceDefinition setSequencePurpose = set_sequence_purpose(scope, code, set_sequence_purpose_request)
+
+[EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence
+
+Set, change or clear what an existing sequence is intended to be used for. Nothing else about the sequence changes: it keeps its scope, code, pattern and bounds, and carries on from its last used value.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(SequencesApi)
+scope = 'scope_example' # str
+code = 'code_example' # str
+set_sequence_purpose_request = SetSequencePurposeRequest()
+api_response = api_instance.set_sequence_purpose(scope, code, set_sequence_purpose_request)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| Scope of the sequence. | [required] 
+ **code** | **str**| Code of the sequence. This together with stated scope uniquely identifies the sequence. | [required] 
+ **set_sequence_purpose_request** | [**SetSequencePurposeRequest**](../model/SetSequencePurposeRequest.md)| The purpose to give the sequence | [required] 
+
+### Return type
+
+[**SequenceDefinition**](../model/SequenceDefinition.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The sequence with its new purpose |  -  |
 **400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 

@@ -20,6 +20,7 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, model_validator, conlist, ValidationError
+from finbourne.sdk.services.workflow.models.create_estimate_valuation_point import CreateEstimateValuationPoint
 from finbourne.sdk.services.workflow.models.fail import Fail
 from finbourne.sdk.services.workflow.models.group_reconciliation import GroupReconciliation
 from finbourne.sdk.services.workflow.models.health_check import HealthCheck
@@ -30,45 +31,50 @@ from finbourne.sdk.services.workflow.models.luminesce_view import LuminesceView
 from finbourne.sdk.services.workflow.models.lusid_entity_data_quality_check import LusidEntityDataQualityCheck
 from finbourne.sdk.services.workflow.models.portfolio_holding_data_quality_check import PortfolioHoldingDataQualityCheck
 from finbourne.sdk.services.workflow.models.portfolio_transaction_data_quality_check import PortfolioTransactionDataQualityCheck
+from finbourne.sdk.services.workflow.models.processing_group_members_due import ProcessingGroupMembersDue
 from finbourne.sdk.services.workflow.models.scheduler_job import SchedulerJob
 from finbourne.sdk.services.workflow.models.sleep import Sleep
 from finbourne.sdk.services.workflow.models.structured_result_data_quality_check import StructuredResultDataQualityCheck
 from typing import Optional, List, Dict, Union, Annotated, Any, ClassVar, Literal, TYPE_CHECKING
 
-WORKERCONFIGURATION_ONE_OF_SCHEMAS = ["Fail", "GroupReconciliation", "HealthCheck", "HorizonIntegration", "InstantiateRec", "LuminesceMultiQuery", "LuminesceView", "LusidEntityDataQualityCheck", "PortfolioHoldingDataQualityCheck", "PortfolioTransactionDataQualityCheck", "SchedulerJob", "Sleep", "StructuredResultDataQualityCheck"]
+WORKERCONFIGURATION_ONE_OF_SCHEMAS = ["CreateEstimateValuationPoint", "Fail", "GroupReconciliation", "HealthCheck", "HorizonIntegration", "InstantiateRec", "LuminesceMultiQuery", "LuminesceView", "LusidEntityDataQualityCheck", "PortfolioHoldingDataQualityCheck", "PortfolioTransactionDataQualityCheck", "ProcessingGroupMembersDue", "SchedulerJob", "Sleep", "StructuredResultDataQualityCheck"]
 
 class WorkerConfiguration(BaseModel):
     """
     Information about how the worker should be executed
     """
+    # data type: CreateEstimateValuationPoint
+    oneof_schema_1_validator: Optional[CreateEstimateValuationPoint] = None
     # data type: Fail
-    oneof_schema_1_validator: Optional[Fail] = None
+    oneof_schema_2_validator: Optional[Fail] = None
     # data type: GroupReconciliation
-    oneof_schema_2_validator: Optional[GroupReconciliation] = None
+    oneof_schema_3_validator: Optional[GroupReconciliation] = None
     # data type: HealthCheck
-    oneof_schema_3_validator: Optional[HealthCheck] = None
+    oneof_schema_4_validator: Optional[HealthCheck] = None
     # data type: HorizonIntegration
-    oneof_schema_4_validator: Optional[HorizonIntegration] = None
+    oneof_schema_5_validator: Optional[HorizonIntegration] = None
     # data type: InstantiateRec
-    oneof_schema_5_validator: Optional[InstantiateRec] = None
+    oneof_schema_6_validator: Optional[InstantiateRec] = None
     # data type: LuminesceMultiQuery
-    oneof_schema_6_validator: Optional[LuminesceMultiQuery] = None
+    oneof_schema_7_validator: Optional[LuminesceMultiQuery] = None
     # data type: LuminesceView
-    oneof_schema_7_validator: Optional[LuminesceView] = None
+    oneof_schema_8_validator: Optional[LuminesceView] = None
     # data type: LusidEntityDataQualityCheck
-    oneof_schema_8_validator: Optional[LusidEntityDataQualityCheck] = None
+    oneof_schema_9_validator: Optional[LusidEntityDataQualityCheck] = None
     # data type: PortfolioHoldingDataQualityCheck
-    oneof_schema_9_validator: Optional[PortfolioHoldingDataQualityCheck] = None
+    oneof_schema_10_validator: Optional[PortfolioHoldingDataQualityCheck] = None
     # data type: PortfolioTransactionDataQualityCheck
-    oneof_schema_10_validator: Optional[PortfolioTransactionDataQualityCheck] = None
+    oneof_schema_11_validator: Optional[PortfolioTransactionDataQualityCheck] = None
+    # data type: ProcessingGroupMembersDue
+    oneof_schema_12_validator: Optional[ProcessingGroupMembersDue] = None
     # data type: SchedulerJob
-    oneof_schema_11_validator: Optional[SchedulerJob] = None
+    oneof_schema_13_validator: Optional[SchedulerJob] = None
     # data type: Sleep
-    oneof_schema_12_validator: Optional[Sleep] = None
+    oneof_schema_14_validator: Optional[Sleep] = None
     # data type: StructuredResultDataQualityCheck
-    oneof_schema_13_validator: Optional[StructuredResultDataQualityCheck] = None
+    oneof_schema_15_validator: Optional[StructuredResultDataQualityCheck] = None
     if TYPE_CHECKING:
-        actual_instance: Union[Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, SchedulerJob, Sleep, StructuredResultDataQualityCheck]
+        actual_instance: Union[CreateEstimateValuationPoint, Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, ProcessingGroupMembersDue, SchedulerJob, Sleep, StructuredResultDataQualityCheck]
     else:
         actual_instance: Any
     one_of_schemas: ClassVar[List[str]] = WORKERCONFIGURATION_ONE_OF_SCHEMAS
@@ -117,6 +123,12 @@ class WorkerConfiguration(BaseModel):
         error_messages = []
         match = 0
         matchclass = ""
+        # validate data type: CreateEstimateValuationPoint
+        if not isinstance(v, CreateEstimateValuationPoint):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CreateEstimateValuationPoint`")
+        else:
+            match += 1
+            matchclass = matchclass + " CreateEstimateValuationPoint"
         # validate data type: Fail
         if not isinstance(v, Fail):
             error_messages.append(f"Error! Input type `{type(v)}` is not `Fail`")
@@ -177,6 +189,12 @@ class WorkerConfiguration(BaseModel):
         else:
             match += 1
             matchclass = matchclass + " PortfolioTransactionDataQualityCheck"
+        # validate data type: ProcessingGroupMembersDue
+        if not isinstance(v, ProcessingGroupMembersDue):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ProcessingGroupMembersDue`")
+        else:
+            match += 1
+            matchclass = matchclass + " ProcessingGroupMembersDue"
         # validate data type: SchedulerJob
         if not isinstance(v, SchedulerJob):
             error_messages.append(f"Error! Input type `{type(v)}` is not `SchedulerJob`")
@@ -197,10 +215,10 @@ class WorkerConfiguration(BaseModel):
             matchclass = matchclass + " StructuredResultDataQualityCheck"
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in WorkerConfiguration with oneOf schemas: Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, SchedulerJob, Sleep, StructuredResultDataQualityCheck. Details: Matched classes " + matchclass)
+            raise ValueError("Multiple matches found when setting `actual_instance` in WorkerConfiguration with oneOf schemas: CreateEstimateValuationPoint, Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, ProcessingGroupMembersDue, SchedulerJob, Sleep, StructuredResultDataQualityCheck. Details: Matched classes " + matchclass)
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in WorkerConfiguration with oneOf schemas: Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, SchedulerJob, Sleep, StructuredResultDataQualityCheck. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in WorkerConfiguration with oneOf schemas: CreateEstimateValuationPoint, Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, ProcessingGroupMembersDue, SchedulerJob, Sleep, StructuredResultDataQualityCheck. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -217,6 +235,24 @@ class WorkerConfiguration(BaseModel):
         matchclass = ""
         
 
+        # deserialize data into CreateEstimateValuationPoint
+        try:
+            # Enforce additionalProperties: false at the oneOf level so
+            # variants with disjoint field sets don't all match the same
+            # payload (the field-by-field from_dict below silently drops
+            # unknown keys, which would otherwise let every variant match).
+            _payload = json.loads(json_str)
+            if isinstance(_payload, dict):
+                _allowed = getattr(CreateEstimateValuationPoint, "_CreateEstimateValuationPoint__properties", None) or getattr(CreateEstimateValuationPoint, "__properties", None)
+                if _allowed is not None:
+                    _extra = [k for k in _payload.keys() if k not in _allowed]
+                    if _extra:
+                        raise ValueError(f"Extra fields not permitted for CreateEstimateValuationPoint: {_extra}")
+            instance.actual_instance = CreateEstimateValuationPoint.from_json(json_str)
+            match += 1
+            matchclass =matchclass + " CreateEstimateValuationPoint"
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into Fail
         try:
             # Enforce additionalProperties: false at the oneOf level so
@@ -397,6 +433,24 @@ class WorkerConfiguration(BaseModel):
             matchclass =matchclass + " PortfolioTransactionDataQualityCheck"
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into ProcessingGroupMembersDue
+        try:
+            # Enforce additionalProperties: false at the oneOf level so
+            # variants with disjoint field sets don't all match the same
+            # payload (the field-by-field from_dict below silently drops
+            # unknown keys, which would otherwise let every variant match).
+            _payload = json.loads(json_str)
+            if isinstance(_payload, dict):
+                _allowed = getattr(ProcessingGroupMembersDue, "_ProcessingGroupMembersDue__properties", None) or getattr(ProcessingGroupMembersDue, "__properties", None)
+                if _allowed is not None:
+                    _extra = [k for k in _payload.keys() if k not in _allowed]
+                    if _extra:
+                        raise ValueError(f"Extra fields not permitted for ProcessingGroupMembersDue: {_extra}")
+            instance.actual_instance = ProcessingGroupMembersDue.from_json(json_str)
+            match += 1
+            matchclass =matchclass + " ProcessingGroupMembersDue"
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into SchedulerJob
         try:
             # Enforce additionalProperties: false at the oneOf level so
@@ -454,10 +508,10 @@ class WorkerConfiguration(BaseModel):
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into WorkerConfiguration with oneOf schemas: Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, SchedulerJob, Sleep, StructuredResultDataQualityCheck. Matches: "+matchclass+", Details: " + ", ".join(error_messages) + ", JSON: " + json_str)
+            raise ValueError("Multiple matches found when deserializing the JSON string into WorkerConfiguration with oneOf schemas: CreateEstimateValuationPoint, Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, ProcessingGroupMembersDue, SchedulerJob, Sleep, StructuredResultDataQualityCheck. Matches: "+matchclass+", Details: " + ", ".join(error_messages) + ", JSON: " + json_str)
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into WorkerConfiguration with oneOf schemas: Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, SchedulerJob, Sleep, StructuredResultDataQualityCheck. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into WorkerConfiguration with oneOf schemas: CreateEstimateValuationPoint, Fail, GroupReconciliation, HealthCheck, HorizonIntegration, InstantiateRec, LuminesceMultiQuery, LuminesceView, LusidEntityDataQualityCheck, PortfolioHoldingDataQualityCheck, PortfolioTransactionDataQualityCheck, ProcessingGroupMembersDue, SchedulerJob, Sleep, StructuredResultDataQualityCheck. Details: " + ", ".join(error_messages))
         else:
             return instance
 

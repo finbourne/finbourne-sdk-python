@@ -34,7 +34,8 @@ class ComplianceRunV3PortfolioRuleResult(BaseModel):
     successful_group_count: Optional[StrictInt] = Field(default=None, alias="successfulGroupCount")
     description:  Optional[StrictStr] = Field(default=None,alias="description") 
     group_results: Optional[List[ComplianceRunV3PortfolioGroupResult]] = Field(default=None, alias="groupResults")
-    __properties: ClassVar[List[str]] = ["ruleId", "errorReason", "successfulGroupCount", "description", "groupResults"]
+    attached_directly: Optional[StrictBool] = Field(default=None, alias="attachedDirectly")
+    __properties: ClassVar[List[str]] = ["ruleId", "errorReason", "successfulGroupCount", "description", "groupResults", "attachedDirectly"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -111,7 +112,8 @@ class ComplianceRunV3PortfolioRuleResult(BaseModel):
             "error_reason": obj.get("errorReason"),
             "successful_group_count": obj.get("successfulGroupCount"),
             "description": obj.get("description"),
-            "group_results": [ComplianceRunV3PortfolioGroupResult.from_dict(_item) for _item in _v] if (_v := obj.get("groupResults")) is not None else None
+            "group_results": [ComplianceRunV3PortfolioGroupResult.from_dict(_item) for _item in _v] if (_v := obj.get("groupResults")) is not None else None,
+            "attached_directly": obj.get("attachedDirectly")
         })
         return _obj
 

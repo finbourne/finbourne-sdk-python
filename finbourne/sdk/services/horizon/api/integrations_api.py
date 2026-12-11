@@ -313,7 +313,7 @@ class IntegrationsApi:
     def execute_instance(self, instance_id: StrictStr, **kwargs) -> ExecuteInstanceResponse:
         """[EXPERIMENTAL] ExecuteInstance: Execute an integration instance.  # noqa: E501
 
-        Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration.  # noqa: E501
+        Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.  # noqa: E501
         :param instance_id: Instance identifier e.g. \"b64135e7-98a0-41af-a845-d86167d54cc7\". (required)
         :type instance_id: str
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
@@ -333,7 +333,7 @@ class IntegrationsApi:
     def execute_instance_with_http_info(self, instance_id: StrictStr, **kwargs) -> ApiResponse[ExecuteInstanceResponse]:
         """[EXPERIMENTAL] ExecuteInstance: Execute an integration instance.  # noqa: E501
 
-        Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration.  # noqa: E501
+        Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.  # noqa: E501
         :param instance_id: Instance identifier e.g. \"b64135e7-98a0-41af-a845-d86167d54cc7\". (required)
         :type instance_id: str
         :param _preload_content: if False, the ApiResponse.data will
@@ -434,7 +434,7 @@ class IntegrationsApi:
     def execute_instance_with_params(self, instance_id: StrictStr, request_body: Dict[str, object], **kwargs) -> ExecuteInstanceResponse:
         """[EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters  # noqa: E501
 
-        Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration.  # noqa: E501
+        Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.  # noqa: E501
         :param instance_id: Instance identifier e.g. \"b64135e7-98a0-41af-a845-d86167d54cc7\". (required)
         :type instance_id: str
         :param request_body: JSON object of runtime parameters passed to the integration instance. A processorName:configPath key overrides one processor config value for this run; any other key is a named run parameter. Nested objects are flattened to dotted keys. (required)
@@ -456,7 +456,7 @@ class IntegrationsApi:
     def execute_instance_with_params_with_http_info(self, instance_id: StrictStr, request_body: Dict[str, object], **kwargs) -> ApiResponse[ExecuteInstanceResponse]:
         """[EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters  # noqa: E501
 
-        Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration.  # noqa: E501
+        Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.  # noqa: E501
         :param instance_id: Instance identifier e.g. \"b64135e7-98a0-41af-a845-d86167d54cc7\". (required)
         :type instance_id: str
         :param request_body: JSON object of runtime parameters passed to the integration instance. A processorName:configPath key overrides one processor config value for this run; any other key is a named run parameter. Nested objects are flattened to dotted keys. (required)
@@ -2745,7 +2745,7 @@ class IntegrationsApi:
     @validate_call
     async def execute_instance_async(self, instance_id: StrictStr, **kwargs) -> ExecuteInstanceResponse:
             """[EXPERIMENTAL] ExecuteInstance: Execute an integration instance.  # noqa: E501
-            Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration.  # noqa: E501
+            Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.  # noqa: E501
             
             :param instance_id: Instance identifier e.g. \"b64135e7-98a0-41af-a845-d86167d54cc7\". (required)
             :type instance_id: str
@@ -2766,7 +2766,7 @@ class IntegrationsApi:
     async def execute_instance_with_http_info_async(self, instance_id: StrictStr, **kwargs) -> ApiResponse[ExecuteInstanceResponse]:
             """[EXPERIMENTAL] ExecuteInstance: Execute an integration instance.  # noqa: E501
 
-            Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration.  # noqa: E501
+            Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.  # noqa: E501
 
             :param instance_id: Instance identifier e.g. \"b64135e7-98a0-41af-a845-d86167d54cc7\". (required)
             :type instance_id: str
@@ -2867,7 +2867,7 @@ class IntegrationsApi:
     @validate_call
     async def execute_instance_with_params_async(self, instance_id: StrictStr, request_body: Dict[str, object], **kwargs) -> ExecuteInstanceResponse:
             """[EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters  # noqa: E501
-            Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration.  # noqa: E501
+            Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.  # noqa: E501
             
             :param instance_id: Instance identifier e.g. \"b64135e7-98a0-41af-a845-d86167d54cc7\". (required)
             :type instance_id: str
@@ -2890,7 +2890,7 @@ class IntegrationsApi:
     async def execute_instance_with_params_with_http_info_async(self, instance_id: StrictStr, request_body: Dict[str, object], **kwargs) -> ApiResponse[ExecuteInstanceResponse]:
             """[EXPERIMENTAL] ExecuteInstanceWithParams: Execute an integration instance with runtime parameters  # noqa: E501
 
-            Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration.  # noqa: E501
+            Starts execution of an instance, returning its execution identifier. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration. An instance with a run-as user can only be started by a caller who may run as that user: the user themselves, or a caller with that Service user in their runnable users. Otherwise, or while impersonating, it is refused with a 400 on runAsUser and no execution is started.  # noqa: E501
 
             :param instance_id: Instance identifier e.g. \"b64135e7-98a0-41af-a845-d86167d54cc7\". (required)
             :type instance_id: str

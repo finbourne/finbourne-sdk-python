@@ -21,6 +21,7 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.rec_adopted_result_counts import RecAdoptedResultCounts
 from finbourne.sdk.services.lusid.models.rec_closed_exception_counts import RecClosedExceptionCounts
 from finbourne.sdk.services.lusid.models.rec_match_counts import RecMatchCounts
 from finbourne.sdk.services.lusid.models.rec_open_exception_counts import RecOpenExceptionCounts
@@ -34,7 +35,8 @@ class RecResultCounts(BaseModel):
     open_exceptions: RecOpenExceptionCounts = Field(alias="openExceptions")
     closed_exceptions: RecClosedExceptionCounts = Field(alias="closedExceptions")
     matches: RecMatchCounts
-    __properties: ClassVar[List[str]] = ["total", "openExceptions", "closedExceptions", "matches"]
+    adopted: RecAdoptedResultCounts
+    __properties: ClassVar[List[str]] = ["total", "openExceptions", "closedExceptions", "matches", "adopted"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -79,6 +81,9 @@ class RecResultCounts(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of matches
         if self.matches:
             _dict['matches'] = self.matches.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of adopted
+        if self.adopted:
+            _dict['adopted'] = self.adopted.to_dict(by_alias=by_alias)
         return _dict
 
     @classmethod
@@ -94,7 +99,8 @@ class RecResultCounts(BaseModel):
             "total": obj.get("total"),
             "open_exceptions": RecOpenExceptionCounts.from_dict(_v) if (_v := obj.get("openExceptions")) is not None else None,
             "closed_exceptions": RecClosedExceptionCounts.from_dict(_v) if (_v := obj.get("closedExceptions")) is not None else None,
-            "matches": RecMatchCounts.from_dict(_v) if (_v := obj.get("matches")) is not None else None
+            "matches": RecMatchCounts.from_dict(_v) if (_v := obj.get("matches")) is not None else None,
+            "adopted": RecAdoptedResultCounts.from_dict(_v) if (_v := obj.get("adopted")) is not None else None
         })
         return _obj
 

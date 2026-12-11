@@ -21,6 +21,7 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.rec_result_adopted_by import RecResultAdoptedBy
 from finbourne.sdk.services.lusid.models.rec_result_decision_group import RecResultDecisionGroup
 
 
@@ -34,7 +35,8 @@ class RecResultReview(BaseModel):
     as_at_decided: Optional[datetime] = Field(default=None, description="When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction.", alias="asAtDecided")
     propagate_until: Optional[datetime] = Field(default=None, description="The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction.", alias="propagateUntil")
     propagated: StrictBool = Field(description="Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable.")
-    __properties: ClassVar[List[str]] = ["status", "decision", "decisionGroup", "asAtDecided", "propagateUntil", "propagated"]
+    adopted_by: Optional[RecResultAdoptedBy] = Field(default=None, alias="adoptedBy")
+    __properties: ClassVar[List[str]] = ["status", "decision", "decisionGroup", "asAtDecided", "propagateUntil", "propagated", "adoptedBy"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -73,6 +75,9 @@ class RecResultReview(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of decision_group
         if self.decision_group:
             _dict['decisionGroup'] = self.decision_group.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of adopted_by
+        if self.adopted_by:
+            _dict['adoptedBy'] = self.adopted_by.to_dict(by_alias=by_alias)
         # set to None if decision (nullable) is None
         # and model_fields_set contains the field
         if self.decision is None and "decision" in self.model_fields_set:
@@ -105,7 +110,8 @@ class RecResultReview(BaseModel):
             "decision_group": RecResultDecisionGroup.from_dict(_v) if (_v := obj.get("decisionGroup")) is not None else None,
             "as_at_decided": obj.get("asAtDecided"),
             "propagate_until": obj.get("propagateUntil"),
-            "propagated": obj.get("propagated")
+            "propagated": obj.get("propagated"),
+            "adopted_by": RecResultAdoptedBy.from_dict(_v) if (_v := obj.get("adoptedBy")) is not None else None
         })
         return _obj
 

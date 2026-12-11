@@ -20,6 +20,7 @@ The collection of reconciliation results for a given rec type within a rec insta
 | **submissions** | [List[RecSubmission]](RecSubmission.md) | Required | An append-only log of review submissions. May be empty. |
 | **decisions** | [List[RecApprovalDecision]](RecApprovalDecision.md) | Required | An append-only log of approver decisions. May be empty. |
 | **previous_runs** | [List[RecSupersededRun]](RecSupersededRun.md) | Required | Prior run snapshots, each frozen at the point of re-run. Populated only when includePreviousRuns is true. |
+| **current_user_capabilities** | [Dict[str, RecCapability]](RecCapability.md) | Required | The approval operations that the calling user can try on the result set, keyed by name: submitForApproval and provideApprovalDecision. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A client must also check currentUserCanDecide of the approval slot before it offers a decision. The endpoint for each operation checks its gates again. |
 | **href** | **str** | Optional | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. |
 | **version** | [Version](Version.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
@@ -48,6 +49,7 @@ instance = RecResultSet(
     submissions=[],  # required — An append-only log of review submissions. May be empty.
     decisions=[],  # required — An append-only log of approver decisions. May be empty.
     previous_runs=[],  # required — Prior run snapshots, each frozen at the point of re-run. Populated only when includePreviousRuns is true.
+    current_user_capabilities=RecCapability(...),  # required — The approval operations that the calling user can try on the result set, keyed by name: submitForApproval and provideApprovalDecision. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A client must also check currentUserCanDecide of the approval slot before it offers a decision. The endpoint for each operation checks its gates again.
     href="...",  # optional — The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.
     version=Version(...),  # optional
     links=[]  # optional
@@ -63,6 +65,7 @@ instance = RecResultSet(
 - [RecSubmission](RecSubmission.md) — used in `submissions`
 - [RecApprovalDecision](RecApprovalDecision.md) — used in `decisions`
 - [RecSupersededRun](RecSupersededRun.md) — used in `previous_runs`
+- [RecCapability](RecCapability.md) — used in `current_user_capabilities`
 - [Version](Version.md)
 - [Link](Link.md)
 

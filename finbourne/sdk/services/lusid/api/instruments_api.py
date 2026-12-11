@@ -2914,7 +2914,7 @@ class InstrumentsApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    def query_instrument_capabilities(self, lusid_instrument: LusidInstrument, model: Optional[StrictStr] = None, **kwargs) -> InstrumentCapabilities:
+    def query_instrument_capabilities(self, lusid_instrument: LusidInstrument, model: Optional[StrictStr] = None, instrument_scope: Optional[StrictStr] = None, **kwargs) -> InstrumentCapabilities:
         """QueryInstrumentCapabilities: Query capabilities of a particular instrument in advance of creating it. These include instrument features, and if model is provided it also includes supported address keys and economic dependencies.  # noqa: E501
 
         Returns instrument capabilities containing useful information about the instrument and the model. This includes  - features corresponding to the instrument e.g. Optionality:American, Other:InflationLinked  - supported addresses (if model provided) e.g. Valuation/Pv, Valuation/DirtyPriceKey, Valuation/Accrued  - economic dependencies (if model provided) e.g. Cash:USD, Fx:GBP.USD, Rates:GBP.GBPOIS  # noqa: E501
@@ -2922,6 +2922,8 @@ class InstrumentsApi:
         :type lusid_instrument: LusidInstrument
         :param model: A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided.
         :type model: str
+        :param instrument_scope: The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is 'default'.
+        :type instrument_scope: str
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
         :type opts: ConfigurationOptions, optional
@@ -2932,11 +2934,11 @@ class InstrumentsApi:
             message = "Error! Please call the query_instrument_capabilities_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
             raise ValueError(message)
 
-        response = self.query_instrument_capabilities_with_http_info(lusid_instrument, model, **kwargs)
+        response = self.query_instrument_capabilities_with_http_info(lusid_instrument, model, instrument_scope, **kwargs)
         return response.data
 
     @validate_call
-    def query_instrument_capabilities_with_http_info(self, lusid_instrument: LusidInstrument, model: Optional[StrictStr] = None, **kwargs) -> ApiResponse[InstrumentCapabilities]:
+    def query_instrument_capabilities_with_http_info(self, lusid_instrument: LusidInstrument, model: Optional[StrictStr] = None, instrument_scope: Optional[StrictStr] = None, **kwargs) -> ApiResponse[InstrumentCapabilities]:
         """QueryInstrumentCapabilities: Query capabilities of a particular instrument in advance of creating it. These include instrument features, and if model is provided it also includes supported address keys and economic dependencies.  # noqa: E501
 
         Returns instrument capabilities containing useful information about the instrument and the model. This includes  - features corresponding to the instrument e.g. Optionality:American, Other:InflationLinked  - supported addresses (if model provided) e.g. Valuation/Pv, Valuation/DirtyPriceKey, Valuation/Accrued  - economic dependencies (if model provided) e.g. Cash:USD, Fx:GBP.USD, Rates:GBP.GBPOIS  # noqa: E501
@@ -2944,6 +2946,8 @@ class InstrumentsApi:
         :type lusid_instrument: LusidInstrument
         :param model: A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided.
         :type model: str
+        :param instrument_scope: The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is 'default'.
+        :type instrument_scope: str
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
                                  HTTP response body without reading/decoding.
@@ -2968,7 +2972,8 @@ class InstrumentsApi:
 
         _all_params = [
             'lusid_instrument',
-            'model'
+            'model',
+            'instrument_scope'
         ]
         _all_params.extend(
             [
@@ -3001,6 +3006,9 @@ class InstrumentsApi:
         _query_params = []
         if _params.get('model') is not None:  # noqa: E501
             _query_params.append(('model', _params['model']))
+
+        if _params.get('instrument_scope') is not None:  # noqa: E501
+            _query_params.append(('instrumentScope', _params['instrument_scope']))
 
         # process the header parameters
         _header_params = dict(_params.get('_headers', {}))
@@ -6383,7 +6391,7 @@ class InstrumentsApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    async def query_instrument_capabilities_async(self, lusid_instrument: LusidInstrument, model: Optional[StrictStr] = None, **kwargs) -> InstrumentCapabilities:
+    async def query_instrument_capabilities_async(self, lusid_instrument: LusidInstrument, model: Optional[StrictStr] = None, instrument_scope: Optional[StrictStr] = None, **kwargs) -> InstrumentCapabilities:
             """QueryInstrumentCapabilities: Query capabilities of a particular instrument in advance of creating it. These include instrument features, and if model is provided it also includes supported address keys and economic dependencies.  # noqa: E501
             Returns instrument capabilities containing useful information about the instrument and the model. This includes  - features corresponding to the instrument e.g. Optionality:American, Other:InflationLinked  - supported addresses (if model provided) e.g. Valuation/Pv, Valuation/DirtyPriceKey, Valuation/Accrued  - economic dependencies (if model provided) e.g. Cash:USD, Fx:GBP.USD, Rates:GBP.GBPOIS  # noqa: E501
             
@@ -6391,6 +6399,8 @@ class InstrumentsApi:
             :type lusid_instrument: LusidInstrument
             :param model: A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided.
             :type model: str
+            :param instrument_scope: The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is 'default'.
+            :type instrument_scope: str
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
             :type opts: ConfigurationOptions, optional
@@ -6401,11 +6411,11 @@ class InstrumentsApi:
                 message = "Error! Please call the query_instrument_capabilities_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
                 raise ValueError(message)
 
-            response = await self.query_instrument_capabilities_with_http_info_async(lusid_instrument, model, **kwargs)
+            response = await self.query_instrument_capabilities_with_http_info_async(lusid_instrument, model, instrument_scope, **kwargs)
             return response.data
 
     @validate_call
-    async def query_instrument_capabilities_with_http_info_async(self, lusid_instrument: LusidInstrument, model: Optional[StrictStr] = None, **kwargs) -> ApiResponse[InstrumentCapabilities]:
+    async def query_instrument_capabilities_with_http_info_async(self, lusid_instrument: LusidInstrument, model: Optional[StrictStr] = None, instrument_scope: Optional[StrictStr] = None, **kwargs) -> ApiResponse[InstrumentCapabilities]:
             """QueryInstrumentCapabilities: Query capabilities of a particular instrument in advance of creating it. These include instrument features, and if model is provided it also includes supported address keys and economic dependencies.  # noqa: E501
 
             Returns instrument capabilities containing useful information about the instrument and the model. This includes  - features corresponding to the instrument e.g. Optionality:American, Other:InflationLinked  - supported addresses (if model provided) e.g. Valuation/Pv, Valuation/DirtyPriceKey, Valuation/Accrued  - economic dependencies (if model provided) e.g. Cash:USD, Fx:GBP.USD, Rates:GBP.GBPOIS  # noqa: E501
@@ -6414,6 +6424,8 @@ class InstrumentsApi:
             :type lusid_instrument: LusidInstrument
             :param model: A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided.
             :type model: str
+            :param instrument_scope: The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is 'default'.
+            :type instrument_scope: str
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the
                                     HTTP response body without reading/decoding.
@@ -6438,7 +6450,8 @@ class InstrumentsApi:
 
             _all_params = [
                 'lusid_instrument',
-                'model'
+                'model',
+                'instrument_scope'
             ]
             _all_params.extend(
                 [
@@ -6471,6 +6484,9 @@ class InstrumentsApi:
             _query_params = []
             if _params.get('model') is not None:  # noqa: E501
                 _query_params.append(('model', _params['model']))
+
+            if _params.get('instrument_scope') is not None:  # noqa: E501
+                _query_params.append(('instrumentScope', _params['instrument_scope']))
 
             # process the header parameters
             _header_params = dict(_params.get('_headers', {}))

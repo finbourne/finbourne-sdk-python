@@ -10,6 +10,7 @@ One rule's result within a saved portfolio result.
 | **successful_group_count** | **int** | Optional | *No description available.* |
 | **description** | **str** | Optional | *No description available.* |
 | **group_results** | [List[ComplianceRunV3PortfolioGroupResult]](ComplianceRunV3PortfolioGroupResult.md) | Optional | *No description available.* |
+| **attached_directly** | **bool** | Optional | *No description available.* |
 
 
 ## Usage
@@ -24,7 +25,8 @@ instance = ComplianceRunV3PortfolioRuleResult(
     error_reason="...",  # optional
     successful_group_count=0,  # optional
     description="...",  # optional
-    group_results=[]  # optional
+    group_results=[],  # optional
+    attached_directly=True  # optional
 )
 ```
 

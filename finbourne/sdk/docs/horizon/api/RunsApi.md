@@ -5,6 +5,7 @@ All URIs are relative to *http://localhost*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**cancel_instance**](RunsApi.md#cancel_instance) | **PUT** /horizon/api/runs/cancel | [EXPERIMENTAL] CancelInstance: Cancels multiple instance executions.
+[**get_partial_instrument_counts**](RunsApi.md#get_partial_instrument_counts) | **GET** /horizon/api/runs/{runId}/partial-instruments | [EXPERIMENTAL] GetPartialInstrumentCounts: Get the partial-instrument counts of a BlackRock Aladdin run
 [**get_run_results**](RunsApi.md#get_run_results) | **GET** /horizon/api/runs | [EXPERIMENTAL] GetRunResults: Get run results
 [**get_workflow_run_results**](RunsApi.md#get_workflow_run_results) | **GET** /horizon/api/runs/{runId}/workflow/results | [EXPERIMENTAL] GetWorkflowRunResults: Get the status and published result values of an integration run
 [**rerun_instance**](RunsApi.md#rerun_instance) | **PUT** /horizon/api/runs/{runId}/rerun | [EXPERIMENTAL] RerunInstance: Reruns a single instance execution.
@@ -73,6 +74,49 @@ Name | Type | Description  | Notes
 **200** | Some or all of the instances requested were cancelled. |  -  |
 **400** | The details of the input related failure |  -  |
 **404** | None of the executions does not exist. |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+# **get_partial_instrument_counts**
+> PartialInstrumentCountsResponse getPartialInstrumentCounts = get_partial_instrument_counts(run_id)
+
+[EXPERIMENTAL] GetPartialInstrumentCounts: Get the partial-instrument counts of a BlackRock Aladdin run
+
+Reports how many partial instruments the run detected, and how many of them the end-of-run resolution pass resolved, failed to resolve, or has still to process. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(RunsApi)
+run_id = 'run_id_example' # str
+api_response = api_instance.get_partial_instrument_counts(run_id)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **run_id** | **str**| Run identifier e.g. \&quot;b64135e7-98a0-41af-a845-d86167d54cc7\&quot;. | [required] 
+
+### Return type
+
+[**PartialInstrumentCountsResponse**](../model/PartialInstrumentCountsResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The run&#39;s partial-instrument counts. |  -  |
+**400** | The details of the input related failure |  -  |
+**404** | The run does not exist. |  -  |
 **0** | Error response |  -  |
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

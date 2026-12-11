@@ -17,6 +17,8 @@ Specification object for the parameters of a valuation
 | **market_data_overrides** | [MarketDataOverrides](MarketDataOverrides.md) | Optional | *No description available.* |
 | **corporate_action_source_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **recipe_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **additional_recipes** | [List[AdditionalRecipeReference]](AdditionalRecipeReference.md) | Optional | Further recipes to value the same request under, each returned as one block of additionalResults as if it were the NAV type&#39;s recipe. Early access: off unless enabled for the client.  Each block keeps the NAV type&#39;s portfolios, timeline, closed period, pricing basis and notional dealing cost table. Not supported in audit mode. |
+| **use_nav_type_additional_recipes** | **bool** | Optional | Also value under the additional recipes stored on the NAV type. A NAV type cannot store them yet, so this has no effect today. |
 
 
 ## Usage
@@ -38,7 +40,9 @@ instance = FundValuationRequest(
     fund_valuation_schedule=FundValuationSchedule(...),  # required
     market_data_overrides=MarketDataOverrides(...),  # optional
     corporate_action_source_id=ResourceId(...),  # optional
-    recipe_id=ResourceId(...)  # optional
+    recipe_id=ResourceId(...),  # optional
+    additional_recipes=[],  # optional — Further recipes to value the same request under, each returned as one block of additionalResults as if it were the NAV type&#39;s recipe. Early access: off unless enabled for the client.  Each block keeps the NAV type&#39;s portfolios, timeline, closed period, pricing basis and notional dealing cost table. Not supported in audit mode.
+    use_nav_type_additional_recipes=True  # optional — Also value under the additional recipes stored on the NAV type. A NAV type cannot store them yet, so this has no effect today.
 )
 ```
 
@@ -50,6 +54,7 @@ instance = FundValuationRequest(
 - [MarketDataOverrides](MarketDataOverrides.md)
 - [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
+- [AdditionalRecipeReference](AdditionalRecipeReference.md) — used in `additional_recipes`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

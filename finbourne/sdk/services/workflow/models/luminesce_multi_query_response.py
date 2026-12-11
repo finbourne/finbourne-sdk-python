@@ -36,7 +36,12 @@ class LuminesceMultiQueryResponse(BaseModel):
     date_time_format:  Optional[StrictStr] = Field(default=None,alias="dateTimeFormat", description="The format DateTime values are written in") 
     when_some_fail: Optional[StrictBool] = Field(default=None, description="Whether the results of the queries that succeeded are still saved when others did not", alias="whenSomeFail")
     keep_for_seconds: Optional[StrictInt] = Field(default=None, description="How long Luminesce keeps the results once done, in seconds", alias="keepForSeconds")
-    __properties: ClassVar[List[str]] = ["type", "workspaceKey", "driveLocationAndFileName", "format", "mayOverwrite", "driveTemplateLocation", "dateTimeFormat", "whenSomeFail", "keepForSeconds"]
+    ignore_last_saved_values: Optional[StrictBool] = Field(default=None, description="Whether the scalar parameter values and export settings saved with the multi-query when it was last used are ignored", alias="ignoreLastSavedValues")
+    include_formatting: Optional[StrictBool] = Field(default=None, description="Whether each result is saved formatted as the grid shows it", alias="includeFormatting")
+    features:  Optional[StrictStr] = Field(default=None,alias="features", description="Which ways each formatted result is shaped, separated by commas") 
+    timezone:  Optional[StrictStr] = Field(default=None,alias="timezone", description="The IANA time zone the date and time columns of each formatted result are shown in") 
+    locale:  Optional[StrictStr] = Field(default=None,alias="locale", description="The BCP-47 locale the numbers of each formatted result are shown in") 
+    __properties: ClassVar[List[str]] = ["type", "workspaceKey", "driveLocationAndFileName", "format", "mayOverwrite", "driveTemplateLocation", "dateTimeFormat", "whenSomeFail", "keepForSeconds", "ignoreLastSavedValues", "includeFormatting", "features", "timezone", "locale"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -132,6 +137,31 @@ class LuminesceMultiQueryResponse(BaseModel):
         if self.when_some_fail is None and "when_some_fail" in self.model_fields_set:
             _dict['whenSomeFail'] = None
 
+        # set to None if ignore_last_saved_values (nullable) is None
+        # and model_fields_set contains the field
+        if self.ignore_last_saved_values is None and "ignore_last_saved_values" in self.model_fields_set:
+            _dict['ignoreLastSavedValues'] = None
+
+        # set to None if include_formatting (nullable) is None
+        # and model_fields_set contains the field
+        if self.include_formatting is None and "include_formatting" in self.model_fields_set:
+            _dict['includeFormatting'] = None
+
+        # set to None if features (nullable) is None
+        # and model_fields_set contains the field
+        if self.features is None and "features" in self.model_fields_set:
+            _dict['features'] = None
+
+        # set to None if timezone (nullable) is None
+        # and model_fields_set contains the field
+        if self.timezone is None and "timezone" in self.model_fields_set:
+            _dict['timezone'] = None
+
+        # set to None if locale (nullable) is None
+        # and model_fields_set contains the field
+        if self.locale is None and "locale" in self.model_fields_set:
+            _dict['locale'] = None
+
         return _dict
 
     @classmethod
@@ -152,7 +182,12 @@ class LuminesceMultiQueryResponse(BaseModel):
             "drive_template_location": obj.get("driveTemplateLocation"),
             "date_time_format": obj.get("dateTimeFormat"),
             "when_some_fail": obj.get("whenSomeFail"),
-            "keep_for_seconds": obj.get("keepForSeconds")
+            "keep_for_seconds": obj.get("keepForSeconds"),
+            "ignore_last_saved_values": obj.get("ignoreLastSavedValues"),
+            "include_formatting": obj.get("includeFormatting"),
+            "features": obj.get("features"),
+            "timezone": obj.get("timezone"),
+            "locale": obj.get("locale")
         })
         return _obj
 

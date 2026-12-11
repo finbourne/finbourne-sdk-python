@@ -948,7 +948,7 @@ Name | Type | Description  | Notes
 ---
 
 # **query_instrument_capabilities**
-> InstrumentCapabilities queryInstrumentCapabilities = query_instrument_capabilities(lusid_instrument, model=model)
+> InstrumentCapabilities queryInstrumentCapabilities = query_instrument_capabilities(lusid_instrument, model=model, instrument_scope=instrument_scope)
 
 QueryInstrumentCapabilities: Query capabilities of a particular instrument in advance of creating it. These include instrument features, and if model is provided it also includes supported address keys and economic dependencies.
 
@@ -960,7 +960,8 @@ Returns instrument capabilities containing useful information about the instrume
 api_instance = api_client_factory.build(InstrumentsApi)
 lusid_instrument = LusidInstrument()
 model = 'model_example' # str (optional)
-api_response = api_instance.query_instrument_capabilities(lusid_instrument, model=model)
+instrument_scope = 'default' # str (optional)
+api_response = api_instance.query_instrument_capabilities(lusid_instrument, model=model, instrument_scope=instrument_scope)
 pprint(api_response)
 ```
 
@@ -970,6 +971,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **lusid_instrument** | [**LusidInstrument**](../model/LusidInstrument.md)| The definition of the instrument. | [required] 
  **model** | **str**| A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided. | [optional] 
+ **instrument_scope** | **str**| The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is &#39;default&#39;. | [optional] [default to &#39;default&#39;]
 
 ### Return type
 

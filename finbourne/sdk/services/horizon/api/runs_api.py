@@ -26,6 +26,7 @@ from finbourne.sdk.services.horizon.models.cancel_run_request import CancelRunRe
 from finbourne.sdk.services.horizon.models.integration_cancellation_response import IntegrationCancellationResponse
 from finbourne.sdk.services.horizon.models.integration_rerun_response import IntegrationRerunResponse
 from finbourne.sdk.services.horizon.models.paged_resource_list_of_integration_run_response import PagedResourceListOfIntegrationRunResponse
+from finbourne.sdk.services.horizon.models.partial_instrument_counts_response import PartialInstrumentCountsResponse
 from finbourne.sdk.services.horizon.models.workflow_run_results_response import WorkflowRunResultsResponse
 from finbourne.sdk.api_client import ApiClient
 from finbourne.sdk.api_response import ApiResponse
@@ -164,6 +165,127 @@ class RunsApi:
 
         return self.sync_api_client.call_api(
             '/horizon/api/runs/cancel', 'PUT',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
+    def get_partial_instrument_counts(self, run_id: StrictStr, **kwargs) -> PartialInstrumentCountsResponse:
+        """[EXPERIMENTAL] GetPartialInstrumentCounts: Get the partial-instrument counts of a BlackRock Aladdin run  # noqa: E501
+
+        Reports how many partial instruments the run detected, and how many of them the end-of-run resolution pass resolved, failed to resolve, or has still to process. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration.  # noqa: E501
+        :param run_id: Run identifier e.g. \"b64135e7-98a0-41af-a845-d86167d54cc7\". (required)
+        :type run_id: str
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+        :rtype: PartialInstrumentCountsResponse
+        """
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the get_partial_instrument_counts_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+
+        response = self.get_partial_instrument_counts_with_http_info(run_id, **kwargs)
+        return response.data
+
+    @validate_call
+    def get_partial_instrument_counts_with_http_info(self, run_id: StrictStr, **kwargs) -> ApiResponse[PartialInstrumentCountsResponse]:
+        """[EXPERIMENTAL] GetPartialInstrumentCounts: Get the partial-instrument counts of a BlackRock Aladdin run  # noqa: E501
+
+        Reports how many partial instruments the run detected, and how many of them the end-of-run resolution pass resolved, failed to resolve, or has still to process. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration.  # noqa: E501
+        :param run_id: Run identifier e.g. \"b64135e7-98a0-41af-a845-d86167d54cc7\". (required)
+        :type run_id: str
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+        :rtype: tuple(PartialInstrumentCountsResponse, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'run_id'
+        ]
+        _all_params.extend(
+            [
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method get_partial_instrument_counts" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+        if _params['run_id'] is not None:
+            _path_params['runId'] = _params['run_id']
+
+
+        # process the query parameters
+        _query_params = []
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.sync_api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "PartialInstrumentCountsResponse",
+            '400': "LusidValidationProblemDetails",
+            '404': None,
+        }
+
+        return self.sync_api_client.call_api(
+            '/horizon/api/runs/{runId}/partial-instruments', 'GET',
             _path_params,
             _query_params,
             _header_params,
@@ -814,6 +936,128 @@ class RunsApi:
 
             return await self.api_client.call_api_async(
                 '/horizon/api/runs/cancel', 'PUT',
+                _path_params,
+                _query_params,
+                _header_params,
+                body=_body_params,
+                post_params=_form_params,
+                files=_files,
+                response_types_map=_response_types_map,
+                auth_settings=_auth_settings,
+                _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+                _preload_content=_params.get('_preload_content', True),
+                _request_timeout=_params.get('_request_timeout'),
+                opts=_params.get('opts'),
+                collection_formats=_collection_formats,
+                _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
+    async def get_partial_instrument_counts_async(self, run_id: StrictStr, **kwargs) -> PartialInstrumentCountsResponse:
+            """[EXPERIMENTAL] GetPartialInstrumentCounts: Get the partial-instrument counts of a BlackRock Aladdin run  # noqa: E501
+            Reports how many partial instruments the run detected, and how many of them the end-of-run resolution pass resolved, failed to resolve, or has still to process. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration.  # noqa: E501
+            
+            :param run_id: Run identifier e.g. \"b64135e7-98a0-41af-a845-d86167d54cc7\". (required)
+            :type run_id: str
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: PartialInstrumentCountsResponse
+            """
+            if '_preload_content' in kwargs:
+                message = "Error! Please call the get_partial_instrument_counts_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+                raise ValueError(message)
+
+            response = await self.get_partial_instrument_counts_with_http_info_async(run_id, **kwargs)
+            return response.data
+
+    @validate_call
+    async def get_partial_instrument_counts_with_http_info_async(self, run_id: StrictStr, **kwargs) -> ApiResponse[PartialInstrumentCountsResponse]:
+            """[EXPERIMENTAL] GetPartialInstrumentCounts: Get the partial-instrument counts of a BlackRock Aladdin run  # noqa: E501
+
+            Reports how many partial instruments the run detected, and how many of them the end-of-run resolution pass resolved, failed to resolve, or has still to process. The user must be authenticated, entitled to call this method, and the user's domain must be licensed for the integration.  # noqa: E501
+
+            :param run_id: Run identifier e.g. \"b64135e7-98a0-41af-a845-d86167d54cc7\". (required)
+            :type run_id: str
+            :param _preload_content: if False, the ApiResponse.data will
+                                    be set to none and raw_data will store the
+                                    HTTP response body without reading/decoding.
+                                    Default is True.
+            :type _preload_content: bool, optional
+            :param _return_http_data_only: response data instead of ApiResponse
+                                          object with status code, headers, etc
+            :type _return_http_data_only: bool, optional
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :param _request_auth: set to override the auth_settings for an a single
+                                  request; this effectively ignores the authentication
+                                  in the spec for a single request.
+            :type _request_auth: dict, optional
+            :type _content_type: string, optional: force content-type for the request
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: tuple(PartialInstrumentCountsResponse, status_code(int), headers(HTTPHeaderDict))
+            """
+
+            _params = locals()
+
+            _all_params = [
+                'run_id'
+            ]
+            _all_params.extend(
+                [
+                    '_return_http_data_only',
+                    '_preload_content',
+                    '_request_timeout',
+                    '_request_auth',
+                    '_content_type',
+                    '_headers',
+                    'opts'
+                ]
+            )
+
+            # validate the arguments
+            for _key, _val in _params['kwargs'].items():
+                if _key not in _all_params:
+                    raise ApiTypeError(
+                        "Got an unexpected keyword argument '%s'"
+                        " to method get_partial_instrument_counts" % _key
+                    )
+                _params[_key] = _val
+            del _params['kwargs']
+
+            _collection_formats = {}
+
+            # process the path parameters
+            _path_params = {}
+            if _params['run_id'] is not None:
+                _path_params['runId'] = _params['run_id']
+
+
+            # process the query parameters
+            _query_params = []
+            # process the header parameters
+            _header_params = dict(_params.get('_headers', {}))
+            # process the form parameters
+            _form_params = []
+            _files = {}
+            # process the body parameter
+            _body_params = None
+            # set the HTTP header `Accept`
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                ['application/json'])  # noqa: E501
+
+            # authentication setting
+            _auth_settings = ['oauth2']  # noqa: E501
+
+            _response_types_map = {
+                '200': "PartialInstrumentCountsResponse",
+                '400': "LusidValidationProblemDetails",
+                '404': None,
+            }
+
+            return await self.api_client.call_api_async(
+                '/horizon/api/runs/{runId}/partial-instruments', 'GET',
                 _path_params,
                 _query_params,
                 _header_params,

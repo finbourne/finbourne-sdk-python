@@ -49,6 +49,8 @@ from finbourne.sdk.services.workflow.models.correlation_id_mapping import Correl
 from finbourne.sdk.services.workflow.models.create_child_task_configuration import CreateChildTaskConfiguration
 from finbourne.sdk.services.workflow.models.create_child_tasks_action import CreateChildTasksAction
 from finbourne.sdk.services.workflow.models.create_child_tasks_action_response import CreateChildTasksActionResponse
+from finbourne.sdk.services.workflow.models.create_estimate_valuation_point import CreateEstimateValuationPoint
+from finbourne.sdk.services.workflow.models.create_estimate_valuation_point_response import CreateEstimateValuationPointResponse
 from finbourne.sdk.services.workflow.models.create_event_handler_request import CreateEventHandlerRequest
 from finbourne.sdk.services.workflow.models.create_launcher_request import CreateLauncherRequest
 from finbourne.sdk.services.workflow.models.create_new_task_activity import CreateNewTaskActivity
@@ -126,6 +128,8 @@ from finbourne.sdk.services.workflow.models.portfolio_holding_data_quality_check
 from finbourne.sdk.services.workflow.models.portfolio_holding_data_quality_check_response import PortfolioHoldingDataQualityCheckResponse
 from finbourne.sdk.services.workflow.models.portfolio_transaction_data_quality_check import PortfolioTransactionDataQualityCheck
 from finbourne.sdk.services.workflow.models.portfolio_transaction_data_quality_check_response import PortfolioTransactionDataQualityCheckResponse
+from finbourne.sdk.services.workflow.models.processing_group_members_due import ProcessingGroupMembersDue
+from finbourne.sdk.services.workflow.models.processing_group_members_due_response import ProcessingGroupMembersDueResponse
 from finbourne.sdk.services.workflow.models.property_value import PropertyValue
 from finbourne.sdk.services.workflow.models.re_run_configuration import ReRunConfiguration
 from finbourne.sdk.services.workflow.models.read_only_states import ReadOnlyStates
@@ -243,6 +247,8 @@ __all__ = [
     "CreateChildTaskConfiguration",
     "CreateChildTasksAction",
     "CreateChildTasksActionResponse",
+    "CreateEstimateValuationPoint",
+    "CreateEstimateValuationPointResponse",
     "CreateEventHandlerRequest",
     "CreateLauncherRequest",
     "CreateNewTaskActivity",
@@ -320,6 +326,8 @@ __all__ = [
     "PortfolioHoldingDataQualityCheckResponse",
     "PortfolioTransactionDataQualityCheck",
     "PortfolioTransactionDataQualityCheckResponse",
+    "ProcessingGroupMembersDue",
+    "ProcessingGroupMembersDueResponse",
     "PropertyValue",
     "ReRunConfiguration",
     "ReadOnlyStates",
