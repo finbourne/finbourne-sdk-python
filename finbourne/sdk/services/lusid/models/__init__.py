@@ -1113,6 +1113,7 @@ from finbourne.sdk.services.lusid.models.maturity_event import MaturityEvent
 from finbourne.sdk.services.lusid.models.mbs_coupon_event import MbsCouponEvent
 from finbourne.sdk.services.lusid.models.mbs_interest_deferral_event import MbsInterestDeferralEvent
 from finbourne.sdk.services.lusid.models.mbs_interest_shortfall_event import MbsInterestShortfallEvent
+from finbourne.sdk.services.lusid.models.mbs_maturity_event import MbsMaturityEvent
 from finbourne.sdk.services.lusid.models.mbs_principal_event import MbsPrincipalEvent
 from finbourne.sdk.services.lusid.models.mbs_principal_write_off_event import MbsPrincipalWriteOffEvent
 from finbourne.sdk.services.lusid.models.mdkr_group_shift_definition import MdkrGroupShiftDefinition
@@ -3433,6 +3434,7 @@ __all__ = [
     "MbsCouponEvent",
     "MbsInterestDeferralEvent",
     "MbsInterestShortfallEvent",
+    "MbsMaturityEvent",
     "MbsPrincipalEvent",
     "MbsPrincipalWriteOffEvent",
     "MdkrGroupShiftDefinition",

@@ -32,7 +32,8 @@ class SetTransactionConfigurationAlias(BaseModel):
     transaction_class:  StrictStr = Field(...,alias="transactionClass") 
     transaction_role:  StrictStr = Field(...,alias="transactionRole", description="Available values: None, LongLonger, LongShorter, ShortShorter, Shorter, ShortLonger, Longer, AllRoles.") 
     is_default: Optional[StrictBool] = Field(default=None, alias="isDefault")
-    __properties: ClassVar[List[str]] = ["type", "description", "transactionClass", "transactionRole", "isDefault"]
+    name:  Optional[StrictStr] = Field(default=None,alias="name") 
+    __properties: ClassVar[List[str]] = ["type", "description", "transactionClass", "transactionRole", "isDefault", "name"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -68,6 +69,11 @@ class SetTransactionConfigurationAlias(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
         return _dict
 
     @classmethod
@@ -84,7 +90,8 @@ class SetTransactionConfigurationAlias(BaseModel):
             "description": obj.get("description"),
             "transaction_class": obj.get("transactionClass"),
             "transaction_role": obj.get("transactionRole"),
-            "is_default": obj.get("isDefault")
+            "is_default": obj.get("isDefault"),
+            "name": obj.get("name")
         })
         return _obj
 

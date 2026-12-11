@@ -9,6 +9,7 @@
 | **transaction_class** | **str** | Required | *No description available.* |
 | **transaction_role** | **str** | Required | Available values: None, LongLonger, LongShorter, ShortShorter, Shorter, ShortLonger, Longer, AllRoles. |
 | **is_default** | **bool** | Optional | *No description available.* |
+| **name** | **str** | Optional | *No description available.* |
 
 
 ## Usage
@@ -23,7 +24,8 @@ instance = SetTransactionConfigurationAlias(
     description="...",  # required
     transaction_class="...",  # required
     transaction_role="...",  # required — Available values: None, LongLonger, LongShorter, ShortShorter, Shorter, ShortLonger, Longer, AllRoles.
-    is_default=True  # optional
+    is_default=True,  # optional
+    name="..."  # optional
 )
 ```
 
