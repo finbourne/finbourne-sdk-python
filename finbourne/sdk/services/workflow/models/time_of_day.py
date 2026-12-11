@@ -44,6 +44,9 @@ class TimeOfDay(BaseModel):
         validate_assignment=True
     )
 
+    discriminator_value_class_map: ClassVar[Dict[str, str]] = {
+    }
+
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         if args:
             if len(args) > 1:
@@ -117,6 +120,21 @@ class TimeOfDay(BaseModel):
         match = 0
         matchclass = ""
         
+
+        # use oneOf discriminator to lookup the data type
+        _data_type = json.loads(json_str).get("type")
+        if not _data_type:
+            raise ValueError("Failed to lookup data type from the field `type` in the input.")
+
+        # check if data type is `CutLabelReference`
+        if _data_type == "CutLabel":
+            instance.actual_instance = CutLabelReference.from_json(json_str)
+            return instance
+
+        # check if data type is `SpecifiedTime`
+        if _data_type == "Specified":
+            instance.actual_instance = SpecifiedTime.from_json(json_str)
+            return instance
 
         # deserialize data into CutLabelReference
         try:

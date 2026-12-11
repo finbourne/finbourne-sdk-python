@@ -53,6 +53,9 @@ class DateRegularity(BaseModel):
         validate_assignment=True
     )
 
+    discriminator_value_class_map: ClassVar[Dict[str, str]] = {
+    }
+
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         if args:
             if len(args) > 1:
@@ -144,6 +147,36 @@ class DateRegularity(BaseModel):
         match = 0
         matchclass = ""
         
+
+        # use oneOf discriminator to lookup the data type
+        _data_type = json.loads(json_str).get("type")
+        if not _data_type:
+            raise ValueError("Failed to lookup data type from the field `type` in the input.")
+
+        # check if data type is `DayRegularity`
+        if _data_type == "Day":
+            instance.actual_instance = DayRegularity.from_json(json_str)
+            return instance
+
+        # check if data type is `RelativeMonthRegularity`
+        if _data_type == "RelativeMonth":
+            instance.actual_instance = RelativeMonthRegularity.from_json(json_str)
+            return instance
+
+        # check if data type is `SpecificMonthRegularity`
+        if _data_type == "SpecificMonth":
+            instance.actual_instance = SpecificMonthRegularity.from_json(json_str)
+            return instance
+
+        # check if data type is `WeekRegularity`
+        if _data_type == "Week":
+            instance.actual_instance = WeekRegularity.from_json(json_str)
+            return instance
+
+        # check if data type is `YearRegularity`
+        if _data_type == "Year":
+            instance.actual_instance = YearRegularity.from_json(json_str)
+            return instance
 
         # deserialize data into DayRegularity
         try:

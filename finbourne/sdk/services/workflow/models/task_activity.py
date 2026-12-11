@@ -44,6 +44,9 @@ class TaskActivity(BaseModel):
         validate_assignment=True
     )
 
+    discriminator_value_class_map: ClassVar[Dict[str, str]] = {
+    }
+
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         if args:
             if len(args) > 1:
@@ -117,6 +120,21 @@ class TaskActivity(BaseModel):
         match = 0
         matchclass = ""
         
+
+        # use oneOf discriminator to lookup the data type
+        _data_type = json.loads(json_str).get("type")
+        if not _data_type:
+            raise ValueError("Failed to lookup data type from the field `type` in the input.")
+
+        # check if data type is `CreateNewTaskActivity`
+        if _data_type == "CreateNewTask":
+            instance.actual_instance = CreateNewTaskActivity.from_json(json_str)
+            return instance
+
+        # check if data type is `UpdateMatchingTasksActivity`
+        if _data_type == "UpdateMatchingTasks":
+            instance.actual_instance = UpdateMatchingTasksActivity.from_json(json_str)
+            return instance
 
         # deserialize data into CreateNewTaskActivity
         try:

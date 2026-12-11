@@ -86,6 +86,9 @@ class WorkerConfigurationResponse(BaseModel):
         validate_assignment=True
     )
 
+    discriminator_value_class_map: ClassVar[Dict[str, str]] = {
+    }
+
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         if args:
             if len(args) > 1:
@@ -243,6 +246,91 @@ class WorkerConfigurationResponse(BaseModel):
         match = 0
         matchclass = ""
         
+
+        # use oneOf discriminator to lookup the data type
+        _data_type = json.loads(json_str).get("type")
+        if not _data_type:
+            raise ValueError("Failed to lookup data type from the field `type` in the input.")
+
+        # check if data type is `CreateEstimateValuationPointResponse`
+        if _data_type == "CreateEstimateValuationPoint":
+            instance.actual_instance = CreateEstimateValuationPointResponse.from_json(json_str)
+            return instance
+
+        # check if data type is `FailResponse`
+        if _data_type == "Fail":
+            instance.actual_instance = FailResponse.from_json(json_str)
+            return instance
+
+        # check if data type is `GroupReconciliationResponse`
+        if _data_type == "GroupReconciliation":
+            instance.actual_instance = GroupReconciliationResponse.from_json(json_str)
+            return instance
+
+        # check if data type is `HealthCheckResponse`
+        if _data_type == "HealthCheck":
+            instance.actual_instance = HealthCheckResponse.from_json(json_str)
+            return instance
+
+        # check if data type is `HorizonIntegrationResponse`
+        if _data_type == "HorizonIntegration":
+            instance.actual_instance = HorizonIntegrationResponse.from_json(json_str)
+            return instance
+
+        # check if data type is `InstantiateRecResponse`
+        if _data_type == "InstantiateRec":
+            instance.actual_instance = InstantiateRecResponse.from_json(json_str)
+            return instance
+
+        # check if data type is `LibraryResponse`
+        if _data_type == "Library":
+            instance.actual_instance = LibraryResponse.from_json(json_str)
+            return instance
+
+        # check if data type is `LuminesceMultiQueryResponse`
+        if _data_type == "LuminesceMultiQuery":
+            instance.actual_instance = LuminesceMultiQueryResponse.from_json(json_str)
+            return instance
+
+        # check if data type is `LuminesceViewResponse`
+        if _data_type == "LuminesceView":
+            instance.actual_instance = LuminesceViewResponse.from_json(json_str)
+            return instance
+
+        # check if data type is `LusidEntityDataQualityCheckResponse`
+        if _data_type == "LusidEntityDataQualityCheck":
+            instance.actual_instance = LusidEntityDataQualityCheckResponse.from_json(json_str)
+            return instance
+
+        # check if data type is `PortfolioHoldingDataQualityCheckResponse`
+        if _data_type == "PortfolioHoldingDataQualityCheck":
+            instance.actual_instance = PortfolioHoldingDataQualityCheckResponse.from_json(json_str)
+            return instance
+
+        # check if data type is `PortfolioTransactionDataQualityCheckResponse`
+        if _data_type == "PortfolioTransactionDataQualityCheck":
+            instance.actual_instance = PortfolioTransactionDataQualityCheckResponse.from_json(json_str)
+            return instance
+
+        # check if data type is `ProcessingGroupMembersDueResponse`
+        if _data_type == "ProcessingGroupMembersDue":
+            instance.actual_instance = ProcessingGroupMembersDueResponse.from_json(json_str)
+            return instance
+
+        # check if data type is `SchedulerJobResponse`
+        if _data_type == "SchedulerJob":
+            instance.actual_instance = SchedulerJobResponse.from_json(json_str)
+            return instance
+
+        # check if data type is `SleepResponse`
+        if _data_type == "Sleep":
+            instance.actual_instance = SleepResponse.from_json(json_str)
+            return instance
+
+        # check if data type is `StructuredResultDataQualityCheckResponse`
+        if _data_type == "StructuredResultDataQualityCheck":
+            instance.actual_instance = StructuredResultDataQualityCheckResponse.from_json(json_str)
+            return instance
 
         # deserialize data into CreateEstimateValuationPointResponse
         try:

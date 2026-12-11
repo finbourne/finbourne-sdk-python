@@ -83,6 +83,9 @@ class WorkerConfiguration(BaseModel):
         validate_assignment=True
     )
 
+    discriminator_value_class_map: ClassVar[Dict[str, str]] = {
+    }
+
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         if args:
             if len(args) > 1:
@@ -234,6 +237,86 @@ class WorkerConfiguration(BaseModel):
         match = 0
         matchclass = ""
         
+
+        # use oneOf discriminator to lookup the data type
+        _data_type = json.loads(json_str).get("type")
+        if not _data_type:
+            raise ValueError("Failed to lookup data type from the field `type` in the input.")
+
+        # check if data type is `CreateEstimateValuationPoint`
+        if _data_type == "CreateEstimateValuationPoint":
+            instance.actual_instance = CreateEstimateValuationPoint.from_json(json_str)
+            return instance
+
+        # check if data type is `Fail`
+        if _data_type == "Fail":
+            instance.actual_instance = Fail.from_json(json_str)
+            return instance
+
+        # check if data type is `GroupReconciliation`
+        if _data_type == "GroupReconciliation":
+            instance.actual_instance = GroupReconciliation.from_json(json_str)
+            return instance
+
+        # check if data type is `HealthCheck`
+        if _data_type == "HealthCheck":
+            instance.actual_instance = HealthCheck.from_json(json_str)
+            return instance
+
+        # check if data type is `HorizonIntegration`
+        if _data_type == "HorizonIntegration":
+            instance.actual_instance = HorizonIntegration.from_json(json_str)
+            return instance
+
+        # check if data type is `InstantiateRec`
+        if _data_type == "InstantiateRec":
+            instance.actual_instance = InstantiateRec.from_json(json_str)
+            return instance
+
+        # check if data type is `LuminesceMultiQuery`
+        if _data_type == "LuminesceMultiQuery":
+            instance.actual_instance = LuminesceMultiQuery.from_json(json_str)
+            return instance
+
+        # check if data type is `LuminesceView`
+        if _data_type == "LuminesceView":
+            instance.actual_instance = LuminesceView.from_json(json_str)
+            return instance
+
+        # check if data type is `LusidEntityDataQualityCheck`
+        if _data_type == "LusidEntityDataQualityCheck":
+            instance.actual_instance = LusidEntityDataQualityCheck.from_json(json_str)
+            return instance
+
+        # check if data type is `PortfolioHoldingDataQualityCheck`
+        if _data_type == "PortfolioHoldingDataQualityCheck":
+            instance.actual_instance = PortfolioHoldingDataQualityCheck.from_json(json_str)
+            return instance
+
+        # check if data type is `PortfolioTransactionDataQualityCheck`
+        if _data_type == "PortfolioTransactionDataQualityCheck":
+            instance.actual_instance = PortfolioTransactionDataQualityCheck.from_json(json_str)
+            return instance
+
+        # check if data type is `ProcessingGroupMembersDue`
+        if _data_type == "ProcessingGroupMembersDue":
+            instance.actual_instance = ProcessingGroupMembersDue.from_json(json_str)
+            return instance
+
+        # check if data type is `SchedulerJob`
+        if _data_type == "SchedulerJob":
+            instance.actual_instance = SchedulerJob.from_json(json_str)
+            return instance
+
+        # check if data type is `Sleep`
+        if _data_type == "Sleep":
+            instance.actual_instance = Sleep.from_json(json_str)
+            return instance
+
+        # check if data type is `StructuredResultDataQualityCheck`
+        if _data_type == "StructuredResultDataQualityCheck":
+            instance.actual_instance = StructuredResultDataQualityCheck.from_json(json_str)
+            return instance
 
         # deserialize data into CreateEstimateValuationPoint
         try:

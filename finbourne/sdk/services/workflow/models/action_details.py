@@ -53,6 +53,9 @@ class ActionDetails(BaseModel):
         validate_assignment=True
     )
 
+    discriminator_value_class_map: ClassVar[Dict[str, str]] = {
+    }
+
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         if args:
             if len(args) > 1:
@@ -144,6 +147,36 @@ class ActionDetails(BaseModel):
         match = 0
         matchclass = ""
         
+
+        # use oneOf discriminator to lookup the data type
+        _data_type = json.loads(json_str).get("type")
+        if not _data_type:
+            raise ValueError("Failed to lookup data type from the field `type` in the input.")
+
+        # check if data type is `CreateChildTasksAction`
+        if _data_type == "CreateChildTasks":
+            instance.actual_instance = CreateChildTasksAction.from_json(json_str)
+            return instance
+
+        # check if data type is `RunWorkerAction`
+        if _data_type == "RunWorker":
+            instance.actual_instance = RunWorkerAction.from_json(json_str)
+            return instance
+
+        # check if data type is `TriggerChildTasksAction`
+        if _data_type == "TriggerChildTasks":
+            instance.actual_instance = TriggerChildTasksAction.from_json(json_str)
+            return instance
+
+        # check if data type is `TriggerNextTaskAction`
+        if _data_type == "TriggerNextTask":
+            instance.actual_instance = TriggerNextTaskAction.from_json(json_str)
+            return instance
+
+        # check if data type is `TriggerParentTaskAction`
+        if _data_type == "TriggerParentTask":
+            instance.actual_instance = TriggerParentTaskAction.from_json(json_str)
+            return instance
 
         # deserialize data into CreateChildTasksAction
         try:

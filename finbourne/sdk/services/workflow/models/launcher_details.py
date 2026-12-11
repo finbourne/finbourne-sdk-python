@@ -44,6 +44,9 @@ class LauncherDetails(BaseModel):
         validate_assignment=True
     )
 
+    discriminator_value_class_map: ClassVar[Dict[str, str]] = {
+    }
+
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         if args:
             if len(args) > 1:
@@ -117,6 +120,21 @@ class LauncherDetails(BaseModel):
         match = 0
         matchclass = ""
         
+
+        # use oneOf discriminator to lookup the data type
+        _data_type = json.loads(json_str).get("launcherType")
+        if not _data_type:
+            raise ValueError("Failed to lookup data type from the field `launcherType` in the input.")
+
+        # check if data type is `EventLauncherDetails`
+        if _data_type == "Event":
+            instance.actual_instance = EventLauncherDetails.from_json(json_str)
+            return instance
+
+        # check if data type is `ScheduleLauncherDetails`
+        if _data_type == "Schedule":
+            instance.actual_instance = ScheduleLauncherDetails.from_json(json_str)
+            return instance
 
         # deserialize data into EventLauncherDetails
         try:
