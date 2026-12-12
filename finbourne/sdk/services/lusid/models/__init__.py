@@ -2303,6 +2303,9 @@ from finbourne.sdk.services.lusid.models.wht_parameters import WhtParameters
 from finbourne.sdk.services.lusid.models.withholding_tax_alternative_match import WithholdingTaxAlternativeMatch
 from finbourne.sdk.services.lusid.models.withholding_tax_claim import WithholdingTaxClaim
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_deadline import WithholdingTaxClaimDeadline
+from finbourne.sdk.services.lusid.models.withholding_tax_claim_future_booking import WithholdingTaxClaimFutureBooking
+from finbourne.sdk.services.lusid.models.withholding_tax_claim_instruction import WithholdingTaxClaimInstruction
+from finbourne.sdk.services.lusid.models.withholding_tax_claim_part import WithholdingTaxClaimPart
 from finbourne.sdk.services.lusid.models.withholding_tax_configuration import WithholdingTaxConfiguration
 from finbourne.sdk.services.lusid.models.withholding_tax_dataset import WithholdingTaxDataset
 from finbourne.sdk.services.lusid.models.withholding_tax_dataset_definitions import WithholdingTaxDatasetDefinitions
@@ -4624,6 +4627,9 @@ __all__ = [
     "WithholdingTaxAlternativeMatch",
     "WithholdingTaxClaim",
     "WithholdingTaxClaimDeadline",
+    "WithholdingTaxClaimFutureBooking",
+    "WithholdingTaxClaimInstruction",
+    "WithholdingTaxClaimPart",
     "WithholdingTaxConfiguration",
     "WithholdingTaxDataset",
     "WithholdingTaxDatasetDefinitions",
