@@ -611,6 +611,7 @@ from finbourne.sdk.services.lusid.models.decorated_compliance_run_summary_reques
 from finbourne.sdk.services.lusid.models.decrease_in_value_event import DecreaseInValueEvent
 from finbourne.sdk.services.lusid.models.deemed_disposal_definition import DeemedDisposalDefinition
 from finbourne.sdk.services.lusid.models.deemed_disposal_definition_request import DeemedDisposalDefinitionRequest
+from finbourne.sdk.services.lusid.models.deemed_disposal_selection import DeemedDisposalSelection
 from finbourne.sdk.services.lusid.models.delete_accounts_response import DeleteAccountsResponse
 from finbourne.sdk.services.lusid.models.delete_custodian_accounts_response import DeleteCustodianAccountsResponse
 from finbourne.sdk.services.lusid.models.delete_data_quality_rule import DeleteDataQualityRule
@@ -735,6 +736,7 @@ from finbourne.sdk.services.lusid.models.facility_reseed_flow import FacilityRes
 from finbourne.sdk.services.lusid.models.facility_reseed_result import FacilityReseedResult
 from finbourne.sdk.services.lusid.models.fee import Fee
 from finbourne.sdk.services.lusid.models.fee_accrual import FeeAccrual
+from finbourne.sdk.services.lusid.models.fee_calculation_base_key import FeeCalculationBaseKey
 from finbourne.sdk.services.lusid.models.fee_calculation_details import FeeCalculationDetails
 from finbourne.sdk.services.lusid.models.fee_calculation_request import FeeCalculationRequest
 from finbourne.sdk.services.lusid.models.fee_definition import FeeDefinition
@@ -1719,6 +1721,7 @@ from finbourne.sdk.services.lusid.models.resource_list_of_corporate_action impor
 from finbourne.sdk.services.lusid.models.resource_list_of_data_model_summary import ResourceListOfDataModelSummary
 from finbourne.sdk.services.lusid.models.resource_list_of_data_type import ResourceListOfDataType
 from finbourne.sdk.services.lusid.models.resource_list_of_execution import ResourceListOfExecution
+from finbourne.sdk.services.lusid.models.resource_list_of_fee_calculation_base_key import ResourceListOfFeeCalculationBaseKey
 from finbourne.sdk.services.lusid.models.resource_list_of_fee_rule import ResourceListOfFeeRule
 from finbourne.sdk.services.lusid.models.resource_list_of_fund_tax_exception_item import ResourceListOfFundTaxExceptionItem
 from finbourne.sdk.services.lusid.models.resource_list_of_get_cds_flow_conventions_response import ResourceListOfGetCdsFlowConventionsResponse
@@ -2935,6 +2938,7 @@ __all__ = [
     "DecreaseInValueEvent",
     "DeemedDisposalDefinition",
     "DeemedDisposalDefinitionRequest",
+    "DeemedDisposalSelection",
     "DeleteAccountsResponse",
     "DeleteCustodianAccountsResponse",
     "DeleteDataQualityRule",
@@ -3059,6 +3063,7 @@ __all__ = [
     "FacilityReseedResult",
     "Fee",
     "FeeAccrual",
+    "FeeCalculationBaseKey",
     "FeeCalculationDetails",
     "FeeCalculationRequest",
     "FeeDefinition",
@@ -4043,6 +4048,7 @@ __all__ = [
     "ResourceListOfDataModelSummary",
     "ResourceListOfDataType",
     "ResourceListOfExecution",
+    "ResourceListOfFeeCalculationBaseKey",
     "ResourceListOfFeeRule",
     "ResourceListOfFundTaxExceptionItem",
     "ResourceListOfGetCdsFlowConventionsResponse",

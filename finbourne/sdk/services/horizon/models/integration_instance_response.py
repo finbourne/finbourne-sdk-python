@@ -41,7 +41,8 @@ class IntegrationInstanceResponse(BaseModel):
     post_process_tasks: List[PostProcessTask] = Field(description="The post process tasks associated with the integration instance.", alias="postProcessTasks")
     alert_rules: List[AlertRule] = Field(description="The alert rules configured on the integration instance.", alias="alertRules")
     calendars: List[DataflowCalendarId] = Field(description="The LUSID business calendars declared on the integration instance.")
-    __properties: ClassVar[List[str]] = ["id", "integrationType", "name", "description", "enabled", "triggers", "details", "postProcessTasks", "alertRules", "calendars"]
+    monitoring_paused_since: Optional[datetime] = Field(default=None, description="Set when the alert monitoring service has missed several passes, from when its silence should not be read as all clear. Null while monitoring is running normally.", alias="monitoringPausedSince")
+    __properties: ClassVar[List[str]] = ["id", "integrationType", "name", "description", "enabled", "triggers", "details", "postProcessTasks", "alertRules", "calendars", "monitoringPausedSince"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -105,6 +106,11 @@ class IntegrationInstanceResponse(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['calendars'] = _items
+        # set to None if monitoring_paused_since (nullable) is None
+        # and model_fields_set contains the field
+        if self.monitoring_paused_since is None and "monitoring_paused_since" in self.model_fields_set:
+            _dict['monitoringPausedSince'] = None
+
         return _dict
 
     @classmethod
@@ -126,7 +132,8 @@ class IntegrationInstanceResponse(BaseModel):
             "details": obj.get("details"),
             "post_process_tasks": [PostProcessTask.from_dict(_item) for _item in _v] if (_v := obj.get("postProcessTasks")) is not None else None,
             "alert_rules": [AlertRule.from_dict(_item) for _item in _v] if (_v := obj.get("alertRules")) is not None else None,
-            "calendars": [DataflowCalendarId.from_dict(_item) for _item in _v] if (_v := obj.get("calendars")) is not None else None
+            "calendars": [DataflowCalendarId.from_dict(_item) for _item in _v] if (_v := obj.get("calendars")) is not None else None,
+            "monitoring_paused_since": obj.get("monitoringPausedSince")
         })
         return _obj
 

@@ -24,11 +24,11 @@ from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictF
 from finbourne.sdk.services.lusid.models.apportionment_breakdown import ApportionmentBreakdown
 from finbourne.sdk.services.lusid.models.bucket_set_result import BucketSetResult
 from finbourne.sdk.services.lusid.models.bucket_set_seed import BucketSetSeed
+from finbourne.sdk.services.lusid.models.deemed_disposal_selection import DeemedDisposalSelection
 from finbourne.sdk.services.lusid.models.fund_details import FundDetails
 from finbourne.sdk.services.lusid.models.fund_valuation_point_data import FundValuationPointData
 from finbourne.sdk.services.lusid.models.link import Link
 from finbourne.sdk.services.lusid.models.partner_interest_share import PartnerInterestShare
-from finbourne.sdk.services.lusid.models.resource_id import ResourceId
 from finbourne.sdk.services.lusid.models.share_class_data import ShareClassData
 from finbourne.sdk.services.lusid.models.staged_modifications_info import StagedModificationsInfo
 from finbourne.sdk.services.lusid.models.valuation_point_diagnostic import ValuationPointDiagnostic
@@ -54,7 +54,7 @@ class ValuationPointDataResponse(BaseModel):
     diagnostics: Optional[List[ValuationPointDiagnostic]] = Field(default=None, description="Findings made while striking the valuation point that did not stop it but should be looked at, such as a fund structure holder whose declared sharing percentage in a member has drifted from the share its contributions make of that member's capital, or fees that failed to strike. Absent when there are none.")
     bucket_set_seeds: Optional[List[BucketSetSeed]] = Field(default=None, description="The bucket set seeds set on the Valuation Point, when the request resolved to the Valuation Point itself. Null when it has none.", alias="bucketSetSeeds")
     partner_interest_shares: Optional[List[PartnerInterestShare]] = Field(default=None, description="How each partner interest (LP, GP or carry) this fund holds in a partnership-enabled fund structure member flowed when the valuation point was struck: from the member's booked partner allocation to the holder's line, from a dry run of it while the member has not booked, at a provisional share of committed capital while the member cannot be allocated, or at the sharing percentage the fund structure edge declares. Absent when the fund holds none.", alias="partnerInterestShares")
-    apply_deemed_disposals: Optional[List[ResourceId]] = Field(default=None, description="The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself. Empty when it applies none.", alias="applyDeemedDisposals")
+    apply_deemed_disposals: Optional[List[DeemedDisposalSelection]] = Field(default=None, description="The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself, each with its mode, 'Recalculate' or 'Fixed'. Empty when it applies none.", alias="applyDeemedDisposals")
     links: Optional[List[Link]] = None
     __properties: ClassVar[List[str]] = ["href", "type", "status", "fundDetails", "fundValuationPointData", "shareClassData", "valuationPointCode", "previousValuationPointCode", "apportionmentResults", "bucketSetResults", "stagedModifications", "isBackfilled", "applyClearDown", "diagnostics", "bucketSetSeeds", "partnerInterestShares", "applyDeemedDisposals", "links"]
 
@@ -235,7 +235,7 @@ class ValuationPointDataResponse(BaseModel):
             "diagnostics": [ValuationPointDiagnostic.from_dict(_item) for _item in _v] if (_v := obj.get("diagnostics")) is not None else None,
             "bucket_set_seeds": [BucketSetSeed.from_dict(_item) for _item in _v] if (_v := obj.get("bucketSetSeeds")) is not None else None,
             "partner_interest_shares": [PartnerInterestShare.from_dict(_item) for _item in _v] if (_v := obj.get("partnerInterestShares")) is not None else None,
-            "apply_deemed_disposals": [ResourceId.from_dict(_item) for _item in _v] if (_v := obj.get("applyDeemedDisposals")) is not None else None,
+            "apply_deemed_disposals": [DeemedDisposalSelection.from_dict(_item) for _item in _v] if (_v := obj.get("applyDeemedDisposals")) is not None else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })
         return _obj

@@ -25,9 +25,9 @@ from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictF
 
 class RotateAttachingKeyRequest(BaseModel):
     """
-    Request body for rotating the Attaching Key on a cell that is already Attached to a parent admin domain. Carries only the new PAT value — the parent identity is already pinned on the cell from the original `SetAttachingKey` handshake and the source of truth for all later operations.  # noqa: E501
+    Request body for replacing the Attaching Key on a cell that is already Attached to a parent admin domain. The parent admin domain is unchanged.  # noqa: E501
     """
-    pat:  StrictStr = Field(...,alias="pat", description="New Attaching Key PAT to persist. Same length / content constraints as the original Finbourne.Lydia.WebApi.Dtos.CellManagement.SetAttachingKeyRequest.Pat: a `StringSecurityCheck` catch-all plus a strict opaque-token character set so the request body cannot smuggle in HTML / SQL / script content.") 
+    pat:  StrictStr = Field(...,alias="pat", description="The new Attaching Key issued by the parent admin portal.") 
     __properties: ClassVar[List[str]] = ["pat"]
 
     model_config = ConfigDict(

@@ -25,11 +25,11 @@ from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictF
 
 class SetAttachingKeyRequest(BaseModel):
     """
-    Request body for setting the Attaching Key on a child cell. The three values together identify the parent admin domain, the parent's cell database row, and the PAT used to authenticate the attachment handshake.  # noqa: E501
+    Request body for setting the Attaching Key on a child cell. Together the values identify the parent admin domain, this cell as the parent knows it, and the key used to authenticate the attachment.  # noqa: E501
     """
-    pat:  StrictStr = Field(...,alias="pat", description="Attaching Key PAT issued by the parent admin portal's `BeginCellRegistration` endpoint. Length bounds match admin-ui's `RegisterDomainPatRequest`. We apply `StringSecurityCheck` (the Finbourne.Validation catch-all that the recorded baseline tolerates for opaque strings) AND a stricter regex restricting the value to the opaque-token character set so the request body cannot smuggle in HTML/SQL/ script content even if the catch-all is later relaxed.") 
-    parent_domain_name:  StrictStr = Field(...,alias="parentDomainName", description="Parent admin domain name (as entered alongside the Attaching Key by the user). Used only as the initial proposal value; the admin domain stored in the DB is the source of truth for all later operations (anti-redirection).") 
-    parent_assigned_cell_id: Optional[StrictInt] = Field(default=None, description="Database identifier of this cell in the parent admin-ui's `cell` table. Returned alongside the Attaching Key by the parent's `BeginCellRegistration` response and required to call `POST /admin-ui/api/domains/{cellId}/register` during the Finbourne.Lydia.Postgres.Database.DTO.RegistrationStep.PatPushed step.", alias="parentAssignedCellId")
+    pat:  StrictStr = Field(...,alias="pat", description="The Attaching Key issued by the parent admin portal when the cell was registered there.") 
+    parent_domain_name:  StrictStr = Field(...,alias="parentDomainName", description="The parent admin domain that issued the Attaching Key. Once set, the parent admin domain cannot be changed by later calls.") 
+    parent_assigned_cell_id: Optional[StrictInt] = Field(default=None, description="The identifier the parent admin portal assigned to this cell, shown alongside the Attaching Key.", alias="parentAssignedCellId")
     __properties: ClassVar[List[str]] = ["pat", "parentDomainName", "parentAssignedCellId"]
 
     model_config = ConfigDict(

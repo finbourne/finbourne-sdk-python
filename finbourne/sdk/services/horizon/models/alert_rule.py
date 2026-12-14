@@ -27,8 +27,8 @@ class AlertRule(BaseModel):
     """
     An alert rule on an integration instance. Finbourne.Horizon.Integrations.Web.Dto.AlertRule.Type selects the rule and decides which of the optional fields apply. A field that does not belong to the selected type is rejected.  # noqa: E501
     """
-    type:  StrictStr = Field(...,alias="type", description="The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled)") 
-    severity:  Optional[StrictStr] = Field(default=None,alias="severity", description="The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled, and Low for MaxDuration, MinimumRecords and FailedOrSkipped.") 
+    type:  StrictStr = Field(...,alias="type", description="The rule type (Allowed: MustStartBy, CompleteBy, MaxDuration, FailedAfterRetries, ConsecutiveFailures, MinimumRecords, FailedOrSkipped, Stale, DisabledOrUnscheduled, SchemaChanged)") 
+    severity:  Optional[StrictStr] = Field(default=None,alias="severity", description="The severity alerts from this rule are raised at (Allowed: Critical, High, Medium, Low, Informational). Critical pages on-call for a client-facing outage. High needs action today. Medium is a missed or late run. Low is an overrun or record-count check. Informational never pages. Defaults per type when omitted are Medium for MustStartBy, CompleteBy, FailedAfterRetries and Stale, High for ConsecutiveFailures and DisabledOrUnscheduled and SchemaChanged, and Low for MaxDuration, MinimumRecords and FailedOrSkipped.") 
     time_of_day:  Optional[StrictStr] = Field(default=None,alias="timeOfDay", description="MustStartBy and CompleteBy. The local time of day, as HH:mm, that is the deadline. Either this or AfterScheduleMinutes.") 
     time_zone:  Optional[StrictStr] = Field(default=None,alias="timeZone", description="MustStartBy and CompleteBy. The IANA or Windows time zone id that TimeOfDay is expressed in. The schedule's zone when omitted.") 
     days_of_week: Optional[List[StrictStr]] = Field(default=None, description="MustStartBy and CompleteBy. The days the rule applies on, by name (e.g. Monday). Every day when omitted.", alias="daysOfWeek")
@@ -38,7 +38,7 @@ class AlertRule(BaseModel):
     max_minutes: Optional[StrictInt] = Field(default=None, description="MaxDuration. Alert once a run has been running for longer than this many minutes. Minimum 10. Either this or BaselineMultiplier.", alias="maxMinutes")
     include_paused: Optional[StrictBool] = Field(default=None, description="MaxDuration. Also measure paused runs. False when omitted.", alias="includePaused")
     baseline_multiplier: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="MaxDuration. Alert once a run exceeds this multiple of the median duration of recent successful runs, never less than 5 minutes. Either this or MaxMinutes.", alias="baselineMultiplier")
-    baseline_runs: Optional[StrictInt] = Field(default=None, description="MaxDuration and MinimumRecords. How many recent completed runs the baseline median is taken over. 14 when omitted.", alias="baselineRuns")
+    baseline_runs: Optional[StrictInt] = Field(default=None, description="MaxDuration and MinimumRecords. How many recent completed runs the baseline median is taken over. 14 when neither this nor BaselineDays is set. Either this or BaselineDays. A baseline never spans more than 60 runs.", alias="baselineRuns")
     alert_on_first_failure: Optional[StrictBool] = Field(default=None, description="FailedAfterRetries only. Also alert on the first failure of a retry chain, not only when the retries are exhausted. False when omitted.", alias="alertOnFirstFailure")
     count: Optional[StrictInt] = Field(default=None, description="ConsecutiveFailures only. How many consecutive failed runs, with no success between, raise the alert. 3 when omitted.")
     baseline_floor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="MinimumRecords. Alert when a completed run processed fewer records than this fraction (0 to 1) of the baseline median.", alias="baselineFloor")
@@ -48,7 +48,17 @@ class AlertRule(BaseModel):
     max_skipped_percent: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="FailedOrSkipped. Alert when more than this percentage (0 to 100) of an ended run's records were skipped.", alias="maxSkippedPercent")
     count_unfinished_as_failed: Optional[StrictBool] = Field(default=None, description="FailedOrSkipped. Count records that reached neither Loaded nor Failed as failed. False when omitted.", alias="countUnfinishedAsFailed")
     stale_after_minutes: Optional[StrictInt] = Field(default=None, description="Stale only. Alert when no run has started for this many minutes. Measured from the instance's creation until its first run.", alias="staleAfterMinutes")
-    __properties: ClassVar[List[str]] = ["type", "severity", "timeOfDay", "timeZone", "daysOfWeek", "graceMinutes", "afterScheduleMinutes", "approachingAt", "maxMinutes", "includePaused", "baselineMultiplier", "baselineRuns", "alertOnFirstFailure", "count", "baselineFloor", "maxFailedCount", "maxFailedPercent", "maxSkippedCount", "maxSkippedPercent", "countUnfinishedAsFailed", "staleAfterMinutes"]
+    active_window:  Optional[StrictStr] = Field(default=None,alias="activeWindow", description="Stale only. The local window, as HH:mm-HH:mm in the trigger's time zone, inside which silence counts. A window ending before it starts spans midnight. Around the clock when omitted.") 
+    baseline_days: Optional[StrictInt] = Field(default=None, description="MaxDuration and MinimumRecords. Take the baseline over the completed runs of the last this many days instead of a fixed number of runs, the most recent 60 of them at most. Either this or BaselineRuns.", alias="baselineDays")
+    baseline_mode:  Optional[StrictStr] = Field(default=None,alias="baselineMode", description="MinimumRecords only. Which earlier runs the baseline is taken over (Allowed: AllRuns, SameWeekday, MonthEndOnly). AllRuns when omitted. MonthEndOnly compares only runs completed on the last weekday of a month (trigger time zone, holidays not considered) with each other. Minimum applies to every run.") 
+    minimum_floor: Optional[StrictInt] = Field(default=None, description="MaxDuration only. The baseline limit is never below this many minutes. 5 when omitted.", alias="minimumFloor")
+    schedule_scope:  Optional[StrictStr] = Field(default=None,alias="scheduleScope", description="MustStartBy, CompleteBy and FailedAfterRetries. With ScheduleCode, applies the rule to a LUSID Scheduler schedule instead of this instance's runs. The schedule's own cron and time zone drive the deadline.") 
+    schedule_code:  Optional[StrictStr] = Field(default=None,alias="scheduleCode", description="MustStartBy, CompleteBy and FailedAfterRetries. The code of the LUSID Scheduler schedule, with ScheduleScope.") 
+    ignore_added: Optional[StrictBool] = Field(default=None, description="SchemaChanged only. Do not alert when columns were only added. False when omitted.", alias="ignoreAdded")
+    watched_fields: Optional[List[StrictStr]] = Field(default=None, description="SchemaChanged only. Alert only when one of these columns is added or removed. Every column when omitted.", alias="watchedFields")
+    state:  Optional[StrictStr] = Field(default=None,alias="state", description="Read only. The rule's current state on this instance: OK, Approaching or Breached. Ignored on create and update.") 
+    last_evaluated_at: Optional[datetime] = Field(default=None, description="Read only. When the monitoring service last evaluated the rules. Ignored on create and update.", alias="lastEvaluatedAt")
+    __properties: ClassVar[List[str]] = ["type", "severity", "timeOfDay", "timeZone", "daysOfWeek", "graceMinutes", "afterScheduleMinutes", "approachingAt", "maxMinutes", "includePaused", "baselineMultiplier", "baselineRuns", "alertOnFirstFailure", "count", "baselineFloor", "maxFailedCount", "maxFailedPercent", "maxSkippedCount", "maxSkippedPercent", "countUnfinishedAsFailed", "staleAfterMinutes", "activeWindow", "baselineDays", "baselineMode", "minimumFloor", "scheduleScope", "scheduleCode", "ignoreAdded", "watchedFields", "state", "lastEvaluatedAt"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -82,6 +92,8 @@ class AlertRule(BaseModel):
         _dict = self. model_dump(by_alias=by_alias,
                           mode='json',
                           exclude={
+                            "state",
+                            "last_evaluated_at",
                           },
                           exclude_none=True)
         # set to None if severity (nullable) is None
@@ -184,6 +196,56 @@ class AlertRule(BaseModel):
         if self.stale_after_minutes is None and "stale_after_minutes" in self.model_fields_set:
             _dict['staleAfterMinutes'] = None
 
+        # set to None if active_window (nullable) is None
+        # and model_fields_set contains the field
+        if self.active_window is None and "active_window" in self.model_fields_set:
+            _dict['activeWindow'] = None
+
+        # set to None if baseline_days (nullable) is None
+        # and model_fields_set contains the field
+        if self.baseline_days is None and "baseline_days" in self.model_fields_set:
+            _dict['baselineDays'] = None
+
+        # set to None if baseline_mode (nullable) is None
+        # and model_fields_set contains the field
+        if self.baseline_mode is None and "baseline_mode" in self.model_fields_set:
+            _dict['baselineMode'] = None
+
+        # set to None if minimum_floor (nullable) is None
+        # and model_fields_set contains the field
+        if self.minimum_floor is None and "minimum_floor" in self.model_fields_set:
+            _dict['minimumFloor'] = None
+
+        # set to None if schedule_scope (nullable) is None
+        # and model_fields_set contains the field
+        if self.schedule_scope is None and "schedule_scope" in self.model_fields_set:
+            _dict['scheduleScope'] = None
+
+        # set to None if schedule_code (nullable) is None
+        # and model_fields_set contains the field
+        if self.schedule_code is None and "schedule_code" in self.model_fields_set:
+            _dict['scheduleCode'] = None
+
+        # set to None if ignore_added (nullable) is None
+        # and model_fields_set contains the field
+        if self.ignore_added is None and "ignore_added" in self.model_fields_set:
+            _dict['ignoreAdded'] = None
+
+        # set to None if watched_fields (nullable) is None
+        # and model_fields_set contains the field
+        if self.watched_fields is None and "watched_fields" in self.model_fields_set:
+            _dict['watchedFields'] = None
+
+        # set to None if state (nullable) is None
+        # and model_fields_set contains the field
+        if self.state is None and "state" in self.model_fields_set:
+            _dict['state'] = None
+
+        # set to None if last_evaluated_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.last_evaluated_at is None and "last_evaluated_at" in self.model_fields_set:
+            _dict['lastEvaluatedAt'] = None
+
         return _dict
 
     @classmethod
@@ -216,7 +278,17 @@ class AlertRule(BaseModel):
             "max_skipped_count": obj.get("maxSkippedCount"),
             "max_skipped_percent": obj.get("maxSkippedPercent"),
             "count_unfinished_as_failed": obj.get("countUnfinishedAsFailed"),
-            "stale_after_minutes": obj.get("staleAfterMinutes")
+            "stale_after_minutes": obj.get("staleAfterMinutes"),
+            "active_window": obj.get("activeWindow"),
+            "baseline_days": obj.get("baselineDays"),
+            "baseline_mode": obj.get("baselineMode"),
+            "minimum_floor": obj.get("minimumFloor"),
+            "schedule_scope": obj.get("scheduleScope"),
+            "schedule_code": obj.get("scheduleCode"),
+            "ignore_added": obj.get("ignoreAdded"),
+            "watched_fields": obj.get("watchedFields"),
+            "state": obj.get("state"),
+            "last_evaluated_at": obj.get("lastEvaluatedAt")
         })
         return _obj
 

@@ -21,8 +21,8 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.deemed_disposal_selection import DeemedDisposalSelection
 from finbourne.sdk.services.lusid.models.model_property import ModelProperty
-from finbourne.sdk.services.lusid.models.resource_id import ResourceId
 
 
 class UpsertValuationPointRequest(BaseModel):
@@ -39,7 +39,7 @@ class UpsertValuationPointRequest(BaseModel):
     holdings_as_at_override: Optional[datetime] = Field(default=None, description="The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt.", alias="holdingsAsAtOverride")
     valuations_as_at_override: Optional[datetime] = Field(default=None, description="The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt.", alias="valuationsAsAtOverride")
     update_inclusion_date_nav_adjustments: Optional[StrictBool] = Field(default=None, description="Defaults to false. Set to true if you have the required licence and want the InclusionDate property values to be used to determine whether items should be automatically included in the post close activities.", alias="updateInclusionDateNavAdjustments")
-    apply_deemed_disposals: Optional[List[ResourceId]] = Field(default=None, description="Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once.", alias="applyDeemedDisposals")
+    apply_deemed_disposals: Optional[List[DeemedDisposalSelection]] = Field(default=None, description="Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each may carry a mode, 'Recalculate' or 'Fixed'; one given without a mode is 'Recalculate'.", alias="applyDeemedDisposals")
     __properties: ClassVar[List[str]] = ["diaryEntryCode", "diaryEntryVariant", "name", "effectiveAt", "queryAsAt", "properties", "applyClearDown", "holdingsAsAtOverride", "valuationsAsAtOverride", "updateInclusionDateNavAdjustments", "applyDeemedDisposals"]
 
     model_config = ConfigDict(
@@ -152,7 +152,7 @@ class UpsertValuationPointRequest(BaseModel):
             "holdings_as_at_override": obj.get("holdingsAsAtOverride"),
             "valuations_as_at_override": obj.get("valuationsAsAtOverride"),
             "update_inclusion_date_nav_adjustments": obj.get("updateInclusionDateNavAdjustments"),
-            "apply_deemed_disposals": [ResourceId.from_dict(_item) for _item in _v] if (_v := obj.get("applyDeemedDisposals")) is not None else None
+            "apply_deemed_disposals": [DeemedDisposalSelection.from_dict(_item) for _item in _v] if (_v := obj.get("applyDeemedDisposals")) is not None else None
         })
         return _obj
 

@@ -18,7 +18,7 @@
 | **valuations_as_at_override** | **datetime** | Optional | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. |
 | **properties** | [Dict[str, ModelProperty]](ModelProperty.md) | Optional | The Fee properties. These will be from the &#39;Fee&#39; domain. |
 | **bucket_set_seeds** | [List[BucketSetSeed]](BucketSetSeed.md) | Optional | The bucket set seeds set on this variant of the Valuation Point. Null when it has none. |
-| **apply_deemed_disposals** | [List[ResourceId]](ResourceId.md) | Optional | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none. |
+| **apply_deemed_disposals** | [List[DeemedDisposalSelection]](DeemedDisposalSelection.md) | Optional | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none. |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -44,14 +44,14 @@ instance = ValuationPointOverview(
     valuations_as_at_override=datetime.now(),  # optional — The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt.
     properties=ModelProperty(...),  # optional — The Fee properties. These will be from the &#39;Fee&#39; domain.
     bucket_set_seeds=[],  # optional — The bucket set seeds set on this variant of the Valuation Point. Null when it has none.
-    apply_deemed_disposals=[],  # optional — The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
+    apply_deemed_disposals=[],  # optional — The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none.
     links=[]  # optional
 )
 ```
 
 - [ModelProperty](ModelProperty.md) — used in `properties`
 - [BucketSetSeed](BucketSetSeed.md) — used in `bucket_set_seeds`
-- [ResourceId](ResourceId.md) — used in `apply_deemed_disposals`
+- [DeemedDisposalSelection](DeemedDisposalSelection.md) — used in `apply_deemed_disposals`
 - [Link](Link.md)
 
 

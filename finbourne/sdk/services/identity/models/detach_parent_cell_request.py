@@ -25,7 +25,7 @@ from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictF
 
 class DetachParentCellRequest(BaseModel):
     """
-    Request body for `DetachParentCell`. The endpoint uses a double-invoke pattern: the first call (Finbourne.Lydia.WebApi.Dtos.CellManagement.DetachParentCellRequest.Confirm=false) transitions the cell into Finbourne.Lydia.Postgres.Database.DTO.AttachmentStatus.Detaching; the second call (Finbourne.Lydia.WebApi.Dtos.CellManagement.DetachParentCellRequest.Confirm=true) performs the actual detach.  # noqa: E501
+    Request body for detaching the cell from its parent. The first call with `Confirm=false` moves the cell to `Detaching`; the second call with `Confirm=true` performs the detach.  # noqa: E501
     """
     confirm: Optional[StrictBool] = Field(default=None, description="False to mark the cell as `Detaching`; true to execute the detach.")
     __properties: ClassVar[List[str]] = ["confirm"]

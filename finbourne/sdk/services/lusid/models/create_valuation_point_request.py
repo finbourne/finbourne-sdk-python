@@ -22,8 +22,8 @@ from uuid import UUID
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.lusid.models.bucket_set_seed_request import BucketSetSeedRequest
+from finbourne.sdk.services.lusid.models.deemed_disposal_selection import DeemedDisposalSelection
 from finbourne.sdk.services.lusid.models.model_property import ModelProperty
-from finbourne.sdk.services.lusid.models.resource_id import ResourceId
 
 
 class CreateValuationPointRequest(BaseModel):
@@ -41,7 +41,7 @@ class CreateValuationPointRequest(BaseModel):
     valuations_as_at_override: Optional[datetime] = Field(default=None, description="The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt.", alias="valuationsAsAtOverride")
     update_inclusion_date_nav_adjustments: Optional[StrictBool] = Field(default=None, description="Defaults to false. Set to true if you have the required licence and want the InclusionDate property values to be used to determine whether items should be automatically included in the post close activities.", alias="updateInclusionDateNavAdjustments")
     bucket_set_seeds: Optional[List[BucketSetSeedRequest]] = Field(default=None, description="Defaults to null. The closing balances to seed for bucket sets at this estimate valuation point, at most one per bucket set. While the valuation point is an estimate, each seeded bucket set's flow bucket values are its seed; finalising the valuation point stores them, and the next valuation point opens from them. A bucket set can only be seeded when the previous final valuation point has no values for it. The seed is trusted input: it is not reconciled to the share class NAVs.", alias="bucketSetSeeds")
-    apply_deemed_disposals: Optional[List[ResourceId]] = Field(default=None, description="Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each estimate variant carries its own selection.", alias="applyDeemedDisposals")
+    apply_deemed_disposals: Optional[List[DeemedDisposalSelection]] = Field(default=None, description="Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each may carry a mode, 'Recalculate' or 'Fixed'; one given without a mode is 'Recalculate'. Each estimate variant carries its own selection.", alias="applyDeemedDisposals")
     __properties: ClassVar[List[str]] = ["valuationPointCode", "variant", "name", "effectiveAt", "queryAsAt", "properties", "applyClearDown", "holdingsAsAtOverride", "valuationsAsAtOverride", "updateInclusionDateNavAdjustments", "bucketSetSeeds", "applyDeemedDisposals"]
 
     model_config = ConfigDict(
@@ -167,7 +167,7 @@ class CreateValuationPointRequest(BaseModel):
             "valuations_as_at_override": obj.get("valuationsAsAtOverride"),
             "update_inclusion_date_nav_adjustments": obj.get("updateInclusionDateNavAdjustments"),
             "bucket_set_seeds": [BucketSetSeedRequest.from_dict(_item) for _item in _v] if (_v := obj.get("bucketSetSeeds")) is not None else None,
-            "apply_deemed_disposals": [ResourceId.from_dict(_item) for _item in _v] if (_v := obj.get("applyDeemedDisposals")) is not None else None
+            "apply_deemed_disposals": [DeemedDisposalSelection.from_dict(_item) for _item in _v] if (_v := obj.get("applyDeemedDisposals")) is not None else None
         })
         return _obj
 

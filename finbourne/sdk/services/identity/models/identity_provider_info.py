@@ -29,7 +29,7 @@ class IdentityProviderInfo(BaseModel):
     """
     issuer:  StrictStr = Field(...,alias="issuer", description="The issuer (also known as the Entity ID) of the identity provider") 
     login_url:  StrictStr = Field(...,alias="loginUrl", description="The URL of the identity provider that users are sent to in order to sign in") 
-    x509_certificate:  Optional[StrictStr] = Field(default=None,alias="x509Certificate", description="The X509 signing certificate of the identity provider, as a base64 encoded DER certificate. A PEM certificate or a base64 encoded PEM certificate is also accepted and is converted to a base64 encoded DER certificate. Required when SAML is first configured. When updating, omit it (or leave it empty) to keep the current certificate, or provide a different certificate to rotate it") 
+    x509_certificate:  Optional[StrictStr] = Field(default=None,alias="x509Certificate", description="The X509 signing certificate of the identity provider, as a base64 encoded DER certificate. A PEM certificate or a base64 encoded PEM certificate is also accepted and is converted to a base64 encoded DER certificate. Required when SAML is first configured with the identity provider's own values. When updating, omit it (or leave it empty) to keep the current certificate, or provide a different certificate to rotate it. A different certificate is also required when the identity provider's own values replace placeholder values. Ignored with placeholder values, which are saved with a new certificate whose private key is discarded") 
     __properties: ClassVar[List[str]] = ["issuer", "loginUrl", "x509Certificate"]
 
     model_config = ConfigDict(

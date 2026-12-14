@@ -16,6 +16,7 @@ from __future__ import absolute_import
 
 # import apis into sdk package
 from finbourne.sdk.services.horizon.api.instrument_api import InstrumentApi
+from finbourne.sdk.services.horizon.api.integration_alerts_api import IntegrationAlertsApi
 from finbourne.sdk.services.horizon.api.integrations_api import IntegrationsApi
 from finbourne.sdk.services.horizon.api.logs_api import LogsApi
 from finbourne.sdk.services.horizon.api.process_history_api import ProcessHistoryApi
@@ -25,7 +26,11 @@ from finbourne.sdk.services.horizon.api.vendor_api import VendorApi
 from finbourne.sdk.services.horizon.api.versioned_configurations_api import VersionedConfigurationsApi
 
 # import models into sdk package
+from finbourne.sdk.services.horizon.models.alert_action_response import AlertActionResponse
+from finbourne.sdk.services.horizon.models.alert_note_request import AlertNoteRequest
 from finbourne.sdk.services.horizon.models.alert_rule import AlertRule
+from finbourne.sdk.services.horizon.models.alert_snooze_request import AlertSnoozeRequest
+from finbourne.sdk.services.horizon.models.alert_snooze_response import AlertSnoozeResponse
 from finbourne.sdk.services.horizon.models.allowed_parameter_value import AllowedParameterValue
 from finbourne.sdk.services.horizon.models.audit_complete_request import AuditCompleteRequest
 from finbourne.sdk.services.horizon.models.audit_complete_response import AuditCompleteResponse
@@ -55,6 +60,7 @@ from finbourne.sdk.services.horizon.models.instance_identifier import InstanceId
 from finbourne.sdk.services.horizon.models.instance_response import InstanceResponse
 from finbourne.sdk.services.horizon.models.instance_run_response import InstanceRunResponse
 from finbourne.sdk.services.horizon.models.instances_response import InstancesResponse
+from finbourne.sdk.services.horizon.models.integration_alert_response import IntegrationAlertResponse
 from finbourne.sdk.services.horizon.models.integration_cancellation_response import IntegrationCancellationResponse
 from finbourne.sdk.services.horizon.models.integration_description import IntegrationDescription
 from finbourne.sdk.services.horizon.models.integration_instance import IntegrationInstance
@@ -93,6 +99,7 @@ from finbourne.sdk.services.horizon.models.paged_resource_list_of_i_field_mappin
 from finbourne.sdk.services.horizon.models.paged_resource_list_of_i_integration_log_response import PagedResourceListOfIIntegrationLogResponse
 from finbourne.sdk.services.horizon.models.paged_resource_list_of_i_property_mapping import PagedResourceListOfIPropertyMapping
 from finbourne.sdk.services.horizon.models.paged_resource_list_of_instance_run_response import PagedResourceListOfInstanceRunResponse
+from finbourne.sdk.services.horizon.models.paged_resource_list_of_integration_alert_response import PagedResourceListOfIntegrationAlertResponse
 from finbourne.sdk.services.horizon.models.paged_resource_list_of_integration_run_response import PagedResourceListOfIntegrationRunResponse
 from finbourne.sdk.services.horizon.models.paged_resource_list_of_process_information import PagedResourceListOfProcessInformation
 from finbourne.sdk.services.horizon.models.paged_resource_list_of_process_update_result import PagedResourceListOfProcessUpdateResult
@@ -154,6 +161,7 @@ from finbourne.sdk.services.horizon.models.workflow_run_results_response import 
 
 __all__ = [
     "InstrumentApi",
+    "IntegrationAlertsApi",
     "IntegrationsApi",
     "LogsApi",
     "ProcessHistoryApi",
@@ -161,7 +169,11 @@ __all__ = [
     "TradePublicationFrameworkApi",
     "VendorApi",
     "VersionedConfigurationsApi",
+    "AlertActionResponse",
+    "AlertNoteRequest",
     "AlertRule",
+    "AlertSnoozeRequest",
+    "AlertSnoozeResponse",
     "AllowedParameterValue",
     "AuditCompleteRequest",
     "AuditCompleteResponse",
@@ -191,6 +203,7 @@ __all__ = [
     "InstanceResponse",
     "InstanceRunResponse",
     "InstancesResponse",
+    "IntegrationAlertResponse",
     "IntegrationCancellationResponse",
     "IntegrationDescription",
     "IntegrationInstance",
@@ -229,6 +242,7 @@ __all__ = [
     "PagedResourceListOfIIntegrationLogResponse",
     "PagedResourceListOfIPropertyMapping",
     "PagedResourceListOfInstanceRunResponse",
+    "PagedResourceListOfIntegrationAlertResponse",
     "PagedResourceListOfIntegrationRunResponse",
     "PagedResourceListOfProcessInformation",
     "PagedResourceListOfProcessUpdateResult",

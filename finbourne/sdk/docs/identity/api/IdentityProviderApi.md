@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**get_scim**](IdentityProviderApi.md#get_scim) | **GET** /identity/api/identityprovider/scim | GetScim: Get SCIM status
 [**remove_saml_configuration**](IdentityProviderApi.md#remove_saml_configuration) | **DELETE** /identity/api/identityprovider/saml | [EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration
 [**remove_scim**](IdentityProviderApi.md#remove_scim) | **DELETE** /identity/api/identityprovider/scim | RemoveScim: Remove SCIM
+[**start_saml_configuration**](IdentityProviderApi.md#start_saml_configuration) | **POST** /identity/api/identityprovider/saml/$start | [EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration
 
 
 ### Example
@@ -42,7 +43,7 @@ api_instance = api_client_factory.build(IdentityProviderApi)
 
 [EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration
 
-Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured. When updating, omit the certificate to keep the current one, or provide a different certificate to rotate it. The previous certificate is deleted once the new one is in use
+Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider's own values, and when they replace placeholder values (Connect), where it must be the identity provider's own certificate rather than the one saved with the placeholder values. When updating the identity provider's own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider's own values. The previous certificate is deleted once the new one is in use
 
 ### Example
 
@@ -265,6 +266,43 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | No Content |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+# **start_saml_configuration**
+> CustomerSsoLinks startSamlConfiguration = start_saml_configuration()
+
+[EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration
+
+Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider's own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration
+
+### Example
+
+```python
+api_instance = api_client_factory.build(IdentityProviderApi)
+api_response = api_instance.start_saml_configuration()
+pprint(api_response)
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**CustomerSsoLinks**](../model/CustomerSsoLinks.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | The details of LUSID to enter into the identity provider |  -  |
 **0** | Error response |  -  |
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
