@@ -12,6 +12,7 @@ The per-result review axis: the workflow state and the recorded review decision.
 | **propagate_until** | **datetime** | Optional | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. |
 | **propagated** | **bool** | Required | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. |
 | **adopted_by** | [RecResultAdoptedBy](RecResultAdoptedBy.md) | Optional | *No description available.* |
+| **close_streak** | **bool** | Required | Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. |
 
 
 ## Usage
@@ -28,7 +29,8 @@ instance = RecResultReview(
     as_at_decided=datetime.now(),  # optional — When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction.
     propagate_until=datetime.now(),  # optional — The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction.
     propagated=True,  # required — Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable.
-    adopted_by=RecResultAdoptedBy(...)  # optional
+    adopted_by=RecResultAdoptedBy(...),  # optional
+    close_streak=True  # required — Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision.
 )
 ```
 

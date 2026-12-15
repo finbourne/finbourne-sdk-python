@@ -8,6 +8,7 @@ Closed exception result counts broken down by closure type.
 | **cleared** | **int** | Required | The number of Cleared results. |
 | **accepted** | **int** | Required | The number of Accepted results. |
 | **force_matched** | **int** | Required | The number of Force Matched results. |
+| **closed_by_successor** | **int** | Required | The number of results closed because a later member of their streak was closed with closeStreak. |
 
 
 ## Usage
@@ -20,7 +21,8 @@ from finbourne.sdk.services.lusid.models.RecExceptionCountByClosureType import R
 instance = RecExceptionCountByClosureType(
     cleared=0,  # required — The number of Cleared results.
     accepted=0,  # required — The number of Accepted results.
-    force_matched=0  # required — The number of Force Matched results.
+    force_matched=0,  # required — The number of Force Matched results.
+    closed_by_successor=0  # required — The number of results closed because a later member of their streak was closed with closeStreak.
 )
 ```
 

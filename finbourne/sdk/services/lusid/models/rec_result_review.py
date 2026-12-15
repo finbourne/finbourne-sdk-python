@@ -36,7 +36,8 @@ class RecResultReview(BaseModel):
     propagate_until: Optional[datetime] = Field(default=None, description="The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction.", alias="propagateUntil")
     propagated: StrictBool = Field(description="Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable.")
     adopted_by: Optional[RecResultAdoptedBy] = Field(default=None, alias="adoptedBy")
-    __properties: ClassVar[List[str]] = ["status", "decision", "decisionGroup", "asAtDecided", "propagateUntil", "propagated", "adoptedBy"]
+    close_streak: StrictBool = Field(description="Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision.", alias="closeStreak")
+    __properties: ClassVar[List[str]] = ["status", "decision", "decisionGroup", "asAtDecided", "propagateUntil", "propagated", "adoptedBy", "closeStreak"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -111,7 +112,8 @@ class RecResultReview(BaseModel):
             "as_at_decided": obj.get("asAtDecided"),
             "propagate_until": obj.get("propagateUntil"),
             "propagated": obj.get("propagated"),
-            "adopted_by": RecResultAdoptedBy.from_dict(_v) if (_v := obj.get("adoptedBy")) is not None else None
+            "adopted_by": RecResultAdoptedBy.from_dict(_v) if (_v := obj.get("adoptedBy")) is not None else None,
+            "close_streak": obj.get("closeStreak")
         })
         return _obj
 

@@ -13,7 +13,7 @@ A summary of a rec result in another instance, as at the stamp.
 | **as_at_first_seen** | **datetime** | Required | The runAsAt of the run in which the result first appeared in its instance, the run numbered firstRunSeen. Written once: re-runs leave it unchanged. |
 | **dates_reconciled** | [RecDatesReconciled](RecDatesReconciled.md) | Required | *No description available.* |
 | **exception_status** | **str** | Required | The result&#39;s exception status as at the stamp: Open or Closed. Available values: Open, Closed. |
-| **closure_type** | **str** | Optional | The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched. |
+| **closure_type** | **str** | Optional | The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor. |
 
 
 ## Usage
@@ -32,7 +32,7 @@ instance = RecAgedResult(
     as_at_first_seen=datetime.now(),  # required — The runAsAt of the run in which the result first appeared in its instance, the run numbered firstRunSeen. Written once: re-runs leave it unchanged.
     dates_reconciled=RecDatesReconciled(...),  # required
     exception_status="...",  # required — The result&#39;s exception status as at the stamp: Open or Closed. Available values: Open, Closed.
-    closure_type="..."  # optional — The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched.
+    closure_type="..."  # optional — The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor.
 )
 ```
 

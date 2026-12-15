@@ -155,7 +155,7 @@ Name | Type | Description  | Notes
 ---
 
 # **build_transactions_for_portfolio_group**
-> VersionedResourceListOfOutputTransaction buildTransactionsForPortfolioGroup = build_transactions_for_portfolio_group(scope, code, transaction_query_parameters, as_at=as_at, filter=filter, property_keys=property_keys, limit=limit, page=page, data_model_scope=data_model_scope, data_model_code=data_model_code, membership_type=membership_type)
+> VersionedResourceListOfOutputTransaction buildTransactionsForPortfolioGroup = build_transactions_for_portfolio_group(scope, code, transaction_query_parameters, as_at=as_at, filter=filter, property_keys=property_keys, limit=limit, page=page, data_model_scope=data_model_scope, data_model_code=data_model_code, membership_type=membership_type, sort_by=sort_by)
 
 BuildTransactionsForPortfolioGroup: Build transactions for transaction portfolios in a portfolio group
 
@@ -176,7 +176,8 @@ page = 'page_example' # str (optional)
 data_model_scope = 'data_model_scope_example' # str (optional)
 data_model_code = 'data_model_code_example' # str (optional)
 membership_type = 'membership_type_example' # str (optional)
-api_response = api_instance.build_transactions_for_portfolio_group(scope, code, transaction_query_parameters, as_at=as_at, filter=filter, property_keys=property_keys, limit=limit, page=page, data_model_scope=data_model_scope, data_model_code=data_model_code, membership_type=membership_type)
+sort_by = ['sort_by_example'] # List[str] (optional)
+api_response = api_instance.build_transactions_for_portfolio_group(scope, code, transaction_query_parameters, as_at=as_at, filter=filter, property_keys=property_keys, limit=limit, page=page, data_model_scope=data_model_scope, data_model_code=data_model_code, membership_type=membership_type, sort_by=sort_by)
 pprint(api_response)
 ```
 
@@ -195,6 +196,7 @@ Name | Type | Description  | Notes
  **data_model_scope** | **str**| The optional scope of a Custom Data Model to use | [optional] 
  **data_model_code** | **str**| The optional code of a Custom Data Model to use | [optional] 
  **membership_type** | **str**| The membership types of the specified Custom Data Model to return. Default value: Member. Available values: All, Member, Candidate. | [optional] 
+ **sort_by** | [**List[str]**](../model/str.md)| A list of at most 2 field names or properties to sort by, each optionally suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (ascending if neither is given). The sort is applied before pagination. Text is sorted ignoring case, transactions with no value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort. The request fails if there are more transactions to sort than the limit, which is 50,000 by default. | [optional] 
 
 ### Return type
 
