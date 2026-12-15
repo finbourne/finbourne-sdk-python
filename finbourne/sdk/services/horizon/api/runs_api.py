@@ -308,7 +308,7 @@ class RunsApi:
         Get run results  # noqa: E501
         :param filter: Expression to filter the result set.
         :type filter: str
-        :param sort_by: A list of field names or properties to sort by, each suffixed by \" ASC\" or \" DESC\".
+        :param sort_by: A list of field names or properties to sort by, each suffixed by \" ASC\" or \" DESC\". Defaults to runs not yet started first, then the most recently started. A run that ended without starting is placed by its end time.
         :type sort_by: List[str]
         :param limit: When paginating, limit the results to this number.
         :type limit: int
@@ -334,7 +334,7 @@ class RunsApi:
         Get run results  # noqa: E501
         :param filter: Expression to filter the result set.
         :type filter: str
-        :param sort_by: A list of field names or properties to sort by, each suffixed by \" ASC\" or \" DESC\".
+        :param sort_by: A list of field names or properties to sort by, each suffixed by \" ASC\" or \" DESC\". Defaults to runs not yet started first, then the most recently started. A run that ended without starting is placed by its end time.
         :type sort_by: List[str]
         :param limit: When paginating, limit the results to this number.
         :type limit: int
@@ -1080,7 +1080,7 @@ class RunsApi:
             
             :param filter: Expression to filter the result set.
             :type filter: str
-            :param sort_by: A list of field names or properties to sort by, each suffixed by \" ASC\" or \" DESC\".
+            :param sort_by: A list of field names or properties to sort by, each suffixed by \" ASC\" or \" DESC\". Defaults to runs not yet started first, then the most recently started. A run that ended without starting is placed by its end time.
             :type sort_by: List[str]
             :param limit: When paginating, limit the results to this number.
             :type limit: int
@@ -1107,7 +1107,7 @@ class RunsApi:
 
             :param filter: Expression to filter the result set.
             :type filter: str
-            :param sort_by: A list of field names or properties to sort by, each suffixed by \" ASC\" or \" DESC\".
+            :param sort_by: A list of field names or properties to sort by, each suffixed by \" ASC\" or \" DESC\". Defaults to runs not yet started first, then the most recently started. A run that ended without starting is placed by its end time.
             :type sort_by: List[str]
             :param limit: When paginating, limit the results to this number.
             :type limit: int

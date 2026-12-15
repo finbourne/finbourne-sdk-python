@@ -335,6 +335,9 @@ from finbourne.sdk.services.lusid.models.bond import Bond
 from finbourne.sdk.services.lusid.models.bond_conversion_entry import BondConversionEntry
 from finbourne.sdk.services.lusid.models.bond_conversion_schedule import BondConversionSchedule
 from finbourne.sdk.services.lusid.models.bond_coupon_event import BondCouponEvent
+from finbourne.sdk.services.lusid.models.bond_curve_constituent import BondCurveConstituent
+from finbourne.sdk.services.lusid.models.bond_curve_data import BondCurveData
+from finbourne.sdk.services.lusid.models.bond_curve_options import BondCurveOptions
 from finbourne.sdk.services.lusid.models.bond_default_event import BondDefaultEvent
 from finbourne.sdk.services.lusid.models.bond_default_suppression_details import BondDefaultSuppressionDetails
 from finbourne.sdk.services.lusid.models.bond_forward import BondForward
@@ -379,6 +382,8 @@ from finbourne.sdk.services.lusid.models.bucketing_schedule import BucketingSche
 from finbourne.sdk.services.lusid.models.build_complex_market_data_request import BuildComplexMarketDataRequest
 from finbourne.sdk.services.lusid.models.build_complex_market_data_response import BuildComplexMarketDataResponse
 from finbourne.sdk.services.lusid.models.build_transactions_for_portfolios_request import BuildTransactionsForPortfoliosRequest
+from finbourne.sdk.services.lusid.models.built_curve_bond_fit import BuiltCurveBondFit
+from finbourne.sdk.services.lusid.models.built_curve_fit_diagnostics import BuiltCurveFitDiagnostics
 from finbourne.sdk.services.lusid.models.built_curve_input_diagnostic import BuiltCurveInputDiagnostic
 from finbourne.sdk.services.lusid.models.built_curve_point import BuiltCurvePoint
 from finbourne.sdk.services.lusid.models.built_curve_read_options import BuiltCurveReadOptions
@@ -2042,6 +2047,7 @@ from finbourne.sdk.services.lusid.models.simple_model_options import SimpleModel
 from finbourne.sdk.services.lusid.models.simple_rounding_convention import SimpleRoundingConvention
 from finbourne.sdk.services.lusid.models.single_price_dealing import SinglePriceDealing
 from finbourne.sdk.services.lusid.models.single_valuation_point_query_parameters import SingleValuationPointQueryParameters
+from finbourne.sdk.services.lusid.models.smith_wilson_options import SmithWilsonOptions
 from finbourne.sdk.services.lusid.models.sort_order import SortOrder
 from finbourne.sdk.services.lusid.models.specific_holding_pricing_info import SpecificHoldingPricingInfo
 from finbourne.sdk.services.lusid.models.spin_off_event import SpinOffEvent
@@ -2782,6 +2788,9 @@ __all__ = [
     "BondConversionEntry",
     "BondConversionSchedule",
     "BondCouponEvent",
+    "BondCurveConstituent",
+    "BondCurveData",
+    "BondCurveOptions",
     "BondDefaultEvent",
     "BondDefaultSuppressionDetails",
     "BondForward",
@@ -2826,6 +2835,8 @@ __all__ = [
     "BuildComplexMarketDataRequest",
     "BuildComplexMarketDataResponse",
     "BuildTransactionsForPortfoliosRequest",
+    "BuiltCurveBondFit",
+    "BuiltCurveFitDiagnostics",
     "BuiltCurveInputDiagnostic",
     "BuiltCurvePoint",
     "BuiltCurveReadOptions",
@@ -4489,6 +4500,7 @@ __all__ = [
     "SimpleRoundingConvention",
     "SinglePriceDealing",
     "SingleValuationPointQueryParameters",
+    "SmithWilsonOptions",
     "SortOrder",
     "SpecificHoldingPricingInfo",
     "SpinOffEvent",
