@@ -54,7 +54,7 @@ class IdentityProviderApi:
 
     @validate_call
     def add_saml_configuration(self, add_saml_configuration_request: Optional[AddSamlConfigurationRequest] = None, **kwargs) -> SamlConfigurationResponse:
-        """[EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration  # noqa: E501
+        """[EARLY ACCESS] AddSamlConfiguration: Add SAML configuration  # noqa: E501
 
         Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider's own values, and when they replace placeholder values (Connect), where it must be the identity provider's own certificate rather than the one saved with the placeholder values. When updating the identity provider's own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider's own values. The previous certificate is deleted once the new one is in use  # noqa: E501
         :param add_saml_configuration_request: The SAML configuration
@@ -74,7 +74,7 @@ class IdentityProviderApi:
 
     @validate_call
     def add_saml_configuration_with_http_info(self, add_saml_configuration_request: Optional[AddSamlConfigurationRequest] = None, **kwargs) -> ApiResponse[SamlConfigurationResponse]:
-        """[EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration  # noqa: E501
+        """[EARLY ACCESS] AddSamlConfiguration: Add SAML configuration  # noqa: E501
 
         Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider's own values, and when they replace placeholder values (Connect), where it must be the identity provider's own certificate rather than the one saved with the placeholder values. When updating the identity provider's own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider's own values. The previous certificate is deleted once the new one is in use  # noqa: E501
         :param add_saml_configuration_request: The SAML configuration
@@ -312,7 +312,7 @@ class IdentityProviderApi:
 
     @validate_call
     def get_saml_configuration(self, **kwargs) -> SamlConfigurationResponse:
-        """[EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration  # noqa: E501
+        """[EARLY ACCESS] GetSamlConfiguration: Get SAML configuration  # noqa: E501
 
         Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider  # noqa: E501
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
@@ -330,7 +330,7 @@ class IdentityProviderApi:
 
     @validate_call
     def get_saml_configuration_with_http_info(self, **kwargs) -> ApiResponse[SamlConfigurationResponse]:
-        """[EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration  # noqa: E501
+        """[EARLY ACCESS] GetSamlConfiguration: Get SAML configuration  # noqa: E501
 
         Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider  # noqa: E501
         :param _preload_content: if False, the ApiResponse.data will
@@ -535,7 +535,7 @@ class IdentityProviderApi:
 
     @validate_call
     def remove_saml_configuration(self, **kwargs) -> None:
-        """[EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration  # noqa: E501
+        """[EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration  # noqa: E501
 
         Removes the SAML configuration and deletes its X509 certificate  # noqa: E501
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
@@ -553,7 +553,7 @@ class IdentityProviderApi:
 
     @validate_call
     def remove_saml_configuration_with_http_info(self, **kwargs) -> ApiResponse[None]:
-        """[EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration  # noqa: E501
+        """[EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration  # noqa: E501
 
         Removes the SAML configuration and deletes its X509 certificate  # noqa: E501
         :param _preload_content: if False, the ApiResponse.data will
@@ -753,7 +753,7 @@ class IdentityProviderApi:
 
     @validate_call
     def start_saml_configuration(self, **kwargs) -> CustomerSsoLinks:
-        """[EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration  # noqa: E501
+        """[EARLY ACCESS] StartSamlConfiguration: Start SAML configuration  # noqa: E501
 
         Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider's own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration  # noqa: E501
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
@@ -771,7 +771,7 @@ class IdentityProviderApi:
 
     @validate_call
     def start_saml_configuration_with_http_info(self, **kwargs) -> ApiResponse[CustomerSsoLinks]:
-        """[EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration  # noqa: E501
+        """[EARLY ACCESS] StartSamlConfiguration: Start SAML configuration  # noqa: E501
 
         Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider's own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration  # noqa: E501
         :param _preload_content: if False, the ApiResponse.data will
@@ -868,7 +868,7 @@ class IdentityProviderApi:
 
     @validate_call
     async def add_saml_configuration_async(self, add_saml_configuration_request: Optional[AddSamlConfigurationRequest] = None, **kwargs) -> SamlConfigurationResponse:
-            """[EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration  # noqa: E501
+            """[EARLY ACCESS] AddSamlConfiguration: Add SAML configuration  # noqa: E501
             Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider's own values, and when they replace placeholder values (Connect), where it must be the identity provider's own certificate rather than the one saved with the placeholder values. When updating the identity provider's own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider's own values. The previous certificate is deleted once the new one is in use  # noqa: E501
             
             :param add_saml_configuration_request: The SAML configuration
@@ -888,7 +888,7 @@ class IdentityProviderApi:
 
     @validate_call
     async def add_saml_configuration_with_http_info_async(self, add_saml_configuration_request: Optional[AddSamlConfigurationRequest] = None, **kwargs) -> ApiResponse[SamlConfigurationResponse]:
-            """[EXPERIMENTAL] AddSamlConfiguration: Add SAML configuration  # noqa: E501
+            """[EARLY ACCESS] AddSamlConfiguration: Add SAML configuration  # noqa: E501
 
             Creates or updates the SAML configuration. The X509 certificate is required when SAML is first configured with the identity provider's own values, and when they replace placeholder values (Connect), where it must be the identity provider's own certificate rather than the one saved with the placeholder values. When updating the identity provider's own values, omit the certificate to keep the current one, or provide a different certificate to rotate it. Placeholder values are always saved with a new certificate whose private key is discarded, and any certificate sent with them is ignored. The issuer and login URL must both be placeholder values or both be the identity provider's own values. The previous certificate is deleted once the new one is in use  # noqa: E501
 
@@ -1128,7 +1128,7 @@ class IdentityProviderApi:
 
     @validate_call
     async def get_saml_configuration_async(self, **kwargs) -> SamlConfigurationResponse:
-            """[EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration  # noqa: E501
+            """[EARLY ACCESS] GetSamlConfiguration: Get SAML configuration  # noqa: E501
             Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider  # noqa: E501
             
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
@@ -1146,7 +1146,7 @@ class IdentityProviderApi:
 
     @validate_call
     async def get_saml_configuration_with_http_info_async(self, **kwargs) -> ApiResponse[SamlConfigurationResponse]:
-            """[EXPERIMENTAL] GetSamlConfiguration: Get SAML configuration  # noqa: E501
+            """[EARLY ACCESS] GetSamlConfiguration: Get SAML configuration  # noqa: E501
 
             Gets the SAML configuration of the domain, including the details of LUSID as the service provider to enter into the identity provider  # noqa: E501
 
@@ -1353,7 +1353,7 @@ class IdentityProviderApi:
 
     @validate_call
     async def remove_saml_configuration_async(self, **kwargs) -> None:
-            """[EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration  # noqa: E501
+            """[EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration  # noqa: E501
             Removes the SAML configuration and deletes its X509 certificate  # noqa: E501
             
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
@@ -1371,7 +1371,7 @@ class IdentityProviderApi:
 
     @validate_call
     async def remove_saml_configuration_with_http_info_async(self, **kwargs) -> ApiResponse[None]:
-            """[EXPERIMENTAL] RemoveSamlConfiguration: Remove SAML configuration  # noqa: E501
+            """[EARLY ACCESS] RemoveSamlConfiguration: Remove SAML configuration  # noqa: E501
 
             Removes the SAML configuration and deletes its X509 certificate  # noqa: E501
 
@@ -1573,7 +1573,7 @@ class IdentityProviderApi:
 
     @validate_call
     async def start_saml_configuration_async(self, **kwargs) -> CustomerSsoLinks:
-            """[EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration  # noqa: E501
+            """[EARLY ACCESS] StartSamlConfiguration: Start SAML configuration  # noqa: E501
             Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider's own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration  # noqa: E501
             
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
@@ -1591,7 +1591,7 @@ class IdentityProviderApi:
 
     @validate_call
     async def start_saml_configuration_with_http_info_async(self, **kwargs) -> ApiResponse[CustomerSsoLinks]:
-            """[EXPERIMENTAL] StartSamlConfiguration: Start SAML configuration  # noqa: E501
+            """[EARLY ACCESS] StartSamlConfiguration: Start SAML configuration  # noqa: E501
 
             Starts the SAML configuration with placeholder values, so that the details of LUSID as the service provider can be entered into the identity provider before its own values are known. The placeholder values are saved with a new certificate whose private key is discarded. If placeholder values are already saved, they are saved again with a new certificate, keeping the reply address, audience and role rule, and the previous certificate is deleted. A new configuration takes its roles from the fbn-groups SAML attribute until it is connected. Fails if the identity provider's own values are already saved. Returns only the details of LUSID to enter into the identity provider; the whole SAML configuration is returned by Get SAML configuration  # noqa: E501
 
