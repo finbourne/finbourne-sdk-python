@@ -23,6 +23,7 @@ from uuid import UUID
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.lusid.models.link import Link
 from finbourne.sdk.services.lusid.models.perpetual_property import PerpetualProperty
+from finbourne.sdk.services.lusid.models.response_meta_data import ResponseMetaData
 from finbourne.sdk.services.lusid.models.transaction_type_alias import TransactionTypeAlias
 from finbourne.sdk.services.lusid.models.transaction_type_calculation import TransactionTypeCalculation
 from finbourne.sdk.services.lusid.models.transaction_type_movement import TransactionTypeMovement
@@ -37,8 +38,9 @@ class TransactionType(BaseModel):
     properties: Optional[Dict[str, PerpetualProperty]] = Field(default=None, description="Properties attached to the transaction type")
     calculations: Optional[List[TransactionTypeCalculation]] = Field(default=None, description="Calculations to be performed for the transaction type")
     scope:  Optional[StrictStr] = Field(default=None,alias="scope", description="The scope in which the transaction type exists.") 
+    metadata: Optional[Dict[str, List[ResponseMetaData]]] = Field(default=None, description="Contains warnings related to the transaction type as saved, such as a copy of a platform transaction type whose movement lacks an option the platform's type now carries.")
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["aliases", "movements", "properties", "calculations", "scope", "links"]
+    __properties: ClassVar[List[str]] = ["aliases", "movements", "properties", "calculations", "scope", "metadata", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -102,6 +104,15 @@ class TransactionType(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['calculations'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each value in metadata (dict of array)
+        _field_dict_of_array = {}
+        if self.metadata:
+            for _key in self.metadata:
+                if (_items_for_key := self.metadata[_key]):
+                    _field_dict_of_array[_key] = [
+                        _item.to_dict(by_alias=by_alias) for _item in _items_for_key
+                    ]
+            _dict['metadata'] = _field_dict_of_array
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -123,6 +134,11 @@ class TransactionType(BaseModel):
         # and model_fields_set contains the field
         if self.scope is None and "scope" in self.model_fields_set:
             _dict['scope'] = None
+
+        # set to None if metadata (nullable) is None
+        # and model_fields_set contains the field
+        if self.metadata is None and "metadata" in self.model_fields_set:
+            _dict['metadata'] = None
 
         # set to None if links (nullable) is None
         # and model_fields_set contains the field
@@ -151,6 +167,16 @@ class TransactionType(BaseModel):
             else None,
             "calculations": [TransactionTypeCalculation.from_dict(_item) for _item in _v] if (_v := obj.get("calculations")) is not None else None,
             "scope": obj.get("scope"),
+            "metadata": dict(
+                (_k,
+                        [ResponseMetaData.from_dict(_item) for _item in _v]
+                        if _v is not None
+                        else None
+                )
+                for _k, _v in _val.items()
+            )
+            if (_val := obj.get("metadata")) is not None
+            else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })
         return _obj

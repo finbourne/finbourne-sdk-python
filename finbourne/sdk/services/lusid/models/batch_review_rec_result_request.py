@@ -21,6 +21,7 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.batch_review_adopted_rec_result import BatchReviewAdoptedRecResult
 from finbourne.sdk.services.lusid.models.perpetual_property import PerpetualProperty
 from finbourne.sdk.services.lusid.models.rec_instance_id import RecInstanceId
 from finbourne.sdk.services.lusid.models.rec_result_assignment_update import RecResultAssignmentUpdate
@@ -29,17 +30,18 @@ from finbourne.sdk.services.lusid.models.rec_result_decision_update import RecRe
 
 class BatchReviewRecResultRequest(BaseModel):
     """
-    One item of a batch review request: applies review content to its targeted rec result(s). Exactly  one target, except FixAsGroup/ForceMatch which require two or more. A result id is unique within one  instance. Every item names the rec type of its targets, so a group decision covers results of one rec type  only.  # noqa: E501
+    One item of a batch review request: applies review content to its targeted rec result(s), the instance's own and  those it has adopted. Exactly one target, except FixAsGroup/ForceMatch which require two or more. A result id is  unique within one instance. Every item names the rec type of its targets, so a group decision covers results of one  rec type only.  # noqa: E501
     """
     instance_id: RecInstanceId = Field(alias="instanceId")
     rec_type:  StrictStr = Field(...,alias="recType", description="The rec type whose results this item targets (e.g. Holding). Available values: Holding, CashHolding, Valuation, InputTransaction, OutputTransaction, SettlementActivity, External, Instrument, LegalEntity, Portfolio, CustomEntity, Person.") 
-    rec_result_ids: List[StrictStr] = Field(description="The rec results targeted by this batch item. Exactly one, except FixAsGroup/ForceMatch which require two or more.", alias="recResultIds")
+    rec_result_ids: List[StrictStr] = Field(description="The instance's own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more.", alias="recResultIds")
+    adopted_results: Optional[List[BatchReviewAdoptedRecResult]] = Field(default=None, description="Results of earlier instances that this item's instance has adopted, decided in this instance's result set. Optional. Each must have review.adoptedBy naming this item's instance and be of this item's rec type. FixAtSource, FixAsGroup and propagateUntil are refused on them.", alias="adoptedResults")
     decision: Optional[RecResultDecisionUpdate] = None
     assigned_user: Optional[RecResultAssignmentUpdate] = Field(default=None, alias="assignedUser")
     assigned_role: Optional[RecResultAssignmentUpdate] = Field(default=None, alias="assignedRole")
     add_comment_text:  Optional[StrictStr] = Field(default=None,alias="addCommentText", description="Optional comment text to add to each targeted result.") 
     properties: Optional[List[PerpetualProperty]] = Field(default=None, description="Properties in the RecResult domain to set on each result. A property with a null value is deleted and omitted properties are left unchanged.")
-    __properties: ClassVar[List[str]] = ["instanceId", "recType", "recResultIds", "decision", "assignedUser", "assignedRole", "addCommentText", "properties"]
+    __properties: ClassVar[List[str]] = ["instanceId", "recType", "recResultIds", "adoptedResults", "decision", "assignedUser", "assignedRole", "addCommentText", "properties"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -78,6 +80,13 @@ class BatchReviewRecResultRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of instance_id
         if self.instance_id:
             _dict['instanceId'] = self.instance_id.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of each item in adopted_results (list)
+        _items = []
+        if self.adopted_results:
+            for _item in self.adopted_results:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['adoptedResults'] = _items
         # override the default output from pydantic by calling `to_dict()` of decision
         if self.decision:
             _dict['decision'] = self.decision.to_dict(by_alias=by_alias)
@@ -94,6 +103,11 @@ class BatchReviewRecResultRequest(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['properties'] = _items
+        # set to None if adopted_results (nullable) is None
+        # and model_fields_set contains the field
+        if self.adopted_results is None and "adopted_results" in self.model_fields_set:
+            _dict['adoptedResults'] = None
+
         # set to None if add_comment_text (nullable) is None
         # and model_fields_set contains the field
         if self.add_comment_text is None and "add_comment_text" in self.model_fields_set:
@@ -119,6 +133,7 @@ class BatchReviewRecResultRequest(BaseModel):
             "instance_id": RecInstanceId.from_dict(_v) if (_v := obj.get("instanceId")) is not None else None,
             "rec_type": obj.get("recType"),
             "rec_result_ids": obj.get("recResultIds"),
+            "adopted_results": [BatchReviewAdoptedRecResult.from_dict(_item) for _item in _v] if (_v := obj.get("adoptedResults")) is not None else None,
             "decision": RecResultDecisionUpdate.from_dict(_v) if (_v := obj.get("decision")) is not None else None,
             "assigned_user": RecResultAssignmentUpdate.from_dict(_v) if (_v := obj.get("assignedUser")) is not None else None,
             "assigned_role": RecResultAssignmentUpdate.from_dict(_v) if (_v := obj.get("assignedRole")) is not None else None,

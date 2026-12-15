@@ -21,6 +21,7 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.spread_curve_reference import SpreadCurveReference
 
 
 class MarketDataKeyRule(BaseModel):
@@ -38,7 +39,8 @@ class MarketDataKeyRule(BaseModel):
     mask:  Optional[StrictStr] = Field(default=None,alias="mask", description="Allows for partial or complete override of the market asset resolved for a dependency  Either a named override or a dot separated string (A.B.C.D.*).  e.g. for Rates curve 'EUR.*' will replace the resolve MarketAsset 'GBP/12M', 'GBP/3M' with the EUR equivalent, if there  are no wildcards in the mask, the mask is taken as the MarketAsset for any dependency matching the rule.") 
     source_system:  Optional[StrictStr] = Field(default=None,alias="sourceSystem", description="If set, this parameter will seek an external source of market data.  Optional and, if omitted, will default to \"Lusid\".  This means that data will be retrieved from the LUSID Quote Store and LUSID Complex Market Data Store.                This can be set to \"MarketDataOverrides\" if Supplier is set to \"Client\".") 
     fall_through_on_access_denied: Optional[StrictBool] = Field(default=None, description="When a user attempts to use a rule to access data to which they are not entitled,  the rule will fail to resolve any market data.  By default, such an access denied failure will stop any further attempts to resolve market data.  This is so that differently entitled users always receive the same market data from market data resolution,  if they have sufficient entitlements to retrieve the required data.  If set to true, then an access denied failure will not stop further market data resolution,  and resolution will continue with the next specified MarketDataKeyRule.  Optional, and defaults to false.", alias="fallThroughOnAccessDenied")
-    __properties: ClassVar[List[str]] = ["key", "supplier", "dataScope", "quoteType", "field", "quoteInterval", "asAt", "priceSource", "mask", "sourceSystem", "fallThroughOnAccessDenied"]
+    spread_curves: Optional[List[SpreadCurveReference]] = Field(default=None, description="The stored spread curves to add to the rates curve this rule selects, in order. Valuation and risk are  then computed on the sum, for the instruments this rule applies to.  Optional. It is only valid on a rule whose key selects a rates curve, i.e. a key that starts with \"Rates.\".  If given it must name at least one spread curve. A single spread curve may be of any kind. More than one  can be added together only when each is a ZeroRate spread with Continuous compounding.", alias="spreadCurves")
+    __properties: ClassVar[List[str]] = ["key", "supplier", "dataScope", "quoteType", "field", "quoteInterval", "asAt", "priceSource", "mask", "sourceSystem", "fallThroughOnAccessDenied", "spreadCurves"]
 
     @field_validator('quote_type')
     def quote_type_validate_enum(cls, value):
@@ -91,6 +93,13 @@ class MarketDataKeyRule(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of each item in spread_curves (list)
+        _items = []
+        if self.spread_curves:
+            for _item in self.spread_curves:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['spreadCurves'] = _items
         # set to None if var_field (nullable) is None
         # and model_fields_set contains the field
         if self.var_field is None and "var_field" in self.model_fields_set:
@@ -121,6 +130,11 @@ class MarketDataKeyRule(BaseModel):
         if self.source_system is None and "source_system" in self.model_fields_set:
             _dict['sourceSystem'] = None
 
+        # set to None if spread_curves (nullable) is None
+        # and model_fields_set contains the field
+        if self.spread_curves is None and "spread_curves" in self.model_fields_set:
+            _dict['spreadCurves'] = None
+
         return _dict
 
     @classmethod
@@ -143,7 +157,8 @@ class MarketDataKeyRule(BaseModel):
             "price_source": obj.get("priceSource"),
             "mask": obj.get("mask"),
             "source_system": obj.get("sourceSystem"),
-            "fall_through_on_access_denied": obj.get("fallThroughOnAccessDenied")
+            "fall_through_on_access_denied": obj.get("fallThroughOnAccessDenied"),
+            "spread_curves": [SpreadCurveReference.from_dict(_item) for _item in _v] if (_v := obj.get("spreadCurves")) is not None else None
         })
         return _obj
 

@@ -56,8 +56,9 @@ class FundConfiguration(BaseModel):
     fund_terms: Optional[FundTerms] = Field(default=None, alias="fundTerms")
     closings: Optional[List[FundClosing]] = Field(default=None, description="The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration.")
     split_mappings: Optional[List[SplitMapping]] = Field(default=None, description="How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.", alias="splitMappings")
+    bucket_set_mappings: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description="Maps a usage that LUSID knows, for example UKCorporationTax, to the code of the bucket set on this FundConfiguration that serves it.", alias="bucketSetMappings")
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["href", "id", "displayName", "description", "dealingFilters", "pnlFilters", "backOutFilters", "externalFeeFilters", "properties", "version", "bucketSets", "apportionmentBucketSet", "apportionmentMethodProperty", "partnershipAccounting", "fundTerms", "closings", "splitMappings", "links"]
+    __properties: ClassVar[List[str]] = ["href", "id", "displayName", "description", "dealingFilters", "pnlFilters", "backOutFilters", "externalFeeFilters", "properties", "version", "bucketSets", "apportionmentBucketSet", "apportionmentMethodProperty", "partnershipAccounting", "fundTerms", "closings", "splitMappings", "bucketSetMappings", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -231,6 +232,11 @@ class FundConfiguration(BaseModel):
         if self.split_mappings is None and "split_mappings" in self.model_fields_set:
             _dict['splitMappings'] = None
 
+        # set to None if bucket_set_mappings (nullable) is None
+        # and model_fields_set contains the field
+        if self.bucket_set_mappings is None and "bucket_set_mappings" in self.model_fields_set:
+            _dict['bucketSetMappings'] = None
+
         # set to None if links (nullable) is None
         # and model_fields_set contains the field
         if self.links is None and "links" in self.model_fields_set:
@@ -270,6 +276,7 @@ class FundConfiguration(BaseModel):
             "fund_terms": FundTerms.from_dict(_v) if (_v := obj.get("fundTerms")) is not None else None,
             "closings": [FundClosing.from_dict(_item) for _item in _v] if (_v := obj.get("closings")) is not None else None,
             "split_mappings": [SplitMapping.from_dict(_item) for _item in _v] if (_v := obj.get("splitMappings")) is not None else None,
+            "bucket_set_mappings": obj.get("bucketSetMappings"),
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })
         return _obj

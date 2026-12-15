@@ -2848,7 +2848,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **scope** | **str**| The scope of the portfolio. | [required] 
  **code** | **str**| The code of the portfolio. | [required] 
- **settlement_instruction_request** | [**List[SettlementInstructionRequest]**](../model/SettlementInstructionRequest.md)| The definition of the settlement instruction. | [required] 
+ **settlement_instruction_request** | [**List[SettlementInstructionRequest]**](../model/SettlementInstructionRequest.md)| The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. | [required] 
 
 ### Return type
 

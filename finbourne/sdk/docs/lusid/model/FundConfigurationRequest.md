@@ -19,6 +19,7 @@
 | **fund_terms** | [FundTerms](FundTerms.md) | Optional | *No description available.* |
 | **closings** | [List[FundClosing]](FundClosing.md) | Optional | The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration. |
 | **split_mappings** | [List[SplitMapping]](SplitMapping.md) | Optional | How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split. |
+| **bucket_set_mappings** | **Dict[str, Optional[str]]** | Optional | Maps a usage that LUSID knows, for example UKCorporationTax, to the code of the bucket set on this FundConfiguration that serves it. |
 
 
 ## Usage
@@ -43,7 +44,8 @@ instance = FundConfigurationRequest(
     partnership_accounting=PartnershipAccountingConfiguration(...),  # optional
     fund_terms=FundTerms(...),  # optional
     closings=[],  # optional — The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration.
-    split_mappings=[]  # optional — How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.
+    split_mappings=[],  # optional — How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.
+    bucket_set_mappings=  # optional — Maps a usage that LUSID knows, for example UKCorporationTax, to the code of the bucket set on this FundConfiguration that serves it.
 )
 ```
 

@@ -9,6 +9,7 @@
 | **properties** | [Dict[str, PerpetualProperty]](PerpetualProperty.md) | Optional | Properties attached to the transaction type |
 | **calculations** | [List[TransactionTypeCalculation]](TransactionTypeCalculation.md) | Optional | Calculations to be performed for the transaction type |
 | **scope** | **str** | Optional | The scope in which the transaction type exists. |
+| **metadata** | **Dict[str, List[ResponseMetaData]]** | Optional | Contains warnings related to the transaction type as saved, such as a copy of a platform transaction type whose movement lacks an option the platform&#39;s type now carries. |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -25,6 +26,7 @@ instance = TransactionType(
     properties=PerpetualProperty(...),  # optional — Properties attached to the transaction type
     calculations=[],  # optional — Calculations to be performed for the transaction type
     scope="...",  # optional — The scope in which the transaction type exists.
+    metadata=,  # optional — Contains warnings related to the transaction type as saved, such as a copy of a platform transaction type whose movement lacks an option the platform&#39;s type now carries.
     links=[]  # optional
 )
 ```

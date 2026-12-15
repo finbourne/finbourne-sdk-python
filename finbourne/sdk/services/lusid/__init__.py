@@ -200,6 +200,7 @@ from finbourne.sdk.services.lusid.models.allocation_event_booking_error import A
 from finbourne.sdk.services.lusid.models.allocation_event_booking_warning import AllocationEventBookingWarning
 from finbourne.sdk.services.lusid.models.allocation_event_component import AllocationEventComponent
 from finbourne.sdk.services.lusid.models.allocation_event_deal_funding import AllocationEventDealFunding
+from finbourne.sdk.services.lusid.models.allocation_event_deal_reset import AllocationEventDealReset
 from finbourne.sdk.services.lusid.models.allocation_event_defaulter import AllocationEventDefaulter
 from finbourne.sdk.services.lusid.models.allocation_event_defaulter_request import AllocationEventDefaulterRequest
 from finbourne.sdk.services.lusid.models.allocation_event_equalisation import AllocationEventEqualisation
@@ -304,6 +305,7 @@ from finbourne.sdk.services.lusid.models.batch_create_closed_periods_request imp
 from finbourne.sdk.services.lusid.models.batch_delete_relational_data_response import BatchDeleteRelationalDataResponse
 from finbourne.sdk.services.lusid.models.batch_manage_comment_request import BatchManageCommentRequest
 from finbourne.sdk.services.lusid.models.batch_manage_comment_response import BatchManageCommentResponse
+from finbourne.sdk.services.lusid.models.batch_review_adopted_rec_result import BatchReviewAdoptedRecResult
 from finbourne.sdk.services.lusid.models.batch_review_rec_result_item_result import BatchReviewRecResultItemResult
 from finbourne.sdk.services.lusid.models.batch_review_rec_result_request import BatchReviewRecResultRequest
 from finbourne.sdk.services.lusid.models.batch_review_rec_result_response import BatchReviewRecResultResponse
@@ -374,7 +376,12 @@ from finbourne.sdk.services.lusid.models.bucket_set_share_class_details import B
 from finbourne.sdk.services.lusid.models.bucketed_cash_flow_request import BucketedCashFlowRequest
 from finbourne.sdk.services.lusid.models.bucketed_cash_flow_response import BucketedCashFlowResponse
 from finbourne.sdk.services.lusid.models.bucketing_schedule import BucketingSchedule
+from finbourne.sdk.services.lusid.models.build_complex_market_data_request import BuildComplexMarketDataRequest
+from finbourne.sdk.services.lusid.models.build_complex_market_data_response import BuildComplexMarketDataResponse
 from finbourne.sdk.services.lusid.models.build_transactions_for_portfolios_request import BuildTransactionsForPortfoliosRequest
+from finbourne.sdk.services.lusid.models.built_curve_input_diagnostic import BuiltCurveInputDiagnostic
+from finbourne.sdk.services.lusid.models.built_curve_point import BuiltCurvePoint
+from finbourne.sdk.services.lusid.models.built_curve_read_options import BuiltCurveReadOptions
 from finbourne.sdk.services.lusid.models.calculate_order_dates_request import CalculateOrderDatesRequest
 from finbourne.sdk.services.lusid.models.calculate_order_dates_response import CalculateOrderDatesResponse
 from finbourne.sdk.services.lusid.models.calculation_info import CalculationInfo
@@ -2007,6 +2014,7 @@ from finbourne.sdk.services.lusid.models.settlement_schedule import SettlementSc
 from finbourne.sdk.services.lusid.models.share_class import ShareClass
 from finbourne.sdk.services.lusid.models.share_class_amount import ShareClassAmount
 from finbourne.sdk.services.lusid.models.share_class_breakdown import ShareClassBreakdown
+from finbourne.sdk.services.lusid.models.share_class_closure import ShareClassClosure
 from finbourne.sdk.services.lusid.models.share_class_data import ShareClassData
 from finbourne.sdk.services.lusid.models.share_class_dealing_breakdown import ShareClassDealingBreakdown
 from finbourne.sdk.services.lusid.models.share_class_definition import ShareClassDefinition
@@ -2035,6 +2043,9 @@ from finbourne.sdk.services.lusid.models.specific_holding_pricing_info import Sp
 from finbourne.sdk.services.lusid.models.spin_off_event import SpinOffEvent
 from finbourne.sdk.services.lusid.models.split_mapping import SplitMapping
 from finbourne.sdk.services.lusid.models.split_rate_rounding import SplitRateRounding
+from finbourne.sdk.services.lusid.models.spread_curve_data import SpreadCurveData
+from finbourne.sdk.services.lusid.models.spread_curve_dependency import SpreadCurveDependency
+from finbourne.sdk.services.lusid.models.spread_curve_reference import SpreadCurveReference
 from finbourne.sdk.services.lusid.models.staged_modification import StagedModification
 from finbourne.sdk.services.lusid.models.staged_modification_decision import StagedModificationDecision
 from finbourne.sdk.services.lusid.models.staged_modification_decision_request import StagedModificationDecisionRequest
@@ -2632,6 +2643,7 @@ __all__ = [
     "AllocationEventBookingWarning",
     "AllocationEventComponent",
     "AllocationEventDealFunding",
+    "AllocationEventDealReset",
     "AllocationEventDefaulter",
     "AllocationEventDefaulterRequest",
     "AllocationEventEqualisation",
@@ -2736,6 +2748,7 @@ __all__ = [
     "BatchDeleteRelationalDataResponse",
     "BatchManageCommentRequest",
     "BatchManageCommentResponse",
+    "BatchReviewAdoptedRecResult",
     "BatchReviewRecResultItemResult",
     "BatchReviewRecResultRequest",
     "BatchReviewRecResultResponse",
@@ -2806,7 +2819,12 @@ __all__ = [
     "BucketedCashFlowRequest",
     "BucketedCashFlowResponse",
     "BucketingSchedule",
+    "BuildComplexMarketDataRequest",
+    "BuildComplexMarketDataResponse",
     "BuildTransactionsForPortfoliosRequest",
+    "BuiltCurveInputDiagnostic",
+    "BuiltCurvePoint",
+    "BuiltCurveReadOptions",
     "CalculateOrderDatesRequest",
     "CalculateOrderDatesResponse",
     "CalculationInfo",
@@ -4439,6 +4457,7 @@ __all__ = [
     "ShareClass",
     "ShareClassAmount",
     "ShareClassBreakdown",
+    "ShareClassClosure",
     "ShareClassData",
     "ShareClassDealingBreakdown",
     "ShareClassDefinition",
@@ -4467,6 +4486,9 @@ __all__ = [
     "SpinOffEvent",
     "SplitMapping",
     "SplitRateRounding",
+    "SpreadCurveData",
+    "SpreadCurveDependency",
+    "SpreadCurveReference",
     "StagedModification",
     "StagedModificationDecision",
     "StagedModificationDecisionRequest",

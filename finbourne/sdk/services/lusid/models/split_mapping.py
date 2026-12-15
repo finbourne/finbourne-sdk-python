@@ -33,7 +33,9 @@ class SplitMapping(BaseModel):
     components: Dict[str, Optional[StrictStr]]
     total_rate_rounding: Optional[SplitRateRounding] = Field(default=None, alias="totalRateRounding")
     post_dilution_to_fund: Optional[StrictBool] = Field(default=None, alias="postDilutionToFund")
-    __properties: ClassVar[List[str]] = ["transactionClasses", "bucketSet", "components", "totalRateRounding", "postDilutionToFund"]
+    variants: Optional[Dict[str, Optional[StrictStr]]] = None
+    post_rounding_to_fund: Optional[StrictBool] = Field(default=None, alias="postRoundingToFund")
+    __properties: ClassVar[List[str]] = ["transactionClasses", "bucketSet", "components", "totalRateRounding", "postDilutionToFund", "variants", "postRoundingToFund"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -77,6 +79,16 @@ class SplitMapping(BaseModel):
         if self.post_dilution_to_fund is None and "post_dilution_to_fund" in self.model_fields_set:
             _dict['postDilutionToFund'] = None
 
+        # set to None if variants (nullable) is None
+        # and model_fields_set contains the field
+        if self.variants is None and "variants" in self.model_fields_set:
+            _dict['variants'] = None
+
+        # set to None if post_rounding_to_fund (nullable) is None
+        # and model_fields_set contains the field
+        if self.post_rounding_to_fund is None and "post_rounding_to_fund" in self.model_fields_set:
+            _dict['postRoundingToFund'] = None
+
         return _dict
 
     @classmethod
@@ -93,7 +105,9 @@ class SplitMapping(BaseModel):
             "bucket_set": obj.get("bucketSet"),
             "components": obj.get("components"),
             "total_rate_rounding": SplitRateRounding.from_dict(_v) if (_v := obj.get("totalRateRounding")) is not None else None,
-            "post_dilution_to_fund": obj.get("postDilutionToFund")
+            "post_dilution_to_fund": obj.get("postDilutionToFund"),
+            "variants": obj.get("variants"),
+            "post_rounding_to_fund": obj.get("postRoundingToFund")
         })
         return _obj
 

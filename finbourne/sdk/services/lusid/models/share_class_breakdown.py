@@ -25,6 +25,7 @@ from finbourne.sdk.services.lusid.models.fee_accrual import FeeAccrual
 from finbourne.sdk.services.lusid.models.previous_share_class_breakdown import PreviousShareClassBreakdown
 from finbourne.sdk.services.lusid.models.series_breakdown import SeriesBreakdown
 from finbourne.sdk.services.lusid.models.share_class_amount import ShareClassAmount
+from finbourne.sdk.services.lusid.models.share_class_closure import ShareClassClosure
 from finbourne.sdk.services.lusid.models.share_class_dealing_breakdown import ShareClassDealingBreakdown
 from finbourne.sdk.services.lusid.models.share_class_pnl_breakdown import ShareClassPnlBreakdown
 from finbourne.sdk.services.lusid.models.unitisation_data import UnitisationData
@@ -46,7 +47,10 @@ class ShareClassBreakdown(BaseModel):
     capital_ratio: Union[StrictFloat, StrictInt] = Field(description="The proportion of the fund's non-class-specific P&L apportioned to this share class. Sums to 1 across the fund's share classes.", alias="capitalRatio")
     previous_share_class_breakdown: PreviousShareClassBreakdown = Field(alias="previousShareClassBreakdown")
     series_breakdowns: Optional[List[SeriesBreakdown]] = Field(default=None, description="The share class NAV split across the series within the share class, one entry per series. Empty for a share class without series.", alias="seriesBreakdowns")
-    __properties: ClassVar[List[str]] = ["backOut", "dealing", "pnL", "gav", "fees", "nav", "unitisation", "miscellaneous", "shareClassToFundFxRate", "capitalRatio", "previousShareClassBreakdown", "seriesBreakdowns"]
+    nav_in_minor_units: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The share class NAV in the minor units of the fund's currency, for display and reporting. The figures of a fund's share classes are shared so that they add up to the fund NAV. Prices, the next valuation point's opening NAV and holding funds are worked out from the NAV, which is not rounded, and never from this figure. Absent on a valuation point stored before this figure was.", alias="navInMinorUnits")
+    closure: Optional[ShareClassClosure] = None
+    apportioned_closure_residual: Optional[ShareClassAmount] = Field(default=None, alias="apportionedClosureResidual")
+    __properties: ClassVar[List[str]] = ["backOut", "dealing", "pnL", "gav", "fees", "nav", "unitisation", "miscellaneous", "shareClassToFundFxRate", "capitalRatio", "previousShareClassBreakdown", "seriesBreakdowns", "navInMinorUnits", "closure", "apportionedClosureResidual"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -128,6 +132,12 @@ class ShareClassBreakdown(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['seriesBreakdowns'] = _items
+        # override the default output from pydantic by calling `to_dict()` of closure
+        if self.closure:
+            _dict['closure'] = self.closure.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of apportioned_closure_residual
+        if self.apportioned_closure_residual:
+            _dict['apportionedClosureResidual'] = self.apportioned_closure_residual.to_dict(by_alias=by_alias)
         # set to None if miscellaneous (nullable) is None
         # and model_fields_set contains the field
         if self.miscellaneous is None and "miscellaneous" in self.model_fields_set:
@@ -137,6 +147,11 @@ class ShareClassBreakdown(BaseModel):
         # and model_fields_set contains the field
         if self.series_breakdowns is None and "series_breakdowns" in self.model_fields_set:
             _dict['seriesBreakdowns'] = None
+
+        # set to None if nav_in_minor_units (nullable) is None
+        # and model_fields_set contains the field
+        if self.nav_in_minor_units is None and "nav_in_minor_units" in self.model_fields_set:
+            _dict['navInMinorUnits'] = None
 
         return _dict
 
@@ -176,7 +191,10 @@ class ShareClassBreakdown(BaseModel):
             "share_class_to_fund_fx_rate": obj.get("shareClassToFundFxRate"),
             "capital_ratio": obj.get("capitalRatio"),
             "previous_share_class_breakdown": PreviousShareClassBreakdown.from_dict(_v) if (_v := obj.get("previousShareClassBreakdown")) is not None else None,
-            "series_breakdowns": [SeriesBreakdown.from_dict(_item) for _item in _v] if (_v := obj.get("seriesBreakdowns")) is not None else None
+            "series_breakdowns": [SeriesBreakdown.from_dict(_item) for _item in _v] if (_v := obj.get("seriesBreakdowns")) is not None else None,
+            "nav_in_minor_units": obj.get("navInMinorUnits"),
+            "closure": ShareClassClosure.from_dict(_v) if (_v := obj.get("closure")) is not None else None,
+            "apportioned_closure_residual": ShareClassAmount.from_dict(_v) if (_v := obj.get("apportionedClosureResidual")) is not None else None
         })
         return _obj
 

@@ -8893,7 +8893,7 @@ class TransactionPortfoliosApi:
         :type scope: str
         :param code: The code of the portfolio. (required)
         :type code: str
-        :param settlement_instruction_request: The definition of the settlement instruction. (required)
+        :param settlement_instruction_request: The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. (required)
         :type settlement_instruction_request: List[SettlementInstructionRequest]
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
@@ -8917,7 +8917,7 @@ class TransactionPortfoliosApi:
         :type scope: str
         :param code: The code of the portfolio. (required)
         :type code: str
-        :param settlement_instruction_request: The definition of the settlement instruction. (required)
+        :param settlement_instruction_request: The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. (required)
         :type settlement_instruction_request: List[SettlementInstructionRequest]
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
@@ -18353,7 +18353,7 @@ class TransactionPortfoliosApi:
             :type scope: str
             :param code: The code of the portfolio. (required)
             :type code: str
-            :param settlement_instruction_request: The definition of the settlement instruction. (required)
+            :param settlement_instruction_request: The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. (required)
             :type settlement_instruction_request: List[SettlementInstructionRequest]
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
@@ -18378,7 +18378,7 @@ class TransactionPortfoliosApi:
             :type scope: str
             :param code: The code of the portfolio. (required)
             :type code: str
-            :param settlement_instruction_request: The definition of the settlement instruction. (required)
+            :param settlement_instruction_request: The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. (required)
             :type settlement_instruction_request: List[SettlementInstructionRequest]
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the

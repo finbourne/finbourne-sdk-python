@@ -42,6 +42,7 @@ class EconomicDependencyType(str, Enum):  # type: ignore[misc]
     VENDOR = 'Vendor'
     CALENDARDEPENDENCY = 'CalendarDependency'
     INFLATIONFIXINGDEPENDENCY = 'InflationFixingDependency'
+    SPREADCURVEDEPENDENCY = 'SpreadCurveDependency'
 
     @classmethod
     def from_json(cls, json_str: str) -> EconomicDependencyType:

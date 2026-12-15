@@ -9,6 +9,8 @@
 | **components** | **Dict[str, Optional[str]]** | Required | *No description available.* |
 | **total_rate_rounding** | [SplitRateRounding](SplitRateRounding.md) | Optional | *No description available.* |
 | **post_dilution_to_fund** | **bool** | Optional | *No description available.* |
+| **variants** | **Dict[str, Optional[str]]** | Optional | *No description available.* |
+| **post_rounding_to_fund** | **bool** | Optional | *No description available.* |
 
 
 ## Usage
@@ -23,7 +25,9 @@ instance = SplitMapping(
     bucket_set="...",  # required
     components=,  # required
     total_rate_rounding=SplitRateRounding(...),  # optional
-    post_dilution_to_fund=True  # optional
+    post_dilution_to_fund=True,  # optional
+    variants=,  # optional
+    post_rounding_to_fund=True  # optional
 )
 ```
 
