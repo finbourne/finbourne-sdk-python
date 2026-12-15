@@ -1167,6 +1167,9 @@ from finbourne.sdk.services.lusid.models.nav_type_holdings_request import NavTyp
 from finbourne.sdk.services.lusid.models.nav_type_selection import NavTypeSelection
 from finbourne.sdk.services.lusid.models.netting_recommendation import NettingRecommendation
 from finbourne.sdk.services.lusid.models.new_instrument import NewInstrument
+from finbourne.sdk.services.lusid.models.next_period_apportionment import NextPeriodApportionment
+from finbourne.sdk.services.lusid.models.next_period_apportionment_member import NextPeriodApportionmentMember
+from finbourne.sdk.services.lusid.models.next_period_apportionment_node import NextPeriodApportionmentNode
 from finbourne.sdk.services.lusid.models.next_value_in_sequence_response import NextValueInSequenceResponse
 from finbourne.sdk.services.lusid.models.notice_convention import NoticeConvention
 from finbourne.sdk.services.lusid.models.numeric_comparison_type import NumericComparisonType
@@ -1902,6 +1905,7 @@ from finbourne.sdk.services.lusid.models.settlement_instruction_request import S
 from finbourne.sdk.services.lusid.models.settlement_instruction_with_transaction import SettlementInstructionWithTransaction
 from finbourne.sdk.services.lusid.models.settlement_problem import SettlementProblem
 from finbourne.sdk.services.lusid.models.settlement_schedule import SettlementSchedule
+from finbourne.sdk.services.lusid.models.settlement_tolerance_outcome import SettlementToleranceOutcome
 from finbourne.sdk.services.lusid.models.share_class import ShareClass
 from finbourne.sdk.services.lusid.models.share_class_amount import ShareClassAmount
 from finbourne.sdk.services.lusid.models.share_class_breakdown import ShareClassBreakdown
@@ -3505,6 +3509,9 @@ __all__ = [
     "NavTypeSelection",
     "NettingRecommendation",
     "NewInstrument",
+    "NextPeriodApportionment",
+    "NextPeriodApportionmentMember",
+    "NextPeriodApportionmentNode",
     "NextValueInSequenceResponse",
     "NoticeConvention",
     "NumericComparisonType",
@@ -4240,6 +4247,7 @@ __all__ = [
     "SettlementInstructionWithTransaction",
     "SettlementProblem",
     "SettlementSchedule",
+    "SettlementToleranceOutcome",
     "ShareClass",
     "ShareClassAmount",
     "ShareClassBreakdown",

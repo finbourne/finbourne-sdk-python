@@ -17,6 +17,7 @@
 | **settlement_instructions** | [List[TransactionSettlementInstruction]](TransactionSettlementInstruction.md) | Optional | The settlement instructions received for this settlement bucket. |
 | **movements** | [List[TransactionSettlementMovement]](TransactionSettlementMovement.md) | Optional | The movements for the settlement bucket. |
 | **custodian_account_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **tolerance_difference_units** | **float** | Optional | Where an instruction within the portfolio&#39;s settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero. |
 
 
 ## Usage
@@ -39,7 +40,8 @@ instance = TransactionSettlementBucket(
     status="...",  # required — The Status of the settlement bucket - &#39;Settled&#39;, &#39;Part Settled&#39; or &#39;Unsettled&#39;. Available values: Unsettled, PartSettled, Settled, None.
     settlement_instructions=[],  # optional — The settlement instructions received for this settlement bucket.
     movements=[],  # optional — The movements for the settlement bucket.
-    custodian_account_id=ResourceId(...)  # optional
+    custodian_account_id=ResourceId(...),  # optional
+    tolerance_difference_units=0.0  # optional — Where an instruction within the portfolio&#39;s settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero.
 )
 ```
 

@@ -22,6 +22,7 @@ The Valuation Point Data Response for the Fund and specified date.
 | **bucket_set_seeds** | [List[BucketSetSeed]](BucketSetSeed.md) | Optional | The bucket set seeds set on the Valuation Point, when the request resolved to the Valuation Point itself. Null when it has none. |
 | **partner_interest_shares** | [List[PartnerInterestShare]](PartnerInterestShare.md) | Optional | How each partner interest (LP, GP or carry) this fund holds in a partnership-enabled fund structure member flowed when the valuation point was struck: from the member&#39;s booked partner allocation to the holder&#39;s line, from a dry run of it while the member has not booked, at a provisional share of committed capital while the member cannot be allocated, or at the sharing percentage the fund structure edge declares. Absent when the fund holds none. |
 | **apply_deemed_disposals** | [List[DeemedDisposalSelection]](DeemedDisposalSelection.md) | Optional | The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none. |
+| **next_period_apportionment** | [NextPeriodApportionment](NextPeriodApportionment.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -50,6 +51,7 @@ instance = ValuationPointDataResponse(
     bucket_set_seeds=[],  # optional — The bucket set seeds set on the Valuation Point, when the request resolved to the Valuation Point itself. Null when it has none.
     partner_interest_shares=[],  # optional — How each partner interest (LP, GP or carry) this fund holds in a partnership-enabled fund structure member flowed when the valuation point was struck: from the member&#39;s booked partner allocation to the holder&#39;s line, from a dry run of it while the member has not booked, at a provisional share of committed capital while the member cannot be allocated, or at the sharing percentage the fund structure edge declares. Absent when the fund holds none.
     apply_deemed_disposals=[],  # optional — The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none.
+    next_period_apportionment=NextPeriodApportionment(...),  # optional
     links=[]  # optional
 )
 ```
@@ -64,6 +66,7 @@ instance = ValuationPointDataResponse(
 - [BucketSetSeed](BucketSetSeed.md) — used in `bucket_set_seeds`
 - [PartnerInterestShare](PartnerInterestShare.md) — used in `partner_interest_shares`
 - [DeemedDisposalSelection](DeemedDisposalSelection.md) — used in `apply_deemed_disposals`
+- [NextPeriodApportionment](NextPeriodApportionment.md)
 - [Link](Link.md)
 
 

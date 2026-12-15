@@ -24,6 +24,7 @@ from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictF
 from finbourne.sdk.services.lusid.models.perpetual_property import PerpetualProperty
 from finbourne.sdk.services.lusid.models.resource_id import ResourceId
 from finbourne.sdk.services.lusid.models.settlement_in_lieu import SettlementInLieu
+from finbourne.sdk.services.lusid.models.settlement_tolerance_outcome import SettlementToleranceOutcome
 from finbourne.sdk.services.lusid.models.version import Version
 
 
@@ -50,7 +51,8 @@ class TransactionSettlementInstruction(BaseModel):
     version: Optional[Version] = None
     problem_code:  Optional[StrictStr] = Field(default=None,alias="problemCode", description="Why the settlement instruction was not applied. Set only when the status is Invalid, Orphan or Rejected.") 
     apply_tolerance: Optional[StrictBool] = Field(default=None, description="Whether the portfolio's settlement tolerance may be applied to this instruction. Defaults to true.", alias="applyTolerance")
-    __properties: ClassVar[List[str]] = ["settlementInstructionId", "instructionType", "actualSettlementDate", "units", "transactionId", "settlementCategory", "lusidInstrumentId", "contractualSettlementDate", "subHoldingKeyOverrides", "custodianAccountOverride", "instrumentIdentifiers", "status", "instructionToPortfolioRate", "settlementInLieu", "isActive", "properties", "version", "problemCode", "applyTolerance"]
+    tolerance_outcome: Optional[SettlementToleranceOutcome] = Field(default=None, alias="toleranceOutcome")
+    __properties: ClassVar[List[str]] = ["settlementInstructionId", "instructionType", "actualSettlementDate", "units", "transactionId", "settlementCategory", "lusidInstrumentId", "contractualSettlementDate", "subHoldingKeyOverrides", "custodianAccountOverride", "instrumentIdentifiers", "status", "instructionToPortfolioRate", "settlementInLieu", "isActive", "properties", "version", "problemCode", "applyTolerance", "toleranceOutcome"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -109,6 +111,9 @@ class TransactionSettlementInstruction(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of version
         if self.version:
             _dict['version'] = self.version.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of tolerance_outcome
+        if self.tolerance_outcome:
+            _dict['toleranceOutcome'] = self.tolerance_outcome.to_dict(by_alias=by_alias)
         # set to None if contractual_settlement_date (nullable) is None
         # and model_fields_set contains the field
         if self.contractual_settlement_date is None and "contractual_settlement_date" in self.model_fields_set:
@@ -179,7 +184,8 @@ class TransactionSettlementInstruction(BaseModel):
             else None,
             "version": Version.from_dict(_v) if (_v := obj.get("version")) is not None else None,
             "problem_code": obj.get("problemCode"),
-            "apply_tolerance": obj.get("applyTolerance")
+            "apply_tolerance": obj.get("applyTolerance"),
+            "tolerance_outcome": SettlementToleranceOutcome.from_dict(_v) if (_v := obj.get("toleranceOutcome")) is not None else None
         })
         return _obj
 

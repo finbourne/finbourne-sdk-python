@@ -28,6 +28,7 @@ from finbourne.sdk.services.lusid.models.deemed_disposal_selection import Deemed
 from finbourne.sdk.services.lusid.models.fund_details import FundDetails
 from finbourne.sdk.services.lusid.models.fund_valuation_point_data import FundValuationPointData
 from finbourne.sdk.services.lusid.models.link import Link
+from finbourne.sdk.services.lusid.models.next_period_apportionment import NextPeriodApportionment
 from finbourne.sdk.services.lusid.models.partner_interest_share import PartnerInterestShare
 from finbourne.sdk.services.lusid.models.share_class_data import ShareClassData
 from finbourne.sdk.services.lusid.models.staged_modifications_info import StagedModificationsInfo
@@ -55,8 +56,9 @@ class ValuationPointDataResponse(BaseModel):
     bucket_set_seeds: Optional[List[BucketSetSeed]] = Field(default=None, description="The bucket set seeds set on the Valuation Point, when the request resolved to the Valuation Point itself. Null when it has none.", alias="bucketSetSeeds")
     partner_interest_shares: Optional[List[PartnerInterestShare]] = Field(default=None, description="How each partner interest (LP, GP or carry) this fund holds in a partnership-enabled fund structure member flowed when the valuation point was struck: from the member's booked partner allocation to the holder's line, from a dry run of it while the member has not booked, at a provisional share of committed capital while the member cannot be allocated, or at the sharing percentage the fund structure edge declares. Absent when the fund holds none.", alias="partnerInterestShares")
     apply_deemed_disposals: Optional[List[DeemedDisposalSelection]] = Field(default=None, description="The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself, each with its mode, 'Recalculate' or 'Fixed'. Empty when it applies none.", alias="applyDeemedDisposals")
+    next_period_apportionment: Optional[NextPeriodApportionment] = Field(default=None, alias="nextPeriodApportionment")
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["href", "type", "status", "fundDetails", "fundValuationPointData", "shareClassData", "valuationPointCode", "previousValuationPointCode", "apportionmentResults", "bucketSetResults", "stagedModifications", "isBackfilled", "applyClearDown", "diagnostics", "bucketSetSeeds", "partnerInterestShares", "applyDeemedDisposals", "links"]
+    __properties: ClassVar[List[str]] = ["href", "type", "status", "fundDetails", "fundValuationPointData", "shareClassData", "valuationPointCode", "previousValuationPointCode", "apportionmentResults", "bucketSetResults", "stagedModifications", "isBackfilled", "applyClearDown", "diagnostics", "bucketSetSeeds", "partnerInterestShares", "applyDeemedDisposals", "nextPeriodApportionment", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -150,6 +152,9 @@ class ValuationPointDataResponse(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['applyDeemedDisposals'] = _items
+        # override the default output from pydantic by calling `to_dict()` of next_period_apportionment
+        if self.next_period_apportionment:
+            _dict['nextPeriodApportionment'] = self.next_period_apportionment.to_dict(by_alias=by_alias)
         # override the default output from pydantic by calling `to_dict()` of each item in links (list)
         _items = []
         if self.links:
@@ -236,6 +241,7 @@ class ValuationPointDataResponse(BaseModel):
             "bucket_set_seeds": [BucketSetSeed.from_dict(_item) for _item in _v] if (_v := obj.get("bucketSetSeeds")) is not None else None,
             "partner_interest_shares": [PartnerInterestShare.from_dict(_item) for _item in _v] if (_v := obj.get("partnerInterestShares")) is not None else None,
             "apply_deemed_disposals": [DeemedDisposalSelection.from_dict(_item) for _item in _v] if (_v := obj.get("applyDeemedDisposals")) is not None else None,
+            "next_period_apportionment": NextPeriodApportionment.from_dict(_v) if (_v := obj.get("nextPeriodApportionment")) is not None else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })
         return _obj
