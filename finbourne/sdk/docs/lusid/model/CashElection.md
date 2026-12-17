@@ -14,6 +14,7 @@ Cash election for Events that result in a cash payment.
 | **dividend_currency** | **str** | Required | The payment currency for this CashElection. |
 | **payment_date** | **datetime** | Optional | Optional option-level payment date. When set, it takes precedence over the event-level payment date; when omitted, the event-level payment date applies. |
 | **rate_breakdown** | [List[RateBreakdownComponent]](RateBreakdownComponent.md) | Optional | Optional tax-characterised payout lines for this election (CashDividendEvent only). When absent or empty, the election produces a single standard payment. |
+| **instalments** | [List[CashDividendInstalment]](CashDividendInstalment.md) | Optional | Optional instalments for this election (CashDividendEvent only). Each pays its part of the dividend rate on its own payment date, as its own transaction. The instalment rates must sum to the election&#39;s dividendRate, the event&#39;s paymentDate must be the latest instalment paymentDate, and at least one instalment must be dated. An instalment without a paymentDate books nothing until the date is added. When absent or empty, the election pays once on its payment date. Not combined with rateBreakdown or with an election-level paymentDate. |
 
 
 ## Usage
@@ -32,11 +33,13 @@ instance = CashElection(
     is_default=True,  # optional — Is this election the default.  Only one Election may be Default per Event
     dividend_currency="...",  # required — The payment currency for this CashElection.
     payment_date=datetime.now(),  # optional — Optional option-level payment date. When set, it takes precedence over the event-level payment date; when omitted, the event-level payment date applies.
-    rate_breakdown=[]  # optional — Optional tax-characterised payout lines for this election (CashDividendEvent only). When absent or empty, the election produces a single standard payment.
+    rate_breakdown=[],  # optional — Optional tax-characterised payout lines for this election (CashDividendEvent only). When absent or empty, the election produces a single standard payment.
+    instalments=[]  # optional — Optional instalments for this election (CashDividendEvent only). Each pays its part of the dividend rate on its own payment date, as its own transaction. The instalment rates must sum to the election&#39;s dividendRate, the event&#39;s paymentDate must be the latest instalment paymentDate, and at least one instalment must be dated. An instalment without a paymentDate books nothing until the date is added. When absent or empty, the election pays once on its payment date. Not combined with rateBreakdown or with an election-level paymentDate.
 )
 ```
 
 - [RateBreakdownComponent](RateBreakdownComponent.md) — used in `rate_breakdown`
+- [CashDividendInstalment](CashDividendInstalment.md) — used in `instalments`
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

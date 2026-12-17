@@ -19,6 +19,7 @@ A single replacement transaction definition as it was persisted against a virtua
 | **counterparty_id** | **str** | Optional | The identifier for the counterparty of the replacement transaction. |
 | **source** | **str** | Optional | The source of the replacement transaction. |
 | **custodian_account_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **cash_custodian_account_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -42,13 +43,15 @@ instance = StoredOverrideDefinition(
     properties=PerpetualProperty(...),  # optional — The transaction properties stored for the replacement transaction.
     counterparty_id="...",  # optional — The identifier for the counterparty of the replacement transaction.
     source="...",  # optional — The source of the replacement transaction.
-    custodian_account_id=ResourceId(...)  # optional
+    custodian_account_id=ResourceId(...),  # optional
+    cash_custodian_account_id=ResourceId(...)  # optional
 )
 ```
 
 - [TransactionPrice](TransactionPrice.md)
 - [CurrencyAndAmount](CurrencyAndAmount.md)
 - [PerpetualProperty](PerpetualProperty.md) — used in `properties`
+- [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
 
 

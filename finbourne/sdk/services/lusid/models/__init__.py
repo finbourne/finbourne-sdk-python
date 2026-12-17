@@ -318,6 +318,7 @@ from finbourne.sdk.services.lusid.models.cash_and_security_offer_election import
 from finbourne.sdk.services.lusid.models.cash_dependency import CashDependency
 from finbourne.sdk.services.lusid.models.cash_distribution_from_non_eligible_securities_sales_event import CashDistributionFromNonEligibleSecuritiesSalesEvent
 from finbourne.sdk.services.lusid.models.cash_dividend_event import CashDividendEvent
+from finbourne.sdk.services.lusid.models.cash_dividend_instalment import CashDividendInstalment
 from finbourne.sdk.services.lusid.models.cash_election import CashElection
 from finbourne.sdk.services.lusid.models.cash_flow_detail import CashFlowDetail
 from finbourne.sdk.services.lusid.models.cash_flow_event import CashFlowEvent
@@ -1436,6 +1437,7 @@ from finbourne.sdk.services.lusid.models.portfolio_group_properties import Portf
 from finbourne.sdk.services.lusid.models.portfolio_group_search_result import PortfolioGroupSearchResult
 from finbourne.sdk.services.lusid.models.portfolio_holding import PortfolioHolding
 from finbourne.sdk.services.lusid.models.portfolio_holding_dataset import PortfolioHoldingDataset
+from finbourne.sdk.services.lusid.models.portfolio_holding_entitlement_request import PortfolioHoldingEntitlementRequest
 from finbourne.sdk.services.lusid.models.portfolio_holding_result import PortfolioHoldingResult
 from finbourne.sdk.services.lusid.models.portfolio_id import PortfolioId
 from finbourne.sdk.services.lusid.models.portfolio_id_compliance_parameter import PortfolioIdComplianceParameter
@@ -1554,6 +1556,7 @@ from finbourne.sdk.services.lusid.models.quote_activity_adjustment import QuoteA
 from finbourne.sdk.services.lusid.models.quote_dependency import QuoteDependency
 from finbourne.sdk.services.lusid.models.quote_id import QuoteId
 from finbourne.sdk.services.lusid.models.quote_instrument_id_type import QuoteInstrumentIdType
+from finbourne.sdk.services.lusid.models.quote_metadata_filter import QuoteMetadataFilter
 from finbourne.sdk.services.lusid.models.quote_series_id import QuoteSeriesId
 from finbourne.sdk.services.lusid.models.quote_type import QuoteType
 from finbourne.sdk.services.lusid.models.rank_margin_call_request import RankMarginCallRequest
@@ -2666,6 +2669,7 @@ __all__ = [
     "CashDependency",
     "CashDistributionFromNonEligibleSecuritiesSalesEvent",
     "CashDividendEvent",
+    "CashDividendInstalment",
     "CashElection",
     "CashFlowDetail",
     "CashFlowEvent",
@@ -3784,6 +3788,7 @@ __all__ = [
     "PortfolioGroupSearchResult",
     "PortfolioHolding",
     "PortfolioHoldingDataset",
+    "PortfolioHoldingEntitlementRequest",
     "PortfolioHoldingResult",
     "PortfolioId",
     "PortfolioIdComplianceParameter",
@@ -3902,6 +3907,7 @@ __all__ = [
     "QuoteDependency",
     "QuoteId",
     "QuoteInstrumentIdType",
+    "QuoteMetadataFilter",
     "QuoteSeriesId",
     "QuoteType",
     "RankMarginCallRequest",

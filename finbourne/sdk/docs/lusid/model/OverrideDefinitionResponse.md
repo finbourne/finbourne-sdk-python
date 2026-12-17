@@ -19,6 +19,7 @@ A single replacement transaction definition that overrides a virtual transaction
 | **counterparty_id** | **str** | Optional | The identifier for the counterparty of the replacement transaction. |
 | **source** | **str** | Optional | The source of the replacement transaction. |
 | **custodian_account_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **cash_custodian_account_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **precedes_event** | **bool** | Optional | True when this replacement&#39;s trade date is earlier than the target instrument event&#39;s current effective date, which orphans the entry it belongs to. |
 
 
@@ -44,6 +45,7 @@ instance = OverrideDefinitionResponse(
     counterparty_id="...",  # optional — The identifier for the counterparty of the replacement transaction.
     source="...",  # optional — The source of the replacement transaction.
     custodian_account_id=ResourceId(...),  # optional
+    cash_custodian_account_id=ResourceId(...),  # optional
     precedes_event=True  # optional — True when this replacement&#39;s trade date is earlier than the target instrument event&#39;s current effective date, which orphans the entry it belongs to.
 )
 ```
@@ -51,6 +53,7 @@ instance = OverrideDefinitionResponse(
 - [TransactionPrice](TransactionPrice.md)
 - [CurrencyAndAmount](CurrencyAndAmount.md)
 - [PerpetualProperty](PerpetualProperty.md) — used in `properties`
+- [ResourceId](ResourceId.md)
 - [ResourceId](ResourceId.md)
 
 

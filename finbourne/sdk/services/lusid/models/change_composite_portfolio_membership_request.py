@@ -29,8 +29,9 @@ class ChangeCompositePortfolioMembershipRequest(BaseModel):
     ChangeCompositePortfolioMembershipRequest
     """
     portfolio_id: ResourceId = Field(alias="portfolioId")
-    from_date: Optional[datetime] = Field(default=None, description="The effective date from which the constituent contributes to the composite portfolio. Defaults to the constituent's creation date, and must not be later than it, because a constituent contributes its whole history.", alias="fromDate")
-    __properties: ClassVar[List[str]] = ["portfolioId", "fromDate"]
+    from_date: Optional[datetime] = Field(default=None, description="The effective date from which the constituent is a member of the composite portfolio. Defaults to the constituent's creation date. A date later than the constituent's creation date is accepted only when the constituent has every sub-holding key of the composite portfolio. The date must not be earlier than the end of an earlier membership of the same constituent. Must not be supplied together with ToDate.", alias="fromDate")
+    to_date: Optional[datetime] = Field(default=None, description="The effective date at which the constituent's open membership of the composite portfolio ends. When supplied, FromDate must not be supplied. The constituent is a member up to but not including this date, which must be later than the date the membership starts and later than the creation date of the composite portfolio. An end is accepted only when the constituent has every sub-holding key of the composite portfolio. When not supplied, the constituent is added.", alias="toDate")
+    __properties: ClassVar[List[str]] = ["portfolioId", "fromDate", "toDate"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -74,6 +75,11 @@ class ChangeCompositePortfolioMembershipRequest(BaseModel):
         if self.from_date is None and "from_date" in self.model_fields_set:
             _dict['fromDate'] = None
 
+        # set to None if to_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.to_date is None and "to_date" in self.model_fields_set:
+            _dict['toDate'] = None
+
         return _dict
 
     @classmethod
@@ -87,7 +93,8 @@ class ChangeCompositePortfolioMembershipRequest(BaseModel):
 
         _obj = ChangeCompositePortfolioMembershipRequest.model_validate({
             "portfolio_id": ResourceId.from_dict(_v) if (_v := obj.get("portfolioId")) is not None else None,
-            "from_date": obj.get("fromDate")
+            "from_date": obj.get("fromDate"),
+            "to_date": obj.get("toDate")
         })
         return _obj
 
