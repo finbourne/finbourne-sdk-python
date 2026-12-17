@@ -33,7 +33,9 @@ class ServiceEndpointDuration(BaseModel):
     mean_duration_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The mean request duration in milliseconds, or null if not reported.", alias="meanDurationMs")
     median_duration_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The median (50th percentile) request duration in milliseconds, or null if not reported.", alias="medianDurationMs")
     p95_duration_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The 95th percentile request duration in milliseconds, or null if not reported.", alias="p95DurationMs")
-    __properties: ClassVar[List[str]] = ["service", "endpoint", "totalRequests", "meanDurationMs", "medianDurationMs", "p95DurationMs"]
+    p99_duration_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The 99th percentile request duration in milliseconds, or null if not reported.", alias="p99DurationMs")
+    max_duration_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The longest request duration in milliseconds, or null if not reported.", alias="maxDurationMs")
+    __properties: ClassVar[List[str]] = ["service", "endpoint", "totalRequests", "meanDurationMs", "medianDurationMs", "p95DurationMs", "p99DurationMs", "maxDurationMs"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -99,6 +101,16 @@ class ServiceEndpointDuration(BaseModel):
         if self.p95_duration_ms is None and "p95_duration_ms" in self.model_fields_set:
             _dict['p95DurationMs'] = None
 
+        # set to None if p99_duration_ms (nullable) is None
+        # and model_fields_set contains the field
+        if self.p99_duration_ms is None and "p99_duration_ms" in self.model_fields_set:
+            _dict['p99DurationMs'] = None
+
+        # set to None if max_duration_ms (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_duration_ms is None and "max_duration_ms" in self.model_fields_set:
+            _dict['maxDurationMs'] = None
+
         return _dict
 
     @classmethod
@@ -116,7 +128,9 @@ class ServiceEndpointDuration(BaseModel):
             "total_requests": obj.get("totalRequests"),
             "mean_duration_ms": obj.get("meanDurationMs"),
             "median_duration_ms": obj.get("medianDurationMs"),
-            "p95_duration_ms": obj.get("p95DurationMs")
+            "p95_duration_ms": obj.get("p95DurationMs"),
+            "p99_duration_ms": obj.get("p99DurationMs"),
+            "max_duration_ms": obj.get("maxDurationMs")
         })
         return _obj
 

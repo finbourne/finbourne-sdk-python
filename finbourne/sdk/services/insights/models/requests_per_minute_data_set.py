@@ -26,7 +26,7 @@ from finbourne.sdk.services.insights.models.requests_per_minute_bucket import Re
 
 class RequestsPerMinuteDataSet(BaseModel):
     """
-    Request volume, error count and total duration per minute, broken down by service and endpoint, over a rolling three hour window.  # noqa: E501
+    Request volume, counts by status and total duration per minute, broken down by service and endpoint, over a rolling three hour window.  # noqa: E501
     """
     name:  StrictStr = Field(...,alias="name", description="The name of this data set. Always `RequestsPerMinute`, matching the corresponding Finbourne.Insights.WebApi.Dtos.Metrics.MetricDataSet value and Finbourne.Insights.WebApi.Dtos.Metrics.MetricsResponse property.") 
     window_start: datetime = Field(description="Inclusive start of the window the data covers, in UTC, floored to a whole minute.", alias="windowStart")

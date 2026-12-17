@@ -31,9 +31,16 @@ class RequestsPerMinuteBucket(BaseModel):
     service:  Optional[StrictStr] = Field(default=None,alias="service", description="The name of the service (application) that handled the requests.") 
     endpoint:  Optional[StrictStr] = Field(default=None,alias="endpoint", description="The endpoint (API operation) the requests were made to.") 
     total_requests: Optional[StrictInt] = Field(default=None, description="The number of requests in this minute, or null if not reported.", alias="totalRequests")
+    requests2xx: Optional[StrictInt] = Field(default=None, description="The number of requests in this minute that returned a 2xx status code, or null if not reported.")
+    requests3xx: Optional[StrictInt] = Field(default=None, description="The number of requests in this minute that returned a 3xx status code, or null if not reported.")
+    requests4xx: Optional[StrictInt] = Field(default=None, description="The number of requests in this minute that returned a 4xx status code, or null if not reported.")
     requests5xx: Optional[StrictInt] = Field(default=None, description="The number of requests in this minute that returned a 5xx status code, or null if not reported.")
+    requests400: Optional[StrictInt] = Field(default=None, description="The number of requests in this minute that returned 400 Bad Request, or null if not reported.")
+    requests401: Optional[StrictInt] = Field(default=None, description="The number of requests in this minute that returned 401 Unauthorized, or null if not reported.")
+    requests403: Optional[StrictInt] = Field(default=None, description="The number of requests in this minute that returned 403 Forbidden, or null if not reported.")
+    requests429: Optional[StrictInt] = Field(default=None, description="The number of requests in this minute that returned 429 Too Many Requests, or null if not reported.")
     duration_sum_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The sum of the request durations in this minute, in milliseconds, or null if not reported.", alias="durationSumMs")
-    __properties: ClassVar[List[str]] = ["minuteBucket", "service", "endpoint", "totalRequests", "requests5xx", "durationSumMs"]
+    __properties: ClassVar[List[str]] = ["minuteBucket", "service", "endpoint", "totalRequests", "requests2xx", "requests3xx", "requests4xx", "requests5xx", "requests400", "requests401", "requests403", "requests429", "durationSumMs"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -84,10 +91,45 @@ class RequestsPerMinuteBucket(BaseModel):
         if self.total_requests is None and "total_requests" in self.model_fields_set:
             _dict['totalRequests'] = None
 
+        # set to None if requests2xx (nullable) is None
+        # and model_fields_set contains the field
+        if self.requests2xx is None and "requests2xx" in self.model_fields_set:
+            _dict['requests2xx'] = None
+
+        # set to None if requests3xx (nullable) is None
+        # and model_fields_set contains the field
+        if self.requests3xx is None and "requests3xx" in self.model_fields_set:
+            _dict['requests3xx'] = None
+
+        # set to None if requests4xx (nullable) is None
+        # and model_fields_set contains the field
+        if self.requests4xx is None and "requests4xx" in self.model_fields_set:
+            _dict['requests4xx'] = None
+
         # set to None if requests5xx (nullable) is None
         # and model_fields_set contains the field
         if self.requests5xx is None and "requests5xx" in self.model_fields_set:
             _dict['requests5xx'] = None
+
+        # set to None if requests400 (nullable) is None
+        # and model_fields_set contains the field
+        if self.requests400 is None and "requests400" in self.model_fields_set:
+            _dict['requests400'] = None
+
+        # set to None if requests401 (nullable) is None
+        # and model_fields_set contains the field
+        if self.requests401 is None and "requests401" in self.model_fields_set:
+            _dict['requests401'] = None
+
+        # set to None if requests403 (nullable) is None
+        # and model_fields_set contains the field
+        if self.requests403 is None and "requests403" in self.model_fields_set:
+            _dict['requests403'] = None
+
+        # set to None if requests429 (nullable) is None
+        # and model_fields_set contains the field
+        if self.requests429 is None and "requests429" in self.model_fields_set:
+            _dict['requests429'] = None
 
         # set to None if duration_sum_ms (nullable) is None
         # and model_fields_set contains the field
@@ -110,7 +152,14 @@ class RequestsPerMinuteBucket(BaseModel):
             "service": obj.get("service"),
             "endpoint": obj.get("endpoint"),
             "total_requests": obj.get("totalRequests"),
+            "requests2xx": obj.get("requests2xx"),
+            "requests3xx": obj.get("requests3xx"),
+            "requests4xx": obj.get("requests4xx"),
             "requests5xx": obj.get("requests5xx"),
+            "requests400": obj.get("requests400"),
+            "requests401": obj.get("requests401"),
+            "requests403": obj.get("requests403"),
+            "requests429": obj.get("requests429"),
             "duration_sum_ms": obj.get("durationSumMs")
         })
         return _obj

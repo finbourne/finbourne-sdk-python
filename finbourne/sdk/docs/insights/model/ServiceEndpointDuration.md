@@ -11,6 +11,8 @@ The request duration distribution for a single service and endpoint over the win
 | **mean_duration_ms** | **float** | Optional | The mean request duration in milliseconds, or null if not reported. |
 | **median_duration_ms** | **float** | Optional | The median (50th percentile) request duration in milliseconds, or null if not reported. |
 | **p95_duration_ms** | **float** | Optional | The 95th percentile request duration in milliseconds, or null if not reported. |
+| **p99_duration_ms** | **float** | Optional | The 99th percentile request duration in milliseconds, or null if not reported. |
+| **max_duration_ms** | **float** | Optional | The longest request duration in milliseconds, or null if not reported. |
 
 
 ## Usage
@@ -26,7 +28,9 @@ instance = ServiceEndpointDuration(
     total_requests=0,  # optional — The number of requests over the window, or null if not reported.
     mean_duration_ms=0.0,  # optional — The mean request duration in milliseconds, or null if not reported.
     median_duration_ms=0.0,  # optional — The median (50th percentile) request duration in milliseconds, or null if not reported.
-    p95_duration_ms=0.0  # optional — The 95th percentile request duration in milliseconds, or null if not reported.
+    p95_duration_ms=0.0,  # optional — The 95th percentile request duration in milliseconds, or null if not reported.
+    p99_duration_ms=0.0,  # optional — The 99th percentile request duration in milliseconds, or null if not reported.
+    max_duration_ms=0.0  # optional — The longest request duration in milliseconds, or null if not reported.
 )
 ```
 

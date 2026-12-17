@@ -25,13 +25,20 @@ from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictF
 
 class ServiceRequests(BaseModel):
     """
-    The request volume and server-error rate for a single service over the window.  # noqa: E501
+    The request volume, counts by status and server-error rate for a single service over the window.  # noqa: E501
     """
     service:  Optional[StrictStr] = Field(default=None,alias="service", description="The name of the service (application) that handled the requests.") 
     total_requests: Optional[StrictInt] = Field(default=None, description="The number of requests over the window, or null if not reported.", alias="totalRequests")
+    requests2xx: Optional[StrictInt] = Field(default=None, description="The number of requests over the window that returned a 2xx status code, or null if not reported.")
+    requests3xx: Optional[StrictInt] = Field(default=None, description="The number of requests over the window that returned a 3xx status code, or null if not reported.")
+    requests4xx: Optional[StrictInt] = Field(default=None, description="The number of requests over the window that returned a 4xx status code, or null if not reported.")
     requests5xx: Optional[StrictInt] = Field(default=None, description="The number of requests over the window that returned a 5xx status code, or null if not reported.")
+    requests400: Optional[StrictInt] = Field(default=None, description="The number of requests over the window that returned 400 Bad Request, or null if not reported.")
+    requests401: Optional[StrictInt] = Field(default=None, description="The number of requests over the window that returned 401 Unauthorized, or null if not reported.")
+    requests403: Optional[StrictInt] = Field(default=None, description="The number of requests over the window that returned 403 Forbidden, or null if not reported.")
+    requests429: Optional[StrictInt] = Field(default=None, description="The number of requests over the window that returned 429 Too Many Requests, or null if not reported.")
     pct5xx: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The percentage of requests that returned a 5xx status code, or null if not reported.")
-    __properties: ClassVar[List[str]] = ["service", "totalRequests", "requests5xx", "pct5xx"]
+    __properties: ClassVar[List[str]] = ["service", "totalRequests", "requests2xx", "requests3xx", "requests4xx", "requests5xx", "requests400", "requests401", "requests403", "requests429", "pct5xx"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -77,10 +84,45 @@ class ServiceRequests(BaseModel):
         if self.total_requests is None and "total_requests" in self.model_fields_set:
             _dict['totalRequests'] = None
 
+        # set to None if requests2xx (nullable) is None
+        # and model_fields_set contains the field
+        if self.requests2xx is None and "requests2xx" in self.model_fields_set:
+            _dict['requests2xx'] = None
+
+        # set to None if requests3xx (nullable) is None
+        # and model_fields_set contains the field
+        if self.requests3xx is None and "requests3xx" in self.model_fields_set:
+            _dict['requests3xx'] = None
+
+        # set to None if requests4xx (nullable) is None
+        # and model_fields_set contains the field
+        if self.requests4xx is None and "requests4xx" in self.model_fields_set:
+            _dict['requests4xx'] = None
+
         # set to None if requests5xx (nullable) is None
         # and model_fields_set contains the field
         if self.requests5xx is None and "requests5xx" in self.model_fields_set:
             _dict['requests5xx'] = None
+
+        # set to None if requests400 (nullable) is None
+        # and model_fields_set contains the field
+        if self.requests400 is None and "requests400" in self.model_fields_set:
+            _dict['requests400'] = None
+
+        # set to None if requests401 (nullable) is None
+        # and model_fields_set contains the field
+        if self.requests401 is None and "requests401" in self.model_fields_set:
+            _dict['requests401'] = None
+
+        # set to None if requests403 (nullable) is None
+        # and model_fields_set contains the field
+        if self.requests403 is None and "requests403" in self.model_fields_set:
+            _dict['requests403'] = None
+
+        # set to None if requests429 (nullable) is None
+        # and model_fields_set contains the field
+        if self.requests429 is None and "requests429" in self.model_fields_set:
+            _dict['requests429'] = None
 
         # set to None if pct5xx (nullable) is None
         # and model_fields_set contains the field
@@ -101,7 +143,14 @@ class ServiceRequests(BaseModel):
         _obj = ServiceRequests.model_validate({
             "service": obj.get("service"),
             "total_requests": obj.get("totalRequests"),
+            "requests2xx": obj.get("requests2xx"),
+            "requests3xx": obj.get("requests3xx"),
+            "requests4xx": obj.get("requests4xx"),
             "requests5xx": obj.get("requests5xx"),
+            "requests400": obj.get("requests400"),
+            "requests401": obj.get("requests401"),
+            "requests403": obj.get("requests403"),
+            "requests429": obj.get("requests429"),
             "pct5xx": obj.get("pct5xx")
         })
         return _obj

@@ -26,7 +26,7 @@ from finbourne.sdk.services.insights.models.service_requests import ServiceReque
 
 class ServiceRequests24hDataSet(BaseModel):
     """
-    Request volume and server-error rate per service over a rolling twenty four hour window.  # noqa: E501
+    Request volume, counts by status and server-error rate per service over a rolling twenty four hour window.  # noqa: E501
     """
     name:  StrictStr = Field(...,alias="name", description="The name of this data set. Always `ServiceRequests24h`, matching the corresponding Finbourne.Insights.WebApi.Dtos.Metrics.MetricDataSet value and Finbourne.Insights.WebApi.Dtos.Metrics.MetricsResponse property.") 
     window_start: datetime = Field(description="Inclusive start of the window the data covers, in UTC, floored to a whole minute.", alias="windowStart")
