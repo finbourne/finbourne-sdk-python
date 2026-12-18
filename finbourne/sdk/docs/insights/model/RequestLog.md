@@ -24,6 +24,7 @@ Holds logged information about a request performed on an API.
 | **source_application** | **str** | Optional | The name of the application that made the request. |
 | **correlation_id** | **List[str]** | Optional | The chain of requestIds preceding this request |
 | **impersonating_user** | **str** | Optional | The impersonating user. Only present if the request is an impersonated one |
+| **identity_provider** | **str** | Optional | The identity provider that authenticated the user: okta, eti:&lt;code&gt; for an External Token Issuer, na for a Personal Access Token, or test. Absent for logs written before it was recorded |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -54,6 +55,7 @@ instance = RequestLog(
     source_application="...",  # optional — The name of the application that made the request.
     correlation_id=,  # optional — The chain of requestIds preceding this request
     impersonating_user="...",  # optional — The impersonating user. Only present if the request is an impersonated one
+    identity_provider="...",  # optional — The identity provider that authenticated the user: okta, eti:&lt;code&gt; for an External Token Issuer, na for a Personal Access Token, or test. Absent for logs written before it was recorded
     links=[]  # optional
 )
 ```

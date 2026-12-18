@@ -47,8 +47,9 @@ class QueriedRequestLog(BaseModel):
     source_application:  Optional[StrictStr] = Field(default=None,alias="sourceApplication", description="The name of the application that made the request.") 
     correlation_id: Optional[List[StrictStr]] = Field(default=None, description="The chain of requestIds preceding this request", alias="correlationId")
     impersonating_user:  Optional[StrictStr] = Field(default=None,alias="impersonatingUser", description="The impersonating user. Only present if the request is an impersonated one") 
+    identity_provider:  Optional[StrictStr] = Field(default=None,alias="identityProvider", description="The identity provider that authenticated the user: okta, eti:<code> for an External Token Issuer, na for a Personal Access Token, or test. Absent for logs written before it was recorded") 
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["timestamp", "id", "application", "operation", "sessionId", "verb", "url", "domain", "user", "userType", "outcome", "duration", "httpStatusCode", "errorCode", "sdkLanguage", "sdkVersion", "sourceApplication", "correlationId", "impersonatingUser", "links"]
+    __properties: ClassVar[List[str]] = ["timestamp", "id", "application", "operation", "sessionId", "verb", "url", "domain", "user", "userType", "outcome", "duration", "httpStatusCode", "errorCode", "sdkLanguage", "sdkVersion", "sourceApplication", "correlationId", "impersonatingUser", "identityProvider", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -166,6 +167,11 @@ class QueriedRequestLog(BaseModel):
         if self.impersonating_user is None and "impersonating_user" in self.model_fields_set:
             _dict['impersonatingUser'] = None
 
+        # set to None if identity_provider (nullable) is None
+        # and model_fields_set contains the field
+        if self.identity_provider is None and "identity_provider" in self.model_fields_set:
+            _dict['identityProvider'] = None
+
         # set to None if links (nullable) is None
         # and model_fields_set contains the field
         if self.links is None and "links" in self.model_fields_set:
@@ -202,6 +208,7 @@ class QueriedRequestLog(BaseModel):
             "source_application": obj.get("sourceApplication"),
             "correlation_id": obj.get("correlationId"),
             "impersonating_user": obj.get("impersonatingUser"),
+            "identity_provider": obj.get("identityProvider"),
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None
         })
         return _obj
