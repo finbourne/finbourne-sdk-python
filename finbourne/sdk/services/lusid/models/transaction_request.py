@@ -38,7 +38,7 @@ class TransactionRequest(BaseModel):
     type:  StrictStr = Field(...,alias="type", description="The type of the transaction, for example 'Buy' or 'Sell'. The transaction type must have been pre-configured using the System Configuration API. If not, this operation will succeed but you are not able to calculate holdings for the portfolio that include this transaction.") 
     instrument_identifiers: Dict[str, Optional[StrictStr]] = Field(description="A set of instrument identifiers that can resolve the transaction to a unique instrument.", alias="instrumentIdentifiers")
     transaction_date:  StrictStr = Field(...,alias="transactionDate", description="The date of the transaction.") 
-    settlement_date:  StrictStr = Field(...,alias="settlementDate", description="The settlement date of the transaction.") 
+    settlement_date:  Optional[StrictStr] = Field(default=None,alias="settlementDate", description="The settlement date of the transaction. Required, except on PreviewTransaction, which calculates a missing settlement date from the instrument's settlement cycle when the transaction type has a Txn:SettlementDate calculation.") 
     units: Union[StrictFloat, StrictInt] = Field(description="The number of units of the transacted instrument.")
     transaction_price: Optional[TransactionPrice] = Field(default=None, alias="transactionPrice")
     total_consideration: CurrencyAndAmount = Field(alias="totalConsideration")
@@ -129,6 +129,11 @@ class TransactionRequest(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['custodianEntries'] = _items
+        # set to None if settlement_date (nullable) is None
+        # and model_fields_set contains the field
+        if self.settlement_date is None and "settlement_date" in self.model_fields_set:
+            _dict['settlementDate'] = None
+
         # set to None if exchange_rate (nullable) is None
         # and model_fields_set contains the field
         if self.exchange_rate is None and "exchange_rate" in self.model_fields_set:

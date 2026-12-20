@@ -21,7 +21,7 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
-from finbourne.sdk.services.lusid.models.compliance_rule_v3_check import ComplianceRuleV3Check
+from finbourne.sdk.services.lusid.models.compliance_rule_v3_computed_filter_check import ComplianceRuleV3ComputedFilterCheck
 from finbourne.sdk.services.lusid.models.compliance_rule_v3_measure import ComplianceRuleV3Measure
 
 
@@ -31,7 +31,7 @@ class ComplianceRuleV3ComputedFilter(BaseModel):
     """
     group_by: Optional[List[StrictStr]] = Field(default=None, alias="groupBy")
     measure: ComplianceRuleV3Measure
-    check: ComplianceRuleV3Check
+    check: ComplianceRuleV3ComputedFilterCheck
     select_outside_bounds: Optional[StrictBool] = Field(default=None, alias="selectOutsideBounds")
     __properties: ClassVar[List[str]] = ["groupBy", "measure", "check", "selectOutsideBounds"]
 
@@ -94,7 +94,7 @@ class ComplianceRuleV3ComputedFilter(BaseModel):
         _obj = ComplianceRuleV3ComputedFilter.model_validate({
             "group_by": obj.get("groupBy"),
             "measure": ComplianceRuleV3Measure.from_dict(_v) if (_v := obj.get("measure")) is not None else None,
-            "check": ComplianceRuleV3Check.from_dict(_v) if (_v := obj.get("check")) is not None else None,
+            "check": ComplianceRuleV3ComputedFilterCheck.from_dict(_v) if (_v := obj.get("check")) is not None else None,
             "select_outside_bounds": obj.get("selectOutsideBounds")
         })
         return _obj

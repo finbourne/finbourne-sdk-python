@@ -8,7 +8,7 @@
 | **type** | **str** | Required | The type of the transaction, for example &#39;Buy&#39; or &#39;Sell&#39;. The transaction type must have been pre-configured using the System Configuration API. If not, this operation will succeed but you are not able to calculate holdings for the portfolio that include this transaction. |
 | **instrument_identifiers** | **Dict[str, Optional[str]]** | Required | A set of instrument identifiers that can resolve the transaction to a unique instrument. |
 | **transaction_date** | **str** | Required | The date of the transaction. |
-| **settlement_date** | **str** | Required | The settlement date of the transaction. |
+| **settlement_date** | **str** | Optional | The settlement date of the transaction. Required, except on PreviewTransaction, which calculates a missing settlement date from the instrument&#39;s settlement cycle when the transaction type has a Txn:SettlementDate calculation. |
 | **units** | **float** | Required | The number of units of the transacted instrument. |
 | **transaction_price** | [TransactionPrice](TransactionPrice.md) | Optional | *No description available.* |
 | **total_consideration** | [CurrencyAndAmount](CurrencyAndAmount.md) | Required | *No description available.* |
@@ -38,7 +38,7 @@ instance = TransactionRequest(
     type="...",  # required — The type of the transaction, for example &#39;Buy&#39; or &#39;Sell&#39;. The transaction type must have been pre-configured using the System Configuration API. If not, this operation will succeed but you are not able to calculate holdings for the portfolio that include this transaction.
     instrument_identifiers=,  # required — A set of instrument identifiers that can resolve the transaction to a unique instrument.
     transaction_date="...",  # required — The date of the transaction.
-    settlement_date="...",  # required — The settlement date of the transaction.
+    settlement_date="...",  # optional — The settlement date of the transaction. Required, except on PreviewTransaction, which calculates a missing settlement date from the instrument&#39;s settlement cycle when the transaction type has a Txn:SettlementDate calculation.
     units=0.0,  # required — The number of units of the transacted instrument.
     transaction_price=TransactionPrice(...),  # optional
     total_consideration=CurrencyAndAmount(...),  # required

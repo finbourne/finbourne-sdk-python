@@ -21,15 +21,15 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.allocation_event_receipt_request import AllocationEventReceiptRequest
 
 
-class ComplianceRuleV3DecimalBound(BaseModel):
+class AllocationEventBatchReceiptRequest(BaseModel):
     """
-    A check bound value paired with whether a value landing exactly on it satisfies the check.  # noqa: E501
+    The request used to record cash received from several investors against one booked capital call.  # noqa: E501
     """
-    value: Union[StrictFloat, StrictInt]
-    inclusive: StrictBool
-    __properties: ClassVar[List[str]] = ["value", "inclusive"]
+    receipts: List[AllocationEventReceiptRequest] = Field(description="The receipts to record, between 1 and 500. Each carries a reference, and each is from a different investor record.")
+    __properties: ClassVar[List[str]] = ["receipts"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -54,8 +54,8 @@ class ComplianceRuleV3DecimalBound(BaseModel):
         return json.dumps(self.to_dict())
 
     @classmethod
-    def from_json(cls, json_str: str) -> ComplianceRuleV3DecimalBound:
-        """Create an instance of ComplianceRuleV3DecimalBound from a JSON string"""
+    def from_json(cls, json_str: str) -> AllocationEventBatchReceiptRequest:
+        """Create an instance of AllocationEventBatchReceiptRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self, by_alias=True):
@@ -65,22 +65,28 @@ class ComplianceRuleV3DecimalBound(BaseModel):
                           exclude={
                           },
                           exclude_none=True)
+        # override the default output from pydantic by calling `to_dict()` of each item in receipts (list)
+        _items = []
+        if self.receipts:
+            for _item in self.receipts:
+                if _item:
+                    _items.append(_item.to_dict(by_alias=by_alias))
+            _dict['receipts'] = _items
         return _dict
 
     @classmethod
-    def from_dict(cls, obj: dict) -> ComplianceRuleV3DecimalBound:
-        """Create an instance of ComplianceRuleV3DecimalBound from a dict"""
+    def from_dict(cls, obj: dict) -> AllocationEventBatchReceiptRequest:
+        """Create an instance of AllocationEventBatchReceiptRequest from a dict"""
         if obj is None:
             return None
 
         if not isinstance(obj, dict):
-            return ComplianceRuleV3DecimalBound.model_validate(obj)
+            return AllocationEventBatchReceiptRequest.model_validate(obj)
 
-        _obj = ComplianceRuleV3DecimalBound.model_validate({
-            "value": obj.get("value"),
-            "inclusive": obj.get("inclusive")
+        _obj = AllocationEventBatchReceiptRequest.model_validate({
+            "receipts": [AllocationEventReceiptRequest.from_dict(_item) for _item in _v] if (_v := obj.get("receipts")) is not None else None
         })
         return _obj
 
-ComplianceRuleV3DecimalBound.model_rebuild()
+AllocationEventBatchReceiptRequest.model_rebuild()
 

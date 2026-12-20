@@ -10,7 +10,7 @@ The exception lifecycle of a rec result. Present only for exception result types
 | **as_at_closed** | **datetime** | Optional | The asAt of the transaction that closed the exception. Non-null only when status is Closed. |
 | **as_at_closure_invalidated** | **datetime** | Optional | First-failure bookmark: the asAt at which a judgement closure&#39;s validity condition first failed against the latest run&#39;s data. The closure stays until a reviewer clears the decision, which dissolves the group. The run sets the review status to Required. You cannot affirm the decision while the condition fails. |
 | **instance_next_absent** | [RecInstanceNextAbsent](RecInstanceNextAbsent.md) | Optional | *No description available.* |
-| **streak_closed** | **bool** | Required | True while this result closes at least one earlier member of its streak as ClosedBySuccessor. |
+| **streak_closed** | **bool** | Required | True while this result closes at least one earlier member of its streak as ClosedBySuccessor. Filterable and sortable. |
 | **closed_by** | [RecAgedResult](RecAgedResult.md) | Optional | *No description available.* |
 
 
@@ -27,7 +27,7 @@ instance = RecResultException(
     as_at_closed=datetime.now(),  # optional — The asAt of the transaction that closed the exception. Non-null only when status is Closed.
     as_at_closure_invalidated=datetime.now(),  # optional — First-failure bookmark: the asAt at which a judgement closure&#39;s validity condition first failed against the latest run&#39;s data. The closure stays until a reviewer clears the decision, which dissolves the group. The run sets the review status to Required. You cannot affirm the decision while the condition fails.
     instance_next_absent=RecInstanceNextAbsent(...),  # optional
-    streak_closed=True,  # required — True while this result closes at least one earlier member of its streak as ClosedBySuccessor.
+    streak_closed=True,  # required — True while this result closes at least one earlier member of its streak as ClosedBySuccessor. Filterable and sortable.
     closed_by=RecAgedResult(...)  # optional
 )
 ```

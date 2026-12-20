@@ -21,17 +21,21 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.rec_instance_id import RecInstanceId
 from finbourne.sdk.services.lusid.models.rec_linked_by import RecLinkedBy
+from finbourne.sdk.services.lusid.models.rec_linked_result_instance import RecLinkedResultInstance
 
 
 class RecLinkedResult(BaseModel):
     """
-    A rec result of a different rec type in the same rec instance whose items share an identifier with this  result's items, and the keys that established the link. Links are symmetric: the linked result carries one back.  # noqa: E501
+    A rec result of a different rec type whose items share an identifier with this result's items, the keys that  established the link, and the instance whose run established it. Links are symmetric: the linked result carries  one back with the same linkedInInstance.  # noqa: E501
     """
-    id:  StrictStr = Field(...,alias="id", description="The id of the linked result, as carried in that result's own id field, e.g. 'CashHolding-break-3'. Unique within the instance.") 
+    id:  StrictStr = Field(...,alias="id", description="The id of the linked result, as carried in that result's own id field, e.g. 'CashHolding-break-3'. Unique within the linked result's own instance.") 
     rec_type:  StrictStr = Field(...,alias="recType", description="The rec type of the linked result. Always differs from this result's rec type. Available values: Holding, CashHolding, Valuation, InputTransaction, OutputTransaction, SettlementActivity, External, Instrument, LegalEntity, Portfolio, CustomEntity, Person.") 
     linked_by: RecLinkedBy = Field(alias="linkedBy")
-    __properties: ClassVar[List[str]] = ["id", "recType", "linkedBy"]
+    instance: RecLinkedResultInstance
+    linked_in_instance: RecInstanceId = Field(alias="linkedInInstance")
+    __properties: ClassVar[List[str]] = ["id", "recType", "linkedBy", "instance", "linkedInInstance"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -70,6 +74,12 @@ class RecLinkedResult(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of linked_by
         if self.linked_by:
             _dict['linkedBy'] = self.linked_by.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of instance
+        if self.instance:
+            _dict['instance'] = self.instance.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of linked_in_instance
+        if self.linked_in_instance:
+            _dict['linkedInInstance'] = self.linked_in_instance.to_dict(by_alias=by_alias)
         return _dict
 
     @classmethod
@@ -84,7 +94,9 @@ class RecLinkedResult(BaseModel):
         _obj = RecLinkedResult.model_validate({
             "id": obj.get("id"),
             "rec_type": obj.get("recType"),
-            "linked_by": RecLinkedBy.from_dict(_v) if (_v := obj.get("linkedBy")) is not None else None
+            "linked_by": RecLinkedBy.from_dict(_v) if (_v := obj.get("linkedBy")) is not None else None,
+            "instance": RecLinkedResultInstance.from_dict(_v) if (_v := obj.get("instance")) is not None else None,
+            "linked_in_instance": RecInstanceId.from_dict(_v) if (_v := obj.get("linkedInInstance")) is not None else None
         })
         return _obj
 

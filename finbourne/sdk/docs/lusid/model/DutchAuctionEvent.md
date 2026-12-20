@@ -20,7 +20,7 @@ Dutch Auction Event (DTCH) — a voluntary corporate action with price-discovery
 | **record_date** | **datetime** | Optional | The record date of the event. Optional and not required by AMI-SeCo for DTCH  (the event is instruction-driven via QINS, not record-date-driven). |
 | **announcement_date** | **datetime** | Optional | Public announcement date of the auction. Optional. |
 | **target_quantity** | **float** | Optional | Total quantity of securities sought by the issuer or acquirer. Optional. |
-| **proration_rate** | **float** | Required | Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1]. |
+| **proration_rate** | **float** | Optional | Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1]. Defaults to 1. Default: `1` |
 | **new_instrument** | [NewInstrument](NewInstrument.md) | Optional | *No description available.* |
 | **fractional_units_cash_price** | **float** | Optional | Cash-in-lieu price per fractional unit on the SECU and CASE paths.  Null indicates round-down disposition of fractional remainders.  Distinct from the CASE path&#39;s main cash settlement (which lives on CashAndSecurityOfferElection). |
 | **fractional_units_cash_currency** | **str** | Optional | Currency of the cash-in-lieu paid on fractional remainders on the SECU and CASE paths.  Required when FractionalUnitsCashPrice is non-null. |
@@ -56,7 +56,7 @@ instance = DutchAuctionEvent(
     record_date=datetime.now(),  # optional — The record date of the event. Optional and not required by AMI-SeCo for DTCH  (the event is instruction-driven via QINS, not record-date-driven).
     announcement_date=datetime.now(),  # optional — Public announcement date of the auction. Optional.
     target_quantity=0.0,  # optional — Total quantity of securities sought by the issuer or acquirer. Optional.
-    proration_rate=0.0,  # required — Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1].
+    proration_rate=0.0,  # optional — Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1]. Defaults to 1.
     new_instrument=NewInstrument(...),  # optional
     fractional_units_cash_price=0.0,  # optional — Cash-in-lieu price per fractional unit on the SECU and CASE paths.  Null indicates round-down disposition of fractional remainders.  Distinct from the CASE path&#39;s main cash settlement (which lives on CashAndSecurityOfferElection).
     fractional_units_cash_currency="...",  # optional — Currency of the cash-in-lieu paid on fractional remainders on the SECU and CASE paths.  Required when FractionalUnitsCashPrice is non-null.

@@ -22,6 +22,7 @@ from uuid import UUID
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.lusid.models.resource_id import ResourceId
+from finbourne.sdk.services.lusid.models.settlement_tolerance_in_force import SettlementToleranceInForce
 from finbourne.sdk.services.lusid.models.transaction_settlement_instruction import TransactionSettlementInstruction
 from finbourne.sdk.services.lusid.models.transaction_settlement_movement import TransactionSettlementMovement
 
@@ -44,7 +45,8 @@ class TransactionSettlementBucket(BaseModel):
     movements: Optional[List[TransactionSettlementMovement]] = Field(default=None, description="The movements for the settlement bucket.")
     custodian_account_id: Optional[ResourceId] = Field(default=None, alias="custodianAccountId")
     tolerance_difference_units: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Where an instruction within the portfolio's settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero.", alias="toleranceDifferenceUnits")
-    __properties: ClassVar[List[str]] = ["settlementCategory", "lusidInstrumentId", "instrumentScope", "contractualSettlementDate", "contractedUnits", "settledUnits", "unsettledUnits", "overdueUnits", "configuredSettlement", "status", "settlementInstructions", "movements", "custodianAccountId", "toleranceDifferenceUnits"]
+    tolerance_in_force: Optional[SettlementToleranceInForce] = Field(default=None, alias="toleranceInForce")
+    __properties: ClassVar[List[str]] = ["settlementCategory", "lusidInstrumentId", "instrumentScope", "contractualSettlementDate", "contractedUnits", "settledUnits", "unsettledUnits", "overdueUnits", "configuredSettlement", "status", "settlementInstructions", "movements", "custodianAccountId", "toleranceDifferenceUnits", "toleranceInForce"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -97,6 +99,9 @@ class TransactionSettlementBucket(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of custodian_account_id
         if self.custodian_account_id:
             _dict['custodianAccountId'] = self.custodian_account_id.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of tolerance_in_force
+        if self.tolerance_in_force:
+            _dict['toleranceInForce'] = self.tolerance_in_force.to_dict(by_alias=by_alias)
         # set to None if contractual_settlement_date (nullable) is None
         # and model_fields_set contains the field
         if self.contractual_settlement_date is None and "contractual_settlement_date" in self.model_fields_set:
@@ -142,7 +147,8 @@ class TransactionSettlementBucket(BaseModel):
             "settlement_instructions": [TransactionSettlementInstruction.from_dict(_item) for _item in _v] if (_v := obj.get("settlementInstructions")) is not None else None,
             "movements": [TransactionSettlementMovement.from_dict(_item) for _item in _v] if (_v := obj.get("movements")) is not None else None,
             "custodian_account_id": ResourceId.from_dict(_v) if (_v := obj.get("custodianAccountId")) is not None else None,
-            "tolerance_difference_units": obj.get("toleranceDifferenceUnits")
+            "tolerance_difference_units": obj.get("toleranceDifferenceUnits"),
+            "tolerance_in_force": SettlementToleranceInForce.from_dict(_v) if (_v := obj.get("toleranceInForce")) is not None else None
         })
         return _obj
 

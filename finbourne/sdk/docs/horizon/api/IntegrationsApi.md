@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**get_workflow_execute_parameters**](IntegrationsApi.md#get_workflow_execute_parameters) | **GET** /horizon/api/integrations/instances/{instanceId}/workflow/executeparameters | [EXPERIMENTAL] GetWorkflowExecuteParameters: Get the execute parameters a Workflow-driven integration instance accepts
 [**get_workflow_result_fields**](IntegrationsApi.md#get_workflow_result_fields) | **GET** /horizon/api/integrations/instances/{instanceId}/workflow/resultfields | [EXPERIMENTAL] GetWorkflowResultFields: Get the Workflow result fields an integration instance returns
 [**list_dataflow_processors**](IntegrationsApi.md#list_dataflow_processors) | **GET** /horizon/api/integrations/dataflow/processors | [EXPERIMENTAL] ListDataflowProcessors: List processor types.
+[**list_instance_run_summaries**](IntegrationsApi.md#list_instance_run_summaries) | **GET** /horizon/api/integrations/instances/runs/summary | [EXPERIMENTAL] ListInstanceRunSummaries: Count each instance&#39;s runs in a time window, by status, across all integrations.
 [**list_instances**](IntegrationsApi.md#list_instances) | **GET** /horizon/api/integrations/instances | [EXPERIMENTAL] ListInstances: List instances across all integrations.
 [**list_integrations**](IntegrationsApi.md#list_integrations) | **GET** /horizon/api/integrations | [EXPERIMENTAL] ListIntegrations: List available integrations.
 [**set_instance_optional_property_mapping**](IntegrationsApi.md#set_instance_optional_property_mapping) | **PUT** /horizon/api/integrations/instances/configuration/{integration}/{instanceId} | [EXPERIMENTAL] SetInstanceOptionalPropertyMapping: Set the Optional Property Mapping for an integration instance
@@ -705,6 +706,50 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 **200** | OK |  -  |
 **404** | The requested processors do not exist. |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
+
+---
+
+# **list_instance_run_summaries**
+> InstanceRunSummaryListResponse listInstanceRunSummaries = list_instance_run_summaries(window_hours=window_hours, integration_types=integration_types)
+
+[EXPERIMENTAL] ListInstanceRunSummaries: Count each instance's runs in a time window, by status, across all integrations.
+
+The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(IntegrationsApi)
+window_hours = 24 # int (optional)
+integration_types = ['integration_types_example'] # List[str] (optional)
+api_response = api_instance.list_instance_run_summaries(window_hours=window_hours, integration_types=integration_types)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **window_hours** | **int**| The length of the window in hours, from 1 to 168. Defaults to 24. | [optional] [default to 24]
+ **integration_types** | [**List[str]**](../model/str.md)| Restrict results to these integration types e.g. \&quot;copp-clark\&quot;. Types the caller is not licensed and entitled for match nothing. | [optional] 
+
+### Return type
+
+[**InstanceRunSummaryListResponse**](../model/InstanceRunSummaryListResponse.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | The details of the input related failure |  -  |
 **0** | Error response |  -  |
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)

@@ -58,7 +58,11 @@ from finbourne.sdk.services.horizon.models.instance_destinations import Instance
 from finbourne.sdk.services.horizon.models.instance_execution_reference_id import InstanceExecutionReferenceId
 from finbourne.sdk.services.horizon.models.instance_identifier import InstanceIdentifier
 from finbourne.sdk.services.horizon.models.instance_response import InstanceResponse
+from finbourne.sdk.services.horizon.models.instance_run_counts import InstanceRunCounts
 from finbourne.sdk.services.horizon.models.instance_run_response import InstanceRunResponse
+from finbourne.sdk.services.horizon.models.instance_run_status_count import InstanceRunStatusCount
+from finbourne.sdk.services.horizon.models.instance_run_summary import InstanceRunSummary
+from finbourne.sdk.services.horizon.models.instance_run_summary_list_response import InstanceRunSummaryListResponse
 from finbourne.sdk.services.horizon.models.instances_response import InstancesResponse
 from finbourne.sdk.services.horizon.models.integration_alert_response import IntegrationAlertResponse
 from finbourne.sdk.services.horizon.models.integration_cancellation_response import IntegrationCancellationResponse
@@ -201,7 +205,11 @@ __all__ = [
     "InstanceExecutionReferenceId",
     "InstanceIdentifier",
     "InstanceResponse",
+    "InstanceRunCounts",
     "InstanceRunResponse",
+    "InstanceRunStatusCount",
+    "InstanceRunSummary",
+    "InstanceRunSummaryListResponse",
     "InstancesResponse",
     "IntegrationAlertResponse",
     "IntegrationCancellationResponse",

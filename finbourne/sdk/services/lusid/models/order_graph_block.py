@@ -44,7 +44,8 @@ class OrderGraphBlock(BaseModel):
     derived_approval_state:  StrictStr = Field(...,alias="derivedApprovalState", description="The overall approval state of a block, derived from approval of the block's orders. Available values: Pending, Rejected, Approved, Placed.") 
     derived_direction: Optional[StrictInt] = Field(default=None, description="The overall direction of a block, derived from its orders' transaction types: 1 the block increases the position (longer), -1 it decreases it (shorter), 0 its orders net flat, null when no direction could be resolved (including unsolicited blocks).", alias="derivedDirection")
     latest_activity_date: Optional[datetime] = Field(default=None, description="The most recent AsAt at which the block, or any of its orders, placements, executions or allocations, was modified.", alias="latestActivityDate")
-    __properties: ClassVar[List[str]] = ["block", "ordered", "placed", "executed", "allocated", "booked", "derivedState", "derivedComplianceState", "derivedApprovalState", "derivedDirection", "latestActivityDate"]
+    derived_state_explanations: Optional[List[StrictStr]] = Field(default=None, description="Why the block's derived state is Inconsistent. Null when it is not.", alias="derivedStateExplanations")
+    __properties: ClassVar[List[str]] = ["block", "ordered", "placed", "executed", "allocated", "booked", "derivedState", "derivedComplianceState", "derivedApprovalState", "derivedDirection", "latestActivityDate", "derivedStateExplanations"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -103,6 +104,11 @@ class OrderGraphBlock(BaseModel):
         if self.derived_direction is None and "derived_direction" in self.model_fields_set:
             _dict['derivedDirection'] = None
 
+        # set to None if derived_state_explanations (nullable) is None
+        # and model_fields_set contains the field
+        if self.derived_state_explanations is None and "derived_state_explanations" in self.model_fields_set:
+            _dict['derivedStateExplanations'] = None
+
         return _dict
 
     @classmethod
@@ -125,7 +131,8 @@ class OrderGraphBlock(BaseModel):
             "derived_compliance_state": obj.get("derivedComplianceState"),
             "derived_approval_state": obj.get("derivedApprovalState"),
             "derived_direction": obj.get("derivedDirection"),
-            "latest_activity_date": obj.get("latestActivityDate")
+            "latest_activity_date": obj.get("latestActivityDate"),
+            "derived_state_explanations": obj.get("derivedStateExplanations")
         })
         return _obj
 

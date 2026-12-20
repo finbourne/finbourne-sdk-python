@@ -12,6 +12,7 @@
 | **allocated** | [OrderGraphPlacementAllocationSynopsis](OrderGraphPlacementAllocationSynopsis.md) | Required | *No description available.* |
 | **derived_state** | **str** | Required | A simple description of the overall state of a placement. |
 | **calculated_average_price** | **float** | Optional | Average price realised on executions for a given placement |
+| **derived_state_explanations** | **List[str]** | Optional | Why the placement&#39;s derived state is Inconsistent. Null when it is not. |
 
 
 ## Usage
@@ -29,7 +30,8 @@ instance = OrderGraphPlacement(
     executed=OrderGraphPlacementExecutionSynopsis(...),  # required
     allocated=OrderGraphPlacementAllocationSynopsis(...),  # required
     derived_state="...",  # required — A simple description of the overall state of a placement.
-    calculated_average_price=0.0  # optional — Average price realised on executions for a given placement
+    calculated_average_price=0.0,  # optional — Average price realised on executions for a given placement
+    derived_state_explanations=  # optional — Why the placement&#39;s derived state is Inconsistent. Null when it is not.
 )
 ```
 

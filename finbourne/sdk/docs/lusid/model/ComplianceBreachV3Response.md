@@ -10,6 +10,7 @@ A post-trade compliance breach as returned by the API: one episode of a V3 compl
 | **portfolio_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **group** | **str** | Optional | *No description available.* |
 | **type** | **str** | Optional | Available values: Warning, Failure. |
+| **breached_limit_levels** | **List[str]** | Optional | *No description available.* |
 | **status** | **str** | Optional | Available values: Open, Resolved, Closed. |
 | **effective_at** | **datetime** | Optional | *No description available.* |
 | **as_at** | **datetime** | Optional | *No description available.* |
@@ -37,6 +38,7 @@ instance = ComplianceBreachV3Response(
     portfolio_id=ResourceId(...),  # optional
     group="...",  # optional
     type="...",  # optional — Available values: Warning, Failure.
+    breached_limit_levels=,  # optional
     status="...",  # optional — Available values: Open, Resolved, Closed.
     effective_at=datetime.now(),  # optional
     as_at=datetime.now(),  # optional

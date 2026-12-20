@@ -25,6 +25,7 @@ from typing_extensions import Annotated
 from finbourne.sdk.services.horizon.models.create_instance_request import CreateInstanceRequest
 from finbourne.sdk.services.horizon.models.execute_instance_response import ExecuteInstanceResponse
 from finbourne.sdk.services.horizon.models.instance_identifier import InstanceIdentifier
+from finbourne.sdk.services.horizon.models.instance_run_summary_list_response import InstanceRunSummaryListResponse
 from finbourne.sdk.services.horizon.models.integration_description import IntegrationDescription
 from finbourne.sdk.services.horizon.models.integration_instance import IntegrationInstance
 from finbourne.sdk.services.horizon.models.integration_instance_response import IntegrationInstanceResponse
@@ -1955,6 +1956,135 @@ class IntegrationsApi:
 
         return self.sync_api_client.call_api(
             '/horizon/api/integrations/dataflow/processors', 'GET',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
+    def list_instance_run_summaries(self, window_hours: Optional[int] = None, integration_types: Optional[List[str]] = None, **kwargs) -> InstanceRunSummaryListResponse:
+        """[EXPERIMENTAL] ListInstanceRunSummaries: Count each instance's runs in a time window, by status, across all integrations.  # noqa: E501
+
+        The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.  # noqa: E501
+        :param window_hours: The length of the window in hours, from 1 to 168. Defaults to 24.
+        :type window_hours: int
+        :param integration_types: Restrict results to these integration types e.g. \"copp-clark\". Types the caller is not licensed and entitled for match nothing.
+        :type integration_types: List[str]
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+        :rtype: InstanceRunSummaryListResponse
+        """
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the list_instance_run_summaries_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+
+        response = self.list_instance_run_summaries_with_http_info(window_hours, integration_types, **kwargs)
+        return response.data
+
+    @validate_call
+    def list_instance_run_summaries_with_http_info(self, window_hours: Optional[int] = None, integration_types: Optional[List[str]] = None, **kwargs) -> ApiResponse[InstanceRunSummaryListResponse]:
+        """[EXPERIMENTAL] ListInstanceRunSummaries: Count each instance's runs in a time window, by status, across all integrations.  # noqa: E501
+
+        The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.  # noqa: E501
+        :param window_hours: The length of the window in hours, from 1 to 168. Defaults to 24.
+        :type window_hours: int
+        :param integration_types: Restrict results to these integration types e.g. \"copp-clark\". Types the caller is not licensed and entitled for match nothing.
+        :type integration_types: List[str]
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+        :rtype: tuple(InstanceRunSummaryListResponse, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'window_hours',
+            'integration_types'
+        ]
+        _all_params.extend(
+            [
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method list_instance_run_summaries" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('window_hours') is not None:  # noqa: E501
+            _query_params.append(('windowHours', _params['window_hours']))
+
+        if _params.get('integration_types') is not None:  # noqa: E501
+            _query_params.append(('integrationTypes', _params['integration_types']))
+            _collection_formats['integrationTypes'] = 'multi'
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.sync_api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "InstanceRunSummaryListResponse",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.sync_api_client.call_api(
+            '/horizon/api/integrations/instances/runs/summary', 'GET',
             _path_params,
             _query_params,
             _header_params,
@@ -4401,6 +4531,136 @@ class IntegrationsApi:
 
             return await self.api_client.call_api_async(
                 '/horizon/api/integrations/dataflow/processors', 'GET',
+                _path_params,
+                _query_params,
+                _header_params,
+                body=_body_params,
+                post_params=_form_params,
+                files=_files,
+                response_types_map=_response_types_map,
+                auth_settings=_auth_settings,
+                _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+                _preload_content=_params.get('_preload_content', True),
+                _request_timeout=_params.get('_request_timeout'),
+                opts=_params.get('opts'),
+                collection_formats=_collection_formats,
+                _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
+    async def list_instance_run_summaries_async(self, window_hours: Optional[int] = None, integration_types: Optional[List[str]] = None, **kwargs) -> InstanceRunSummaryListResponse:
+            """[EXPERIMENTAL] ListInstanceRunSummaries: Count each instance's runs in a time window, by status, across all integrations.  # noqa: E501
+            The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.  # noqa: E501
+            
+            :param window_hours: The length of the window in hours, from 1 to 168. Defaults to 24.
+            :type window_hours: int
+            :param integration_types: Restrict results to these integration types e.g. \"copp-clark\". Types the caller is not licensed and entitled for match nothing.
+            :type integration_types: List[str]
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: InstanceRunSummaryListResponse
+            """
+            if '_preload_content' in kwargs:
+                message = "Error! Please call the list_instance_run_summaries_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+                raise ValueError(message)
+
+            response = await self.list_instance_run_summaries_with_http_info_async(window_hours, integration_types, **kwargs)
+            return response.data
+
+    @validate_call
+    async def list_instance_run_summaries_with_http_info_async(self, window_hours: Optional[int] = None, integration_types: Optional[List[str]] = None, **kwargs) -> ApiResponse[InstanceRunSummaryListResponse]:
+            """[EXPERIMENTAL] ListInstanceRunSummaries: Count each instance's runs in a time window, by status, across all integrations.  # noqa: E501
+
+            The user must be authenticated to call this method. A run is placed in the window by its start time, or by its queued time when it has not started; the window ends now and both of its bounds are inclusive. Each attempt of a run is counted. Instances with no run in the window are omitted.  # noqa: E501
+
+            :param window_hours: The length of the window in hours, from 1 to 168. Defaults to 24.
+            :type window_hours: int
+            :param integration_types: Restrict results to these integration types e.g. \"copp-clark\". Types the caller is not licensed and entitled for match nothing.
+            :type integration_types: List[str]
+            :param _preload_content: if False, the ApiResponse.data will
+                                    be set to none and raw_data will store the
+                                    HTTP response body without reading/decoding.
+                                    Default is True.
+            :type _preload_content: bool, optional
+            :param _return_http_data_only: response data instead of ApiResponse
+                                          object with status code, headers, etc
+            :type _return_http_data_only: bool, optional
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :param _request_auth: set to override the auth_settings for an a single
+                                  request; this effectively ignores the authentication
+                                  in the spec for a single request.
+            :type _request_auth: dict, optional
+            :type _content_type: string, optional: force content-type for the request
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: tuple(InstanceRunSummaryListResponse, status_code(int), headers(HTTPHeaderDict))
+            """
+
+            _params = locals()
+
+            _all_params = [
+                'window_hours',
+                'integration_types'
+            ]
+            _all_params.extend(
+                [
+                    '_return_http_data_only',
+                    '_preload_content',
+                    '_request_timeout',
+                    '_request_auth',
+                    '_content_type',
+                    '_headers',
+                    'opts'
+                ]
+            )
+
+            # validate the arguments
+            for _key, _val in _params['kwargs'].items():
+                if _key not in _all_params:
+                    raise ApiTypeError(
+                        "Got an unexpected keyword argument '%s'"
+                        " to method list_instance_run_summaries" % _key
+                    )
+                _params[_key] = _val
+            del _params['kwargs']
+
+            _collection_formats = {}
+
+            # process the path parameters
+            _path_params = {}
+
+            # process the query parameters
+            _query_params = []
+            if _params.get('window_hours') is not None:  # noqa: E501
+                _query_params.append(('windowHours', _params['window_hours']))
+
+            if _params.get('integration_types') is not None:  # noqa: E501
+                _query_params.append(('integrationTypes', _params['integration_types']))
+                _collection_formats['integrationTypes'] = 'multi'
+
+            # process the header parameters
+            _header_params = dict(_params.get('_headers', {}))
+            # process the form parameters
+            _form_params = []
+            _files = {}
+            # process the body parameter
+            _body_params = None
+            # set the HTTP header `Accept`
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                ['application/json'])  # noqa: E501
+
+            # authentication setting
+            _auth_settings = ['oauth2']  # noqa: E501
+
+            _response_types_map = {
+                '200': "InstanceRunSummaryListResponse",
+                '400': "LusidValidationProblemDetails",
+            }
+
+            return await self.api_client.call_api_async(
+                '/horizon/api/integrations/instances/runs/summary', 'GET',
                 _path_params,
                 _query_params,
                 _header_params,

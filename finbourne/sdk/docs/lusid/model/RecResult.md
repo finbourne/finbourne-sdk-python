@@ -28,7 +28,7 @@ An individual reconciliation result — the aggregate result for a set of core r
 | **aggregate_rules** | [List[AggregateRuleValues]](AggregateRuleValues.md) | Required | The aggregate matching rules and their measured values. |
 | **supplemental_attributes** | [List[SupplementalAttributeValues]](SupplementalAttributeValues.md) | Required | Additional attribute values carried on the result for context. Do not contribute to matching or the result id. |
 | **items** | [RecResultItemDetails](RecResultItemDetails.md) | Required | *No description available.* |
-| **linked_results** | [List[RecLinkedResult]](RecLinkedResult.md) | Required | Results of other rec types in the same rec instance run whose items share an identifier with this result&#39;s items. Only exceptions link, and only to exceptions; symmetric. Set by the linking pass once every rec type of the run has completed, so empty until then. |
+| **linked_results** | [List[RecLinkedResult]](RecLinkedResult.md) | Required | Results of other rec types whose items share an identifier with this result&#39;s items, established by the linking pass of the instance named in linkedInInstance over that instance&#39;s own results and the open exceptions it had adopted from earlier instances. Only exceptions link, and only to exceptions; symmetric. The same pair may appear once per instance that linked it. Set at the end of each run, so empty until then. |
 | **comments** | [List[RecUserComment]](RecUserComment.md) | Required | User-authored comments attached to the result. Carried forward across runs. |
 | **streak** | [RecResultStreak](RecResultStreak.md) | Optional | *No description available.* |
 | **properties** | [Dict[str, PerpetualProperty]](PerpetualProperty.md) | Optional | Properties in the RecResult domain. Filterable and sortable. Always includes the properties the matching ruleset populates, with a null value where the result holds none yet. |
@@ -71,7 +71,7 @@ instance = RecResult(
     aggregate_rules=[],  # required — The aggregate matching rules and their measured values.
     supplemental_attributes=[],  # required — Additional attribute values carried on the result for context. Do not contribute to matching or the result id.
     items=RecResultItemDetails(...),  # required
-    linked_results=[],  # required — Results of other rec types in the same rec instance run whose items share an identifier with this result&#39;s items. Only exceptions link, and only to exceptions; symmetric. Set by the linking pass once every rec type of the run has completed, so empty until then.
+    linked_results=[],  # required — Results of other rec types whose items share an identifier with this result&#39;s items, established by the linking pass of the instance named in linkedInInstance over that instance&#39;s own results and the open exceptions it had adopted from earlier instances. Only exceptions link, and only to exceptions; symmetric. The same pair may appear once per instance that linked it. Set at the end of each run, so empty until then.
     comments=[],  # required — User-authored comments attached to the result. Carried forward across runs.
     streak=RecResultStreak(...),  # optional
     properties=PerpetualProperty(...),  # optional — Properties in the RecResult domain. Filterable and sortable. Always includes the properties the matching ruleset populates, with a null value where the result holds none yet.

@@ -195,6 +195,7 @@ from finbourne.sdk.services.lusid.models.allocation_basis_rule import Allocation
 from finbourne.sdk.services.lusid.models.allocation_event import AllocationEvent
 from finbourne.sdk.services.lusid.models.allocation_event_basis_diagnostics import AllocationEventBasisDiagnostics
 from finbourne.sdk.services.lusid.models.allocation_event_basis_warning import AllocationEventBasisWarning
+from finbourne.sdk.services.lusid.models.allocation_event_batch_receipt_request import AllocationEventBatchReceiptRequest
 from finbourne.sdk.services.lusid.models.allocation_event_book_request import AllocationEventBookRequest
 from finbourne.sdk.services.lusid.models.allocation_event_booking_error import AllocationEventBookingError
 from finbourne.sdk.services.lusid.models.allocation_event_booking_warning import AllocationEventBookingWarning
@@ -541,8 +542,9 @@ from finbourne.sdk.services.lusid.models.compliance_rule_upsert_request import C
 from finbourne.sdk.services.lusid.models.compliance_rule_upsert_response import ComplianceRuleUpsertResponse
 from finbourne.sdk.services.lusid.models.compliance_rule_v3_check import ComplianceRuleV3Check
 from finbourne.sdk.services.lusid.models.compliance_rule_v3_check_bound import ComplianceRuleV3CheckBound
+from finbourne.sdk.services.lusid.models.compliance_rule_v3_check_limit import ComplianceRuleV3CheckLimit
 from finbourne.sdk.services.lusid.models.compliance_rule_v3_computed_filter import ComplianceRuleV3ComputedFilter
-from finbourne.sdk.services.lusid.models.compliance_rule_v3_decimal_bound import ComplianceRuleV3DecimalBound
+from finbourne.sdk.services.lusid.models.compliance_rule_v3_computed_filter_check import ComplianceRuleV3ComputedFilterCheck
 from finbourne.sdk.services.lusid.models.compliance_rule_v3_describe_response import ComplianceRuleV3DescribeResponse
 from finbourne.sdk.services.lusid.models.compliance_rule_v3_filter_node import ComplianceRuleV3FilterNode
 from finbourne.sdk.services.lusid.models.compliance_rule_v3_measure import ComplianceRuleV3Measure
@@ -550,12 +552,18 @@ from finbourne.sdk.services.lusid.models.compliance_rule_v3_response import Comp
 from finbourne.sdk.services.lusid.models.compliance_run_configuration import ComplianceRunConfiguration
 from finbourne.sdk.services.lusid.models.compliance_run_info import ComplianceRunInfo
 from finbourne.sdk.services.lusid.models.compliance_run_info_v2 import ComplianceRunInfoV2
+from finbourne.sdk.services.lusid.models.compliance_run_v3_breakdown_advanced_filter_group import ComplianceRunV3BreakdownAdvancedFilterGroup
+from finbourne.sdk.services.lusid.models.compliance_run_v3_breakdown_excluded_item import ComplianceRunV3BreakdownExcludedItem
+from finbourne.sdk.services.lusid.models.compliance_run_v3_breakdown_group import ComplianceRunV3BreakdownGroup
+from finbourne.sdk.services.lusid.models.compliance_run_v3_breakdown_item import ComplianceRunV3BreakdownItem
+from finbourne.sdk.services.lusid.models.compliance_run_v3_breakdown_limit import ComplianceRunV3BreakdownLimit
 from finbourne.sdk.services.lusid.models.compliance_run_v3_info import ComplianceRunV3Info
 from finbourne.sdk.services.lusid.models.compliance_run_v3_missing_data_item import ComplianceRunV3MissingDataItem
 from finbourne.sdk.services.lusid.models.compliance_run_v3_portfolio_group_result import ComplianceRunV3PortfolioGroupResult
 from finbourne.sdk.services.lusid.models.compliance_run_v3_portfolio_outcome import ComplianceRunV3PortfolioOutcome
 from finbourne.sdk.services.lusid.models.compliance_run_v3_portfolio_result_info import ComplianceRunV3PortfolioResultInfo
 from finbourne.sdk.services.lusid.models.compliance_run_v3_portfolio_rule_result import ComplianceRunV3PortfolioRuleResult
+from finbourne.sdk.services.lusid.models.compliance_run_v3_rule_breakdown import ComplianceRunV3RuleBreakdown
 from finbourne.sdk.services.lusid.models.compliance_step import ComplianceStep
 from finbourne.sdk.services.lusid.models.compliance_step_request import ComplianceStepRequest
 from finbourne.sdk.services.lusid.models.compliance_step_type import ComplianceStepType
@@ -1448,6 +1456,7 @@ from finbourne.sdk.services.lusid.models.paged_resource_list_of_sequence_definit
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_staged_modification import PagedResourceListOfStagedModification
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_staged_modifications_requested_change_interval import PagedResourceListOfStagedModificationsRequestedChangeInterval
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_staging_rule_set import PagedResourceListOfStagingRuleSet
+from finbourne.sdk.services.lusid.models.paged_resource_list_of_tax_change import PagedResourceListOfTaxChange
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_tax_cost_record import PagedResourceListOfTaxCostRecord
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_timeline import PagedResourceListOfTimeline
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_transaction_template import PagedResourceListOfTransactionTemplate
@@ -1711,6 +1720,7 @@ from finbourne.sdk.services.lusid.models.rec_instance_next_absent import RecInst
 from finbourne.sdk.services.lusid.models.rec_instance_summary import RecInstanceSummary
 from finbourne.sdk.services.lusid.models.rec_linked_by import RecLinkedBy
 from finbourne.sdk.services.lusid.models.rec_linked_result import RecLinkedResult
+from finbourne.sdk.services.lusid.models.rec_linked_result_instance import RecLinkedResultInstance
 from finbourne.sdk.services.lusid.models.rec_match_count_by_result_type import RecMatchCountByResultType
 from finbourne.sdk.services.lusid.models.rec_match_counts import RecMatchCounts
 from finbourne.sdk.services.lusid.models.rec_open_exception_counts import RecOpenExceptionCounts
@@ -1734,6 +1744,7 @@ from finbourne.sdk.services.lusid.models.rec_result_link_key import RecResultLin
 from finbourne.sdk.services.lusid.models.rec_result_relational_data_item import RecResultRelationalDataItem
 from finbourne.sdk.services.lusid.models.rec_result_resource_id_item import RecResultResourceIdItem
 from finbourne.sdk.services.lusid.models.rec_result_review import RecResultReview
+from finbourne.sdk.services.lusid.models.rec_result_reviewing_instance import RecResultReviewingInstance
 from finbourne.sdk.services.lusid.models.rec_result_set import RecResultSet
 from finbourne.sdk.services.lusid.models.rec_result_set_approval_decision_request import RecResultSetApprovalDecisionRequest
 from finbourne.sdk.services.lusid.models.rec_result_settlement_activity_item import RecResultSettlementActivityItem
@@ -1904,9 +1915,11 @@ from finbourne.sdk.services.lusid.models.resource_list_of_side_definition import
 from finbourne.sdk.services.lusid.models.resource_list_of_string import ResourceListOfString
 from finbourne.sdk.services.lusid.models.resource_list_of_tax_classification import ResourceListOfTaxClassification
 from finbourne.sdk.services.lusid.models.resource_list_of_tax_classification_exception_record import ResourceListOfTaxClassificationExceptionRecord
+from finbourne.sdk.services.lusid.models.resource_list_of_tax_client import ResourceListOfTaxClient
 from finbourne.sdk.services.lusid.models.resource_list_of_tax_exception_item import ResourceListOfTaxExceptionItem
 from finbourne.sdk.services.lusid.models.resource_list_of_tax_provision import ResourceListOfTaxProvision
 from finbourne.sdk.services.lusid.models.resource_list_of_tax_rule_set import ResourceListOfTaxRuleSet
+from finbourne.sdk.services.lusid.models.resource_list_of_tax_take_on_loaded_record import ResourceListOfTaxTakeOnLoadedRecord
 from finbourne.sdk.services.lusid.models.resource_list_of_transaction import ResourceListOfTransaction
 from finbourne.sdk.services.lusid.models.resource_list_of_transaction_fee_type import ResourceListOfTransactionFeeType
 from finbourne.sdk.services.lusid.models.resource_list_of_transaction_settlement_instruction import ResourceListOfTransactionSettlementInstruction
@@ -2022,6 +2035,7 @@ from finbourne.sdk.services.lusid.models.settlement_instruction_request import S
 from finbourne.sdk.services.lusid.models.settlement_instruction_with_transaction import SettlementInstructionWithTransaction
 from finbourne.sdk.services.lusid.models.settlement_problem import SettlementProblem
 from finbourne.sdk.services.lusid.models.settlement_schedule import SettlementSchedule
+from finbourne.sdk.services.lusid.models.settlement_tolerance_in_force import SettlementToleranceInForce
 from finbourne.sdk.services.lusid.models.settlement_tolerance_outcome import SettlementToleranceOutcome
 from finbourne.sdk.services.lusid.models.share_class import ShareClass
 from finbourne.sdk.services.lusid.models.share_class_amount import ShareClassAmount
@@ -2115,6 +2129,9 @@ from finbourne.sdk.services.lusid.models.swing_trigger_evaluation import SwingTr
 from finbourne.sdk.services.lusid.models.target_tax_lot import TargetTaxLot
 from finbourne.sdk.services.lusid.models.target_tax_lot_request import TargetTaxLotRequest
 from finbourne.sdk.services.lusid.models.tax_accounting_period import TaxAccountingPeriod
+from finbourne.sdk.services.lusid.models.tax_change import TaxChange
+from finbourne.sdk.services.lusid.models.tax_change_cause import TaxChangeCause
+from finbourne.sdk.services.lusid.models.tax_change_field import TaxChangeField
 from finbourne.sdk.services.lusid.models.tax_classification import TaxClassification
 from finbourne.sdk.services.lusid.models.tax_classification_decision_step import TaxClassificationDecisionStep
 from finbourne.sdk.services.lusid.models.tax_classification_detail import TaxClassificationDetail
@@ -2122,6 +2139,7 @@ from finbourne.sdk.services.lusid.models.tax_classification_exception import Tax
 from finbourne.sdk.services.lusid.models.tax_classification_exception_record import TaxClassificationExceptionRecord
 from finbourne.sdk.services.lusid.models.tax_classification_field_version import TaxClassificationFieldVersion
 from finbourne.sdk.services.lusid.models.tax_classification_inputs import TaxClassificationInputs
+from finbourne.sdk.services.lusid.models.tax_client import TaxClient
 from finbourne.sdk.services.lusid.models.tax_cost_record import TaxCostRecord
 from finbourne.sdk.services.lusid.models.tax_cost_record_request import TaxCostRecordRequest
 from finbourne.sdk.services.lusid.models.tax_deemed_disposal_response import TaxDeemedDisposalResponse
@@ -2131,6 +2149,13 @@ from finbourne.sdk.services.lusid.models.tax_exception_root_cause import TaxExce
 from finbourne.sdk.services.lusid.models.tax_fund_reconciliation_holding_response import TaxFundReconciliationHoldingResponse
 from finbourne.sdk.services.lusid.models.tax_fund_reconciliation_proxy_row import TaxFundReconciliationProxyRow
 from finbourne.sdk.services.lusid.models.tax_fund_reconciliation_response import TaxFundReconciliationResponse
+from finbourne.sdk.services.lusid.models.tax_late_change_acknowledgement import TaxLateChangeAcknowledgement
+from finbourne.sdk.services.lusid.models.tax_late_change_correction_line import TaxLateChangeCorrectionLine
+from finbourne.sdk.services.lusid.models.tax_late_change_corrections import TaxLateChangeCorrections
+from finbourne.sdk.services.lusid.models.tax_late_change_figure import TaxLateChangeFigure
+from finbourne.sdk.services.lusid.models.tax_late_change_impact import TaxLateChangeImpact
+from finbourne.sdk.services.lusid.models.tax_late_change_item_count import TaxLateChangeItemCount
+from finbourne.sdk.services.lusid.models.tax_late_transaction import TaxLateTransaction
 from finbourne.sdk.services.lusid.models.tax_ledger_reconciliation_holding_response import TaxLedgerReconciliationHoldingResponse
 from finbourne.sdk.services.lusid.models.tax_ledger_reconciliation_response import TaxLedgerReconciliationResponse
 from finbourne.sdk.services.lusid.models.tax_portfolio_sync_status import TaxPortfolioSyncStatus
@@ -2150,6 +2175,12 @@ from finbourne.sdk.services.lusid.models.tax_return_workflow_step import TaxRetu
 from finbourne.sdk.services.lusid.models.tax_rule import TaxRule
 from finbourne.sdk.services.lusid.models.tax_rule_set import TaxRuleSet
 from finbourne.sdk.services.lusid.models.tax_sync_status import TaxSyncStatus
+from finbourne.sdk.services.lusid.models.tax_take_on_check_record_row import TaxTakeOnCheckRecordRow
+from finbourne.sdk.services.lusid.models.tax_take_on_check_response import TaxTakeOnCheckResponse
+from finbourne.sdk.services.lusid.models.tax_take_on_check_row import TaxTakeOnCheckRow
+from finbourne.sdk.services.lusid.models.tax_take_on_check_summary import TaxTakeOnCheckSummary
+from finbourne.sdk.services.lusid.models.tax_take_on_loaded_record import TaxTakeOnLoadedRecord
+from finbourne.sdk.services.lusid.models.tax_take_on_reconciliation_response import TaxTakeOnReconciliationResponse
 from finbourne.sdk.services.lusid.models.template_field import TemplateField
 from finbourne.sdk.services.lusid.models.tender_event import TenderEvent
 from finbourne.sdk.services.lusid.models.tender_offer_election import TenderOfferElection
@@ -2441,7 +2472,9 @@ from finbourne.sdk.services.lusid.models.withholding_tax_claim import Withholdin
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_deadline import WithholdingTaxClaimDeadline
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_future_booking import WithholdingTaxClaimFutureBooking
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_instruction import WithholdingTaxClaimInstruction
+from finbourne.sdk.services.lusid.models.withholding_tax_claim_instruction_part import WithholdingTaxClaimInstructionPart
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_part import WithholdingTaxClaimPart
+from finbourne.sdk.services.lusid.models.withholding_tax_claim_year_end import WithholdingTaxClaimYearEnd
 from finbourne.sdk.services.lusid.models.withholding_tax_configuration import WithholdingTaxConfiguration
 from finbourne.sdk.services.lusid.models.withholding_tax_dataset import WithholdingTaxDataset
 from finbourne.sdk.services.lusid.models.withholding_tax_dataset_definitions import WithholdingTaxDatasetDefinitions
@@ -2651,6 +2684,7 @@ __all__ = [
     "AllocationEvent",
     "AllocationEventBasisDiagnostics",
     "AllocationEventBasisWarning",
+    "AllocationEventBatchReceiptRequest",
     "AllocationEventBookRequest",
     "AllocationEventBookingError",
     "AllocationEventBookingWarning",
@@ -2997,8 +3031,9 @@ __all__ = [
     "ComplianceRuleUpsertResponse",
     "ComplianceRuleV3Check",
     "ComplianceRuleV3CheckBound",
+    "ComplianceRuleV3CheckLimit",
     "ComplianceRuleV3ComputedFilter",
-    "ComplianceRuleV3DecimalBound",
+    "ComplianceRuleV3ComputedFilterCheck",
     "ComplianceRuleV3DescribeResponse",
     "ComplianceRuleV3FilterNode",
     "ComplianceRuleV3Measure",
@@ -3006,12 +3041,18 @@ __all__ = [
     "ComplianceRunConfiguration",
     "ComplianceRunInfo",
     "ComplianceRunInfoV2",
+    "ComplianceRunV3BreakdownAdvancedFilterGroup",
+    "ComplianceRunV3BreakdownExcludedItem",
+    "ComplianceRunV3BreakdownGroup",
+    "ComplianceRunV3BreakdownItem",
+    "ComplianceRunV3BreakdownLimit",
     "ComplianceRunV3Info",
     "ComplianceRunV3MissingDataItem",
     "ComplianceRunV3PortfolioGroupResult",
     "ComplianceRunV3PortfolioOutcome",
     "ComplianceRunV3PortfolioResultInfo",
     "ComplianceRunV3PortfolioRuleResult",
+    "ComplianceRunV3RuleBreakdown",
     "ComplianceStep",
     "ComplianceStepRequest",
     "ComplianceStepType",
@@ -3904,6 +3945,7 @@ __all__ = [
     "PagedResourceListOfStagedModification",
     "PagedResourceListOfStagedModificationsRequestedChangeInterval",
     "PagedResourceListOfStagingRuleSet",
+    "PagedResourceListOfTaxChange",
     "PagedResourceListOfTaxCostRecord",
     "PagedResourceListOfTimeline",
     "PagedResourceListOfTransactionTemplate",
@@ -4167,6 +4209,7 @@ __all__ = [
     "RecInstanceSummary",
     "RecLinkedBy",
     "RecLinkedResult",
+    "RecLinkedResultInstance",
     "RecMatchCountByResultType",
     "RecMatchCounts",
     "RecOpenExceptionCounts",
@@ -4190,6 +4233,7 @@ __all__ = [
     "RecResultRelationalDataItem",
     "RecResultResourceIdItem",
     "RecResultReview",
+    "RecResultReviewingInstance",
     "RecResultSet",
     "RecResultSetApprovalDecisionRequest",
     "RecResultSettlementActivityItem",
@@ -4360,9 +4404,11 @@ __all__ = [
     "ResourceListOfString",
     "ResourceListOfTaxClassification",
     "ResourceListOfTaxClassificationExceptionRecord",
+    "ResourceListOfTaxClient",
     "ResourceListOfTaxExceptionItem",
     "ResourceListOfTaxProvision",
     "ResourceListOfTaxRuleSet",
+    "ResourceListOfTaxTakeOnLoadedRecord",
     "ResourceListOfTransaction",
     "ResourceListOfTransactionFeeType",
     "ResourceListOfTransactionSettlementInstruction",
@@ -4478,6 +4524,7 @@ __all__ = [
     "SettlementInstructionWithTransaction",
     "SettlementProblem",
     "SettlementSchedule",
+    "SettlementToleranceInForce",
     "SettlementToleranceOutcome",
     "ShareClass",
     "ShareClassAmount",
@@ -4571,6 +4618,9 @@ __all__ = [
     "TargetTaxLot",
     "TargetTaxLotRequest",
     "TaxAccountingPeriod",
+    "TaxChange",
+    "TaxChangeCause",
+    "TaxChangeField",
     "TaxClassification",
     "TaxClassificationDecisionStep",
     "TaxClassificationDetail",
@@ -4578,6 +4628,7 @@ __all__ = [
     "TaxClassificationExceptionRecord",
     "TaxClassificationFieldVersion",
     "TaxClassificationInputs",
+    "TaxClient",
     "TaxCostRecord",
     "TaxCostRecordRequest",
     "TaxDeemedDisposalResponse",
@@ -4587,6 +4638,13 @@ __all__ = [
     "TaxFundReconciliationHoldingResponse",
     "TaxFundReconciliationProxyRow",
     "TaxFundReconciliationResponse",
+    "TaxLateChangeAcknowledgement",
+    "TaxLateChangeCorrectionLine",
+    "TaxLateChangeCorrections",
+    "TaxLateChangeFigure",
+    "TaxLateChangeImpact",
+    "TaxLateChangeItemCount",
+    "TaxLateTransaction",
     "TaxLedgerReconciliationHoldingResponse",
     "TaxLedgerReconciliationResponse",
     "TaxPortfolioSyncStatus",
@@ -4606,6 +4664,12 @@ __all__ = [
     "TaxRule",
     "TaxRuleSet",
     "TaxSyncStatus",
+    "TaxTakeOnCheckRecordRow",
+    "TaxTakeOnCheckResponse",
+    "TaxTakeOnCheckRow",
+    "TaxTakeOnCheckSummary",
+    "TaxTakeOnLoadedRecord",
+    "TaxTakeOnReconciliationResponse",
     "TemplateField",
     "TenderEvent",
     "TenderOfferElection",
@@ -4897,7 +4961,9 @@ __all__ = [
     "WithholdingTaxClaimDeadline",
     "WithholdingTaxClaimFutureBooking",
     "WithholdingTaxClaimInstruction",
+    "WithholdingTaxClaimInstructionPart",
     "WithholdingTaxClaimPart",
+    "WithholdingTaxClaimYearEnd",
     "WithholdingTaxConfiguration",
     "WithholdingTaxDataset",
     "WithholdingTaxDatasetDefinitions",

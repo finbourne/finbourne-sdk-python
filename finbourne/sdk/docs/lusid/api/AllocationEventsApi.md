@@ -4,6 +4,7 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**batch_receive_allocation_event**](AllocationEventsApi.md#batch_receive_allocation_event) | **POST** /api/api/allocationevents/{scope}/{code}/receipts/$batch | [EARLY ACCESS] BatchReceiveAllocationEvent: Record several receipts against an Allocation Event.
 [**book_allocation_event**](AllocationEventsApi.md#book_allocation_event) | **POST** /api/api/allocationevents/{scope}/{code}/book | [EARLY ACCESS] BookAllocationEvent: Book an Allocation Event.
 [**create_allocation_event**](AllocationEventsApi.md#create_allocation_event) | **POST** /api/api/allocationevents/{scope} | [EARLY ACCESS] CreateAllocationEvent: Create an Allocation Event.
 [**delete_allocation_event**](AllocationEventsApi.md#delete_allocation_event) | **DELETE** /api/api/allocationevents/{scope}/{code} | [EARLY ACCESS] DeleteAllocationEvent: Delete an Allocation Event.
@@ -44,6 +45,54 @@ from finbourne.sdk.services.lusid.api.allocation_events_api import AllocationEve
 api_client_factory = SyncApiClientFactory()
 api_instance = api_client_factory.build(AllocationEventsApi)
 ```
+
+---
+
+# **batch_receive_allocation_event**
+> AllocationEvent batchReceiveAllocationEvent = batch_receive_allocation_event(scope, code, allocation_event_batch_receipt_request, effective_at=effective_at)
+
+[EARLY ACCESS] BatchReceiveAllocationEvent: Record several receipts against an Allocation Event.
+
+Record cash received from several investors against one booked capital call, in one request. Each receipt is  judged as a receipt sent on its own is. Each carries a reference and is from a different investor record.  The receipts are all judged before any is recorded. They are then recorded a register and a receipt date at  a time, so where a later write is refused the receipts recorded before it stand and the rest are not  recorded. The same request sent again, under the same references, records what is left and records nothing  twice. A receipt that cures a defaulted receivable is refused here and is sent on its own.                Three answers can follow a write, and after each of them the same request is sent again, under the same  references. A 400 named ReceiptsOfOneRequestRecordedInPart says how many receipts are recorded, each whole,  and that the rest are not recorded at all. A 400 named ReceiptRecordedPostingsMissing says the receipts of  one register and date are recorded and their fund-side postings were not all written. A 409 named  AllocationEventWrittenSinceReadSendAgain says another request wrote the Allocation Event after this one read  it: the receipts of this request written before that stand, and no other is recorded. Every other refusal  is given before anything is written.
+
+### Example
+
+```python
+api_instance = api_client_factory.build(AllocationEventsApi)
+scope = 'scope_example' # str
+code = 'code_example' # str
+allocation_event_batch_receipt_request = AllocationEventBatchReceiptRequest()
+effective_at = 'effective_at_example' # str (optional)
+api_response = api_instance.batch_receive_allocation_event(scope, code, allocation_event_batch_receipt_request, effective_at=effective_at)
+pprint(api_response)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**| The scope of the Allocation Event. | [required] 
+ **code** | **str**| The code of the Allocation Event. Together with the scope this uniquely identifies the Allocation Event. | [required] 
+ **allocation_event_batch_receipt_request** | [**AllocationEventBatchReceiptRequest**](../model/AllocationEventBatchReceiptRequest.md)| The receipts: the investor, amount, date and reference of each. | [required] 
+ **effective_at** | **str**| The effective datetime or cut label at which to read the Allocation Event receiving cash. The receipts are recorded on the version in force at that time, from that version&#39;s own effective date; the receipt postings are dated by the request. Defaults to the current LUSID system datetime if not specified. | [optional] 
+
+### Return type
+
+[**AllocationEvent**](../model/AllocationEvent.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The Allocation Event with the receipts recorded. |  -  |
+**400** | The details of the input related failure |  -  |
+**0** | Error response |  -  |
+
+[Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../README.md)
 
 ---
 

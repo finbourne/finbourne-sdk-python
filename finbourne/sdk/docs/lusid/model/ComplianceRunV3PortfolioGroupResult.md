@@ -11,6 +11,7 @@ One group of a rule that did not succeed within a saved portfolio result.
 | **order_ids** | [List[ResourceId]](ResourceId.md) | Optional | *No description available.* |
 | **missing_data** | [List[ComplianceRunV3MissingDataItem]](ComplianceRunV3MissingDataItem.md) | Optional | *No description available.* |
 | **missing_data_count** | **int** | Optional | *No description available.* |
+| **breached_limit_levels** | **List[str]** | Optional | *No description available.* |
 
 
 ## Usage
@@ -26,7 +27,8 @@ instance = ComplianceRunV3PortfolioGroupResult(
     description="...",  # optional
     order_ids=[],  # optional
     missing_data=[],  # optional
-    missing_data_count=0  # optional
+    missing_data_count=0,  # optional
+    breached_limit_levels=  # optional
 )
 ```
 

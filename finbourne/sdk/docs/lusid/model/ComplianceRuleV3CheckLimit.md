@@ -1,12 +1,13 @@
-# ComplianceRuleV3DecimalBound
+# ComplianceRuleV3CheckLimit
 
-A check bound value paired with whether a value landing exactly on it satisfies the check.
+A limit the measured value must not pass: its value, whether a value landing exactly on it satisfies it, and an  optional property to read the value from.
 ## Properties
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **value** | **float** | Required | *No description available.* |
 | **inclusive** | **bool** | Required | *No description available.* |
+| **var_property** | **str** | Optional | *No description available.* |
 
 
 ## Usage
@@ -14,11 +15,12 @@ A check bound value paired with whether a value landing exactly on it satisfies 
 ### Creating from keyword arguments
 
 ```python
-from finbourne.sdk.services.lusid.models.ComplianceRuleV3DecimalBound import ComplianceRuleV3DecimalBound
+from finbourne.sdk.services.lusid.models.ComplianceRuleV3CheckLimit import ComplianceRuleV3CheckLimit
 
-instance = ComplianceRuleV3DecimalBound(
+instance = ComplianceRuleV3CheckLimit(
     value=0.0,  # required
-    inclusive=True  # required
+    inclusive=True,  # required
+    var_property="..."  # optional
 )
 ```
 

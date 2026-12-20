@@ -14,9 +14,9 @@
 | **written_off** | **float** | Required | The amount written off on the part, in the claim currency. |
 | **outstanding** | **float** | Required | The amount that the part still owes, in the claim currency. |
 | **instruction_ids** | **List[str]** | Required | The ids of the settlement instructions that settled or wrote off the part, in settlement date order. |
-| **corrected_up_by** | **float** | Optional | The amount by which a correction raised the part after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the part still owes. |
+| **corrected_up_by** | **float** | Optional | The amount by which a correction raised the part after a write-off or a receipt that states the claim amount at booking, in the claim currency. The booking with the latest settlement date decides, so a later booking that records the corrected claim clears it. A later booking on the whole claim clears it too. Null when no such booking shows a rise that the part still owes. A booking that covers several parts of the claim shows on the claim, not on a part. |
 | **held** | **float** | Optional | The cash that the part holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none. |
-| **overreceived_by** | **float** | Optional | The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the part is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash. |
+| **overreceived_by** | **float** | Optional | The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the part is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash. A booking that covers several parts of the claim shows on the claim, not on a part. |
 | **windfall** | **float** | Optional | The held cash of the part that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed. |
 
 
@@ -38,9 +38,9 @@ instance = WithholdingTaxClaimPart(
     written_off=0.0,  # required — The amount written off on the part, in the claim currency.
     outstanding=0.0,  # required — The amount that the part still owes, in the claim currency.
     instruction_ids=,  # required — The ids of the settlement instructions that settled or wrote off the part, in settlement date order.
-    corrected_up_by=0.0,  # optional — The amount by which a correction raised the part after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the part still owes.
+    corrected_up_by=0.0,  # optional — The amount by which a correction raised the part after a write-off or a receipt that states the claim amount at booking, in the claim currency. The booking with the latest settlement date decides, so a later booking that records the corrected claim clears it. A later booking on the whole claim clears it too. Null when no such booking shows a rise that the part still owes. A booking that covers several parts of the claim shows on the claim, not on a part.
     held=0.0,  # optional — The cash that the part holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none.
-    overreceived_by=0.0,  # optional — The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the part is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash.
+    overreceived_by=0.0,  # optional — The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the part is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash. A booking that covers several parts of the claim shows on the claim, not on a part.
     windfall=0.0  # optional — The held cash of the part that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed.
 )
 ```

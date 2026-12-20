@@ -18,6 +18,7 @@
 | **movements** | [List[TransactionSettlementMovement]](TransactionSettlementMovement.md) | Optional | The movements for the settlement bucket. |
 | **custodian_account_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **tolerance_difference_units** | **float** | Optional | Where an instruction within the portfolio&#39;s settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero. |
+| **tolerance_in_force** | [SettlementToleranceInForce](SettlementToleranceInForce.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -41,13 +42,15 @@ instance = TransactionSettlementBucket(
     settlement_instructions=[],  # optional — The settlement instructions received for this settlement bucket.
     movements=[],  # optional — The movements for the settlement bucket.
     custodian_account_id=ResourceId(...),  # optional
-    tolerance_difference_units=0.0  # optional — Where an instruction within the portfolio&#39;s settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero.
+    tolerance_difference_units=0.0,  # optional — Where an instruction within the portfolio&#39;s settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero.
+    tolerance_in_force=SettlementToleranceInForce(...)  # optional
 )
 ```
 
 - [TransactionSettlementInstruction](TransactionSettlementInstruction.md) — used in `settlement_instructions`
 - [TransactionSettlementMovement](TransactionSettlementMovement.md) — used in `movements`
 - [ResourceId](ResourceId.md)
+- [SettlementToleranceInForce](SettlementToleranceInForce.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

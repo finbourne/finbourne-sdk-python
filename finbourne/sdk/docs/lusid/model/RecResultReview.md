@@ -12,7 +12,8 @@ The per-result review axis: the workflow state and the recorded review decision.
 | **propagate_until** | **datetime** | Optional | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. |
 | **propagated** | **bool** | Required | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. |
 | **adopted_by** | [RecResultAdoptedBy](RecResultAdoptedBy.md) | Optional | *No description available.* |
-| **close_streak** | **bool** | Required | Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. |
+| **close_streak** | **bool** | Required | Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. Filterable and sortable. |
+| **reviewing_instance** | [RecResultReviewingInstance](RecResultReviewingInstance.md) | Required | *No description available.* |
 
 
 ## Usage
@@ -30,12 +31,14 @@ instance = RecResultReview(
     propagate_until=datetime.now(),  # optional — The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction.
     propagated=True,  # required — Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable.
     adopted_by=RecResultAdoptedBy(...),  # optional
-    close_streak=True  # required — Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision.
+    close_streak=True,  # required — Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. Filterable and sortable.
+    reviewing_instance=RecResultReviewingInstance(...)  # required
 )
 ```
 
 - [RecResultDecisionGroup](RecResultDecisionGroup.md)
 - [RecResultAdoptedBy](RecResultAdoptedBy.md)
+- [RecResultReviewingInstance](RecResultReviewingInstance.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)
