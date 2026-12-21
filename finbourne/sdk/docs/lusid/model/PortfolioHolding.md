@@ -31,6 +31,7 @@ A list of holdings.
 | **custodian_account** | [CustodianAccount](CustodianAccount.md) | Optional | *No description available.* |
 | **variation_margin_accrued** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
 | **variation_margin_accrued_portfolio_ccy** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
+| **wash_sale** | [PortfolioHoldingWashSale](PortfolioHoldingWashSale.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -66,7 +67,8 @@ instance = PortfolioHolding(
     overdue_units=0.0,  # optional — The number of unsettled units for the holding that are beyond their contractual settlement date.
     custodian_account=CustodianAccount(...),  # optional
     variation_margin_accrued=CurrencyAndAmount(...),  # optional
-    variation_margin_accrued_portfolio_ccy=CurrencyAndAmount(...)  # optional
+    variation_margin_accrued_portfolio_ccy=CurrencyAndAmount(...),  # optional
+    wash_sale=PortfolioHoldingWashSale(...)  # optional
 )
 ```
 
@@ -85,6 +87,7 @@ instance = PortfolioHolding(
 - [CustodianAccount](CustodianAccount.md)
 - [CurrencyAndAmount](CurrencyAndAmount.md)
 - [CurrencyAndAmount](CurrencyAndAmount.md)
+- [PortfolioHoldingWashSale](PortfolioHoldingWashSale.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

@@ -1451,6 +1451,7 @@ from finbourne.sdk.services.lusid.models.portfolio_holding import PortfolioHoldi
 from finbourne.sdk.services.lusid.models.portfolio_holding_dataset import PortfolioHoldingDataset
 from finbourne.sdk.services.lusid.models.portfolio_holding_entitlement_request import PortfolioHoldingEntitlementRequest
 from finbourne.sdk.services.lusid.models.portfolio_holding_result import PortfolioHoldingResult
+from finbourne.sdk.services.lusid.models.portfolio_holding_wash_sale import PortfolioHoldingWashSale
 from finbourne.sdk.services.lusid.models.portfolio_id import PortfolioId
 from finbourne.sdk.services.lusid.models.portfolio_id_compliance_parameter import PortfolioIdComplianceParameter
 from finbourne.sdk.services.lusid.models.portfolio_id_list import PortfolioIdList
@@ -1583,6 +1584,9 @@ from finbourne.sdk.services.lusid.models.realised_gain_loss import RealisedGainL
 from finbourne.sdk.services.lusid.models.realised_gain_loss_chargeable_gains import RealisedGainLossChargeableGains
 from finbourne.sdk.services.lusid.models.realised_gain_loss_matched_lot import RealisedGainLossMatchedLot
 from finbourne.sdk.services.lusid.models.realised_gain_loss_recognition import RealisedGainLossRecognition
+from finbourne.sdk.services.lusid.models.realised_gain_loss_wash_sale import RealisedGainLossWashSale
+from finbourne.sdk.services.lusid.models.realised_gain_loss_wash_sale_part import RealisedGainLossWashSalePart
+from finbourne.sdk.services.lusid.models.realised_gain_loss_wash_sale_replacement import RealisedGainLossWashSaleReplacement
 from finbourne.sdk.services.lusid.models.rec_activity_since_effective_at import RecActivitySinceEffectiveAt
 from finbourne.sdk.services.lusid.models.rec_activity_window import RecActivityWindow
 from finbourne.sdk.services.lusid.models.rec_adopted_result_counts import RecAdoptedResultCounts
@@ -2322,6 +2326,9 @@ from finbourne.sdk.services.lusid.models.valuation_point_resource_list_of_fund_j
 from finbourne.sdk.services.lusid.models.valuation_point_resource_list_of_pnl_journal_entry_line import ValuationPointResourceListOfPnlJournalEntryLine
 from finbourne.sdk.services.lusid.models.valuation_point_resource_list_of_trial_balance import ValuationPointResourceListOfTrialBalance
 from finbourne.sdk.services.lusid.models.valuation_point_resource_list_of_unsettled_transaction import ValuationPointResourceListOfUnsettledTransaction
+from finbourne.sdk.services.lusid.models.valuation_point_resource_list_of_valuation_point_settlement_activity import ValuationPointResourceListOfValuationPointSettlementActivity
+from finbourne.sdk.services.lusid.models.valuation_point_settlement_activity import ValuationPointSettlementActivity
+from finbourne.sdk.services.lusid.models.valuation_point_settlement_activity_query_parameters import ValuationPointSettlementActivityQueryParameters
 from finbourne.sdk.services.lusid.models.valuation_request import ValuationRequest
 from finbourne.sdk.services.lusid.models.valuation_schedule import ValuationSchedule
 from finbourne.sdk.services.lusid.models.valuations_reconciliation_request import ValuationsReconciliationRequest
@@ -3842,6 +3849,7 @@ __all__ = [
     "PortfolioHoldingDataset",
     "PortfolioHoldingEntitlementRequest",
     "PortfolioHoldingResult",
+    "PortfolioHoldingWashSale",
     "PortfolioId",
     "PortfolioIdComplianceParameter",
     "PortfolioIdList",
@@ -3974,6 +3982,9 @@ __all__ = [
     "RealisedGainLossChargeableGains",
     "RealisedGainLossMatchedLot",
     "RealisedGainLossRecognition",
+    "RealisedGainLossWashSale",
+    "RealisedGainLossWashSalePart",
+    "RealisedGainLossWashSaleReplacement",
     "RecActivitySinceEffectiveAt",
     "RecActivityWindow",
     "RecAdoptedResultCounts",
@@ -4713,6 +4724,9 @@ __all__ = [
     "ValuationPointResourceListOfPnlJournalEntryLine",
     "ValuationPointResourceListOfTrialBalance",
     "ValuationPointResourceListOfUnsettledTransaction",
+    "ValuationPointResourceListOfValuationPointSettlementActivity",
+    "ValuationPointSettlementActivity",
+    "ValuationPointSettlementActivityQueryParameters",
     "ValuationRequest",
     "ValuationSchedule",
     "ValuationsReconciliationRequest",

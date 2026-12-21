@@ -24,6 +24,8 @@
 | **days_overdue** | **float** | Optional | The number of days the activity is overdue, calculated as the activity date minus the contractual settlement date. Zero for settled activity. |
 | **transaction** | [OutputTransaction](OutputTransaction.md) | Optional | *No description available.* |
 | **settlement_instruction** | [TransactionSettlementInstruction](TransactionSettlementInstruction.md) | Optional | *No description available.* |
+| **activity_status** | **str** | Optional | The status of the settlement on a fund&#39;s valuation point report, which follows the settlement and not the transaction: Active, ActiveReversal, ActiveTrueUp, Amended or Cancelled. Populated only on that report. Available values: Active, ActiveReversal, ActiveTrueUp, Amended, Cancelled. |
+| **custodian_account** | [CustodianAccount](CustodianAccount.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -53,7 +55,9 @@ instance = SettlementActivity(
     direction="...",  # required — The direction of the settlement from the portfolio&#39;s perspective. Available values: Debit, Credit.
     days_overdue=0.0,  # optional — The number of days the activity is overdue, calculated as the activity date minus the contractual settlement date. Zero for settled activity.
     transaction=OutputTransaction(...),  # optional
-    settlement_instruction=TransactionSettlementInstruction(...)  # optional
+    settlement_instruction=TransactionSettlementInstruction(...),  # optional
+    activity_status="...",  # optional — The status of the settlement on a fund&#39;s valuation point report, which follows the settlement and not the transaction: Active, ActiveReversal, ActiveTrueUp, Amended or Cancelled. Populated only on that report. Available values: Active, ActiveReversal, ActiveTrueUp, Amended, Cancelled.
+    custodian_account=CustodianAccount(...)  # optional
 )
 ```
 
@@ -61,6 +65,7 @@ instance = SettlementActivity(
 - [ResourceId](ResourceId.md)
 - [OutputTransaction](OutputTransaction.md)
 - [TransactionSettlementInstruction](TransactionSettlementInstruction.md)
+- [CustodianAccount](CustodianAccount.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

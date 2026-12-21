@@ -21,6 +21,7 @@ from uuid import UUID
 
 
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
+from finbourne.sdk.services.lusid.models.custodian_account import CustodianAccount
 from finbourne.sdk.services.lusid.models.output_transaction import OutputTransaction
 from finbourne.sdk.services.lusid.models.resource_id import ResourceId
 from finbourne.sdk.services.lusid.models.transaction_settlement_instruction import TransactionSettlementInstruction
@@ -50,7 +51,9 @@ class SettlementActivity(BaseModel):
     days_overdue: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The number of days the activity is overdue, calculated as the activity date minus the contractual settlement date. Zero for settled activity.", alias="daysOverdue")
     transaction: Optional[OutputTransaction] = None
     settlement_instruction: Optional[TransactionSettlementInstruction] = Field(default=None, alias="settlementInstruction")
-    __properties: ClassVar[List[str]] = ["activityId", "portfolioId", "activityType", "activityBasis", "activityDate", "settlementCategory", "transactionId", "settlementInstructionId", "holdingIds", "lusidInstrumentId", "instrumentScope", "contractualSettlementDate", "custodianAccountId", "custodianAccountNumber", "custodianAccountName", "units", "direction", "daysOverdue", "transaction", "settlementInstruction"]
+    activity_status:  Optional[StrictStr] = Field(default=None,alias="activityStatus", description="The status of the settlement on a fund's valuation point report, which follows the settlement and not the transaction: Active, ActiveReversal, ActiveTrueUp, Amended or Cancelled. Populated only on that report. Available values: Active, ActiveReversal, ActiveTrueUp, Amended, Cancelled.") 
+    custodian_account: Optional[CustodianAccount] = Field(default=None, alias="custodianAccount")
+    __properties: ClassVar[List[str]] = ["activityId", "portfolioId", "activityType", "activityBasis", "activityDate", "settlementCategory", "transactionId", "settlementInstructionId", "holdingIds", "lusidInstrumentId", "instrumentScope", "contractualSettlementDate", "custodianAccountId", "custodianAccountNumber", "custodianAccountName", "units", "direction", "daysOverdue", "transaction", "settlementInstruction", "activityStatus", "custodianAccount"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -98,6 +101,9 @@ class SettlementActivity(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of settlement_instruction
         if self.settlement_instruction:
             _dict['settlementInstruction'] = self.settlement_instruction.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of custodian_account
+        if self.custodian_account:
+            _dict['custodianAccount'] = self.custodian_account.to_dict(by_alias=by_alias)
         # set to None if transaction_id (nullable) is None
         # and model_fields_set contains the field
         if self.transaction_id is None and "transaction_id" in self.model_fields_set:
@@ -127,6 +133,11 @@ class SettlementActivity(BaseModel):
         # and model_fields_set contains the field
         if self.days_overdue is None and "days_overdue" in self.model_fields_set:
             _dict['daysOverdue'] = None
+
+        # set to None if activity_status (nullable) is None
+        # and model_fields_set contains the field
+        if self.activity_status is None and "activity_status" in self.model_fields_set:
+            _dict['activityStatus'] = None
 
         return _dict
 
@@ -159,7 +170,9 @@ class SettlementActivity(BaseModel):
             "direction": obj.get("direction"),
             "days_overdue": obj.get("daysOverdue"),
             "transaction": OutputTransaction.from_dict(_v) if (_v := obj.get("transaction")) is not None else None,
-            "settlement_instruction": TransactionSettlementInstruction.from_dict(_v) if (_v := obj.get("settlementInstruction")) is not None else None
+            "settlement_instruction": TransactionSettlementInstruction.from_dict(_v) if (_v := obj.get("settlementInstruction")) is not None else None,
+            "activity_status": obj.get("activityStatus"),
+            "custodian_account": CustodianAccount.from_dict(_v) if (_v := obj.get("custodianAccount")) is not None else None
         })
         return _obj
 
