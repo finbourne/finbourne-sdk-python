@@ -265,10 +265,13 @@ from finbourne.sdk.services.lusid.models.allocation_service_run_response import 
 from finbourne.sdk.services.lusid.models.allocation_service_run_warning import AllocationServiceRunWarning
 from finbourne.sdk.services.lusid.models.allocation_set_request import AllocationSetRequest
 from finbourne.sdk.services.lusid.models.amend_commitment_event import AmendCommitmentEvent
+from finbourne.sdk.services.lusid.models.amortisation_components import AmortisationComponents
 from finbourne.sdk.services.lusid.models.amortisation_event import AmortisationEvent
 from finbourne.sdk.services.lusid.models.amortisation_horizon import AmortisationHorizon
+from finbourne.sdk.services.lusid.models.amortisation_recognition import AmortisationRecognition
 from finbourne.sdk.services.lusid.models.amortisation_rule import AmortisationRule
 from finbourne.sdk.services.lusid.models.amortisation_rule_set import AmortisationRuleSet
+from finbourne.sdk.services.lusid.models.amortisation_take_on_true_up import AmortisationTakeOnTrueUp
 from finbourne.sdk.services.lusid.models.amount import Amount
 from finbourne.sdk.services.lusid.models.annul_quotes_response import AnnulQuotesResponse
 from finbourne.sdk.services.lusid.models.annul_single_structured_data_response import AnnulSingleStructuredDataResponse
@@ -1688,6 +1691,7 @@ from finbourne.sdk.services.lusid.models.reactivated_nav_types_response import R
 from finbourne.sdk.services.lusid.models.realised_gain_loss import RealisedGainLoss
 from finbourne.sdk.services.lusid.models.realised_gain_loss_chargeable_gains import RealisedGainLossChargeableGains
 from finbourne.sdk.services.lusid.models.realised_gain_loss_matched_lot import RealisedGainLossMatchedLot
+from finbourne.sdk.services.lusid.models.realised_gain_loss_recognition import RealisedGainLossRecognition
 from finbourne.sdk.services.lusid.models.rec_activity_since_effective_at import RecActivitySinceEffectiveAt
 from finbourne.sdk.services.lusid.models.rec_activity_window import RecActivityWindow
 from finbourne.sdk.services.lusid.models.rec_adopted_result_counts import RecAdoptedResultCounts
@@ -1773,6 +1777,7 @@ from finbourne.sdk.services.lusid.models.recipe_value import RecipeValue
 from finbourne.sdk.services.lusid.models.reclose_closed_period_request import RecloseClosedPeriodRequest
 from finbourne.sdk.services.lusid.models.reclose_closed_period_response import RecloseClosedPeriodResponse
 from finbourne.sdk.services.lusid.models.reclosed_closed_period import ReclosedClosedPeriod
+from finbourne.sdk.services.lusid.models.recognised_lot_amortisation import RecognisedLotAmortisation
 from finbourne.sdk.services.lusid.models.recombine_step import RecombineStep
 from finbourne.sdk.services.lusid.models.recommended_sort_by import RecommendedSortBy
 from finbourne.sdk.services.lusid.models.reconcile_date_time_rule import ReconcileDateTimeRule
@@ -2167,6 +2172,7 @@ from finbourne.sdk.services.lusid.models.tax_return_disposal_row import TaxRetur
 from finbourne.sdk.services.lusid.models.tax_return_excluded_row import TaxReturnExcludedRow
 from finbourne.sdk.services.lusid.models.tax_return_loan_relationship_row import TaxReturnLoanRelationshipRow
 from finbourne.sdk.services.lusid.models.tax_return_memo_row import TaxReturnMemoRow
+from finbourne.sdk.services.lusid.models.tax_return_prior_period_line import TaxReturnPriorPeriodLine
 from finbourne.sdk.services.lusid.models.tax_return_response import TaxReturnResponse
 from finbourne.sdk.services.lusid.models.tax_return_spread_instalment import TaxReturnSpreadInstalment
 from finbourne.sdk.services.lusid.models.tax_return_transition_request import TaxReturnTransitionRequest
@@ -2284,6 +2290,7 @@ from finbourne.sdk.services.lusid.models.units_ratio import UnitsRatio
 from finbourne.sdk.services.lusid.models.unknown_proceeds_election import UnknownProceedsElection
 from finbourne.sdk.services.lusid.models.unmatched_breakdown import UnmatchedBreakdown
 from finbourne.sdk.services.lusid.models.unmatched_holding_method import UnmatchedHoldingMethod
+from finbourne.sdk.services.lusid.models.unresolved_custodian_account_type import UnresolvedCustodianAccountType
 from finbourne.sdk.services.lusid.models.unsettled_transaction import UnsettledTransaction
 from finbourne.sdk.services.lusid.models.unsettled_transaction_counter_leg_revaluation import UnsettledTransactionCounterLegRevaluation
 from finbourne.sdk.services.lusid.models.unsettled_transaction_revaluation import UnsettledTransactionRevaluation
@@ -2754,10 +2761,13 @@ __all__ = [
     "AllocationServiceRunWarning",
     "AllocationSetRequest",
     "AmendCommitmentEvent",
+    "AmortisationComponents",
     "AmortisationEvent",
     "AmortisationHorizon",
+    "AmortisationRecognition",
     "AmortisationRule",
     "AmortisationRuleSet",
+    "AmortisationTakeOnTrueUp",
     "Amount",
     "AnnulQuotesResponse",
     "AnnulSingleStructuredDataResponse",
@@ -4177,6 +4187,7 @@ __all__ = [
     "RealisedGainLoss",
     "RealisedGainLossChargeableGains",
     "RealisedGainLossMatchedLot",
+    "RealisedGainLossRecognition",
     "RecActivitySinceEffectiveAt",
     "RecActivityWindow",
     "RecAdoptedResultCounts",
@@ -4262,6 +4273,7 @@ __all__ = [
     "RecloseClosedPeriodRequest",
     "RecloseClosedPeriodResponse",
     "ReclosedClosedPeriod",
+    "RecognisedLotAmortisation",
     "RecombineStep",
     "RecommendedSortBy",
     "ReconcileDateTimeRule",
@@ -4656,6 +4668,7 @@ __all__ = [
     "TaxReturnExcludedRow",
     "TaxReturnLoanRelationshipRow",
     "TaxReturnMemoRow",
+    "TaxReturnPriorPeriodLine",
     "TaxReturnResponse",
     "TaxReturnSpreadInstalment",
     "TaxReturnTransitionRequest",
@@ -4773,6 +4786,7 @@ __all__ = [
     "UnknownProceedsElection",
     "UnmatchedBreakdown",
     "UnmatchedHoldingMethod",
+    "UnresolvedCustodianAccountType",
     "UnsettledTransaction",
     "UnsettledTransactionCounterLegRevaluation",
     "UnsettledTransactionRevaluation",

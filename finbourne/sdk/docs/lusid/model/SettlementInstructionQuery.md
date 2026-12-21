@@ -15,6 +15,7 @@
 | **timeline_scope** | **str** | Optional | *No description available.* |
 | **timeline_code** | **str** | Optional | *No description available.* |
 | **closed_period_id** | **str** | Optional | *No description available.* |
+| **sort_by** | **List[str]** | Optional | *No description available.* |
 
 
 ## Usage
@@ -35,7 +36,8 @@ instance = SettlementInstructionQuery(
     transaction_property_keys=,  # optional
     timeline_scope="...",  # optional
     timeline_code="...",  # optional
-    closed_period_id="..."  # optional
+    closed_period_id="...",  # optional
+    sort_by=  # optional
 )
 ```
 

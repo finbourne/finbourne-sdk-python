@@ -38,7 +38,8 @@ class SettlementInstructionQuery(BaseModel):
     timeline_scope:  Optional[StrictStr] = Field(default=None,alias="timelineScope") 
     timeline_code:  Optional[StrictStr] = Field(default=None,alias="timelineCode") 
     closed_period_id:  Optional[StrictStr] = Field(default=None,alias="closedPeriodId") 
-    __properties: ClassVar[List[str]] = ["asAt", "startDate", "endDate", "limit", "page", "filter", "settlementInstructionPropertyKeys", "transactionPropertyKeys", "timelineScope", "timelineCode", "closedPeriodId"]
+    sort_by: Optional[List[StrictStr]] = Field(default=None, alias="sortBy")
+    __properties: ClassVar[List[str]] = ["asAt", "startDate", "endDate", "limit", "page", "filter", "settlementInstructionPropertyKeys", "transactionPropertyKeys", "timelineScope", "timelineCode", "closedPeriodId", "sortBy"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -129,6 +130,11 @@ class SettlementInstructionQuery(BaseModel):
         if self.closed_period_id is None and "closed_period_id" in self.model_fields_set:
             _dict['closedPeriodId'] = None
 
+        # set to None if sort_by (nullable) is None
+        # and model_fields_set contains the field
+        if self.sort_by is None and "sort_by" in self.model_fields_set:
+            _dict['sortBy'] = None
+
         return _dict
 
     @classmethod
@@ -151,7 +157,8 @@ class SettlementInstructionQuery(BaseModel):
             "transaction_property_keys": obj.get("transactionPropertyKeys"),
             "timeline_scope": obj.get("timelineScope"),
             "timeline_code": obj.get("timelineCode"),
-            "closed_period_id": obj.get("closedPeriodId")
+            "closed_period_id": obj.get("closedPeriodId"),
+            "sort_by": obj.get("sortBy")
         })
         return _obj
 

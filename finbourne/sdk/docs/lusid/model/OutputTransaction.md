@@ -49,10 +49,13 @@ A list of output transactions.
 | **custodian_entries** | [List[CustodianEntry]](CustodianEntry.md) | Optional | Set of of Custodian Entries associated with the transaction. |
 | **resolved_custodian_accounts** | [List[ResolvedCustodianAccount]](ResolvedCustodianAccount.md) | Optional | Set of Custodian Accounts resolved from each movement on the Transaction. |
 | **unresolved_custodian_accounts** | [List[CustodianEntry]](CustodianEntry.md) | Optional | Set of Custodian Entries on the Transaction that no movement was booked against, i.e. those which did not match a movement&#39;s account type and selector. |
+| **unresolved_custodian_account_types** | [List[UnresolvedCustodianAccountType]](UnresolvedCustodianAccountType.md) | Optional | The account type and account selector of each movement on the Transaction that has an account type and resolved no Custodian Account. Such a movement is booked under no Custodian Account. |
 | **is_excluded** | **bool** | Optional | Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter. |
 | **entity_links** | [List[TransactionEntityLink]](TransactionEntityLink.md) | Optional | Links to the entities that manage this transaction. |
 | **source_portfolio_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 | **settled_to_portfolio_rate** | **float** | Optional | The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only. |
+| **amortisation_recognition** | [AmortisationRecognition](AmortisationRecognition.md) | Optional | *No description available.* |
+| **amortisation_take_on_true_up** | [AmortisationTakeOnTrueUp](AmortisationTakeOnTrueUp.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -107,10 +110,13 @@ instance = OutputTransaction(
     custodian_entries=[],  # optional — Set of of Custodian Entries associated with the transaction.
     resolved_custodian_accounts=[],  # optional — Set of Custodian Accounts resolved from each movement on the Transaction.
     unresolved_custodian_accounts=[],  # optional — Set of Custodian Entries on the Transaction that no movement was booked against, i.e. those which did not match a movement&#39;s account type and selector.
+    unresolved_custodian_account_types=[],  # optional — The account type and account selector of each movement on the Transaction that has an account type and resolved no Custodian Account. Such a movement is booked under no Custodian Account.
     is_excluded=True,  # optional — Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter.
     entity_links=[],  # optional — Links to the entities that manage this transaction.
     source_portfolio_id=ResourceId(...),  # optional
-    settled_to_portfolio_rate=0.0  # optional — The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only.
+    settled_to_portfolio_rate=0.0,  # optional — The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only.
+    amortisation_recognition=AmortisationRecognition(...),  # optional
+    amortisation_take_on_true_up=AmortisationTakeOnTrueUp(...)  # optional
 )
 ```
 
@@ -131,8 +137,11 @@ instance = OutputTransaction(
 - [CustodianEntry](CustodianEntry.md) — used in `custodian_entries`
 - [ResolvedCustodianAccount](ResolvedCustodianAccount.md) — used in `resolved_custodian_accounts`
 - [CustodianEntry](CustodianEntry.md) — used in `unresolved_custodian_accounts`
+- [UnresolvedCustodianAccountType](UnresolvedCustodianAccountType.md) — used in `unresolved_custodian_account_types`
 - [TransactionEntityLink](TransactionEntityLink.md) — used in `entity_links`
 - [ResourceId](ResourceId.md)
+- [AmortisationRecognition](AmortisationRecognition.md)
+- [AmortisationTakeOnTrueUp](AmortisationTakeOnTrueUp.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)
