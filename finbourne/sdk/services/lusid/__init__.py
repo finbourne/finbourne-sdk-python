@@ -1467,6 +1467,7 @@ from finbourne.sdk.services.lusid.models.paged_resource_list_of_transaction_temp
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_translation_script_id import PagedResourceListOfTranslationScriptId
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_valuation_address_key_template import PagedResourceListOfValuationAddressKeyTemplate
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_valuation_point_instrument import PagedResourceListOfValuationPointInstrument
+from finbourne.sdk.services.lusid.models.paged_resource_list_of_valuation_point_instrument_event import PagedResourceListOfValuationPointInstrumentEvent
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_valuation_point_overview import PagedResourceListOfValuationPointOverview
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_version import PagedResourceListOfVersion
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_virtual_row import PagedResourceListOfVirtualRow
@@ -2425,6 +2426,7 @@ from finbourne.sdk.services.lusid.models.valuation_point_data_response import Va
 from finbourne.sdk.services.lusid.models.valuation_point_diagnostic import ValuationPointDiagnostic
 from finbourne.sdk.services.lusid.models.valuation_point_entity import ValuationPointEntity
 from finbourne.sdk.services.lusid.models.valuation_point_instrument import ValuationPointInstrument
+from finbourne.sdk.services.lusid.models.valuation_point_instrument_event import ValuationPointInstrumentEvent
 from finbourne.sdk.services.lusid.models.valuation_point_overview import ValuationPointOverview
 from finbourne.sdk.services.lusid.models.valuation_point_resource_list_of_accounted_complex_market_data import ValuationPointResourceListOfAccountedComplexMarketData
 from finbourne.sdk.services.lusid.models.valuation_point_resource_list_of_accounted_quote import ValuationPointResourceListOfAccountedQuote
@@ -3970,6 +3972,7 @@ __all__ = [
     "PagedResourceListOfTranslationScriptId",
     "PagedResourceListOfValuationAddressKeyTemplate",
     "PagedResourceListOfValuationPointInstrument",
+    "PagedResourceListOfValuationPointInstrumentEvent",
     "PagedResourceListOfValuationPointOverview",
     "PagedResourceListOfVersion",
     "PagedResourceListOfVirtualRow",
@@ -4928,6 +4931,7 @@ __all__ = [
     "ValuationPointDiagnostic",
     "ValuationPointEntity",
     "ValuationPointInstrument",
+    "ValuationPointInstrumentEvent",
     "ValuationPointOverview",
     "ValuationPointResourceListOfAccountedComplexMarketData",
     "ValuationPointResourceListOfAccountedQuote",
