@@ -378,7 +378,7 @@ wheels = [
 
 [[package]]
 name = "finbourne-sdk"
-version = "0.3.53"
+version = "0.3.54"
 source = { editable = "." }
 dependencies = [
     { name = "aenum" },
