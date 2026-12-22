@@ -550,7 +550,7 @@ This endpoint does not need any parameter.
 ---
 
 # **get_instrument_payment_diary**
-> InstrumentPaymentDiary getInstrumentPaymentDiary = get_instrument_payment_diary(identifier_type, identifier, recipe_scope, recipe_code, effective_at=effective_at, as_at=as_at, scope=scope)
+> InstrumentPaymentDiary getInstrumentPaymentDiary = get_instrument_payment_diary(identifier_type, identifier, recipe_scope, recipe_code, effective_at=effective_at, as_at=as_at, scope=scope, failure_mode=failure_mode)
 
 GetInstrumentPaymentDiary: Get instrument payment diary
 
@@ -567,7 +567,8 @@ recipe_code = 'recipe_code_example' # str
 effective_at = 'effective_at_example' # str (optional)
 as_at = '2013-10-20T19:20:30+01:00' # datetime (optional)
 scope = 'default' # str (optional)
-api_response = api_instance.get_instrument_payment_diary(identifier_type, identifier, recipe_scope, recipe_code, effective_at=effective_at, as_at=as_at, scope=scope)
+failure_mode = 'failure_mode_example' # str (optional)
+api_response = api_instance.get_instrument_payment_diary(identifier_type, identifier, recipe_scope, recipe_code, effective_at=effective_at, as_at=as_at, scope=scope, failure_mode=failure_mode)
 pprint(api_response)
 ```
 
@@ -582,6 +583,7 @@ Name | Type | Description  | Notes
  **effective_at** | **str**| The effective datetime or cut label at which to list the instrument&#39;s properties. Defaults to the current LUSID system datetime if not specified. | [optional] 
  **as_at** | **datetime**| The asAt datetime at which to list the instrument&#39;s properties. Defaults to return the latest version of each property if not specified. | [optional] 
  **scope** | **str**| The scope in which the instrument lies. When not supplied the scope is &#39;default&#39;. | [optional] [default to &#39;default&#39;]
+ **failure_mode** | **str**| What to return when the recipe&#39;s pricing model cannot produce a payment diary. &#39;Fail&#39;, the default, returns the model&#39;s failure or its empty diary. &#39;ContractualSchedule&#39; returns the instrument&#39;s contractual payment schedule with a warning, where the schedule has at least one row; the discount factor and discounted amount of those rows are not set. Default value: Fail. Available values: Fail, ContractualSchedule. | [optional] 
 
 ### Return type
 

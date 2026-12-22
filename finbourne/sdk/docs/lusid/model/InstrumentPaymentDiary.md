@@ -11,6 +11,7 @@ A payment diary containing all the cashflows on a single instrument.
 | **version** | [Version](Version.md) | Optional | *No description available.* |
 | **legs** | [List[InstrumentPaymentDiaryLeg]](InstrumentPaymentDiaryLeg.md) | Optional | Aggregated sets of Cashflows. |
 | **href** | **str** | Optional | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. |
+| **warnings** | [List[Warning]](Warning.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
 
 
@@ -28,12 +29,14 @@ instance = InstrumentPaymentDiary(
     version=Version(...),  # optional
     legs=[],  # optional — Aggregated sets of Cashflows.
     href="...",  # optional — The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.
+    warnings=[],  # optional
     links=[]  # optional
 )
 ```
 
 - [Version](Version.md)
 - [InstrumentPaymentDiaryLeg](InstrumentPaymentDiaryLeg.md) — used in `legs`
+- [Warning](Warning.md)
 - [Link](Link.md)
 
 

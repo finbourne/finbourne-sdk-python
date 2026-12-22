@@ -1624,7 +1624,7 @@ class InstrumentsApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    def get_instrument_payment_diary(self, identifier_type: StrictStr, identifier: StrictStr, recipe_scope: StrictStr, recipe_code: StrictStr, effective_at: Optional[StrictStr] = None, as_at: Optional[datetime] = None, scope: Optional[StrictStr] = None, **kwargs) -> InstrumentPaymentDiary:
+    def get_instrument_payment_diary(self, identifier_type: StrictStr, identifier: StrictStr, recipe_scope: StrictStr, recipe_code: StrictStr, effective_at: Optional[StrictStr] = None, as_at: Optional[datetime] = None, scope: Optional[StrictStr] = None, failure_mode: Optional[StrictStr] = None, **kwargs) -> InstrumentPaymentDiary:
         """GetInstrumentPaymentDiary: Get instrument payment diary  # noqa: E501
 
         Get the payment diary of a single instrument.  # noqa: E501
@@ -1642,6 +1642,8 @@ class InstrumentsApi:
         :type as_at: datetime
         :param scope: The scope in which the instrument lies. When not supplied the scope is 'default'.
         :type scope: str
+        :param failure_mode: What to return when the recipe's pricing model cannot produce a payment diary. 'Fail', the default, returns the model's failure or its empty diary. 'ContractualSchedule' returns the instrument's contractual payment schedule with a warning, where the schedule has at least one row; the discount factor and discounted amount of those rows are not set. Default value: Fail. Available values: Fail, ContractualSchedule.
+        :type failure_mode: str
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
         :type opts: ConfigurationOptions, optional
@@ -1652,11 +1654,11 @@ class InstrumentsApi:
             message = "Error! Please call the get_instrument_payment_diary_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
             raise ValueError(message)
 
-        response = self.get_instrument_payment_diary_with_http_info(identifier_type, identifier, recipe_scope, recipe_code, effective_at, as_at, scope, **kwargs)
+        response = self.get_instrument_payment_diary_with_http_info(identifier_type, identifier, recipe_scope, recipe_code, effective_at, as_at, scope, failure_mode, **kwargs)
         return response.data
 
     @validate_call
-    def get_instrument_payment_diary_with_http_info(self, identifier_type: StrictStr, identifier: StrictStr, recipe_scope: StrictStr, recipe_code: StrictStr, effective_at: Optional[StrictStr] = None, as_at: Optional[datetime] = None, scope: Optional[StrictStr] = None, **kwargs) -> ApiResponse[InstrumentPaymentDiary]:
+    def get_instrument_payment_diary_with_http_info(self, identifier_type: StrictStr, identifier: StrictStr, recipe_scope: StrictStr, recipe_code: StrictStr, effective_at: Optional[StrictStr] = None, as_at: Optional[datetime] = None, scope: Optional[StrictStr] = None, failure_mode: Optional[StrictStr] = None, **kwargs) -> ApiResponse[InstrumentPaymentDiary]:
         """GetInstrumentPaymentDiary: Get instrument payment diary  # noqa: E501
 
         Get the payment diary of a single instrument.  # noqa: E501
@@ -1674,6 +1676,8 @@ class InstrumentsApi:
         :type as_at: datetime
         :param scope: The scope in which the instrument lies. When not supplied the scope is 'default'.
         :type scope: str
+        :param failure_mode: What to return when the recipe's pricing model cannot produce a payment diary. 'Fail', the default, returns the model's failure or its empty diary. 'ContractualSchedule' returns the instrument's contractual payment schedule with a warning, where the schedule has at least one row; the discount factor and discounted amount of those rows are not set. Default value: Fail. Available values: Fail, ContractualSchedule.
+        :type failure_mode: str
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
                                  HTTP response body without reading/decoding.
@@ -1703,7 +1707,8 @@ class InstrumentsApi:
             'recipe_code',
             'effective_at',
             'as_at',
-            'scope'
+            'scope',
+            'failure_mode'
         ]
         _all_params.extend(
             [
@@ -1757,6 +1762,9 @@ class InstrumentsApi:
 
         if _params.get('scope') is not None:  # noqa: E501
             _query_params.append(('scope', _params['scope']))
+
+        if _params.get('failure_mode') is not None:  # noqa: E501
+            _query_params.append(('failureMode', _params['failure_mode']))
 
         # process the header parameters
         _header_params = dict(_params.get('_headers', {}))
@@ -5094,7 +5102,7 @@ class InstrumentsApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    async def get_instrument_payment_diary_async(self, identifier_type: StrictStr, identifier: StrictStr, recipe_scope: StrictStr, recipe_code: StrictStr, effective_at: Optional[StrictStr] = None, as_at: Optional[datetime] = None, scope: Optional[StrictStr] = None, **kwargs) -> InstrumentPaymentDiary:
+    async def get_instrument_payment_diary_async(self, identifier_type: StrictStr, identifier: StrictStr, recipe_scope: StrictStr, recipe_code: StrictStr, effective_at: Optional[StrictStr] = None, as_at: Optional[datetime] = None, scope: Optional[StrictStr] = None, failure_mode: Optional[StrictStr] = None, **kwargs) -> InstrumentPaymentDiary:
             """GetInstrumentPaymentDiary: Get instrument payment diary  # noqa: E501
             Get the payment diary of a single instrument.  # noqa: E501
             
@@ -5112,6 +5120,8 @@ class InstrumentsApi:
             :type as_at: datetime
             :param scope: The scope in which the instrument lies. When not supplied the scope is 'default'.
             :type scope: str
+            :param failure_mode: What to return when the recipe's pricing model cannot produce a payment diary. 'Fail', the default, returns the model's failure or its empty diary. 'ContractualSchedule' returns the instrument's contractual payment schedule with a warning, where the schedule has at least one row; the discount factor and discounted amount of those rows are not set. Default value: Fail. Available values: Fail, ContractualSchedule.
+            :type failure_mode: str
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
             :type opts: ConfigurationOptions, optional
@@ -5122,11 +5132,11 @@ class InstrumentsApi:
                 message = "Error! Please call the get_instrument_payment_diary_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
                 raise ValueError(message)
 
-            response = await self.get_instrument_payment_diary_with_http_info_async(identifier_type, identifier, recipe_scope, recipe_code, effective_at, as_at, scope, **kwargs)
+            response = await self.get_instrument_payment_diary_with_http_info_async(identifier_type, identifier, recipe_scope, recipe_code, effective_at, as_at, scope, failure_mode, **kwargs)
             return response.data
 
     @validate_call
-    async def get_instrument_payment_diary_with_http_info_async(self, identifier_type: StrictStr, identifier: StrictStr, recipe_scope: StrictStr, recipe_code: StrictStr, effective_at: Optional[StrictStr] = None, as_at: Optional[datetime] = None, scope: Optional[StrictStr] = None, **kwargs) -> ApiResponse[InstrumentPaymentDiary]:
+    async def get_instrument_payment_diary_with_http_info_async(self, identifier_type: StrictStr, identifier: StrictStr, recipe_scope: StrictStr, recipe_code: StrictStr, effective_at: Optional[StrictStr] = None, as_at: Optional[datetime] = None, scope: Optional[StrictStr] = None, failure_mode: Optional[StrictStr] = None, **kwargs) -> ApiResponse[InstrumentPaymentDiary]:
             """GetInstrumentPaymentDiary: Get instrument payment diary  # noqa: E501
 
             Get the payment diary of a single instrument.  # noqa: E501
@@ -5145,6 +5155,8 @@ class InstrumentsApi:
             :type as_at: datetime
             :param scope: The scope in which the instrument lies. When not supplied the scope is 'default'.
             :type scope: str
+            :param failure_mode: What to return when the recipe's pricing model cannot produce a payment diary. 'Fail', the default, returns the model's failure or its empty diary. 'ContractualSchedule' returns the instrument's contractual payment schedule with a warning, where the schedule has at least one row; the discount factor and discounted amount of those rows are not set. Default value: Fail. Available values: Fail, ContractualSchedule.
+            :type failure_mode: str
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the
                                     HTTP response body without reading/decoding.
@@ -5174,7 +5186,8 @@ class InstrumentsApi:
                 'recipe_code',
                 'effective_at',
                 'as_at',
-                'scope'
+                'scope',
+                'failure_mode'
             ]
             _all_params.extend(
                 [
@@ -5228,6 +5241,9 @@ class InstrumentsApi:
 
             if _params.get('scope') is not None:  # noqa: E501
                 _query_params.append(('scope', _params['scope']))
+
+            if _params.get('failure_mode') is not None:  # noqa: E501
+                _query_params.append(('failureMode', _params['failure_mode']))
 
             # process the header parameters
             _header_params = dict(_params.get('_headers', {}))
