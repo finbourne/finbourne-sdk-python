@@ -1559,7 +1559,6 @@ from finbourne.sdk.services.lusid.models.query_fund_cash_statement_parameters im
 from finbourne.sdk.services.lusid.models.query_instrument_events_request import QueryInstrumentEventsRequest
 from finbourne.sdk.services.lusid.models.query_relational_dataset_request import QueryRelationalDatasetRequest
 from finbourne.sdk.services.lusid.models.query_trade_tickets_request import QueryTradeTicketsRequest
-from finbourne.sdk.services.lusid.models.query_withholding_tax_claim_corrections_request import QueryWithholdingTaxClaimCorrectionsRequest
 from finbourne.sdk.services.lusid.models.query_withholding_tax_claims_request import QueryWithholdingTaxClaimsRequest
 from finbourne.sdk.services.lusid.models.queryable_key import QueryableKey
 from finbourne.sdk.services.lusid.models.queryable_keys_for_metrics_request import QueryableKeysForMetricsRequest
@@ -1831,7 +1830,6 @@ from finbourne.sdk.services.lusid.models.resource_list_of_transfer import Resour
 from finbourne.sdk.services.lusid.models.resource_list_of_value_type import ResourceListOfValueType
 from finbourne.sdk.services.lusid.models.resource_list_of_virtual_transaction_override_record import ResourceListOfVirtualTransactionOverrideRecord
 from finbourne.sdk.services.lusid.models.resource_list_of_withholding_tax_claim import ResourceListOfWithholdingTaxClaim
-from finbourne.sdk.services.lusid.models.resource_list_of_withholding_tax_claim_corrections import ResourceListOfWithholdingTaxClaimCorrections
 from finbourne.sdk.services.lusid.models.resource_list_with_post_bodies_of_settlement_activity_to_settlement_activity_query import ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery
 from finbourne.sdk.services.lusid.models.resource_list_with_warnings_of_fund_partner import ResourceListWithWarningsOfFundPartner
 from finbourne.sdk.services.lusid.models.resource_list_with_warnings_of_partner_capital_account import ResourceListWithWarningsOfPartnerCapitalAccount
@@ -2380,11 +2378,9 @@ from finbourne.sdk.services.lusid.models.whole_loan_facility import WholeLoanFac
 from finbourne.sdk.services.lusid.models.wht_parameters import WhtParameters
 from finbourne.sdk.services.lusid.models.withholding_tax_alternative_match import WithholdingTaxAlternativeMatch
 from finbourne.sdk.services.lusid.models.withholding_tax_claim import WithholdingTaxClaim
-from finbourne.sdk.services.lusid.models.withholding_tax_claim_corrections import WithholdingTaxClaimCorrections
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_deadline import WithholdingTaxClaimDeadline
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_future_booking import WithholdingTaxClaimFutureBooking
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_instruction import WithholdingTaxClaimInstruction
-from finbourne.sdk.services.lusid.models.withholding_tax_claim_instruction_correction import WithholdingTaxClaimInstructionCorrection
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_instruction_part import WithholdingTaxClaimInstructionPart
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_part import WithholdingTaxClaimPart
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_year_end import WithholdingTaxClaimYearEnd
@@ -3965,7 +3961,6 @@ __all__ = [
     "QueryInstrumentEventsRequest",
     "QueryRelationalDatasetRequest",
     "QueryTradeTicketsRequest",
-    "QueryWithholdingTaxClaimCorrectionsRequest",
     "QueryWithholdingTaxClaimsRequest",
     "QueryableKey",
     "QueryableKeysForMetricsRequest",
@@ -4237,7 +4232,6 @@ __all__ = [
     "ResourceListOfValueType",
     "ResourceListOfVirtualTransactionOverrideRecord",
     "ResourceListOfWithholdingTaxClaim",
-    "ResourceListOfWithholdingTaxClaimCorrections",
     "ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery",
     "ResourceListWithWarningsOfFundPartner",
     "ResourceListWithWarningsOfPartnerCapitalAccount",
@@ -4786,11 +4780,9 @@ __all__ = [
     "WhtParameters",
     "WithholdingTaxAlternativeMatch",
     "WithholdingTaxClaim",
-    "WithholdingTaxClaimCorrections",
     "WithholdingTaxClaimDeadline",
     "WithholdingTaxClaimFutureBooking",
     "WithholdingTaxClaimInstruction",
-    "WithholdingTaxClaimInstructionCorrection",
     "WithholdingTaxClaimInstructionPart",
     "WithholdingTaxClaimPart",
     "WithholdingTaxClaimYearEnd",

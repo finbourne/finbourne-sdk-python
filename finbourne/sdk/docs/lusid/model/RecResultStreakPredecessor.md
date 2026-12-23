@@ -6,7 +6,7 @@ The same result in the previous instance, and which streaks it extends.
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **result** | [RecAgedResult](RecAgedResult.md) | Required | *No description available.* |
-| **streak_types** | **List[str]** | Required | Which streaks the predecessor extends: always Core, Difference if the difference of each aggregate rule is unchanged and each non-numeric rule with a difference above zero has the same two values, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open. |
+| **streak_types** | **List[str]** | Required | Which streaks the predecessor extends: always Core, Difference if the aggregate rule differences are unchanged, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open. |
 
 
 ## Usage
@@ -18,7 +18,7 @@ from finbourne.sdk.services.lusid.models.RecResultStreakPredecessor import RecRe
 
 instance = RecResultStreakPredecessor(
     result=RecAgedResult(...),  # required
-    streak_types=  # required — Which streaks the predecessor extends: always Core, Difference if the difference of each aggregate rule is unchanged and each non-numeric rule with a difference above zero has the same two values, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open.
+    streak_types=  # required — Which streaks the predecessor extends: always Core, Difference if the aggregate rule differences are unchanged, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open.
 )
 ```
 

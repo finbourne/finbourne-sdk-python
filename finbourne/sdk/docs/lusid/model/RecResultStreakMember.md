@@ -6,7 +6,7 @@ A member of a result's streak, tagged relative to the requested result.
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | **result** | [RecResult](RecResult.md) | Required | *No description available.* |
-| **streak_types** | **List[str]** | Required | Which streaks the member shares with the requested result: always Core; Difference when, on every link between them, the difference of each aggregate rule is unchanged and each non-numeric rule with a difference above zero has the same two values; Open when it, the requested result and every member between them have an open exception. The requested result is always Difference. Available values: Core, Difference, Open. |
+| **streak_types** | **List[str]** | Required | Which streaks the member shares with the requested result: always Core; Difference when every link between them has unchanged aggregate rule differences; Open when it, the requested result and every member between them have an open exception. The requested result is always Difference. Available values: Core, Difference, Open. |
 | **relation** | **str** | Required | Where the member sits relative to the requested result: Predecessor in an earlier instance, Requested for the result itself, Successor in a later instance. Available values: Predecessor, Requested, Successor. |
 
 
@@ -19,7 +19,7 @@ from finbourne.sdk.services.lusid.models.RecResultStreakMember import RecResultS
 
 instance = RecResultStreakMember(
     result=RecResult(...),  # required
-    streak_types=,  # required — Which streaks the member shares with the requested result: always Core; Difference when, on every link between them, the difference of each aggregate rule is unchanged and each non-numeric rule with a difference above zero has the same two values; Open when it, the requested result and every member between them have an open exception. The requested result is always Difference. Available values: Core, Difference, Open.
+    streak_types=,  # required — Which streaks the member shares with the requested result: always Core; Difference when every link between them has unchanged aggregate rule differences; Open when it, the requested result and every member between them have an open exception. The requested result is always Difference. Available values: Core, Difference, Open.
     relation="..."  # required — Where the member sits relative to the requested result: Predecessor in an earlier instance, Requested for the result itself, Successor in a later instance. Available values: Predecessor, Requested, Successor.
 )
 ```
