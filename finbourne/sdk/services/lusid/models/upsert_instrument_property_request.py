@@ -31,7 +31,8 @@ class UpsertInstrumentPropertyRequest(BaseModel):
     identifier_type:  StrictStr = Field(...,alias="identifierType", description="The unique identifier type to search for the instrument, for example 'Figi'.") 
     identifier:  StrictStr = Field(...,alias="identifier", description="A value of that type to identify the instrument to upsert properties for, for example 'BBG000BLNNV0'.") 
     properties: Optional[List[ModelProperty]] = Field(default=None, description="A set of instrument properties and associated values to store for the instrument. Each property must be from the 'Instrument' domain.")
-    __properties: ClassVar[List[str]] = ["identifierType", "identifier", "properties"]
+    properties_pattern:  Optional[StrictStr] = Field(default=None,alias="propertiesPattern", description="How the properties are applied. 'IndividualProperties' (the default) upserts each property on its own. 'TimeSeriesReplace' treats the properties as the points of one time-variant property's time series: each point needs an effectiveFrom and no effectiveUntil, holds until the next point, and a point with no value leaves a gap. The points replace the property's timeline from the first point onwards, and the key must not appear in any other item for the same instrument. Available values: IndividualProperties, TimeSeriesReplace.") 
+    __properties: ClassVar[List[str]] = ["identifierType", "identifier", "properties", "propertiesPattern"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -79,6 +80,11 @@ class UpsertInstrumentPropertyRequest(BaseModel):
         if self.properties is None and "properties" in self.model_fields_set:
             _dict['properties'] = None
 
+        # set to None if properties_pattern (nullable) is None
+        # and model_fields_set contains the field
+        if self.properties_pattern is None and "properties_pattern" in self.model_fields_set:
+            _dict['propertiesPattern'] = None
+
         return _dict
 
     @classmethod
@@ -93,7 +99,8 @@ class UpsertInstrumentPropertyRequest(BaseModel):
         _obj = UpsertInstrumentPropertyRequest.model_validate({
             "identifier_type": obj.get("identifierType"),
             "identifier": obj.get("identifier"),
-            "properties": [ModelProperty.from_dict(_item) for _item in _v] if (_v := obj.get("properties")) is not None else None
+            "properties": [ModelProperty.from_dict(_item) for _item in _v] if (_v := obj.get("properties")) is not None else None,
+            "properties_pattern": obj.get("propertiesPattern")
         })
         return _obj
 

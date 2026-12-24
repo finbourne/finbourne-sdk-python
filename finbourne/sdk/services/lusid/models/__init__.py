@@ -1354,6 +1354,7 @@ from finbourne.sdk.services.lusid.models.paged_resource_list_of_staged_modificat
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_staging_rule_set import PagedResourceListOfStagingRuleSet
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_tax_change import PagedResourceListOfTaxChange
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_tax_cost_record import PagedResourceListOfTaxCostRecord
+from finbourne.sdk.services.lusid.models.paged_resource_list_of_taxpayer_scope import PagedResourceListOfTaxpayerScope
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_timeline import PagedResourceListOfTimeline
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_transaction_template import PagedResourceListOfTransactionTemplate
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_transaction_template_specification import PagedResourceListOfTransactionTemplateSpecification
@@ -2097,6 +2098,8 @@ from finbourne.sdk.services.lusid.models.tax_take_on_check_row import TaxTakeOnC
 from finbourne.sdk.services.lusid.models.tax_take_on_check_summary import TaxTakeOnCheckSummary
 from finbourne.sdk.services.lusid.models.tax_take_on_loaded_record import TaxTakeOnLoadedRecord
 from finbourne.sdk.services.lusid.models.tax_take_on_reconciliation_response import TaxTakeOnReconciliationResponse
+from finbourne.sdk.services.lusid.models.taxpayer_scope import TaxpayerScope
+from finbourne.sdk.services.lusid.models.taxpayer_scope_tax_year_end import TaxpayerScopeTaxYearEnd
 from finbourne.sdk.services.lusid.models.template_field import TemplateField
 from finbourne.sdk.services.lusid.models.tender_event import TenderEvent
 from finbourne.sdk.services.lusid.models.tender_offer_election import TenderOfferElection
@@ -2308,6 +2311,7 @@ from finbourne.sdk.services.lusid.models.upsert_structured_result_data_request i
 from finbourne.sdk.services.lusid.models.upsert_subscription_request import UpsertSubscriptionRequest
 from finbourne.sdk.services.lusid.models.upsert_tax_cost_records_response import UpsertTaxCostRecordsResponse
 from finbourne.sdk.services.lusid.models.upsert_tax_treatment_override_request import UpsertTaxTreatmentOverrideRequest
+from finbourne.sdk.services.lusid.models.upsert_taxpayer_scope_request import UpsertTaxpayerScopeRequest
 from finbourne.sdk.services.lusid.models.upsert_transaction_properties_response import UpsertTransactionPropertiesResponse
 from finbourne.sdk.services.lusid.models.upsert_transfer_agency_order_request import UpsertTransferAgencyOrderRequest
 from finbourne.sdk.services.lusid.models.upsert_transfer_agency_transaction_from_order_request import UpsertTransferAgencyTransactionFromOrderRequest
@@ -3771,6 +3775,7 @@ __all__ = [
     "PagedResourceListOfStagingRuleSet",
     "PagedResourceListOfTaxChange",
     "PagedResourceListOfTaxCostRecord",
+    "PagedResourceListOfTaxpayerScope",
     "PagedResourceListOfTimeline",
     "PagedResourceListOfTransactionTemplate",
     "PagedResourceListOfTransactionTemplateSpecification",
@@ -4514,6 +4519,8 @@ __all__ = [
     "TaxTakeOnCheckSummary",
     "TaxTakeOnLoadedRecord",
     "TaxTakeOnReconciliationResponse",
+    "TaxpayerScope",
+    "TaxpayerScopeTaxYearEnd",
     "TemplateField",
     "TenderEvent",
     "TenderOfferElection",
@@ -4725,6 +4732,7 @@ __all__ = [
     "UpsertSubscriptionRequest",
     "UpsertTaxCostRecordsResponse",
     "UpsertTaxTreatmentOverrideRequest",
+    "UpsertTaxpayerScopeRequest",
     "UpsertTransactionPropertiesResponse",
     "UpsertTransferAgencyOrderRequest",
     "UpsertTransferAgencyTransactionFromOrderRequest",

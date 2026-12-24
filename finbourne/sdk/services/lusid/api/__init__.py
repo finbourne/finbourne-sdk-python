@@ -95,6 +95,7 @@ from finbourne.sdk.services.lusid.api.subscriptions_api import SubscriptionsApi
 from finbourne.sdk.services.lusid.api.system_configuration_api import SystemConfigurationApi
 from finbourne.sdk.services.lusid.api.tax_classifications_api import TaxClassificationsApi
 from finbourne.sdk.services.lusid.api.tax_rule_sets_api import TaxRuleSetsApi
+from finbourne.sdk.services.lusid.api.taxpayer_scopes_api import TaxpayerScopesApi
 from finbourne.sdk.services.lusid.api.timelines_api import TimelinesApi
 from finbourne.sdk.services.lusid.api.transaction_configuration_api import TransactionConfigurationApi
 from finbourne.sdk.services.lusid.api.transaction_fee_types_api import TransactionFeeTypesApi
@@ -202,6 +203,7 @@ __all__ = [
     "SystemConfigurationApi",
     "TaxClassificationsApi",
     "TaxRuleSetsApi",
+    "TaxpayerScopesApi",
     "TimelinesApi",
     "TransactionConfigurationApi",
     "TransactionFeeTypesApi",

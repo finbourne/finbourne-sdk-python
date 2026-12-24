@@ -154,6 +154,7 @@
 * [SystemConfigurationApi](lusid/api/SystemConfigurationApi.md)
 * [TaxClassificationsApi](lusid/api/TaxClassificationsApi.md)
 * [TaxRuleSetsApi](lusid/api/TaxRuleSetsApi.md)
+* [TaxpayerScopesApi](lusid/api/TaxpayerScopesApi.md)
 * [TimelinesApi](lusid/api/TimelinesApi.md)
 * [TransactionConfigurationApi](lusid/api/TransactionConfigurationApi.md)
 * [TransactionFeeTypesApi](lusid/api/TransactionFeeTypesApi.md)
