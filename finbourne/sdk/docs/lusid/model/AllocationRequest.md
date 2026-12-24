@@ -23,6 +23,7 @@ A request to create or update an Allocation.
 | **counterparty** | **str** | Optional | The counterparty for this allocation. |
 | **execution_ids** | [List[ResourceId]](ResourceId.md) | Optional | The executions associated with this allocation |
 | **custodian_account_id** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
+| **amount** | **float** | Optional | The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration. |
 
 
 ## Usage
@@ -50,7 +51,8 @@ instance = AllocationRequest(
     settlement_currency_fx_rate=0.0,  # optional — The settlement currency to allocation currency FX rate.
     counterparty="...",  # optional — The counterparty for this allocation.
     execution_ids=[],  # optional — The executions associated with this allocation
-    custodian_account_id=ResourceId(...)  # optional
+    custodian_account_id=ResourceId(...),  # optional
+    amount=0.0  # optional — The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration.
 )
 ```
 

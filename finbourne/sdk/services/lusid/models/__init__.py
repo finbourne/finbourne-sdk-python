@@ -1066,6 +1066,7 @@ from finbourne.sdk.services.lusid.models.life_cycle_event_value import LifeCycle
 from finbourne.sdk.services.lusid.models.lineage_member import LineageMember
 from finbourne.sdk.services.lusid.models.link import Link
 from finbourne.sdk.services.lusid.models.liquidation_payment_event import LiquidationPaymentEvent
+from finbourne.sdk.services.lusid.models.liquidity_schedule_row import LiquidityScheduleRow
 from finbourne.sdk.services.lusid.models.list_aggregation_block import ListAggregationBlock
 from finbourne.sdk.services.lusid.models.list_aggregation_reconciliation import ListAggregationReconciliation
 from finbourne.sdk.services.lusid.models.list_aggregation_response import ListAggregationResponse
@@ -1324,6 +1325,7 @@ from finbourne.sdk.services.lusid.models.paged_resource_list_of_order_graph_plac
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_order_instruction import PagedResourceListOfOrderInstruction
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_package import PagedResourceListOfPackage
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_participation import PagedResourceListOfParticipation
+from finbourne.sdk.services.lusid.models.paged_resource_list_of_partner_allocation_table_summary import PagedResourceListOfPartnerAllocationTableSummary
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_payment_instruction import PagedResourceListOfPaymentInstruction
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_person import PagedResourceListOfPerson
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_placement import PagedResourceListOfPlacement
@@ -1379,6 +1381,13 @@ from finbourne.sdk.services.lusid.models.partner_allocation_pool import PartnerA
 from finbourne.sdk.services.lusid.models.partner_allocation_pool_sources import PartnerAllocationPoolSources
 from finbourne.sdk.services.lusid.models.partner_allocation_run_request import PartnerAllocationRunRequest
 from finbourne.sdk.services.lusid.models.partner_allocation_run_result import PartnerAllocationRunResult
+from finbourne.sdk.services.lusid.models.partner_allocation_table import PartnerAllocationTable
+from finbourne.sdk.services.lusid.models.partner_allocation_table_bucket_outcome import PartnerAllocationTableBucketOutcome
+from finbourne.sdk.services.lusid.models.partner_allocation_table_content_request import PartnerAllocationTableContentRequest
+from finbourne.sdk.services.lusid.models.partner_allocation_table_dry_run_result import PartnerAllocationTableDryRunResult
+from finbourne.sdk.services.lusid.models.partner_allocation_table_request import PartnerAllocationTableRequest
+from finbourne.sdk.services.lusid.models.partner_allocation_table_row import PartnerAllocationTableRow
+from finbourne.sdk.services.lusid.models.partner_allocation_table_summary import PartnerAllocationTableSummary
 from finbourne.sdk.services.lusid.models.partner_capital_account import PartnerCapitalAccount
 from finbourne.sdk.services.lusid.models.partner_capital_account_memo import PartnerCapitalAccountMemo
 from finbourne.sdk.services.lusid.models.partner_capital_account_row import PartnerCapitalAccountRow
@@ -1559,6 +1568,7 @@ from finbourne.sdk.services.lusid.models.query_fund_cash_statement_parameters im
 from finbourne.sdk.services.lusid.models.query_instrument_events_request import QueryInstrumentEventsRequest
 from finbourne.sdk.services.lusid.models.query_relational_dataset_request import QueryRelationalDatasetRequest
 from finbourne.sdk.services.lusid.models.query_trade_tickets_request import QueryTradeTicketsRequest
+from finbourne.sdk.services.lusid.models.query_withholding_tax_claim_corrections_request import QueryWithholdingTaxClaimCorrectionsRequest
 from finbourne.sdk.services.lusid.models.query_withholding_tax_claims_request import QueryWithholdingTaxClaimsRequest
 from finbourne.sdk.services.lusid.models.queryable_key import QueryableKey
 from finbourne.sdk.services.lusid.models.queryable_keys_for_metrics_request import QueryableKeysForMetricsRequest
@@ -1830,6 +1840,7 @@ from finbourne.sdk.services.lusid.models.resource_list_of_transfer import Resour
 from finbourne.sdk.services.lusid.models.resource_list_of_value_type import ResourceListOfValueType
 from finbourne.sdk.services.lusid.models.resource_list_of_virtual_transaction_override_record import ResourceListOfVirtualTransactionOverrideRecord
 from finbourne.sdk.services.lusid.models.resource_list_of_withholding_tax_claim import ResourceListOfWithholdingTaxClaim
+from finbourne.sdk.services.lusid.models.resource_list_of_withholding_tax_claim_corrections import ResourceListOfWithholdingTaxClaimCorrections
 from finbourne.sdk.services.lusid.models.resource_list_with_post_bodies_of_settlement_activity_to_settlement_activity_query import ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery
 from finbourne.sdk.services.lusid.models.resource_list_with_warnings_of_fund_partner import ResourceListWithWarningsOfFundPartner
 from finbourne.sdk.services.lusid.models.resource_list_with_warnings_of_partner_capital_account import ResourceListWithWarningsOfPartnerCapitalAccount
@@ -1878,6 +1889,7 @@ from finbourne.sdk.services.lusid.models.run_compliance_v3_request import RunCom
 from finbourne.sdk.services.lusid.models.run_standard_compliance_v3_request import RunStandardComplianceV3Request
 from finbourne.sdk.services.lusid.models.save_allocations_request import SaveAllocationsRequest
 from finbourne.sdk.services.lusid.models.scaling_methodology import ScalingMethodology
+from finbourne.sdk.services.lusid.models.scenario_cash_flow_rule import ScenarioCashFlowRule
 from finbourne.sdk.services.lusid.models.scenario_definition import ScenarioDefinition
 from finbourne.sdk.services.lusid.models.scenario_diagnostics import ScenarioDiagnostics
 from finbourne.sdk.services.lusid.models.scenario_preview_applied_shift import ScenarioPreviewAppliedShift
@@ -2369,6 +2381,7 @@ from finbourne.sdk.services.lusid.models.volatility_metric import VolatilityMetr
 from finbourne.sdk.services.lusid.models.volatility_swap import VolatilitySwap
 from finbourne.sdk.services.lusid.models.warning import Warning
 from finbourne.sdk.services.lusid.models.warrants_exercise_event import WarrantsExerciseEvent
+from finbourne.sdk.services.lusid.models.wash_sale_take_on import WashSaleTakeOn
 from finbourne.sdk.services.lusid.models.weekend_mask import WeekendMask
 from finbourne.sdk.services.lusid.models.weighted_allocation_service_run_request import WeightedAllocationServiceRunRequest
 from finbourne.sdk.services.lusid.models.weighted_instrument import WeightedInstrument
@@ -2378,9 +2391,11 @@ from finbourne.sdk.services.lusid.models.whole_loan_facility import WholeLoanFac
 from finbourne.sdk.services.lusid.models.wht_parameters import WhtParameters
 from finbourne.sdk.services.lusid.models.withholding_tax_alternative_match import WithholdingTaxAlternativeMatch
 from finbourne.sdk.services.lusid.models.withholding_tax_claim import WithholdingTaxClaim
+from finbourne.sdk.services.lusid.models.withholding_tax_claim_corrections import WithholdingTaxClaimCorrections
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_deadline import WithholdingTaxClaimDeadline
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_future_booking import WithholdingTaxClaimFutureBooking
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_instruction import WithholdingTaxClaimInstruction
+from finbourne.sdk.services.lusid.models.withholding_tax_claim_instruction_correction import WithholdingTaxClaimInstructionCorrection
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_instruction_part import WithholdingTaxClaimInstructionPart
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_part import WithholdingTaxClaimPart
 from finbourne.sdk.services.lusid.models.withholding_tax_claim_year_end import WithholdingTaxClaimYearEnd
@@ -3468,6 +3483,7 @@ __all__ = [
     "LineageMember",
     "Link",
     "LiquidationPaymentEvent",
+    "LiquidityScheduleRow",
     "ListAggregationBlock",
     "ListAggregationReconciliation",
     "ListAggregationResponse",
@@ -3726,6 +3742,7 @@ __all__ = [
     "PagedResourceListOfOrderInstruction",
     "PagedResourceListOfPackage",
     "PagedResourceListOfParticipation",
+    "PagedResourceListOfPartnerAllocationTableSummary",
     "PagedResourceListOfPaymentInstruction",
     "PagedResourceListOfPerson",
     "PagedResourceListOfPlacement",
@@ -3781,6 +3798,13 @@ __all__ = [
     "PartnerAllocationPoolSources",
     "PartnerAllocationRunRequest",
     "PartnerAllocationRunResult",
+    "PartnerAllocationTable",
+    "PartnerAllocationTableBucketOutcome",
+    "PartnerAllocationTableContentRequest",
+    "PartnerAllocationTableDryRunResult",
+    "PartnerAllocationTableRequest",
+    "PartnerAllocationTableRow",
+    "PartnerAllocationTableSummary",
     "PartnerCapitalAccount",
     "PartnerCapitalAccountMemo",
     "PartnerCapitalAccountRow",
@@ -3961,6 +3985,7 @@ __all__ = [
     "QueryInstrumentEventsRequest",
     "QueryRelationalDatasetRequest",
     "QueryTradeTicketsRequest",
+    "QueryWithholdingTaxClaimCorrectionsRequest",
     "QueryWithholdingTaxClaimsRequest",
     "QueryableKey",
     "QueryableKeysForMetricsRequest",
@@ -4232,6 +4257,7 @@ __all__ = [
     "ResourceListOfValueType",
     "ResourceListOfVirtualTransactionOverrideRecord",
     "ResourceListOfWithholdingTaxClaim",
+    "ResourceListOfWithholdingTaxClaimCorrections",
     "ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery",
     "ResourceListWithWarningsOfFundPartner",
     "ResourceListWithWarningsOfPartnerCapitalAccount",
@@ -4280,6 +4306,7 @@ __all__ = [
     "RunStandardComplianceV3Request",
     "SaveAllocationsRequest",
     "ScalingMethodology",
+    "ScenarioCashFlowRule",
     "ScenarioDefinition",
     "ScenarioDiagnostics",
     "ScenarioPreviewAppliedShift",
@@ -4771,6 +4798,7 @@ __all__ = [
     "VolatilitySwap",
     "Warning",
     "WarrantsExerciseEvent",
+    "WashSaleTakeOn",
     "WeekendMask",
     "WeightedAllocationServiceRunRequest",
     "WeightedInstrument",
@@ -4780,9 +4808,11 @@ __all__ = [
     "WhtParameters",
     "WithholdingTaxAlternativeMatch",
     "WithholdingTaxClaim",
+    "WithholdingTaxClaimCorrections",
     "WithholdingTaxClaimDeadline",
     "WithholdingTaxClaimFutureBooking",
     "WithholdingTaxClaimInstruction",
+    "WithholdingTaxClaimInstructionCorrection",
     "WithholdingTaxClaimInstructionPart",
     "WithholdingTaxClaimPart",
     "WithholdingTaxClaimYearEnd",

@@ -37,9 +37,11 @@ from finbourne.sdk.services.lusid.models.deleted_entity_response import DeletedE
 from finbourne.sdk.services.lusid.models.operation import Operation
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_withholding_tax_configuration import PagedResourceListOfWithholdingTaxConfiguration
 from finbourne.sdk.services.lusid.models.paged_resource_list_of_withholding_tax_dataset import PagedResourceListOfWithholdingTaxDataset
+from finbourne.sdk.services.lusid.models.query_withholding_tax_claim_corrections_request import QueryWithholdingTaxClaimCorrectionsRequest
 from finbourne.sdk.services.lusid.models.query_withholding_tax_claims_request import QueryWithholdingTaxClaimsRequest
 from finbourne.sdk.services.lusid.models.resolve_withholding_tax_request import ResolveWithholdingTaxRequest
 from finbourne.sdk.services.lusid.models.resource_list_of_withholding_tax_claim import ResourceListOfWithholdingTaxClaim
+from finbourne.sdk.services.lusid.models.resource_list_of_withholding_tax_claim_corrections import ResourceListOfWithholdingTaxClaimCorrections
 from finbourne.sdk.services.lusid.models.upsert_withholding_tax_claim_deadline_request import UpsertWithholdingTaxClaimDeadlineRequest
 from finbourne.sdk.services.lusid.models.upsert_withholding_tax_configuration_request import UpsertWithholdingTaxConfigurationRequest
 from finbourne.sdk.services.lusid.models.upsert_withholding_tax_de_minimis_cut_off_request import UpsertWithholdingTaxDeMinimisCutOffRequest
@@ -2349,6 +2351,144 @@ class WithholdingTaxApi:
 
         return self.sync_api_client.call_api(
             '/api/api/withholdingtax/datasetdefinitions/{scope}/{code}', 'PATCH',
+            _path_params,
+            _query_params,
+            _header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            response_types_map=_response_types_map,
+            auth_settings=_auth_settings,
+            _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=_params.get('_preload_content', True),
+            _request_timeout=_params.get('_request_timeout'),
+            opts=_params.get('opts'),
+            collection_formats=_collection_formats,
+            _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
+    def query_withholding_tax_claim_corrections(self, query_withholding_tax_claim_corrections_request: QueryWithholdingTaxClaimCorrectionsRequest, as_at: Optional[datetime] = None, **kwargs) -> ResourceListOfWithholdingTaxClaimCorrections:
+        """[EARLY ACCESS] QueryWithholdingTaxClaimCorrections: Query the corrections of the instructions of a Withholding Tax reclaim claim.  # noqa: E501
+
+        Lists what later writes changed on the receipts, write-offs and confirmations of held cash of one claim: a  change of the amount, of the actual settlement datetime or of the kind, a cancellation, a reactivation, a deletion  and a rebooking, each with the asAt datetime at which it was entered. A change to anything else, such as a reason  code, is not a correction. The instructions are those that the claims query lists for the claim at the  effective datetime, and the deleted instructions that it would list. A correction that was entered after the  asAt datetime of the request is not listed. With includeYearEnd, a booking that is late for the last year-end  of the portfolio's fund is listed too, and each correction says if it is since that year-end.                The claims of one instrument event that differ in custodian account, currency, pay date or direction have the  same id, so the response has one item for each claim with the id. It is empty when the portfolio has no claim  with the id. The request is refused when the claims query refuses the caller for the portfolio.  # noqa: E501
+        :param query_withholding_tax_claim_corrections_request: The portfolio, the id of the claim, and the effective datetime at which to read the claim. (required)
+        :type query_withholding_tax_claim_corrections_request: QueryWithholdingTaxClaimCorrectionsRequest
+        :param as_at: The asAt datetime at which to read the claim and its corrections. Defaults to the latest version if not specified.
+        :type as_at: datetime
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :return: Returns the result object.
+        :rtype: ResourceListOfWithholdingTaxClaimCorrections
+        """
+        if '_preload_content' in kwargs:
+            message = "Error! Please call the query_withholding_tax_claim_corrections_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+            raise ValueError(message)
+
+        response = self.query_withholding_tax_claim_corrections_with_http_info(query_withholding_tax_claim_corrections_request, as_at, **kwargs)
+        return response.data
+
+    @validate_call
+    def query_withholding_tax_claim_corrections_with_http_info(self, query_withholding_tax_claim_corrections_request: QueryWithholdingTaxClaimCorrectionsRequest, as_at: Optional[datetime] = None, **kwargs) -> ApiResponse[ResourceListOfWithholdingTaxClaimCorrections]:
+        """[EARLY ACCESS] QueryWithholdingTaxClaimCorrections: Query the corrections of the instructions of a Withholding Tax reclaim claim.  # noqa: E501
+
+        Lists what later writes changed on the receipts, write-offs and confirmations of held cash of one claim: a  change of the amount, of the actual settlement datetime or of the kind, a cancellation, a reactivation, a deletion  and a rebooking, each with the asAt datetime at which it was entered. A change to anything else, such as a reason  code, is not a correction. The instructions are those that the claims query lists for the claim at the  effective datetime, and the deleted instructions that it would list. A correction that was entered after the  asAt datetime of the request is not listed. With includeYearEnd, a booking that is late for the last year-end  of the portfolio's fund is listed too, and each correction says if it is since that year-end.                The claims of one instrument event that differ in custodian account, currency, pay date or direction have the  same id, so the response has one item for each claim with the id. It is empty when the portfolio has no claim  with the id. The request is refused when the claims query refuses the caller for the portfolio.  # noqa: E501
+        :param query_withholding_tax_claim_corrections_request: The portfolio, the id of the claim, and the effective datetime at which to read the claim. (required)
+        :type query_withholding_tax_claim_corrections_request: QueryWithholdingTaxClaimCorrectionsRequest
+        :param as_at: The asAt datetime at which to read the claim and its corrections. Defaults to the latest version if not specified.
+        :type as_at: datetime
+        :param _preload_content: if False, the ApiResponse.data will
+                                 be set to none and raw_data will store the
+                                 HTTP response body without reading/decoding.
+                                 Default is True.
+        :type _preload_content: bool, optional
+        :param _return_http_data_only: response data instead of ApiResponse
+                                       object with status code, headers, etc
+        :type _return_http_data_only: bool, optional
+        :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+        :param opts: Configuration options for this request
+        :type opts: ConfigurationOptions, optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+        :rtype: tuple(ResourceListOfWithholdingTaxClaimCorrections, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        _params = locals()
+
+        _all_params = [
+            'query_withholding_tax_claim_corrections_request',
+            'as_at'
+        ]
+        _all_params.extend(
+            [
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers',
+                'opts'
+            ]
+        )
+
+        # validate the arguments
+        for _key, _val in _params['kwargs'].items():
+            if _key not in _all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method query_withholding_tax_claim_corrections" % _key
+                )
+            _params[_key] = _val
+        del _params['kwargs']
+
+        _collection_formats = {}
+
+        # process the path parameters
+        _path_params = {}
+
+        # process the query parameters
+        _query_params = []
+        if _params.get('as_at') is not None:  # noqa: E501
+            if isinstance(_params['as_at'], datetime):
+                _query_params.append(('asAt', _params['as_at'].strftime(self.sync_api_client.configuration.datetime_format)))
+            else:
+                _query_params.append(('asAt', _params['as_at']))
+
+        # process the header parameters
+        _header_params = dict(_params.get('_headers', {}))
+        # process the form parameters
+        _form_params = []
+        _files = {}
+        # process the body parameter
+        _body_params = None
+        if _params['query_withholding_tax_claim_corrections_request'] is not None:
+            _body_params = _params['query_withholding_tax_claim_corrections_request']
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.sync_api_client.select_header_accept(
+            ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+        # set the HTTP header `Content-Type`
+        _content_types_list = _params.get('_content_type',
+            self.sync_api_client.select_header_content_type(
+                ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+        if _content_types_list:
+                _header_params['Content-Type'] = _content_types_list
+
+        # authentication setting
+        _auth_settings = ['oauth2']  # noqa: E501
+
+        _response_types_map = {
+            '200': "ResourceListOfWithholdingTaxClaimCorrections",
+            '400': "LusidValidationProblemDetails",
+        }
+
+        return self.sync_api_client.call_api(
+            '/api/api/withholdingtax/claims/corrections/$query', 'POST',
             _path_params,
             _query_params,
             _header_params,
@@ -5112,6 +5252,145 @@ class WithholdingTaxApi:
 
             return await self.api_client.call_api_async(
                 '/api/api/withholdingtax/datasetdefinitions/{scope}/{code}', 'PATCH',
+                _path_params,
+                _query_params,
+                _header_params,
+                body=_body_params,
+                post_params=_form_params,
+                files=_files,
+                response_types_map=_response_types_map,
+                auth_settings=_auth_settings,
+                _return_http_data_only=_params.get('_return_http_data_only'),  # noqa: E501
+                _preload_content=_params.get('_preload_content', True),
+                _request_timeout=_params.get('_request_timeout'),
+                opts=_params.get('opts'),
+                collection_formats=_collection_formats,
+                _request_auth=_params.get('_request_auth'), model_klass=packageModels)
+
+    @validate_call
+    async def query_withholding_tax_claim_corrections_async(self, query_withholding_tax_claim_corrections_request: QueryWithholdingTaxClaimCorrectionsRequest, as_at: Optional[datetime] = None, **kwargs) -> ResourceListOfWithholdingTaxClaimCorrections:
+            """[EARLY ACCESS] QueryWithholdingTaxClaimCorrections: Query the corrections of the instructions of a Withholding Tax reclaim claim.  # noqa: E501
+            Lists what later writes changed on the receipts, write-offs and confirmations of held cash of one claim: a  change of the amount, of the actual settlement datetime or of the kind, a cancellation, a reactivation, a deletion  and a rebooking, each with the asAt datetime at which it was entered. A change to anything else, such as a reason  code, is not a correction. The instructions are those that the claims query lists for the claim at the  effective datetime, and the deleted instructions that it would list. A correction that was entered after the  asAt datetime of the request is not listed. With includeYearEnd, a booking that is late for the last year-end  of the portfolio's fund is listed too, and each correction says if it is since that year-end.                The claims of one instrument event that differ in custodian account, currency, pay date or direction have the  same id, so the response has one item for each claim with the id. It is empty when the portfolio has no claim  with the id. The request is refused when the claims query refuses the caller for the portfolio.  # noqa: E501
+            
+            :param query_withholding_tax_claim_corrections_request: The portfolio, the id of the claim, and the effective datetime at which to read the claim. (required)
+            :type query_withholding_tax_claim_corrections_request: QueryWithholdingTaxClaimCorrectionsRequest
+            :param as_at: The asAt datetime at which to read the claim and its corrections. Defaults to the latest version if not specified.
+            :type as_at: datetime
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: ResourceListOfWithholdingTaxClaimCorrections
+            """
+            if '_preload_content' in kwargs:
+                message = "Error! Please call the query_withholding_tax_claim_corrections_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
+                raise ValueError(message)
+
+            response = await self.query_withholding_tax_claim_corrections_with_http_info_async(query_withholding_tax_claim_corrections_request, as_at, **kwargs)
+            return response.data
+
+    @validate_call
+    async def query_withholding_tax_claim_corrections_with_http_info_async(self, query_withholding_tax_claim_corrections_request: QueryWithholdingTaxClaimCorrectionsRequest, as_at: Optional[datetime] = None, **kwargs) -> ApiResponse[ResourceListOfWithholdingTaxClaimCorrections]:
+            """[EARLY ACCESS] QueryWithholdingTaxClaimCorrections: Query the corrections of the instructions of a Withholding Tax reclaim claim.  # noqa: E501
+
+            Lists what later writes changed on the receipts, write-offs and confirmations of held cash of one claim: a  change of the amount, of the actual settlement datetime or of the kind, a cancellation, a reactivation, a deletion  and a rebooking, each with the asAt datetime at which it was entered. A change to anything else, such as a reason  code, is not a correction. The instructions are those that the claims query lists for the claim at the  effective datetime, and the deleted instructions that it would list. A correction that was entered after the  asAt datetime of the request is not listed. With includeYearEnd, a booking that is late for the last year-end  of the portfolio's fund is listed too, and each correction says if it is since that year-end.                The claims of one instrument event that differ in custodian account, currency, pay date or direction have the  same id, so the response has one item for each claim with the id. It is empty when the portfolio has no claim  with the id. The request is refused when the claims query refuses the caller for the portfolio.  # noqa: E501
+
+            :param query_withholding_tax_claim_corrections_request: The portfolio, the id of the claim, and the effective datetime at which to read the claim. (required)
+            :type query_withholding_tax_claim_corrections_request: QueryWithholdingTaxClaimCorrectionsRequest
+            :param as_at: The asAt datetime at which to read the claim and its corrections. Defaults to the latest version if not specified.
+            :type as_at: datetime
+            :param _preload_content: if False, the ApiResponse.data will
+                                    be set to none and raw_data will store the
+                                    HTTP response body without reading/decoding.
+                                    Default is True.
+            :type _preload_content: bool, optional
+            :param _return_http_data_only: response data instead of ApiResponse
+                                          object with status code, headers, etc
+            :type _return_http_data_only: bool, optional
+            :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
+            :param opts: Configuration options for this request
+            :type opts: ConfigurationOptions, optional
+            :param _request_auth: set to override the auth_settings for an a single
+                                  request; this effectively ignores the authentication
+                                  in the spec for a single request.
+            :type _request_auth: dict, optional
+            :type _content_type: string, optional: force content-type for the request
+            :return: Returns an coroutine ApiResponse object.
+            :rtype: tuple(ResourceListOfWithholdingTaxClaimCorrections, status_code(int), headers(HTTPHeaderDict))
+            """
+
+            _params = locals()
+
+            _all_params = [
+                'query_withholding_tax_claim_corrections_request',
+                'as_at'
+            ]
+            _all_params.extend(
+                [
+                    '_return_http_data_only',
+                    '_preload_content',
+                    '_request_timeout',
+                    '_request_auth',
+                    '_content_type',
+                    '_headers',
+                    'opts'
+                ]
+            )
+
+            # validate the arguments
+            for _key, _val in _params['kwargs'].items():
+                if _key not in _all_params:
+                    raise ApiTypeError(
+                        "Got an unexpected keyword argument '%s'"
+                        " to method query_withholding_tax_claim_corrections" % _key
+                    )
+                _params[_key] = _val
+            del _params['kwargs']
+
+            _collection_formats = {}
+
+            # process the path parameters
+            _path_params = {}
+
+            # process the query parameters
+            _query_params = []
+            if _params.get('as_at') is not None:  # noqa: E501
+                if isinstance(_params['as_at'], datetime):
+                    _query_params.append(('asAt', _params['as_at'].strftime(self.api_client.configuration.datetime_format)))
+                else:
+                    _query_params.append(('asAt', _params['as_at']))
+
+            # process the header parameters
+            _header_params = dict(_params.get('_headers', {}))
+            # process the form parameters
+            _form_params = []
+            _files = {}
+            # process the body parameter
+            _body_params = None
+            if _params['query_withholding_tax_claim_corrections_request'] is not None:
+                _body_params = _params['query_withholding_tax_claim_corrections_request']
+
+            # set the HTTP header `Accept`
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                ['text/plain', 'application/json', 'text/json'])  # noqa: E501
+
+            # set the HTTP header `Content-Type`
+            _content_types_list = _params.get('_content_type',
+                self.api_client.select_header_content_type(
+                    ['application/json-patch+json', 'application/json', 'text/json', 'application/*+json']))
+            if _content_types_list:
+                    _header_params['Content-Type'] = _content_types_list
+
+            # authentication setting
+            _auth_settings = ['oauth2']  # noqa: E501
+
+            _response_types_map = {
+                '200': "ResourceListOfWithholdingTaxClaimCorrections",
+                '400': "LusidValidationProblemDetails",
+            }
+
+            return await self.api_client.call_api_async(
+                '/api/api/withholdingtax/claims/corrections/$query', 'POST',
                 _path_params,
                 _query_params,
                 _header_params,

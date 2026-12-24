@@ -48,7 +48,8 @@ class QueryBucketCashFlowDrillDownRequest(BaseModel):
     starting_balance:  Optional[StrictStr] = Field(default=None,alias="startingBalance", description="The balance the ladder opens with: 'Zero' (default) or 'PortfolioCashBalance'. 'PortfolioCashBalance' is not supported with a CashType of 'TradeDate'. Available values: PortfolioCashBalance, Zero.") 
     bucketing_schedule: BucketingSchedule = Field(alias="bucketingSchedule")
     rounding_method:  Optional[StrictStr] = Field(default=None,alias="roundingMethod", description="How a cash flow is allocated to a period. Only RoundUp, the default, is supported; RoundDown is refused. Which period a cash flow on a boundary falls in is decided by StartInclusive and EndInclusive. Available values: RoundUp, RoundDown.") 
-    __properties: ClassVar[List[str]] = ["asAt", "bucketStart", "bucketEnd", "startInclusive", "endInclusive", "portfolioEntityIds", "effectiveAt", "recipeId", "reportCurrency", "excludeUnsettledTrades", "haircutRules", "cashType", "fxRateType", "windowStart", "startingBalance", "bucketingSchedule", "roundingMethod"]
+    scenario: Optional[ResourceId] = None
+    __properties: ClassVar[List[str]] = ["asAt", "bucketStart", "bucketEnd", "startInclusive", "endInclusive", "portfolioEntityIds", "effectiveAt", "recipeId", "reportCurrency", "excludeUnsettledTrades", "haircutRules", "cashType", "fxRateType", "windowStart", "startingBalance", "bucketingSchedule", "roundingMethod", "scenario"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -104,6 +105,9 @@ class QueryBucketCashFlowDrillDownRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of bucketing_schedule
         if self.bucketing_schedule:
             _dict['bucketingSchedule'] = self.bucketing_schedule.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of scenario
+        if self.scenario:
+            _dict['scenario'] = self.scenario.to_dict(by_alias=by_alias)
         # set to None if as_at (nullable) is None
         # and model_fields_set contains the field
         if self.as_at is None and "as_at" in self.model_fields_set:
@@ -167,7 +171,8 @@ class QueryBucketCashFlowDrillDownRequest(BaseModel):
             "window_start": obj.get("windowStart"),
             "starting_balance": obj.get("startingBalance"),
             "bucketing_schedule": BucketingSchedule.from_dict(_v) if (_v := obj.get("bucketingSchedule")) is not None else None,
-            "rounding_method": obj.get("roundingMethod")
+            "rounding_method": obj.get("roundingMethod"),
+            "scenario": ResourceId.from_dict(_v) if (_v := obj.get("scenario")) is not None else None
         })
         return _obj
 

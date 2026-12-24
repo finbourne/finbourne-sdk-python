@@ -23,6 +23,7 @@ from uuid import UUID
 from pydantic import StrictStr, Field, BaseModel, StrictInt, StrictBool, StrictFloat, StrictBytes, ConfigDict, field_validator, conlist 
 from finbourne.sdk.services.lusid.models.chargeable_gains_take_on import ChargeableGainsTakeOn
 from finbourne.sdk.services.lusid.models.currency_and_amount import CurrencyAndAmount
+from finbourne.sdk.services.lusid.models.wash_sale_take_on import WashSaleTakeOn
 
 
 class TargetTaxLot(BaseModel):
@@ -46,7 +47,8 @@ class TargetTaxLot(BaseModel):
     balance: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The balance of the tax-lot in the settlement currency. Only used for a position in a FlexibleDeposit or a standalone FlexibleLoan, where the balance of the tax-lot is set, or adjusted, to this value. If populated for any other instrument, the value is ignored.")
     accrued_interest: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The accrued interest of the tax-lot at the start of the effective date, in the settlement currency. Only used for a position in a FlexibleDeposit or a standalone FlexibleLoan, where the accrued interest of the tax-lot is set, or adjusted, to this value. If populated for any other instrument, the value is ignored.", alias="accruedInterest")
     supplied_effective_yield: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The effective yield of the tax-lot, as an annual rate compounded on the bond's coupon frequency, for example 0.05 for 5%. If supplied, the tax-lot's cost is amortised at this yield from the adjustment date forward, in place of the yield LUSID solves, and any balance the yield leaves is recognised on the date the amortisation runs to; if not supplied, a tax-lot that already has a supplied effective yield keeps it. A yield supplied before a call or put date the tax-lot is amortised to ends with that date, after which the cost is amortised at the yield LUSID solves unless a yield is supplied on or after that date; a yield supplied on or after that date, whether or not its value has changed, is used from the day after it is supplied towards the next call, put or maturity. A valuation on the date of an adjustment that carries a yield reports no amortisation diagnostics for the tax-lot, because the tax-lot is stated on that date; this shows on a call or put date where the yield is restated, on the date a corrected yield arrives and on a take-on date.", alias="suppliedEffectiveYield")
-    __properties: ClassVar[List[str]] = ["units", "cost", "portfolioCost", "price", "purchaseDate", "settlementDate", "notionalCost", "variationMargin", "variationMarginPortfolioCcy", "amortisedCost", "currentFace", "chargeableGainsTakeOn", "variationMarginAccrued", "variationMarginAccruedPortfolioCcy", "balance", "accruedInterest", "suppliedEffectiveYield"]
+    wash_sale_take_on: Optional[WashSaleTakeOn] = Field(default=None, alias="washSaleTakeOn")
+    __properties: ClassVar[List[str]] = ["units", "cost", "portfolioCost", "price", "purchaseDate", "settlementDate", "notionalCost", "variationMargin", "variationMarginPortfolioCcy", "amortisedCost", "currentFace", "chargeableGainsTakeOn", "variationMarginAccrued", "variationMarginAccruedPortfolioCcy", "balance", "accruedInterest", "suppliedEffectiveYield", "washSaleTakeOn"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -88,6 +90,9 @@ class TargetTaxLot(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of chargeable_gains_take_on
         if self.chargeable_gains_take_on:
             _dict['chargeableGainsTakeOn'] = self.chargeable_gains_take_on.to_dict(by_alias=by_alias)
+        # override the default output from pydantic by calling `to_dict()` of wash_sale_take_on
+        if self.wash_sale_take_on:
+            _dict['washSaleTakeOn'] = self.wash_sale_take_on.to_dict(by_alias=by_alias)
         # set to None if portfolio_cost (nullable) is None
         # and model_fields_set contains the field
         if self.portfolio_cost is None and "portfolio_cost" in self.model_fields_set:
@@ -186,7 +191,8 @@ class TargetTaxLot(BaseModel):
             "variation_margin_accrued_portfolio_ccy": obj.get("variationMarginAccruedPortfolioCcy"),
             "balance": obj.get("balance"),
             "accrued_interest": obj.get("accruedInterest"),
-            "supplied_effective_yield": obj.get("suppliedEffectiveYield")
+            "supplied_effective_yield": obj.get("suppliedEffectiveYield"),
+            "wash_sale_take_on": WashSaleTakeOn.from_dict(_v) if (_v := obj.get("washSaleTakeOn")) is not None else None
         })
         return _obj
 

@@ -31,7 +31,7 @@ class AggregateRuleValues(BaseModel):
     rule_name:  StrictStr = Field(...,alias="ruleName", description="The name of the rule.") 
     left_value:  Optional[StrictStr] = Field(default=None,alias="leftValue", description="The left-side value.") 
     right_value:  Optional[StrictStr] = Field(default=None,alias="rightValue", description="The right-side value.") 
-    difference:  Optional[StrictStr] = Field(default=None,alias="difference", description="The unsigned size of the difference: ABS(leftValue - rightValue) for a number, the Levenshtein distance for a string, days for a date, 0 or 1 for a boolean.") 
+    difference:  Optional[StrictStr] = Field(default=None,alias="difference", description="The unsigned size of the difference: ABS(leftValue - rightValue) for a number, the Levenshtein distance for a string, days for a date, 0 or 1 for a boolean. Null if neither side has a value.") 
     applied_tolerance: Optional[ToleranceBase] = Field(default=None, alias="appliedTolerance")
     __properties: ClassVar[List[str]] = ["ruleName", "leftValue", "rightValue", "difference", "appliedTolerance"]
 

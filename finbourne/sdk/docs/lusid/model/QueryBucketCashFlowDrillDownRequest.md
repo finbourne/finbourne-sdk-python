@@ -22,6 +22,7 @@ Query for the individual cashflows inside a single cashflow bucket, with their s
 | **starting_balance** | **str** | Optional | The balance the ladder opens with: &#39;Zero&#39; (default) or &#39;PortfolioCashBalance&#39;. &#39;PortfolioCashBalance&#39; is not supported with a CashType of &#39;TradeDate&#39;. Available values: PortfolioCashBalance, Zero. |
 | **bucketing_schedule** | [BucketingSchedule](BucketingSchedule.md) | Required | *No description available.* |
 | **rounding_method** | **str** | Optional | How a cash flow is allocated to a period. Only RoundUp, the default, is supported; RoundDown is refused. Which period a cash flow on a boundary falls in is decided by StartInclusive and EndInclusive. Available values: RoundUp, RoundDown. |
+| **scenario** | [ResourceId](ResourceId.md) | Optional | *No description available.* |
 
 
 ## Usage
@@ -48,7 +49,8 @@ instance = QueryBucketCashFlowDrillDownRequest(
     window_start=datetime.now(),  # required — Where the ladder opens: the window start of the bucketed request being drilled into, on or before BucketStart. The opening balance of the first bucket is the ladder&#39;s balance at BucketStart. Required.
     starting_balance="...",  # optional — The balance the ladder opens with: &#39;Zero&#39; (default) or &#39;PortfolioCashBalance&#39;. &#39;PortfolioCashBalance&#39; is not supported with a CashType of &#39;TradeDate&#39;. Available values: PortfolioCashBalance, Zero.
     bucketing_schedule=BucketingSchedule(...),  # required
-    rounding_method="..."  # optional — How a cash flow is allocated to a period. Only RoundUp, the default, is supported; RoundDown is refused. Which period a cash flow on a boundary falls in is decided by StartInclusive and EndInclusive. Available values: RoundUp, RoundDown.
+    rounding_method="...",  # optional — How a cash flow is allocated to a period. Only RoundUp, the default, is supported; RoundDown is refused. Which period a cash flow on a boundary falls in is decided by StartInclusive and EndInclusive. Available values: RoundUp, RoundDown.
+    scenario=ResourceId(...)  # optional
 )
 ```
 
@@ -56,6 +58,7 @@ instance = QueryBucketCashFlowDrillDownRequest(
 - [ResourceId](ResourceId.md)
 - [CashFlowHaircutRule](CashFlowHaircutRule.md) — used in `haircut_rules`
 - [BucketingSchedule](BucketingSchedule.md)
+- [ResourceId](ResourceId.md)
 
 
 [Back to top](#) · [Back to API list](../../api_endpoints.md) · [Back to Model list](../../models.md) · [Back to README](../../../../../README.md)

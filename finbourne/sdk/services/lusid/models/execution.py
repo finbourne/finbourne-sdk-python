@@ -49,10 +49,11 @@ class Execution(BaseModel):
     settlement_currency_fx_rate: Union[StrictFloat, StrictInt] = Field(description="The exectuion's settlement currency rate.", alias="settlementCurrencyFxRate")
     counterparty:  StrictStr = Field(...,alias="counterparty", description="The market entity this placement is placed with.") 
     average_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The average price of all executions for a given placement at the time of upsert", alias="averagePrice")
+    amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution's value.")
     version: Optional[Version] = None
     data_model_membership: Optional[DataModelMembership] = Field(default=None, alias="dataModelMembership")
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["id", "placementId", "properties", "instrumentIdentifiers", "lusidInstrumentId", "quantity", "state", "side", "type", "createdDate", "settlementDate", "price", "settlementCurrency", "settlementCurrencyFxRate", "counterparty", "averagePrice", "version", "dataModelMembership", "links"]
+    __properties: ClassVar[List[str]] = ["id", "placementId", "properties", "instrumentIdentifiers", "lusidInstrumentId", "quantity", "state", "side", "type", "createdDate", "settlementDate", "price", "settlementCurrency", "settlementCurrencyFxRate", "counterparty", "averagePrice", "amount", "version", "dataModelMembership", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -132,6 +133,11 @@ class Execution(BaseModel):
         if self.average_price is None and "average_price" in self.model_fields_set:
             _dict['averagePrice'] = None
 
+        # set to None if amount (nullable) is None
+        # and model_fields_set contains the field
+        if self.amount is None and "amount" in self.model_fields_set:
+            _dict['amount'] = None
+
         # set to None if links (nullable) is None
         # and model_fields_set contains the field
         if self.links is None and "links" in self.model_fields_set:
@@ -170,6 +176,7 @@ class Execution(BaseModel):
             "settlement_currency_fx_rate": obj.get("settlementCurrencyFxRate"),
             "counterparty": obj.get("counterparty"),
             "average_price": obj.get("averagePrice"),
+            "amount": obj.get("amount"),
             "version": Version.from_dict(_v) if (_v := obj.get("version")) is not None else None,
             "data_model_membership": DataModelMembership.from_dict(_v) if (_v := obj.get("dataModelMembership")) is not None else None,
             "links": [Link.from_dict(_item) for _item in _v] if (_v := obj.get("links")) is not None else None

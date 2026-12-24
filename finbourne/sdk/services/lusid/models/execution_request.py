@@ -45,7 +45,8 @@ class ExecutionRequest(BaseModel):
     settlement_currency_fx_rate: Union[StrictFloat, StrictInt] = Field(description="The exectuion's settlement currency rate.", alias="settlementCurrencyFxRate")
     counterparty:  StrictStr = Field(...,alias="counterparty", description="The market entity this placement is placed with.") 
     average_price: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The average price of all executions for a given placement at the time of upsert", alias="averagePrice")
-    __properties: ClassVar[List[str]] = ["id", "placementId", "properties", "instrumentIdentifiers", "quantity", "state", "side", "type", "createdDate", "settlementDate", "price", "settlementCurrency", "settlementCurrencyFxRate", "counterparty", "averagePrice"]
+    amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution's value.")
+    __properties: ClassVar[List[str]] = ["id", "placementId", "properties", "instrumentIdentifiers", "quantity", "state", "side", "type", "createdDate", "settlementDate", "price", "settlementCurrency", "settlementCurrencyFxRate", "counterparty", "averagePrice", "amount"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -112,6 +113,11 @@ class ExecutionRequest(BaseModel):
         if self.average_price is None and "average_price" in self.model_fields_set:
             _dict['averagePrice'] = None
 
+        # set to None if amount (nullable) is None
+        # and model_fields_set contains the field
+        if self.amount is None and "amount" in self.model_fields_set:
+            _dict['amount'] = None
+
         return _dict
 
     @classmethod
@@ -143,7 +149,8 @@ class ExecutionRequest(BaseModel):
             "settlement_currency": obj.get("settlementCurrency"),
             "settlement_currency_fx_rate": obj.get("settlementCurrencyFxRate"),
             "counterparty": obj.get("counterparty"),
-            "average_price": obj.get("averagePrice")
+            "average_price": obj.get("averagePrice"),
+            "amount": obj.get("amount")
         })
         return _obj
 

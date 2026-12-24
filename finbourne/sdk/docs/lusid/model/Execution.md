@@ -21,6 +21,7 @@ The record of a number of executions against a single Placement (directly analog
 | **settlement_currency_fx_rate** | **float** | Required | The exectuion&#39;s settlement currency rate. |
 | **counterparty** | **str** | Required | The market entity this placement is placed with. |
 | **average_price** | **float** | Optional | The average price of all executions for a given placement at the time of upsert |
+| **amount** | **float** | Optional | The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value. |
 | **version** | [Version](Version.md) | Optional | *No description available.* |
 | **data_model_membership** | [DataModelMembership](DataModelMembership.md) | Optional | *No description available.* |
 | **links** | [List[Link]](Link.md) | Optional | *No description available.* |
@@ -50,6 +51,7 @@ instance = Execution(
     settlement_currency_fx_rate=0.0,  # required — The exectuion&#39;s settlement currency rate.
     counterparty="...",  # required — The market entity this placement is placed with.
     average_price=0.0,  # optional — The average price of all executions for a given placement at the time of upsert
+    amount=0.0,  # optional — The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value.
     version=Version(...),  # optional
     data_model_membership=DataModelMembership(...),  # optional
     links=[]  # optional
