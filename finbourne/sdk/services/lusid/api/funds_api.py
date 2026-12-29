@@ -15580,10 +15580,10 @@ class FundsApi:
             _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    def patch_nav_type(self, scope: StrictStr, code: StrictStr, nav_type_code: StrictStr, operation: List[Operation], **kwargs) -> Fund:
+    def patch_nav_type(self, scope: StrictStr, code: StrictStr, nav_type_code: StrictStr, operation: List[Operation], effective_at: Optional[StrictStr] = None, **kwargs) -> Fund:
         """[EXPERIMENTAL] PatchNavType: Patch a NAV type of a Fund.  # noqa: E501
 
-        Update fields on one NAV type of a Fund, primary or additional, named by its code. Each path names one field of the NAV type, for example /transactionExclusionFilter; a list or an object inside the NAV type is replaced whole. The change is validated, and applied to the NAV type's derived portfolios, as replacing the whole NAV type with PatchFund is. The other NAV types of the Fund are not changed. The code and leaderNavTypeCode cannot be changed, an inactive NAV type cannot be patched, and NAV types cannot be added or removed here. A NAV type that has a Final valuation point can still be patched, as it can with PatchFund, and the patch does not change its existing valuation points.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, ChartOfAccountsId, PostingModuleCodes, CleardownModuleCodes, SettlementConfiguration, ValuationRecipeId, HoldingRecipeId, AccountingMethod, SubHoldingKeys, AmortisationMethod, TransactionTypeScope, CashGainLossCalculationDate, AmortisationRuleSetId, TransactionTemplateScope, TransactionExclusionFilter, PricingBasis, SwingPricing, NotionalDealingCostTableId, ValuationTemplateId, ChargeableGainsRegime, LossDeferralRegime, CashCostReliefMethod, AmortisationHorizon, ShareClassClosureResidualAccount.  # noqa: E501
+        Update fields on one NAV type of a Fund, primary or additional, named by its code. Each path names one field of the NAV type, for example /transactionExclusionFilter; a list or an object inside the NAV type is replaced whole. The change is validated, and applied to the NAV type's derived portfolios, as replacing the whole NAV type with PatchFund is. The other NAV types of the Fund are not changed. The code and leaderNavTypeCode cannot be changed, an inactive NAV type cannot be patched, and NAV types cannot be added or removed here. A NAV type that has a Final valuation point can still be patched, as it can with PatchFund, and the patch does not change its existing valuation points. The taxLotSelectionCostBasis, accountingMethod and amortisationMethod are the exception: once the NAV type has a Final valuation point, each is changed only with an effectiveAt, in a patch of those fields alone. The effectiveAt can be inside a Final period: a Final valuation point keeps its figures and the difference is trued up in the next open valuation point.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, ChartOfAccountsId, PostingModuleCodes, CleardownModuleCodes, SettlementConfiguration, ValuationRecipeId, HoldingRecipeId, AccountingMethod, SubHoldingKeys, AmortisationMethod, TransactionTypeScope, CashGainLossCalculationDate, AmortisationRuleSetId, TransactionTemplateScope, TransactionExclusionFilter, PricingBasis, SwingPricing, NotionalDealingCostTableId, ValuationTemplateId, ChargeableGainsRegime, LossDeferralRegime, CashCostReliefMethod, AmortisationHorizon, ShareClassClosureResidualAccount, TaxLotSelectionCostBasis.  # noqa: E501
         :param scope: The scope of the Fund. (required)
         :type scope: str
         :param code: The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -15592,6 +15592,8 @@ class FundsApi:
         :type nav_type_code: str
         :param operation: The json patch document, with paths relative to the NAV type. For more information see: https://datatracker.ietf.org/doc/html/rfc6902. (required)
         :type operation: List[Operation]
+        :param effective_at: The effective datetime or cut label from which a change to the taxLotSelectionCostBasis, accountingMethod or amortisationMethod applies. Without it such a change applies to the whole history of the NAV type, which is allowed only until the NAV type's first Final valuation point. After that it is required, and those must be the only fields in the patch. Disposals before it keep the lots they relieved and amortisation booked to it is kept. It can be on or before a Final valuation point: that valuation point keeps its figures, and the difference the change makes to its period is trued up in the next open valuation point. No other field of a NAV type can be patched with an effectiveAt.
+        :type effective_at: str
         :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
         :param opts: Configuration options for this request
         :type opts: ConfigurationOptions, optional
@@ -15602,14 +15604,14 @@ class FundsApi:
             message = "Error! Please call the patch_nav_type_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
             raise ValueError(message)
 
-        response = self.patch_nav_type_with_http_info(scope, code, nav_type_code, operation, **kwargs)
+        response = self.patch_nav_type_with_http_info(scope, code, nav_type_code, operation, effective_at, **kwargs)
         return response.data
 
     @validate_call
-    def patch_nav_type_with_http_info(self, scope: StrictStr, code: StrictStr, nav_type_code: StrictStr, operation: List[Operation], **kwargs) -> ApiResponse[Fund]:
+    def patch_nav_type_with_http_info(self, scope: StrictStr, code: StrictStr, nav_type_code: StrictStr, operation: List[Operation], effective_at: Optional[StrictStr] = None, **kwargs) -> ApiResponse[Fund]:
         """[EXPERIMENTAL] PatchNavType: Patch a NAV type of a Fund.  # noqa: E501
 
-        Update fields on one NAV type of a Fund, primary or additional, named by its code. Each path names one field of the NAV type, for example /transactionExclusionFilter; a list or an object inside the NAV type is replaced whole. The change is validated, and applied to the NAV type's derived portfolios, as replacing the whole NAV type with PatchFund is. The other NAV types of the Fund are not changed. The code and leaderNavTypeCode cannot be changed, an inactive NAV type cannot be patched, and NAV types cannot be added or removed here. A NAV type that has a Final valuation point can still be patched, as it can with PatchFund, and the patch does not change its existing valuation points.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, ChartOfAccountsId, PostingModuleCodes, CleardownModuleCodes, SettlementConfiguration, ValuationRecipeId, HoldingRecipeId, AccountingMethod, SubHoldingKeys, AmortisationMethod, TransactionTypeScope, CashGainLossCalculationDate, AmortisationRuleSetId, TransactionTemplateScope, TransactionExclusionFilter, PricingBasis, SwingPricing, NotionalDealingCostTableId, ValuationTemplateId, ChargeableGainsRegime, LossDeferralRegime, CashCostReliefMethod, AmortisationHorizon, ShareClassClosureResidualAccount.  # noqa: E501
+        Update fields on one NAV type of a Fund, primary or additional, named by its code. Each path names one field of the NAV type, for example /transactionExclusionFilter; a list or an object inside the NAV type is replaced whole. The change is validated, and applied to the NAV type's derived portfolios, as replacing the whole NAV type with PatchFund is. The other NAV types of the Fund are not changed. The code and leaderNavTypeCode cannot be changed, an inactive NAV type cannot be patched, and NAV types cannot be added or removed here. A NAV type that has a Final valuation point can still be patched, as it can with PatchFund, and the patch does not change its existing valuation points. The taxLotSelectionCostBasis, accountingMethod and amortisationMethod are the exception: once the NAV type has a Final valuation point, each is changed only with an effectiveAt, in a patch of those fields alone. The effectiveAt can be inside a Final period: a Final valuation point keeps its figures and the difference is trued up in the next open valuation point.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, ChartOfAccountsId, PostingModuleCodes, CleardownModuleCodes, SettlementConfiguration, ValuationRecipeId, HoldingRecipeId, AccountingMethod, SubHoldingKeys, AmortisationMethod, TransactionTypeScope, CashGainLossCalculationDate, AmortisationRuleSetId, TransactionTemplateScope, TransactionExclusionFilter, PricingBasis, SwingPricing, NotionalDealingCostTableId, ValuationTemplateId, ChargeableGainsRegime, LossDeferralRegime, CashCostReliefMethod, AmortisationHorizon, ShareClassClosureResidualAccount, TaxLotSelectionCostBasis.  # noqa: E501
         :param scope: The scope of the Fund. (required)
         :type scope: str
         :param code: The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
@@ -15618,6 +15620,8 @@ class FundsApi:
         :type nav_type_code: str
         :param operation: The json patch document, with paths relative to the NAV type. For more information see: https://datatracker.ietf.org/doc/html/rfc6902. (required)
         :type operation: List[Operation]
+        :param effective_at: The effective datetime or cut label from which a change to the taxLotSelectionCostBasis, accountingMethod or amortisationMethod applies. Without it such a change applies to the whole history of the NAV type, which is allowed only until the NAV type's first Final valuation point. After that it is required, and those must be the only fields in the patch. Disposals before it keep the lots they relieved and amortisation booked to it is kept. It can be on or before a Final valuation point: that valuation point keeps its figures, and the difference the change makes to its period is trued up in the next open valuation point. No other field of a NAV type can be patched with an effectiveAt.
+        :type effective_at: str
         :param _preload_content: if False, the ApiResponse.data will
                                  be set to none and raw_data will store the
                                  HTTP response body without reading/decoding.
@@ -15644,7 +15648,8 @@ class FundsApi:
             'scope',
             'code',
             'nav_type_code',
-            'operation'
+            'operation',
+            'effective_at'
         ]
         _all_params.extend(
             [
@@ -15684,6 +15689,9 @@ class FundsApi:
 
         # process the query parameters
         _query_params = []
+        if _params.get('effective_at') is not None:  # noqa: E501
+            _query_params.append(('effectiveAt', _params['effective_at']))
+
         # process the header parameters
         _header_params = dict(_params.get('_headers', {}))
         # process the form parameters
@@ -35114,9 +35122,9 @@ class FundsApi:
                 _request_auth=_params.get('_request_auth'), model_klass=packageModels)
 
     @validate_call
-    async def patch_nav_type_async(self, scope: StrictStr, code: StrictStr, nav_type_code: StrictStr, operation: List[Operation], **kwargs) -> Fund:
+    async def patch_nav_type_async(self, scope: StrictStr, code: StrictStr, nav_type_code: StrictStr, operation: List[Operation], effective_at: Optional[StrictStr] = None, **kwargs) -> Fund:
             """[EXPERIMENTAL] PatchNavType: Patch a NAV type of a Fund.  # noqa: E501
-            Update fields on one NAV type of a Fund, primary or additional, named by its code. Each path names one field of the NAV type, for example /transactionExclusionFilter; a list or an object inside the NAV type is replaced whole. The change is validated, and applied to the NAV type's derived portfolios, as replacing the whole NAV type with PatchFund is. The other NAV types of the Fund are not changed. The code and leaderNavTypeCode cannot be changed, an inactive NAV type cannot be patched, and NAV types cannot be added or removed here. A NAV type that has a Final valuation point can still be patched, as it can with PatchFund, and the patch does not change its existing valuation points.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, ChartOfAccountsId, PostingModuleCodes, CleardownModuleCodes, SettlementConfiguration, ValuationRecipeId, HoldingRecipeId, AccountingMethod, SubHoldingKeys, AmortisationMethod, TransactionTypeScope, CashGainLossCalculationDate, AmortisationRuleSetId, TransactionTemplateScope, TransactionExclusionFilter, PricingBasis, SwingPricing, NotionalDealingCostTableId, ValuationTemplateId, ChargeableGainsRegime, LossDeferralRegime, CashCostReliefMethod, AmortisationHorizon, ShareClassClosureResidualAccount.  # noqa: E501
+            Update fields on one NAV type of a Fund, primary or additional, named by its code. Each path names one field of the NAV type, for example /transactionExclusionFilter; a list or an object inside the NAV type is replaced whole. The change is validated, and applied to the NAV type's derived portfolios, as replacing the whole NAV type with PatchFund is. The other NAV types of the Fund are not changed. The code and leaderNavTypeCode cannot be changed, an inactive NAV type cannot be patched, and NAV types cannot be added or removed here. A NAV type that has a Final valuation point can still be patched, as it can with PatchFund, and the patch does not change its existing valuation points. The taxLotSelectionCostBasis, accountingMethod and amortisationMethod are the exception: once the NAV type has a Final valuation point, each is changed only with an effectiveAt, in a patch of those fields alone. The effectiveAt can be inside a Final period: a Final valuation point keeps its figures and the difference is trued up in the next open valuation point.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, ChartOfAccountsId, PostingModuleCodes, CleardownModuleCodes, SettlementConfiguration, ValuationRecipeId, HoldingRecipeId, AccountingMethod, SubHoldingKeys, AmortisationMethod, TransactionTypeScope, CashGainLossCalculationDate, AmortisationRuleSetId, TransactionTemplateScope, TransactionExclusionFilter, PricingBasis, SwingPricing, NotionalDealingCostTableId, ValuationTemplateId, ChargeableGainsRegime, LossDeferralRegime, CashCostReliefMethod, AmortisationHorizon, ShareClassClosureResidualAccount, TaxLotSelectionCostBasis.  # noqa: E501
             
             :param scope: The scope of the Fund. (required)
             :type scope: str
@@ -35126,6 +35134,8 @@ class FundsApi:
             :type nav_type_code: str
             :param operation: The json patch document, with paths relative to the NAV type. For more information see: https://datatracker.ietf.org/doc/html/rfc6902. (required)
             :type operation: List[Operation]
+            :param effective_at: The effective datetime or cut label from which a change to the taxLotSelectionCostBasis, accountingMethod or amortisationMethod applies. Without it such a change applies to the whole history of the NAV type, which is allowed only until the NAV type's first Final valuation point. After that it is required, and those must be the only fields in the patch. Disposals before it keep the lots they relieved and amortisation booked to it is kept. It can be on or before a Final valuation point: that valuation point keeps its figures, and the difference the change makes to its period is trued up in the next open valuation point. No other field of a NAV type can be patched with an effectiveAt.
+            :type effective_at: str
             :param _request_timeout: Timeout setting. Do not use - use the opts parameter instead
             :param opts: Configuration options for this request
             :type opts: ConfigurationOptions, optional
@@ -35136,14 +35146,14 @@ class FundsApi:
                 message = "Error! Please call the patch_nav_type_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
                 raise ValueError(message)
 
-            response = await self.patch_nav_type_with_http_info_async(scope, code, nav_type_code, operation, **kwargs)
+            response = await self.patch_nav_type_with_http_info_async(scope, code, nav_type_code, operation, effective_at, **kwargs)
             return response.data
 
     @validate_call
-    async def patch_nav_type_with_http_info_async(self, scope: StrictStr, code: StrictStr, nav_type_code: StrictStr, operation: List[Operation], **kwargs) -> ApiResponse[Fund]:
+    async def patch_nav_type_with_http_info_async(self, scope: StrictStr, code: StrictStr, nav_type_code: StrictStr, operation: List[Operation], effective_at: Optional[StrictStr] = None, **kwargs) -> ApiResponse[Fund]:
             """[EXPERIMENTAL] PatchNavType: Patch a NAV type of a Fund.  # noqa: E501
 
-            Update fields on one NAV type of a Fund, primary or additional, named by its code. Each path names one field of the NAV type, for example /transactionExclusionFilter; a list or an object inside the NAV type is replaced whole. The change is validated, and applied to the NAV type's derived portfolios, as replacing the whole NAV type with PatchFund is. The other NAV types of the Fund are not changed. The code and leaderNavTypeCode cannot be changed, an inactive NAV type cannot be patched, and NAV types cannot be added or removed here. A NAV type that has a Final valuation point can still be patched, as it can with PatchFund, and the patch does not change its existing valuation points.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, ChartOfAccountsId, PostingModuleCodes, CleardownModuleCodes, SettlementConfiguration, ValuationRecipeId, HoldingRecipeId, AccountingMethod, SubHoldingKeys, AmortisationMethod, TransactionTypeScope, CashGainLossCalculationDate, AmortisationRuleSetId, TransactionTemplateScope, TransactionExclusionFilter, PricingBasis, SwingPricing, NotionalDealingCostTableId, ValuationTemplateId, ChargeableGainsRegime, LossDeferralRegime, CashCostReliefMethod, AmortisationHorizon, ShareClassClosureResidualAccount.  # noqa: E501
+            Update fields on one NAV type of a Fund, primary or additional, named by its code. Each path names one field of the NAV type, for example /transactionExclusionFilter; a list or an object inside the NAV type is replaced whole. The change is validated, and applied to the NAV type's derived portfolios, as replacing the whole NAV type with PatchFund is. The other NAV types of the Fund are not changed. The code and leaderNavTypeCode cannot be changed, an inactive NAV type cannot be patched, and NAV types cannot be added or removed here. A NAV type that has a Final valuation point can still be patched, as it can with PatchFund, and the patch does not change its existing valuation points. The taxLotSelectionCostBasis, accountingMethod and amortisationMethod are the exception: once the NAV type has a Final valuation point, each is changed only with an effectiveAt, in a patch of those fields alone. The effectiveAt can be inside a Final period: a Final valuation point keeps its figures and the difference is trued up in the next open valuation point.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, ChartOfAccountsId, PostingModuleCodes, CleardownModuleCodes, SettlementConfiguration, ValuationRecipeId, HoldingRecipeId, AccountingMethod, SubHoldingKeys, AmortisationMethod, TransactionTypeScope, CashGainLossCalculationDate, AmortisationRuleSetId, TransactionTemplateScope, TransactionExclusionFilter, PricingBasis, SwingPricing, NotionalDealingCostTableId, ValuationTemplateId, ChargeableGainsRegime, LossDeferralRegime, CashCostReliefMethod, AmortisationHorizon, ShareClassClosureResidualAccount, TaxLotSelectionCostBasis.  # noqa: E501
 
             :param scope: The scope of the Fund. (required)
             :type scope: str
@@ -35153,6 +35163,8 @@ class FundsApi:
             :type nav_type_code: str
             :param operation: The json patch document, with paths relative to the NAV type. For more information see: https://datatracker.ietf.org/doc/html/rfc6902. (required)
             :type operation: List[Operation]
+            :param effective_at: The effective datetime or cut label from which a change to the taxLotSelectionCostBasis, accountingMethod or amortisationMethod applies. Without it such a change applies to the whole history of the NAV type, which is allowed only until the NAV type's first Final valuation point. After that it is required, and those must be the only fields in the patch. Disposals before it keep the lots they relieved and amortisation booked to it is kept. It can be on or before a Final valuation point: that valuation point keeps its figures, and the difference the change makes to its period is trued up in the next open valuation point. No other field of a NAV type can be patched with an effectiveAt.
+            :type effective_at: str
             :param _preload_content: if False, the ApiResponse.data will
                                     be set to none and raw_data will store the
                                     HTTP response body without reading/decoding.
@@ -35179,7 +35191,8 @@ class FundsApi:
                 'scope',
                 'code',
                 'nav_type_code',
-                'operation'
+                'operation',
+                'effective_at'
             ]
             _all_params.extend(
                 [
@@ -35219,6 +35232,9 @@ class FundsApi:
 
             # process the query parameters
             _query_params = []
+            if _params.get('effective_at') is not None:  # noqa: E501
+                _query_params.append(('effectiveAt', _params['effective_at']))
+
             # process the header parameters
             _header_params = dict(_params.get('_headers', {}))
             # process the form parameters

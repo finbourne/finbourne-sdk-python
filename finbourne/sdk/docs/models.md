@@ -2422,6 +2422,7 @@
 * [RunStandardComplianceV3Request](lusid/model/RunStandardComplianceV3Request.md)
 * [SaveAllocationsRequest](lusid/model/SaveAllocationsRequest.md)
 * [ScalingMethodology](lusid/model/ScalingMethodology.md)
+* [ScenarioCashFlowForecastOverride](lusid/model/ScenarioCashFlowForecastOverride.md)
 * [ScenarioCashFlowRule](lusid/model/ScenarioCashFlowRule.md)
 * [ScenarioDefinition](lusid/model/ScenarioDefinition.md)
 * [ScenarioDiagnostics](lusid/model/ScenarioDiagnostics.md)

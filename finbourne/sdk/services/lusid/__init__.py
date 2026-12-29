@@ -2000,6 +2000,7 @@ from finbourne.sdk.services.lusid.models.run_compliance_v3_request import RunCom
 from finbourne.sdk.services.lusid.models.run_standard_compliance_v3_request import RunStandardComplianceV3Request
 from finbourne.sdk.services.lusid.models.save_allocations_request import SaveAllocationsRequest
 from finbourne.sdk.services.lusid.models.scaling_methodology import ScalingMethodology
+from finbourne.sdk.services.lusid.models.scenario_cash_flow_forecast_override import ScenarioCashFlowForecastOverride
 from finbourne.sdk.services.lusid.models.scenario_cash_flow_rule import ScenarioCashFlowRule
 from finbourne.sdk.services.lusid.models.scenario_definition import ScenarioDefinition
 from finbourne.sdk.services.lusid.models.scenario_diagnostics import ScenarioDiagnostics
@@ -4527,6 +4528,7 @@ __all__ = [
     "RunStandardComplianceV3Request",
     "SaveAllocationsRequest",
     "ScalingMethodology",
+    "ScenarioCashFlowForecastOverride",
     "ScenarioCashFlowRule",
     "ScenarioDefinition",
     "ScenarioDiagnostics",
