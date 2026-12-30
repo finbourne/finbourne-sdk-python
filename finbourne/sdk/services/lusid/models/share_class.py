@@ -25,7 +25,6 @@ from finbourne.sdk.services.lusid.models.model_property import ModelProperty
 from finbourne.sdk.services.lusid.models.series import Series
 from finbourne.sdk.services.lusid.models.share_class_rounding_convention import ShareClassRoundingConvention
 from finbourne.sdk.services.lusid.models.simple_rounding_convention import SimpleRoundingConvention
-from finbourne.sdk.services.lusid.models.time_zone_conventions import TimeZoneConventions
 from finbourne.sdk.services.lusid.models.trading_conventions import TradingConventions
 from finbourne.sdk.services.lusid.models.wht_parameters import WhtParameters
 
@@ -48,11 +47,10 @@ class ShareClass(BaseModel):
     trading_conventions: Optional[TradingConventions] = Field(default=None, alias="tradingConventions")
     rounding_conventions_price: Optional[List[ShareClassRoundingConvention]] = Field(default=None, description="Rounding conventions used for the ShareClass quotes.", alias="roundingConventionsPrice")
     rounding_conventions_units: Optional[List[SimpleRoundingConvention]] = Field(default=None, description="Rounding conventions used for the ShareClass units.", alias="roundingConventionsUnits")
-    time_zone_conventions: Optional[TimeZoneConventions] = Field(default=None, alias="timeZoneConventions")
     distribution_payment_type:  Optional[StrictStr] = Field(default=None,alias="distributionPaymentType", description="The tax treatment applied to distributions. Available values: Invalid, Gross, Net.") 
     hedging:  Optional[StrictStr] = Field(default=None,alias="hedging", description="Indicates whether the ShareClass applies currency hedging. Available values: Invalid, None, ApplyHedging.") 
     wht_parameters: Optional[WhtParameters] = Field(default=None, alias="whtParameters")
-    __properties: ClassVar[List[str]] = ["instrumentIdentifiers", "series", "name", "description", "shareClassShortCode", "launchPrice", "launchDate", "properties", "investorType", "distributionType", "domCcy", "tradingConventions", "roundingConventionsPrice", "roundingConventionsUnits", "timeZoneConventions", "distributionPaymentType", "hedging", "whtParameters"]
+    __properties: ClassVar[List[str]] = ["instrumentIdentifiers", "series", "name", "description", "shareClassShortCode", "launchPrice", "launchDate", "properties", "investorType", "distributionType", "domCcy", "tradingConventions", "roundingConventionsPrice", "roundingConventionsUnits", "distributionPaymentType", "hedging", "whtParameters"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -119,9 +117,6 @@ class ShareClass(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(by_alias=by_alias))
             _dict['roundingConventionsUnits'] = _items
-        # override the default output from pydantic by calling `to_dict()` of time_zone_conventions
-        if self.time_zone_conventions:
-            _dict['timeZoneConventions'] = self.time_zone_conventions.to_dict(by_alias=by_alias)
         # override the default output from pydantic by calling `to_dict()` of wht_parameters
         if self.wht_parameters:
             _dict['whtParameters'] = self.wht_parameters.to_dict(by_alias=by_alias)
@@ -211,7 +206,6 @@ class ShareClass(BaseModel):
             "trading_conventions": TradingConventions.from_dict(_v) if (_v := obj.get("tradingConventions")) is not None else None,
             "rounding_conventions_price": [ShareClassRoundingConvention.from_dict(_item) for _item in _v] if (_v := obj.get("roundingConventionsPrice")) is not None else None,
             "rounding_conventions_units": [SimpleRoundingConvention.from_dict(_item) for _item in _v] if (_v := obj.get("roundingConventionsUnits")) is not None else None,
-            "time_zone_conventions": TimeZoneConventions.from_dict(_v) if (_v := obj.get("timeZoneConventions")) is not None else None,
             "distribution_payment_type": obj.get("distributionPaymentType"),
             "hedging": obj.get("hedging"),
             "wht_parameters": WhtParameters.from_dict(_v) if (_v := obj.get("whtParameters")) is not None else None

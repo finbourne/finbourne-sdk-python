@@ -18,7 +18,6 @@
 | **trading_conventions** | [TradingConventions](TradingConventions.md) | Optional | *No description available.* |
 | **rounding_conventions_price** | [List[ShareClassRoundingConvention]](ShareClassRoundingConvention.md) | Optional | Rounding conventions used for the ShareClass quotes. |
 | **rounding_conventions_units** | [List[SimpleRoundingConvention]](SimpleRoundingConvention.md) | Optional | Rounding conventions used for the ShareClass units. |
-| **time_zone_conventions** | [TimeZoneConventions](TimeZoneConventions.md) | Optional | *No description available.* |
 | **distribution_payment_type** | **str** | Optional | The tax treatment applied to distributions. Available values: Invalid, Gross, Net. |
 | **hedging** | **str** | Optional | Indicates whether the ShareClass applies currency hedging. Available values: Invalid, None, ApplyHedging. |
 | **wht_parameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
@@ -46,7 +45,6 @@ instance = ShareClass(
     trading_conventions=TradingConventions(...),  # optional
     rounding_conventions_price=[],  # optional — Rounding conventions used for the ShareClass quotes.
     rounding_conventions_units=[],  # optional — Rounding conventions used for the ShareClass units.
-    time_zone_conventions=TimeZoneConventions(...),  # optional
     distribution_payment_type="...",  # optional — The tax treatment applied to distributions. Available values: Invalid, Gross, Net.
     hedging="...",  # optional — Indicates whether the ShareClass applies currency hedging. Available values: Invalid, None, ApplyHedging.
     wht_parameters=WhtParameters(...)  # optional
@@ -58,7 +56,6 @@ instance = ShareClass(
 - [TradingConventions](TradingConventions.md)
 - [ShareClassRoundingConvention](ShareClassRoundingConvention.md) — used in `rounding_conventions_price`
 - [SimpleRoundingConvention](SimpleRoundingConvention.md) — used in `rounding_conventions_units`
-- [TimeZoneConventions](TimeZoneConventions.md)
 - [WhtParameters](WhtParameters.md)
 
 
