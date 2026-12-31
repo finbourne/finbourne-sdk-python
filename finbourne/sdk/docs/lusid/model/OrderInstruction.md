@@ -12,7 +12,6 @@ Record of an order instruction
 | **instrument_identifiers** | **Dict[str, Optional[str]]** | Required | The instrument ordered. |
 | **quantity** | **float** | Optional | The quantity of given instrument. |
 | **weight** | **float** | Optional | The proportion of the total portfolio value. |
-| **price** | [CurrencyAndAmount](CurrencyAndAmount.md) | Optional | *No description available.* |
 | **instrument_scope** | **str** | Optional | The scope in which the instrument lies |
 | **lusid_instrument_id** | **str** | Optional | The LUSID instrument id for the instrument ordered. |
 | **version** | [Version](Version.md) | Optional | *No description available.* |
@@ -37,7 +36,6 @@ instance = OrderInstruction(
     instrument_identifiers=,  # required — The instrument ordered.
     quantity=0.0,  # optional — The quantity of given instrument.
     weight=0.0,  # optional — The proportion of the total portfolio value.
-    price=CurrencyAndAmount(...),  # optional
     instrument_scope="...",  # optional — The scope in which the instrument lies
     lusid_instrument_id="...",  # optional — The LUSID instrument id for the instrument ordered.
     version=Version(...),  # optional
@@ -54,7 +52,6 @@ instance = OrderInstruction(
 - [ResourceId](ResourceId.md)
 - [PerpetualProperty](PerpetualProperty.md) — used in `properties`
 - [ResourceId](ResourceId.md)
-- [CurrencyAndAmount](CurrencyAndAmount.md)
 - [Version](Version.md)
 - [DataModelMembership](DataModelMembership.md)
 - [CurrencyAndAmount](CurrencyAndAmount.md)

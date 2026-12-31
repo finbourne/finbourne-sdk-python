@@ -40,7 +40,6 @@ class OrderInstruction(BaseModel):
     instrument_identifiers: Dict[str, Optional[StrictStr]] = Field(description="The instrument ordered.", alias="instrumentIdentifiers")
     quantity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The quantity of given instrument.")
     weight: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The proportion of the total portfolio value.")
-    price: Optional[CurrencyAndAmount] = None
     instrument_scope:  Optional[StrictStr] = Field(default=None,alias="instrumentScope", description="The scope in which the instrument lies") 
     lusid_instrument_id:  Optional[StrictStr] = Field(default=None,alias="lusidInstrumentId", description="The LUSID instrument id for the instrument ordered.") 
     version: Optional[Version] = None
@@ -48,7 +47,7 @@ class OrderInstruction(BaseModel):
     amount: Optional[CurrencyAndAmount] = None
     instruction_type:  Optional[StrictStr] = Field(default=None,alias="instructionType", description="Whether the instruction is a change to the holding or a target for it, one of: Change, Target. Defaults to Target for a weight-only instruction and to Change otherwise.") 
     links: Optional[List[Link]] = None
-    __properties: ClassVar[List[str]] = ["id", "createdDate", "properties", "portfolioId", "instrumentIdentifiers", "quantity", "weight", "price", "instrumentScope", "lusidInstrumentId", "version", "dataModelMembership", "amount", "instructionType", "links"]
+    __properties: ClassVar[List[str]] = ["id", "createdDate", "properties", "portfolioId", "instrumentIdentifiers", "quantity", "weight", "instrumentScope", "lusidInstrumentId", "version", "dataModelMembership", "amount", "instructionType", "links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -97,9 +96,6 @@ class OrderInstruction(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of portfolio_id
         if self.portfolio_id:
             _dict['portfolioId'] = self.portfolio_id.to_dict(by_alias=by_alias)
-        # override the default output from pydantic by calling `to_dict()` of price
-        if self.price:
-            _dict['price'] = self.price.to_dict(by_alias=by_alias)
         # override the default output from pydantic by calling `to_dict()` of version
         if self.version:
             _dict['version'] = self.version.to_dict(by_alias=by_alias)
@@ -175,7 +171,6 @@ class OrderInstruction(BaseModel):
             "instrument_identifiers": obj.get("instrumentIdentifiers"),
             "quantity": obj.get("quantity"),
             "weight": obj.get("weight"),
-            "price": CurrencyAndAmount.from_dict(_v) if (_v := obj.get("price")) is not None else None,
             "instrument_scope": obj.get("instrumentScope"),
             "lusid_instrument_id": obj.get("lusidInstrumentId"),
             "version": Version.from_dict(_v) if (_v := obj.get("version")) is not None else None,

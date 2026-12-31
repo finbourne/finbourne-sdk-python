@@ -36,11 +36,10 @@ class OrderInstructionRequest(BaseModel):
     instrument_identifiers: Optional[Dict[str, Optional[StrictStr]]] = Field(default=None, description="The instrument ordered.", alias="instrumentIdentifiers")
     quantity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The quantity of given instrument.")
     weight: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The proportion of the total portfolio value.")
-    price: Optional[CurrencyAndAmount] = None
     properties: Optional[Dict[str, PerpetualProperty]] = Field(default=None, description="Client-defined properties associated with this execution.")
     amount: Optional[CurrencyAndAmount] = None
     instruction_type:  Optional[StrictStr] = Field(default=None,alias="instructionType", description="Whether the instruction is a change to the holding or a target for it, one of: Change, Target. Defaults to Target for a weight-only instruction and to Change otherwise.") 
-    __properties: ClassVar[List[str]] = ["id", "createdDate", "portfolioId", "instrumentIdentifiers", "quantity", "weight", "price", "properties", "amount", "instructionType"]
+    __properties: ClassVar[List[str]] = ["id", "createdDate", "portfolioId", "instrumentIdentifiers", "quantity", "weight", "properties", "amount", "instructionType"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -82,9 +81,6 @@ class OrderInstructionRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of portfolio_id
         if self.portfolio_id:
             _dict['portfolioId'] = self.portfolio_id.to_dict(by_alias=by_alias)
-        # override the default output from pydantic by calling `to_dict()` of price
-        if self.price:
-            _dict['price'] = self.price.to_dict(by_alias=by_alias)
         # override the default output from pydantic by calling `to_dict()` of each value in properties (dict)
         _field_dict = {}
         if self.properties:
@@ -138,7 +134,6 @@ class OrderInstructionRequest(BaseModel):
             "instrument_identifiers": obj.get("instrumentIdentifiers"),
             "quantity": obj.get("quantity"),
             "weight": obj.get("weight"),
-            "price": CurrencyAndAmount.from_dict(_v) if (_v := obj.get("price")) is not None else None,
             "properties": dict(
                 (_k, PerpetualProperty.from_dict(_v))
                 for _k, _v in _val.items()
