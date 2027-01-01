@@ -692,6 +692,7 @@
 * [AmortisationEvent](lusid/model/AmortisationEvent.md)
 * [AmortisationHorizon](lusid/model/AmortisationHorizon.md)
 * [AmortisationRecognition](lusid/model/AmortisationRecognition.md)
+* [AmortisationRecognitionSchedule](lusid/model/AmortisationRecognitionSchedule.md)
 * [AmortisationRule](lusid/model/AmortisationRule.md)
 * [AmortisationRuleSet](lusid/model/AmortisationRuleSet.md)
 * [AmortisationTakeOnTrueUp](lusid/model/AmortisationTakeOnTrueUp.md)

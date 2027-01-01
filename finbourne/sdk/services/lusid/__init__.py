@@ -270,6 +270,7 @@ from finbourne.sdk.services.lusid.models.amortisation_components import Amortisa
 from finbourne.sdk.services.lusid.models.amortisation_event import AmortisationEvent
 from finbourne.sdk.services.lusid.models.amortisation_horizon import AmortisationHorizon
 from finbourne.sdk.services.lusid.models.amortisation_recognition import AmortisationRecognition
+from finbourne.sdk.services.lusid.models.amortisation_recognition_schedule import AmortisationRecognitionSchedule
 from finbourne.sdk.services.lusid.models.amortisation_rule import AmortisationRule
 from finbourne.sdk.services.lusid.models.amortisation_rule_set import AmortisationRuleSet
 from finbourne.sdk.services.lusid.models.amortisation_take_on_true_up import AmortisationTakeOnTrueUp
@@ -2798,6 +2799,7 @@ __all__ = [
     "AmortisationEvent",
     "AmortisationHorizon",
     "AmortisationRecognition",
+    "AmortisationRecognitionSchedule",
     "AmortisationRule",
     "AmortisationRuleSet",
     "AmortisationTakeOnTrueUp",

@@ -11,6 +11,7 @@
 | **chargeable_gains_regime** | **str** | Optional | The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains. |
 | **loss_deferral_regime** | **str** | Optional | The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UsWashSales. |
 | **amortisation_horizon** | [AmortisationHorizon](AmortisationHorizon.md) | Optional | *No description available.* |
+| **amortisation_recognition_schedule** | [AmortisationRecognitionSchedule](AmortisationRecognitionSchedule.md) | Optional | *No description available.* |
 | **wht_parameters** | [WhtParameters](WhtParameters.md) | Optional | *No description available.* |
 | **time_zone_conventions** | [PortfolioTimeZoneConventions](PortfolioTimeZoneConventions.md) | Optional | *No description available.* |
 
@@ -30,6 +31,7 @@ instance = CreatePortfolioDetails(
     chargeable_gains_regime="...",  # optional — The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.
     loss_deferral_regime="...",  # optional — The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.
     amortisation_horizon=AmortisationHorizon(...),  # optional
+    amortisation_recognition_schedule=AmortisationRecognitionSchedule(...),  # optional
     wht_parameters=WhtParameters(...),  # optional
     time_zone_conventions=PortfolioTimeZoneConventions(...)  # optional
 )
@@ -41,6 +43,7 @@ instance = CreatePortfolioDetails(
 - [ResourceId](ResourceId.md)
 - [FractionalUnitsTrueUpConfiguration](FractionalUnitsTrueUpConfiguration.md)
 - [AmortisationHorizon](AmortisationHorizon.md)
+- [AmortisationRecognitionSchedule](AmortisationRecognitionSchedule.md)
 - [WhtParameters](WhtParameters.md)
 - [PortfolioTimeZoneConventions](PortfolioTimeZoneConventions.md)
 
