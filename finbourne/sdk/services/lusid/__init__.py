@@ -2208,8 +2208,13 @@ from finbourne.sdk.services.lusid.models.tax_take_on_check_record_row import Tax
 from finbourne.sdk.services.lusid.models.tax_take_on_check_response import TaxTakeOnCheckResponse
 from finbourne.sdk.services.lusid.models.tax_take_on_check_row import TaxTakeOnCheckRow
 from finbourne.sdk.services.lusid.models.tax_take_on_check_summary import TaxTakeOnCheckSummary
+from finbourne.sdk.services.lusid.models.tax_take_on_history_entry import TaxTakeOnHistoryEntry
 from finbourne.sdk.services.lusid.models.tax_take_on_loaded_record import TaxTakeOnLoadedRecord
 from finbourne.sdk.services.lusid.models.tax_take_on_reconciliation_response import TaxTakeOnReconciliationResponse
+from finbourne.sdk.services.lusid.models.tax_take_on_reopen_request import TaxTakeOnReopenRequest
+from finbourne.sdk.services.lusid.models.tax_take_on_sign_off_details import TaxTakeOnSignOffDetails
+from finbourne.sdk.services.lusid.models.tax_take_on_sign_off_request import TaxTakeOnSignOffRequest
+from finbourne.sdk.services.lusid.models.tax_take_on_status_response import TaxTakeOnStatusResponse
 from finbourne.sdk.services.lusid.models.taxpayer_scope import TaxpayerScope
 from finbourne.sdk.services.lusid.models.taxpayer_scope_tax_year_end import TaxpayerScopeTaxYearEnd
 from finbourne.sdk.services.lusid.models.template_field import TemplateField
@@ -4737,8 +4742,13 @@ __all__ = [
     "TaxTakeOnCheckResponse",
     "TaxTakeOnCheckRow",
     "TaxTakeOnCheckSummary",
+    "TaxTakeOnHistoryEntry",
     "TaxTakeOnLoadedRecord",
     "TaxTakeOnReconciliationResponse",
+    "TaxTakeOnReopenRequest",
+    "TaxTakeOnSignOffDetails",
+    "TaxTakeOnSignOffRequest",
+    "TaxTakeOnStatusResponse",
     "TaxpayerScope",
     "TaxpayerScopeTaxYearEnd",
     "TemplateField",

@@ -9,6 +9,7 @@
 | **tax_lot_selection_cost_basis_effective_from** | **datetime** | Optional | The effective date the Nav Type&#39;s tax lot selection cost basis is in force from. Absent when the current basis has been in force since the Nav Type was created. Read-only. |
 | **accounting_method_effective_from** | **datetime** | Optional | The effective date the Nav Type&#39;s accounting method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only. |
 | **amortisation_method_effective_from** | **datetime** | Optional | The effective date the Nav Type&#39;s amortisation method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only. |
+| **applied_amortisation_horizon** | [AmortisationHorizon](AmortisationHorizon.md) | Optional | *No description available.* |
 | **code** | **str** | Optional | The Code for the Nav Type. Must be unique within the Fund. |
 | **display_name** | **str** | Optional | The Display Name for the Nav Type. Must be unique within the Fund. |
 | **description** | **str** | Optional | The Description for the Nav Type. |
@@ -52,6 +53,7 @@ instance = NavType(
     tax_lot_selection_cost_basis_effective_from=datetime.now(),  # optional — The effective date the Nav Type&#39;s tax lot selection cost basis is in force from. Absent when the current basis has been in force since the Nav Type was created. Read-only.
     accounting_method_effective_from=datetime.now(),  # optional — The effective date the Nav Type&#39;s accounting method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only.
     amortisation_method_effective_from=datetime.now(),  # optional — The effective date the Nav Type&#39;s amortisation method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only.
+    applied_amortisation_horizon=AmortisationHorizon(...),  # optional
     code="...",  # optional — The Code for the Nav Type. Must be unique within the Fund.
     display_name="...",  # optional — The Display Name for the Nav Type. Must be unique within the Fund.
     description="...",  # optional — The Description for the Nav Type.
@@ -83,6 +85,7 @@ instance = NavType(
 )
 ```
 
+- [AmortisationHorizon](AmortisationHorizon.md)
 - [ResourceId](ResourceId.md)
 - [NavSettlementConfiguration](NavSettlementConfiguration.md)
 - [ResourceId](ResourceId.md)
